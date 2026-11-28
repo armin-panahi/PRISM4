@@ -1,5 +1,5 @@
-# A — Home
+# A - Home
 
-مسئول: آرمان غلامعلی، عضو ۱ و پکیج ۱.
+Owner: Arman Gholamali, member 1 / package A.
 
-خانه، هویت تیم و Slider. مسئولیت مکمل: سیستم طراحی، Layout و Theme.
+Home, team identity and slider. Additional responsibilities: design system, layout and theme.

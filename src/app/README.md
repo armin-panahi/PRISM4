@@ -1,3 +1,3 @@
 # App
 
-React Router در router/router.ts ساخته شده و مسیرها در router/routes.tsx ثبت‌اند. هر Feature صفحهٔ خودش را صادر می‌کند. Layout مشترک جای اتصال طراحی A است؛ زیرساخت مسیرها متعلق به B است.
+React Router is created in `router/router.ts`; routes are registered in `router/routes.tsx`. Each feature exports its own pages. The shared layout is the integration point for package A's design. Routing infrastructure belongs to package B.

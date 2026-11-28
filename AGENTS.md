@@ -11,9 +11,11 @@
 - Product requirements include reusable member resumes, related content derived from shared data, URL-backed project filters and unknown-entity 404 handling.
 - Use React Router, as selected by the team. Routing infrastructure remains package B responsibility. Proposed data and card contracts are implemented and documented in docs/CONTRACTS.md; team review is pending.
 - Armin Panahi is the team leader and member 2 / package B owner (Team, Resume, React Router infrastructure, 404 and optional print resume).
-- آرمان غلامعلی owns member 1 / package A (Home, Design System, Layout and Theme).
-- سام قربانی owns member 3 / package C (Projects, Search, Filter, Vitest setup and optional Command Palette).
-- امیرحسین فیضی owns member 4 / package D (Blog, Docker, CI, Deployment and Lighthouse coordination).
+- Arman Gholamali owns member 1 / package A (Home, Design System, Layout and Theme).
+- Sam Ghorbani owns member 3 / package C (Projects, Search, Filter, Vitest setup and optional Command Palette).
+- Amirhossein Feyzi owns member 4 / package D (Blog, Docker, CI, Deployment and Lighthouse coordination).
 - Only edit files and run checks. The user handles commits, pushes, pull requests and merges; do not perform these operations unless explicitly requested for that action.
 
 - Team workflow: task branches start from features and target features in PRs. Release PRs go from features to main; main is the production deployment branch. Do not create or change branches unless explicitly requested.
+
+- Repository documentation uses English. Avoid mixed-direction prose. When responding in Persian, do not use tanwin, word-final hamza or zero-width non-joiners.

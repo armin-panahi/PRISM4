@@ -1,20 +1,12 @@
-# گزارش استفاده از هوش مصنوعی
+# AI usage report
 
-این فایل گزارش واقعی استفاده است؛ هر عضو موارد خودش را تکمیل کند.
+This file records actual AI usage. Each member completes their own entries.
 
-## ثبت مسئولیت اعضای تیم — ۱۴۰۵/۰۹/۰۷
+## Template for future entries
 
-- ابزار: Codex، به درخواست آرمین.
-- تغییر: ثبت آرمان غلامعلی برای A، سام قربانی برای C و امیرحسین فیضی برای D؛ حفظ آرمین پناهی به‌عنوان لیدر و مسئول B. اصلاح انتساب قدیمی پکیج C در README آن پکیج.
-- محدوده: README، AGENTS.md، مستندات تصمیم‌ها و شروع کار و README چهار Feature. اطلاعات رزومه، حساب GitHub و سابقهٔ مشارکت فرض نشده‌اند.
-- روش بررسی: اجرای npm run check پس از ویرایش؛ نتیجه در گزارش همین تغییر اعلام می‌شود.
-- هیچ commit، push یا PR انجام نشد.
-
-## قالب ثبت بعدی
-
-- عضو و تاریخ:
-- ابزار:
-- کار یا فایل‌های متأثر:
-- پیشنهاد پذیرفته‌شده یا اصلاح‌شده:
-- روش بررسی و نتیجه:
-- لینک PR:
+- Member and date:
+- Tool:
+- Task or affected files:
+- Suggestions accepted or modified:
+- Verification method and result:
+- PR link:

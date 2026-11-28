@@ -1,5 +1,5 @@
-# B — Team & Resume
+# B - Team and Resume
 
-مسئول: آرمین پناهی، عضو ۲ و پکیج ۲.
+Owner: Armin Panahi, member 2 / package B and team lead.
 
-اعضا و قالب مشترک رزومه. مسئولیت مکمل: React Router، 404 و نسخهٔ چاپی رزومه؛ هماهنگی قرارداد داده با همهٔ اعضا. لیدر تیم: آرمین پناهی.
+Member list and shared resume template. Additional responsibilities: React Router, 404 handling, print resumes and coordinating data contracts with the whole team.

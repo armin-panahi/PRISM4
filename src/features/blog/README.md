@@ -1,5 +1,5 @@
-# D — Blog
+# D - Blog
 
-مسئول: امیرحسین فیضی، عضو ۴ و پکیج ۴.
+Owner: Amirhossein Feyzi, member 4 / package D.
 
-وبلاگ و جزئیات نوشته. مسئولیت مکمل: Docker، CI، Deployment و هماهنگی Lighthouse. هر عضو نوشتهٔ خودش را آماده می‌کند.
+Blog list and article details. Additional responsibilities: Docker, CI, deployment and Lighthouse coordination. Each member writes their own article.

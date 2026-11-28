@@ -1,5 +1,5 @@
-# C — Projects
+# C - Projects
 
-مسئول: سام قربانی، عضو ۳ و پکیج ۳.
+Owner: Sam Ghorbani, member 3 / package C.
 
-پروژه‌ها، جزئیات، Search و Filter در URL. مسئولیت مکمل: زیرساخت Vitest و Command Palette امتیازی. زیرساخت React Router با پکیج B هماهنگ شود.
+Project list, details, search and URL filters. Additional responsibilities: Vitest setup and optional command palette. Coordinate routing infrastructure with package B.

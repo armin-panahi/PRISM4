@@ -1,19 +1,19 @@
 ---
 name: Development task
-about: یک کار کوچک با خروجی قابل بررسی
+about: A focused task with a reviewable outcome
 title: ''
 labels: ''
 assignees: ''
 ---
 
-## پکیج و مسئول
+## Package and owner
 
-## خروجی مورد انتظار
+## Expected outcome
 
-## معیار پذیرش
+## Acceptance criteria
 
 - [ ]
 
-## وابستگی‌ها و فایل‌های مشترک متأثر
+## Dependencies and affected shared files
 
-## روش بررسی
+## Verification approach

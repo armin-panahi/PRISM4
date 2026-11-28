@@ -1,18 +1,18 @@
-## مقصد PR
+## PR target
 
-- [ ] کار توسعه: شاخهٔ کاری → `features`؛ یا انتشار: `features` → `main`.
+- [ ] Development: task branch to `features`; release: `features` to `main`.
 
-## تغییر و دلیل آن
+## Change and rationale
 
-## Issue مرتبط
+## Related issue
 
-## روش بررسی و نتیجه
+## Verification and results
 
-- [ ] `npm run check` موفق است.
-- [ ] تغییر ظاهری در موبایل و دسکتاپ بررسی شده است (در صورت ارتباط).
-- [ ] تغییر قرارداد مشترک و اثر آن روی پکیج‌های دیگر توضیح داده شده است.
-- [ ] استفاده از AI ثبت شده است (در صورت استفاده).
+- [ ] `npm run check` passes.
+- [ ] Visual changes were checked on mobile and desktop, where applicable.
+- [ ] Shared contract changes and their impact on other packages are explained.
+- [ ] AI usage is recorded, where applicable.
 
-## تصویر تغییر ظاهری (در صورت ارتباط)
+## Screenshots for visual changes
 
-## محدودیت‌ها یا کار باقی‌مانده
+## Limitations or remaining work
