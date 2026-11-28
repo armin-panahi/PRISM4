@@ -1,0 +1,12 @@
+.card {
+  margin-block: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-background) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.card h2 {
+  margin-block-start: 0;
+}
