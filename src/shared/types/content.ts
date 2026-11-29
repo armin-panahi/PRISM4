@@ -1,0 +1,44 @@
+/** Proposed shared contracts; team review pending. */
+export interface Experience {
+  title: string
+  organization: string
+  startDate: string
+  endDate?: string
+  description?: string
+}
+export interface Member {
+  id: string
+  slug: string
+  name: string
+  role: string
+  bio: string
+  skills: readonly string[]
+  experience: readonly Experience[]
+  education: readonly Experience[]
+  avatar?: { src: string; alt: string }
+  links: { email?: string; github?: string; linkedin?: string }
+  resumePdf?: string
+}
+export interface Project {
+  id: string
+  title: string
+  summary: string
+  problem: string
+  solution: string
+  learnings: readonly string[]
+  tags: readonly string[]
+  memberIds: readonly string[]
+  featured?: boolean
+  image?: { src: string; alt: string }
+  links: { live?: string; repository?: string }
+}
+export interface Article {
+  slug: string
+  title: string
+  summary: string
+  authorId: string
+  publishedAt: string
+  tags: readonly string[]
+  /** Plain text paragraphs; no unsanitized HTML. */
+  paragraphs: readonly string[]
+}
