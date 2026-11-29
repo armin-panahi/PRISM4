@@ -1,0 +1,65 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  color: var(--color-text);
+  background: var(--color-background);
+  overflow-wrap: anywhere;
+}
+.avatar,
+.initials {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.avatar {
+  object-fit: cover;
+}
+.initials {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  font-size: 1.25rem;
+}
+.name {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.role {
+  margin: 0;
+}
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.skills li {
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  padding-inline: var(--space-1);
+  font-size: 0.875rem;
+  max-width: 100%;
+}
+.resume {
+  margin-block-start: auto;
+  padding-block: var(--space-1);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
