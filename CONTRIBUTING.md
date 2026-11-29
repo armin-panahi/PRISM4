@@ -29,10 +29,15 @@ git switch -c feat/team-resume
 npm ci
 # Implement and verify the change.
 npm run check
-git add <files>
+# Example: stage only the team feature files changed for this task.
+git add src/features/team/
+git diff --cached --stat
+git diff --cached
 git commit -m "feat: describe the change"
 git push -u origin feat/team-resume
 ```
+
+Adjust the example staging path to match your task. Explicitly add any related shared files or lockfile changes, and review the staged diff before committing.
 
 Set the PR base to `features`. Example branches include `feat/home`, `feat/team-resume`, `feat/projects` and `feat/blog`. Keep PRs focused and reviewable. Create a fresh branch from the latest integration branch for the next task. Commit lockfile updates with dependency changes.
 
@@ -53,9 +58,23 @@ Resolve conflicts with the relevant file owner and verify the result. Do not for
 
 - Review the integrated version, then open a PR from `features` to `main`.
 - Use a merge commit for this release PR to preserve the long-lived integration history. Keep `features` after release.
-- Synchronize `main` back into `features`. Use `git merge --ff-only origin/main` when possible. If the branches diverge, use a PR and respect branch protection.
+- Synchronize `main` back into `features` through the protected-branch workflow below. Do not push directly to either shared branch.
 - Configure production deployment to use only `main`. Optional branch previews are not production deployments.
 - CI runs on pushes to both shared branches and on PRs targeting them. The current workflow checks quality; it does not deploy.
+
+### Synchronizing after a release
+
+1. After the release PR is merged, open a synchronization PR with head `main` and base `features`. If GitHub reports no changes to merge, skip this PR.
+2. Require teammate review and passing CI, then merge using a merge commit. Do not bypass branch protection or force-push. If conflicts block the PR, resolve them on a separate task branch and submit that branch to `features` for review.
+3. After the synchronization PR is merged, update your local integration branch with a clean working tree:
+
+```sh
+git fetch origin
+git switch features
+git merge --ff-only origin/features
+```
+
+These commands only update your local branch; the reviewed PR has already updated GitHub. No additional push is needed. If the fast-forward fails, stop and inspect the local commits with the team lead. Do not reset or force-push to discard them.
 
 ## Architecture
 
