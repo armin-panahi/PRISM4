@@ -5,7 +5,9 @@
   background: var(--color-surface);
   border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 16px;
-  transition: border-color 220ms, box-shadow 220ms;
+  transition:
+    border-color 220ms,
+    box-shadow 220ms;
 }
 .card:hover,
 .card:focus-within {
@@ -41,7 +43,9 @@
   object-position: center 30%;
   transition: transform 300ms;
 }
-.card:hover .avatar {transform: scale(1.035);}
+.card:hover .avatar {
+  transform: scale(1.035);
+}
 .placeholder {
   display: grid;
   place-items: center;
@@ -62,7 +66,9 @@
   border-radius: 50%;
   background: rgb(5 5 5 / 55%);
   font-size: 20px;
-  transition: background 220ms, color 220ms;
+  transition:
+    background 220ms,
+    color 220ms;
 }
 .card:hover .arrow,
 .card:focus-within .arrow {
@@ -147,14 +153,22 @@
   color: var(--color-muted);
   border-radius: 8px;
 }
-.socials a:hover {color: var(--color-accent);}
+.socials a:hover {
+  color: var(--color-accent);
+}
 .brand {
   color: var(--color-muted);
-  font: 700 0.7rem ui-monospace, monospace;
+  font:
+    700 0.7rem ui-monospace,
+    monospace;
 }
 .card:hover .brand,
-.card:focus-within .brand {color: var(--color-accent);}
-.portrait:focus-visible {outline-offset: -4px;}
+.card:focus-within .brand {
+  color: var(--color-accent);
+}
+.portrait:focus-visible {
+  outline-offset: -4px;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .card,

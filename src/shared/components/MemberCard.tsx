@@ -37,7 +37,11 @@ export function MemberCard({ member }: MemberCardProps) {
   const resumePath = `/team/${encodeURIComponent(member.slug)}`
   return (
     <article className={styles.card}>
-      <Link className={styles.portrait} to={resumePath} aria-label={`مشاهده رزومه ${member.name}`}>
+      <Link
+        className={styles.portrait}
+        to={resumePath}
+        aria-label={`مشاهده رزومه ${member.name}`}
+      >
         {member.avatar ? (
           <img
             className={styles.avatar}
@@ -74,17 +78,19 @@ export function MemberCard({ member }: MemberCardProps) {
         <p className={styles.bio}>{member.bio}</p>
         <footer className={styles.footer}>
           <div className={styles.socials}>
-            {(['github', 'linkedin'] as const).map((kind) => member.links[kind] && (
-              <a
-                key={kind}
-                href={member.links[kind]}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${kind === 'github' ? 'گیت هاب' : 'لینکدین'} ${member.name} (باز شدن در زبانه جدید)`}
-              >
-                <SocialIcon kind={kind} />
-              </a>
-            ),
+            {(['github', 'linkedin'] as const).map(
+              (kind) =>
+                member.links[kind] && (
+                  <a
+                    key={kind}
+                    href={member.links[kind]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${kind === 'github' ? 'گیت هاب' : 'لینکدین'} ${member.name} (باز شدن در زبانه جدید)`}
+                  >
+                    <SocialIcon kind={kind} />
+                  </a>
+                ),
             )}
             {member.links.email && (
               <a
