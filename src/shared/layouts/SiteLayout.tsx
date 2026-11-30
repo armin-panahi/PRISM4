@@ -8,13 +8,14 @@ const links = [
   { to: '/blog', label: 'وبلاگ' },
 ]
 
-/** Functional scaffold; package A owns the final layout and visual design. */
 export function SiteLayout() {
   const { pathname } = useLocation()
   const mainRef = useRef<HTMLElement>(null)
   useEffect(() => {
     const heading = mainRef.current?.querySelector<HTMLHeadingElement>('h1')
-    document.title = heading ? heading.textContent + ' | PRISM4' : 'PRISM4'
+    document.title =
+      heading?.dataset.documentTitle ??
+      (heading ? heading.textContent + ' | PRISM4' : 'PRISM4')
     heading?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
   }, [pathname])

@@ -8,7 +8,11 @@ export function TeamPage() {
       <header className={styles.header}>
         <div>
           <p className={styles.eyebrow}>با تیم ما آشنا شوید</p>
-          <h1 id="page-title" tabIndex={-1}>
+          <h1
+            id="page-title"
+            tabIndex={-1}
+            data-document-title="اعضا | PRISM4"
+          >
             تیمی با استعداد از <br />
             <span>توسعه دهندگان</span> و <span>طراحان</span>.
           </h1>
