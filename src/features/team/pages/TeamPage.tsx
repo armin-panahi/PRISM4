@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { MemberCard } from '../../../shared/components/MemberCard'
 import { members } from '../../../shared/data/members'
 import styles from './TeamPage.module.css'
@@ -8,18 +9,14 @@ export function TeamPage() {
       <header className={styles.header}>
         <div>
           <p className={styles.eyebrow}>با تیم ما آشنا شوید</p>
-          <h1
-            id="page-title"
-            tabIndex={-1}
-            data-document-title="اعضا | PRISM4"
-          >
+          <h1 id="page-title" tabIndex={-1} data-document-title="اعضا | PRISM4">
             تیمی با استعداد از <br />
             <span>توسعه دهندگان</span> و <span>طراحان</span>.
           </h1>
         </div>
-        <a className={styles.teamLink} href="#team-members">
-          با تیم چهار نفره ما آشنا شوید <span aria-hidden="true">←</span>
-        </a>
+        <Link className={styles.teamLink} to="/projects">
+          مشاهده پروژه های تیم <span aria-hidden="true">←</span>
+        </Link>
       </header>
       {members.length > 0 ? (
         <ul

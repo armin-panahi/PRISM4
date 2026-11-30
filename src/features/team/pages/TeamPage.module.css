@@ -61,6 +61,7 @@
 }
 .teamLink {
   display: inline-flex;
+  padding-inline: 16px;
   align-items: center;
   gap: 12px;
   min-height: 44px;
