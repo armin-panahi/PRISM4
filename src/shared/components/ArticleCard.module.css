@@ -16,7 +16,7 @@
 }
 
 .card > p {
-  color: var(--text-secondary, var(--color-text));
+  color: var(--article-summary, var(--text-secondary, var(--color-text)));
 }
 
 .card h2 {

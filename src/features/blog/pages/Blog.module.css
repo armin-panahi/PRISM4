@@ -50,6 +50,8 @@
 
 /* Adopt the shared theme when available; fallbacks match the approved Home MVP. */
 body:has(.list, .story) {
+  --article-summary: var(--text-secondary, #e5e5e5);
+  --article-meta: var(--text-muted, #a1a1aa);
   --color-text: var(--text-primary, #fff);
   --color-background: var(--bg-main, #050505);
   --color-border: var(--border-strong, #ffffff29);
