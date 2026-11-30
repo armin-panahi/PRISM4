@@ -48,36 +48,6 @@
   font-display: swap;
 }
 
-/* Adopt the shared theme when available; fallbacks match the approved Home MVP. */
-body:has(.list, .story) {
-  --article-summary: var(--text-secondary, #e5e5e5);
-  --article-meta: var(--text-muted, #a1a1aa);
-  --color-text: var(--text-primary, #fff);
-  --color-background: var(--bg-main, #050505);
-  --color-border: var(--border-strong, #ffffff29);
-  --article-accent: color-mix(
-    in srgb,
-    var(--accent-orange, #ff6a00) 65%,
-    var(--color-text)
-  );
-  --article-tag: color-mix(
-    in srgb,
-    var(--accent-orange-gold, #ffb347) 55%,
-    var(--color-text)
-  );
-  --color-link: var(--article-accent);
-  font-family: 'Vazirmatn', 'PRISM4 Blog Vazirmatn', sans-serif;
-  min-height: 100vh;
-  color: var(--color-text);
-  background:
-    radial-gradient(
-      ellipse at 88% 0%,
-      var(--accent-orange-soft, #ff6a0024),
-      transparent 44rem
-    ),
-    var(--color-background);
-}
-
 .listTitle::before,
 .story h1::before {
   content: '';
@@ -89,9 +59,28 @@ body:has(.list, .story) {
 }
 
 .story > a {
-  color: var(--text-muted, #a1a1aa);
+  color: var(--article-meta);
 }
 
 .story > p {
-  color: var(--text-secondary, #e5e5e5);
+  color: var(--article-summary);
+}
+
+.story {
+  padding: clamp(1.15rem, 4vw, 3.25rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+}
+.story h1,
+.story h2 {
+  color: var(--article-accent);
+}
+.story nav {
+  display: block;
+}
+.story nav ul {
+  display: grid;
+  gap: 0.65rem;
 }

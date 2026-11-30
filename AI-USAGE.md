@@ -26,3 +26,5 @@ This file records actual AI usage. Each member completes their own entries.
 - Added three clearly labeled development-only sample articles for reviewing the four-card layout before teammates submit their own writing.
 
 - Codex helped apply the team review feedback on blog metadata colors and Persian-calendar publication dates.
+
+- Used AI assistance to align blog navigation and article surfaces with the Home design, adapt the reading palette for both themes, and draft English article translations.

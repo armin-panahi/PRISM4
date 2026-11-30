@@ -20,6 +20,15 @@ export const previewMembers: Member[] = team.map((member) => ({
 export const previewArticles: Article[] = [
   {
     slug: 'preview-home-cards',
+    english: {
+      title: 'Temporary sample — Cards on the home page',
+      summary: 'How do headings and spacing help readers find a section?',
+      paragraphs: [
+        'Preview copy pending the team member’s own article.',
+        'A two-line heading needs room on a phone. Compare the same card with short and long titles to see whether nearby links remain easy to select.',
+      ],
+      tags: ['Design', 'React'],
+    },
     authorId: 'arman-gholamali',
     title: 'نمونهٔ موقت — کارت‌ها در صفحهٔ خانه',
     summary:
@@ -33,6 +42,15 @@ export const previewArticles: Article[] = [
   },
   {
     slug: 'preview-member-routes',
+    english: {
+      title: 'Temporary sample — A route for each profile',
+      summary: 'How does selecting a name lead to the right profile?',
+      paragraphs: [
+        'Preview copy pending the team member’s own article.',
+        'The last part of the address identifies the member. Looking up that identifier lets someone open the profile directly from a shared link.',
+      ],
+      tags: ['Routing', 'Data modeling'],
+    },
     authorId: 'armin-panahi',
     title: 'نمونهٔ موقت — یک مسیر برای رزومهٔ هر عضو',
     summary:
@@ -46,6 +64,15 @@ export const previewArticles: Article[] = [
   },
   {
     slug: 'preview-project-filters',
+    english: {
+      title: 'Temporary sample — Sharing a project search',
+      summary: 'Why include active filters in the URL?',
+      paragraphs: [
+        'Preview copy pending the team member’s own article.',
+        'A URL containing a tag lets a teammate open the same filtered list. Change the filter and use the browser Back button to check the previous selection.',
+      ],
+      tags: ['Search', 'React'],
+    },
     authorId: 'sam-ghorbani',
     title: 'نمونهٔ موقت — اشتراک‌گذاری جست‌وجوی پروژه‌ها',
     summary:

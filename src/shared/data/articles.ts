@@ -8,6 +8,19 @@ export const articles: readonly Article[] = [
     title: 'پایین هر مقاله چه نوشته‌ای پیشنهاد بدهیم؟',
     summary:
       'در بلاگ PRISM4، لینک‌های مطالعهٔ بیشتر از روی برچسب و شناسهٔ نویسنده انتخاب می‌شوند. اگر هیچ نوشته‌ای موضوع مشترک نداشت چه می‌شود؟',
+    english: {
+      title: 'What should readers see after an article?',
+      summary:
+        'PRISM4 suggests another post using shared tags and author IDs. What happens when no topics overlap?',
+      tags: ['React', 'Data modeling'],
+      paragraphs: [
+        'A reader has just reached the end of a post. Maintaining a hand-picked list under every article would mean editing older pages whenever a new one appears. Instead, the blog selects suggestions from the shared collection when the page is opened.',
+        'First we exclude the current article by its slug. Editing a title should never make a post recommend itself. From the remaining posts, we keep those with a shared tag or the same author ID. The spelling of a display name does not affect that relationship.',
+        'If nothing matches, we still offer other posts under Further reading. When only one article exists, we leave the section out entirely.',
+        'We checked both cases by rendering the page with temporary records and inspecting the resulting links. Keeping selection separate from rendering lets us change the rule without rebuilding the reading view.',
+      ],
+      codeCaption: 'First, remove the current article from the candidates',
+    },
     publishedAt: '2026-11-29',
     tags: ['React', 'مدل داده'],
     codeExample: {

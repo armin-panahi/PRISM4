@@ -1,17 +1,9 @@
 .card {
   min-width: 0;
   padding: clamp(var(--space-2), 4vw, var(--space-4));
-  border: 1px solid var(--border-strong, var(--color-border));
+  border: 1px solid var(--color-border);
   border-radius: 1rem;
-  background: linear-gradient(
-    145deg,
-    color-mix(
-      in srgb,
-      var(--accent-orange, #ff6a00) 8%,
-      var(--bg-surface, var(--color-background))
-    ),
-    var(--bg-surface, var(--color-background))
-  );
+  background: var(--glass, var(--color-background));
   backdrop-filter: blur(8px);
 }
 
@@ -25,7 +17,7 @@
 }
 
 .card h2 a {
-  color: var(--accent-orange-bright, #ff8a1f);
+  color: var(--article-accent, #ff8a1f);
   text-decoration: none;
 }
 

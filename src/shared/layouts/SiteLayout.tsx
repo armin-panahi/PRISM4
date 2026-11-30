@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 
+import { BlogShell } from './BlogShell'
+
 const links = [
   { to: '/', label: 'خانه' },
   { to: '/team', label: 'اعضا' },
@@ -18,6 +20,14 @@ export function SiteLayout() {
     heading?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
   }, [pathname])
+  if (pathname === '/blog' || pathname.startsWith('/blog/'))
+    return (
+      <BlogShell>
+        <main id="main-content" ref={mainRef} tabIndex={-1}>
+          <Outlet />
+        </main>
+      </BlogShell>
+    )
   return (
     <>
       <a className="skip-link" href="#main-content">
