@@ -61,7 +61,7 @@ Assignments describe ownership, not completed contributions. Each member must ad
 - React Router: installed with initial routes, temporary layout and 404 handling.
 - Data models, card contracts and base styles: proposed implementation awaiting team review.
 - CI: configured; verify the GitHub run after pushing.
-- Docker and deployment: initial package D tasks.
+- Run the production build locally with `docker build -t prism4 .` and `docker run --rm -p 127.0.0.1:8080:8080 prism4`. Open `http://localhost:8080`. Client routes support direct links and reloads. Deployment remains pending.
 - Final deadline: unspecified in the original brief; confirm with the mentor.
 
 Required features include home, member list, shared resume template, project list and details, blog list and details, 404 handling, responsive layouts, accessibility and shareable URL filters. Each member provides one article of about 250 words and their own resume PDF.
