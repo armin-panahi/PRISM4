@@ -36,7 +36,7 @@ jobs:
         run: |
           docker run -d --name prism4 -p 127.0.0.1:8080:8080 prism4:test
           origin=http://127.0.0.1:8080
-          curl -fsS --retry 10 --retry-connrefused "$origin/" -o /tmp/home.html
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 1 "$origin/" -o /tmp/home.html
           curl -fsS "$origin/blog/suggesting-related-articles" -o /tmp/article.html
           cmp /tmp/home.html /tmp/article.html
           entry=$(grep -oE '/assets/[^"]+\.js' /tmp/home.html | head -1)
