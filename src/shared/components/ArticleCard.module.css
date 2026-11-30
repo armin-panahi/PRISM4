@@ -25,7 +25,7 @@
 }
 
 .card h2 a {
-  color: inherit;
+  color: var(--accent-orange-bright, #ff8a1f);
   text-decoration: none;
 }
 
