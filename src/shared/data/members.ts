@@ -1,4 +1,5 @@
 import type { Member } from '../types/content'
+import { previewMembers } from './blog-preview'
 
 // Add verified member information after team review.
 export const members: readonly Member[] = [
@@ -13,4 +14,5 @@ export const members: readonly Member[] = [
     education: [],
     links: {},
   },
+  ...(import.meta.env.DEV ? previewMembers : []),
 ]

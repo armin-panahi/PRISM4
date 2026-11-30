@@ -22,3 +22,5 @@ This file records actual AI usage. Each member completes their own entries.
 ## Blog integration — 2026-11-30
 
 - Codex helped transfer the blog changes onto the merged features branch, apply the approved Home theme tokens with scoped fallbacks, and load the official Vazirmatn v33.003 variable font. The font license is distributed alongside the asset.
+
+- Added three clearly labeled development-only sample articles for reviewing the four-card layout before teammates submit their own writing.

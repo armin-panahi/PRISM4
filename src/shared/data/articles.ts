@@ -1,4 +1,5 @@
 import type { Article } from '../types/content'
+import { previewArticles } from './blog-preview'
 
 export const articles: readonly Article[] = [
   {
@@ -20,4 +21,5 @@ export const articles: readonly Article[] = [
       'برای بررسی این تصمیم، صفحه با دادهٔ موقت رندر شد. یک بار فقط مقالهٔ فعلی وجود داشت و بار دیگر نوشته‌هایی با برچسب یا نویسندهٔ مشترک اضافه شدند. بررسی آدرس لینک‌ها نشان داد که خواننده به نوشتهٔ دیگر هدایت می‌شود. جدا بودن تابع انتخاب از صفحه کمک می‌کند بعداً معیار پیشنهاد را تغییر بدهیم و همان لینک‌ها را در رابط کاربری نگه داریم.',
     ],
   },
+  ...(import.meta.env.DEV ? previewArticles : []),
 ]
