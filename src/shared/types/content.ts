@@ -41,4 +41,5 @@ export interface Article {
   tags: readonly string[]
   /** Plain text paragraphs; no unsanitized HTML. */
   paragraphs: readonly string[]
+  codeExample?: { caption: string; code: string }
 }

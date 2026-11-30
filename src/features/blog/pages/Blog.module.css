@@ -1,0 +1,86 @@
+.listTitle,
+.story h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.5;
+  margin-block: var(--space-3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-3);
+}
+
+.story {
+  max-width: 46rem;
+  margin-inline: auto;
+  line-height: 2.05;
+}
+
+.story header {
+  padding-block: var(--space-2);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.story > p {
+  margin-block: var(--space-3);
+  font-size: 1.0625rem;
+}
+
+.example {
+  margin: var(--space-4) 0;
+}
+
+.example pre {
+  overflow-x: auto;
+  text-align: left;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--color-text) 5%, var(--color-background));
+}
+@font-face {
+  font-family: 'PRISM4 Blog Vazirmatn';
+  src:
+    local('Vazirmatn'),
+    url('/fonts/vazirmatn/Vazirmatn-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Adopt the shared theme when available; fallbacks match the approved Home MVP. */
+body:has(.list, .story) {
+  --color-text: var(--text-primary, #fff);
+  --color-background: var(--bg-main, #050505);
+  --color-border: var(--border-strong, #ffffff29);
+  --color-link: var(--text-primary, #fff);
+  font-family: 'Vazirmatn', 'PRISM4 Blog Vazirmatn', sans-serif;
+  min-height: 100vh;
+  color: var(--color-text);
+  background:
+    radial-gradient(
+      ellipse at 88% 0%,
+      var(--accent-orange-soft, #ff6a0024),
+      transparent 44rem
+    ),
+    var(--color-background);
+}
+
+.listTitle::before,
+.story h1::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 0.2rem;
+  margin-block-end: var(--space-2);
+  background: var(--accent-orange, #ff6a00);
+}
+
+.story > a,
+.story time {
+  color: var(--text-muted, #a1a1aa);
+}
+
+.story > p {
+  color: var(--text-secondary, #e5e5e5);
+}
