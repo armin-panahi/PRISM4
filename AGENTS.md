@@ -13,7 +13,7 @@
 - Armin Panahi is the team leader and member 2 / package B owner (Team, Resume, React Router infrastructure, 404 and optional print resume).
 - Arman Gholamali owns member 1 / package A (Home, Design System, Layout and Theme).
 - Sam Ghorbani owns member 3 / package C (Projects, Search, Filter, Vitest setup and optional Command Palette).
-- Amirhossein Feyzi owns member 4 / package D (Blog, Docker, CI, Deployment and Lighthouse coordination).
+- Amirhossein Feizi owns member 4 / package D (Blog, Docker, CI, Deployment and Lighthouse coordination).
 - Only edit files and run checks. The user handles commits, pushes, pull requests and merges; do not perform these operations unless explicitly requested for that action.
 
 - Team workflow: task branches start from features and target features in PRs. Release PRs go from features to main; main is the production deployment branch. Do not create or change branches unless explicitly requested.

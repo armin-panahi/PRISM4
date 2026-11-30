@@ -52,7 +52,7 @@ Assignments describe ownership, not completed contributions. Each member must ad
 | 1      | A       | Arman Gholamali          | Home, design system, layout and theme                                | Pending |
 | 2      | B       | Armin Panahi (team lead) | Team, resumes, routing, 404 and print resumes                        | Pending |
 | 3      | C       | Sam Ghorbani             | Projects, search, filters, Vitest setup and optional command palette | Pending |
-| 4      | D       | Amirhossein Feyzi        | Blog, Docker, CI, deployment and Lighthouse coordination             | Pending |
+| 4      | D       | Amirhossein Feizi        | Blog, Docker, CI, deployment and Lighthouse coordination             | Pending |
 
 ## Delivery status
 

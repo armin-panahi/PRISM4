@@ -17,7 +17,7 @@
 - Member 1 / A: Arman Gholamali owns Home, design system, layout and theme.
 - Member 2 / B: Armin Panahi, team lead, owns Team, Resume, routing, 404 and optional print resumes.
 - Member 3 / C: Sam Ghorbani owns Projects, search, filters, Vitest setup and optional command palette.
-- Member 4 / D: Amirhossein Feyzi owns Blog, Docker, CI, deployment and Lighthouse coordination.
+- Member 4 / D: Amirhossein Feizi owns Blog, Docker, CI, deployment and Lighthouse coordination.
 - Repository documentation uses English. Product language is a separate decision. Confirm Latin name spellings with members.
 
 ## Decisions awaiting team agreement

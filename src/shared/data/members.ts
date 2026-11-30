@@ -2,7 +2,7 @@ import type { Member } from '../types/content'
 import armanQolamaliPhoto from '../../assets/team/arman-gholamali.webp'
 import arminPanahiPhoto from '../../assets/team/armin-panahi.webp'
 import samQorbaniPhoto from '../../assets/team/sam-ghorbani.webp'
-import amirhosseinFeyziPhoto from '../../assets/team/amirhossein-feyzi.webp'
+import amirhosseinFeiziPhoto from '../../assets/team/amirhossein-feizi.webp'
 export const members: readonly Member[] = [
   {
     id: 'arman-gholamali',
@@ -55,17 +55,18 @@ export const members: readonly Member[] = [
     },
   },
   {
-    id: 'amirhossein-feyzi',
-    slug: 'amirhossein-feyzi',
+    id: 'amirhossein-feizi',
+    slug: 'amirhossein-feizi',
     name: 'امیرحسین فیضی',
     projectRole: 'وبلاگ و استقرار پروژه',
-    avatar: {src: amirhosseinFeyziPhoto, alt: 'تصویر امیرحسین فیضی'},
+    avatar: {src: amirhosseinFeiziPhoto, alt: 'تصویر امیرحسین فیضی'},
     role: 'مهندس نرم افزار | توسعه دهنده فرانت اند',
     bio: 'علاقه مند به برنامه نویسی در حوزه فرانت اند و درحال یادگیری و ساخت مسیر حرفه ای در این حوزه.',
     skills: ['JavaScript', 'TypeScript', 'React.js', 'Node.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'Docker', 'Linux', 'Git', 'GitHub', 'GitLab', 'UI/UX', 'SEO'],
     experience: [],
     education: [],
     links: {
+      email: 'a.h.feizi802@gmail.com',
       github: 'https://github.com/A-H-FEIZI',
     },
   },
