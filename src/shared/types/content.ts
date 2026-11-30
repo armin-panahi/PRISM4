@@ -1,4 +1,3 @@
-/** Proposed shared contracts; team review pending. */
 export interface Experience {
   title: string
   organization: string
@@ -11,6 +10,7 @@ export interface Member {
   slug: string
   name: string
   role: string
+  projectRole?: string
   bio: string
   skills: readonly string[]
   experience: readonly Experience[]
@@ -39,6 +39,5 @@ export interface Article {
   authorId: string
   publishedAt: string
   tags: readonly string[]
-  /** Plain text paragraphs; no unsanitized HTML. */
   paragraphs: readonly string[]
 }

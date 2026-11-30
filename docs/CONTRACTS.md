@@ -16,6 +16,8 @@ TypeScript source: `src/shared/types/content.ts`.
 
 ## Card contracts
 
+Member's optional `projectRole` describes responsibility within PRISM4 and appears in the portrait badge. It is separate from the professional `role` and `skills`. When absent, the badge is omitted.
+
 Source: `src/shared/components/card-contracts.ts`. Only props are defined; the feature owners retain responsibility for full implementations and appearance.
 
 | Card        | Input                                | Owner | Expected behavior                                     |
