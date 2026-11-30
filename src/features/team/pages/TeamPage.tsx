@@ -1,4 +1,37 @@
-import { PagePlaceholder } from '../../../shared/components/PagePlaceholder'
+import { MemberCard } from '../../../shared/components/MemberCard'
+import { members } from '../../../shared/data/members'
+import styles from './TeamPage.module.css'
+
 export function TeamPage() {
-  return <PagePlaceholder title="اعضای تیم" />
+  return (
+    <section className={styles.page} aria-labelledby="page-title" dir="rtl">
+      <header className={styles.header}>
+        <div>
+          <p className={styles.eyebrow}>با تیم ما آشنا شوید</p>
+          <h1 id="page-title" tabIndex={-1}>
+            تیمی با استعداد از <br />
+            <span>توسعه دهندگان</span> و <span>طراحان</span>.
+          </h1>
+        </div>
+        <a className={styles.teamLink} href="#team-members">
+          با تیم چهار نفره ما آشنا شوید <span aria-hidden="true">←</span>
+        </a>
+      </header>
+      {members.length > 0 ? (
+        <ul
+          id="team-members"
+          className={styles.grid}
+          aria-label="اعضای تیم PRISM4"
+        >
+          {members.map((member) => (
+            <li key={member.id}>
+              <MemberCard member={member} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className={styles.empty}>اطلاعات اعضای تیم هنوز اضافه نشده است.</p>
+      )}
+    </section>
+  )
 }
