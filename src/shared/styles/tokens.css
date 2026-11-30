@@ -1,10 +1,14 @@
-/* Provisional neutral tokens; package A owns the final design. */
 :root {
-  --color-text: #1f2937;
-  --color-background: #ffffff;
-  --color-link: #1747a6;
-  --color-border: #d1d5db;
-  --font-body: system-ui, sans-serif;
+  --color-text: #ffffff;
+  --color-muted: #a1a1aa;
+  --color-surface: #111111;
+  --color-surface-raised: #171717;
+  --color-accent: #ff6a00;
+  --color-accent-hover: #ff8a1f;
+  --color-background: #050505;
+  --color-link: #ff6a00;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --font-body: 'Vazirmatn', system-ui, sans-serif;
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
