@@ -3,12 +3,16 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.35rem 0.65rem;
-  color: var(--text-muted, var(--color-text));
+  color: var(--article-meta, var(--text-muted, var(--color-text)));
   font-size: 0.9375rem;
 }
 .byline a {
   color: var(--article-accent, var(--color-link));
   font-weight: 600;
+  text-decoration: none;
+}
+.byline a:hover {
+  text-decoration: underline;
 }
 .byline time {
   font-family: 'Vazirmatn', 'PRISM4 Blog Vazirmatn', sans-serif;
