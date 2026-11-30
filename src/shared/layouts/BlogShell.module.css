@@ -120,6 +120,16 @@
   font-size: 0.8rem;
   line-height: 1;
 }
+.languages {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  color: var(--article-meta);
+}
+.activeLanguage {
+  color: var(--article-accent);
+  font-weight: 700;
+}
 .controls button[aria-pressed] {
   inline-size: 2.25rem;
   padding: 0;

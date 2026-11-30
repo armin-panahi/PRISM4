@@ -77,7 +77,15 @@ export function BlogShell({ children }: { children: ReactNode }) {
                 }}
                 dir="ltr"
               >
-                EN / FA
+                <span className={styles.languages}>
+                  <span className={en ? styles.activeLanguage : undefined}>
+                    EN
+                  </span>
+                  <span>/</span>
+                  <span className={en ? undefined : styles.activeLanguage}>
+                    FA
+                  </span>
+                </span>
               </button>
               <a className={styles.join} href={destinations[4][0]}>
                 {en ? 'Join our team →' : 'به تیم ما بپیوندید ←'}
