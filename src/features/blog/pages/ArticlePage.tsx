@@ -1,3 +1,4 @@
+import { ArticleByline } from '../../../shared/components/ArticleByline'
 import { Link, useParams } from 'react-router'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import { members } from '../../../shared/data/members'
@@ -20,14 +21,7 @@ export function ArticlePage() {
         <h1 id="page-title" tabIndex={-1}>
           {article.title}
         </h1>
-        <p>
-          <Link to={`/team/${author.slug}`}>{author.name}</Link>
-          {' · '}
-          <time dir="ltr" dateTime={article.publishedAt}>
-            {article.publishedAt}
-          </time>
-        </p>
-        {article.tags.length > 0 && <p>{article.tags.join('، ')}</p>}
+        <ArticleByline article={article} author={author} />
       </header>
       {article.paragraphs.map((paragraph, index) => (
         <p key={index}>{paragraph}</p>

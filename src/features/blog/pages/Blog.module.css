@@ -53,7 +53,17 @@ body:has(.list, .story) {
   --color-text: var(--text-primary, #fff);
   --color-background: var(--bg-main, #050505);
   --color-border: var(--border-strong, #ffffff29);
-  --color-link: var(--text-primary, #fff);
+  --article-accent: color-mix(
+    in srgb,
+    var(--accent-orange, #ff6a00) 65%,
+    var(--color-text)
+  );
+  --article-tag: color-mix(
+    in srgb,
+    var(--accent-orange-gold, #ffb347) 55%,
+    var(--color-text)
+  );
+  --color-link: var(--article-accent);
   font-family: 'Vazirmatn', 'PRISM4 Blog Vazirmatn', sans-serif;
   min-height: 100vh;
   color: var(--color-text);
@@ -76,8 +86,7 @@ body:has(.list, .story) {
   background: var(--accent-orange, #ff6a00);
 }
 
-.story > a,
-.story time {
+.story > a {
   color: var(--text-muted, #a1a1aa);
 }
 

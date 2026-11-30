@@ -1,0 +1,21 @@
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
+  color: var(--text-muted, var(--color-text));
+  font-size: 0.9375rem;
+}
+.byline a {
+  color: var(--article-accent, var(--color-link));
+  font-weight: 600;
+}
+.byline time {
+  font-family: 'Vazirmatn', 'PRISM4 Blog Vazirmatn', sans-serif;
+}
+.tag {
+  color: var(--article-tag, var(--color-text));
+  background: var(--accent-orange-soft, #ff6a001a);
+  padding-inline: 0.6rem;
+  border-radius: 0.4rem;
+}
