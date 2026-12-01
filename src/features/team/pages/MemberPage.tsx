@@ -1,9 +1,161 @@
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import { findMember } from '../../../shared/data/selectors'
-import { PagePlaceholder } from '../../../shared/components/PagePlaceholder'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
+import type { Experience } from '../../../shared/types/content'
+import styles from './MemberPage.module.css'
+
+function HistorySection({
+  title,
+  items,
+}: {
+  title: string
+  items: readonly Experience[]
+}) {
+  if (!items.length) return null
+  return (
+    <section className={`${styles.section} ${styles.timeline}`}>
+      <h2 className={styles.timelineHeading}>
+        <span className={styles.historyIcon} aria-hidden="true">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15" />
+          </svg>
+        </span>
+        {title}
+      </h2>
+      <ul className={styles.history}>
+        {items.map((item, index) => (
+          <li key={`${item.organization}-${item.title}-${index}`}>
+            <h3>{item.title}</h3>
+            <p>{item.organization}</p>
+            {item.startDate && (
+              <p className={styles.dates}>
+                <bdi>{item.startDate}</bdi> —{' '}
+                <bdi>{item.endDate || 'تاکنون'}</bdi>
+              </p>
+            )}
+            {item.description && <p>{item.description}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 export function MemberPage() {
   const { slug } = useParams()
-  const item = findMember(slug)
-  return item ? <PagePlaceholder title={item.name} /> : <NotFoundPage />
+  const member = findMember(slug)
+  if (!member) return <NotFoundPage />
+  return (
+    <article className={styles.page} aria-labelledby="page-title" dir="rtl">
+      <Link className={styles.back} to="/team">
+        → بازگشت به اعضای تیم
+      </Link>
+      <div className={styles.layout}>
+        <aside className={styles.profile} aria-label={`مشخصات ${member.name}`}>
+          {member.avatar ? (
+            <img
+              className={styles.portrait}
+              src={member.avatar.src}
+              alt={member.avatar.alt}
+              width={640}
+              height={640}
+            />
+          ) : (
+            <div className={styles.initials} aria-hidden="true">
+              {member.name
+                .split(/\s+/)
+                .map((part) => part[0])
+                .slice(0, 2)
+                .join(' ')}
+            </div>
+          )}
+          <div className={styles.profileBody}>
+            {member.projectRole && (
+              <p className={styles.badge}>{member.projectRole}</p>
+            )}
+            <h1
+              id="page-title"
+              tabIndex={-1}
+              data-document-title={`PRISM4 | رزومه ${member.name}`}
+            >
+              {member.name}
+            </h1>
+            <p className={styles.role}>{member.role}</p>
+            {member.resumePdf && (
+              <a
+                className={styles.download}
+                href={`${import.meta.env.BASE_URL}${member.resumePdf.replace(/^\/+/, '')}`}
+                download={`${member.slug}-resume.pdf`}
+                aria-label={`دانلود رزومه ${member.name} (پی دی اف)`}
+              >
+                <span aria-hidden="true">↓</span> دانلود رزومه (پی دی اف)
+              </a>
+            )}
+            {(member.links.email ||
+              member.links.github ||
+              member.links.linkedin) && (
+              <nav
+                className={styles.contacts}
+                aria-label={`راه های ارتباط با ${member.name}`}
+              >
+                {member.links.email && (
+                  <a href={`mailto:${member.links.email}`}>ارسال ایمیل ↗</a>
+                )}
+                {member.links.github && (
+                  <a
+                    href={member.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`گیت هاب ${member.name} (زبانه جدید)`}
+                  >
+                    گیت هاب ↗
+                  </a>
+                )}
+                {member.links.linkedin && (
+                  <a
+                    href={member.links.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`لینکدین ${member.name} (زبانه جدید)`}
+                  >
+                    لینکدین ↗
+                  </a>
+                )}
+              </nav>
+            )}
+          </div>
+        </aside>
+        <div className={styles.details}>
+          {member.bio && (
+            <section className={styles.section}>
+              <h2>درباره من</h2>
+              <p>{member.bio}</p>
+            </section>
+          )}
+          <HistorySection title="تحصیلات" items={member.education} />
+          <HistorySection title="سوابق کاری" items={member.experience} />
+          {member.skills.length > 0 && (
+            <section className={styles.section}>
+              <h2>مهارت ها و ابزارها</h2>
+              <ul className={styles.skills}>
+                {member.skills.map((skill) => (
+                  <li key={skill}>
+                    <bdi>{skill}</bdi>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      </div>
+    </article>
+  )
 }

@@ -7,6 +7,7 @@ export const members: readonly Member[] = [
   {
     id: 'arman-gholamali',
     slug: 'arman-gholamali',
+    resumePdf: 'resumes/arman-gholamali.pdf',
     name: 'آرمان غلامعلی',
     projectRole: 'صفحه اصلی و طراحی رابط کاربری',
     avatar: { src: armanQolamaliPhoto, alt: 'تصویر آرمان غلامعلی' },
@@ -25,8 +26,29 @@ export const members: readonly Member[] = [
       'GitHub',
       'Vercel',
     ],
-    experience: [],
-    education: [],
+    experience: [
+      {
+        title: 'توسعه دهنده فرانت اند',
+        organization: 'Freelance',
+        startDate: 'آبان ۱۴۰۵',
+        description: 'درحال فعالیت تخصصی در حوزه فرانت اند.',
+      },
+    ],
+    education: [
+      {
+        title: 'کارشناسی مهندسی کامپیوتر',
+        organization: 'دانشگاه آزاد اسلامی',
+        startDate: 'مرداد ۱۴۰۵',
+        description:
+          'در حال تحصیل، نیم سال دوم طبق پروفایل. محل تحصیل: دانشکده مهارت و کارآفرینی پاسداران شریعتی، واحد یادگار امام خمینی.',
+      },
+      {
+        title: 'کاردانی شبکه های کامپیوتری و مخابرات',
+        organization: 'دانشگاه آزاد اسلامی',
+        startDate: '۱۴۰۰',
+        endDate: 'آذر ۱۴۰۴',
+      },
+    ],
     links: {
       email: 'armangholamly@gmail.com',
       github: 'https://github.com/ArmanGhM',
@@ -37,6 +59,7 @@ export const members: readonly Member[] = [
   {
     id: 'armin-panahi',
     slug: 'armin-panahi',
+    resumePdf: 'resumes/armin-panahi.pdf',
     name: 'آرمین پناهی',
     projectRole: 'لیدر تیم، صفحه اعضا و رزومه',
     avatar: { src: arminPanahiPhoto, alt: 'تصویر آرمین پناهی' },
@@ -63,8 +86,40 @@ export const members: readonly Member[] = [
       'UI/UX',
       'SEO',
     ],
-    experience: [],
-    education: [],
+    experience: [
+      {
+        title: 'مدرس برنامه نویسی نرم افزار',
+        organization: 'NUR',
+        startDate: 'مهر ۱۴۰۴',
+        description:
+          'پاره وقت، حضوری، لاهیجان، گیلان. آموزش مفاهیم برنامه نویسی و مبانی توسعه وب، راهنمایی دانشجویان، هدایت تمرین های عملی و پروژه ها و کمک به حل مسئله و اشکال زدایی.',
+      },
+      {
+        title: 'مهندس نرم افزار',
+        organization: 'Crystal IT',
+        startDate: 'مهر ۱۴۰۳',
+        endDate: 'مهر ۱۴۰۴',
+        description: 'تمام وقت، حضوری، استان گیلان.',
+      },
+      {
+        title: 'مهندس نرم افزار',
+        organization: 'Nikosystems',
+        startDate: 'اردیبهشت ۱۴۰۲',
+        endDate: 'اردیبهشت ۱۴۰۳',
+        description:
+          'تمام وقت، حضوری، لاهیجان، گیلان. فناوری مرتبط ثبت شده: Vue.js.',
+      },
+    ],
+    education: [
+      {
+        title: 'کارشناسی مهندسی کامپیوتر',
+        organization: 'دانشگاه آزاد اسلامی',
+        startDate: 'آبان ۱۴۰۱',
+        endDate: 'آبان ۱۴۰۵',
+        description:
+          'درجه ثبت شده در پروفایل: A. این بازه مطابق سابقه تحصیلی ثبت شده است؛ وضعیت نهایی دریافت مدرک مشخص نشده است.',
+      },
+    ],
     links: {
       email: 'arminpanahi.business@gmail.com',
       github: 'https://github.com/armin-panahi',
@@ -74,6 +129,7 @@ export const members: readonly Member[] = [
   {
     id: 'sam-ghorbani',
     slug: 'sam-ghorbani',
+    resumePdf: 'resumes/sam-ghorbani.pdf',
     name: 'سام قربانی',
     projectRole: 'پروژه ها، جستجو و تست',
     avatar: { src: samQorbaniPhoto, alt: 'تصویر سام قربانی' },
@@ -97,8 +153,51 @@ export const members: readonly Member[] = [
       'Agile',
       'Scrum',
     ],
-    experience: [],
-    education: [],
+    experience: [
+      {
+        title: 'توسعه دهنده فول استک',
+        organization: 'پارک علم و فناوری امیرکبیر',
+        startDate: 'اردیبهشت ۱۴۰۵',
+        description:
+          'پاره وقت، ترکیبی، تهران. توسعه و نگهداری سرویس های وب با Django و JavaScript خام؛ مشارکت در توسعه قابلیت ها، یکپارچه سازی سیستم، اشکال زدایی و نگهداری.',
+      },
+      {
+        title: 'دستیار آموزشی درس داده کاوی',
+        organization: 'دانشگاه صنعتی امیرکبیر',
+        startDate: 'شهریور ۱۴۰۵',
+        endDate: 'پایان ثبت نشده',
+        description: 'استاد درس: دکتر یوسفی مهر.',
+      },
+      {
+        title: 'دستیار آموزشی درس برنامه نویسی پیشرفته',
+        organization: 'دانشگاه صنعتی امیرکبیر',
+        startDate: 'مرداد ۱۴۰۴',
+        endDate: 'تیر ۱۴۰۵',
+        description: 'دو نیم سال متوالی؛ استاد: دکتر روح الله احمدیان.',
+      },
+      {
+        title: 'دستیار آموزشی درس ساختمان داده و الگوریتم ها',
+        organization: 'دانشگاه صنعتی امیرکبیر',
+        startDate: 'تیر ۱۴۰۴',
+        endDate: 'دی ۱۴۰۴',
+        description: 'استاد: دکتر قربانعلی.',
+      },
+      {
+        title: 'دستیار آموزشی درس برنامه نویسی پیشرفته',
+        organization: 'دانشگاه صنعتی امیرکبیر',
+        startDate: 'بهمن ۱۴۰۳',
+        endDate: 'مرداد ۱۴۰۴',
+        description: 'استاد: دکتر مهدی قاطعی؛ با نظارت دکتر بهنام یوسفی مهر.',
+      },
+    ],
+    education: [
+      {
+        title: 'کارشناسی علوم کامپیوتر',
+        organization: 'دانشگاه صنعتی امیرکبیر (پلی تکنیک تهران)',
+        startDate: 'مهر ۱۴۰۲',
+        description: 'در حال تحصیل. معدل ثبت شده: ۱۷٫۷.',
+      },
+    ],
     links: {
       email: 'Sam.ghorbani8490@gmail.com',
       github: 'https://github.com/Sami-gh05',
@@ -108,11 +207,12 @@ export const members: readonly Member[] = [
   {
     id: 'amirhossein-feizi',
     slug: 'amirhossein-feizi',
+    resumePdf: 'resumes/amirhossein-feizi.pdf',
     name: 'امیرحسین فیضی',
     projectRole: 'وبلاگ و استقرار پروژه',
     avatar: { src: amirhosseinFeiziPhoto, alt: 'تصویر امیرحسین فیضی' },
     role: 'مهندس نرم افزار | توسعه دهنده فرانت اند',
-    bio: 'علاقه مند به برنامه نویسی در حوزه فرانت اند و درحال یادگیری و ساخت مسیر حرفه ای در این حوزه.',
+    bio: 'دانشجوی رشته کامپیوتر در دانشگاه تهران مرکز، ترم هفتم، و علاقه مند به توسعه فرانت اند. پس از شروع یک پروژه بازارگاه به صورت فول استک و متوقف کردن آن پیش از تکمیل، تمرکز خود را به فرانت اند تغییر دادم. یادگیری فرانت اند را از بوت کمپ آغاز کردم و تجربه پروژه ای من شامل پروژه سوپرمارکت و پروژه پایانی تیمی است.',
     skills: [
       'JavaScript',
       'TypeScript',
@@ -129,8 +229,21 @@ export const members: readonly Member[] = [
       'UI/UX',
       'SEO',
     ],
-    experience: [],
-    education: [],
+    experience: [
+      {
+        title: 'پشتیبانی فناوری اطلاعات',
+        organization: 'بیمارستان پاستورنو',
+        description:
+          'یک سال فعالیت در بخش فناوری اطلاعات؛ انجام امور پسیو شبکه و پشتیبانی هلپ دسک سیستم های کاربران.',
+      },
+    ],
+    education: [
+      {
+        title: 'دانشجوی رشته کامپیوتر',
+        organization: 'دانشگاه تهران مرکز',
+        description: 'در حال تحصیل در ترم هفتم.',
+      },
+    ],
     links: {
       email: 'a.h.feizi802@gmail.com',
       github: 'https://github.com/A-H-FEIZI',
