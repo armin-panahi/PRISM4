@@ -1,22 +1,6 @@
-import type { Article, Member } from '../types/content'
+import type { Article } from '../types/content'
 
-// Development fixtures. Replace these with reviewed content in the shared datasets.
-const team = [
-  { slug: 'arman-gholamali', name: 'آرمان غلامعلی', role: 'خانه و طراحی' },
-  { slug: 'armin-panahi', name: 'آرمین پناهی', role: 'اعضا و رزومه' },
-  { slug: 'sam-ghorbani', name: 'سام قربانی', role: 'پروژه‌ها و جست‌وجو' },
-]
-
-export const previewMembers: Member[] = team.map((member) => ({
-  ...member,
-  id: member.slug,
-  bio: '',
-  skills: [],
-  experience: [],
-  education: [],
-  links: {},
-}))
-
+// Development fixtures for previewing the blog layout.
 export const previewArticles: Article[] = [
   {
     slug: 'preview-home-cards',

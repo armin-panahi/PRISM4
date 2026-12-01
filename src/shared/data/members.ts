@@ -1,7 +1,5 @@
 import type { Member } from '../types/content'
-import { previewMembers } from './blog-preview'
 
-// Add verified member information after team review.
 export const members: readonly Member[] = [
   {
     id: 'amirhossein-feizi',
@@ -14,5 +12,37 @@ export const members: readonly Member[] = [
     education: [],
     links: {},
   },
-  ...(import.meta.env.DEV ? previewMembers : []),
+  {
+    id: 'arman-gholamali',
+    slug: 'arman-gholamali',
+    name: 'آرمان غلامعلی',
+    role: 'خانه و طراحی',
+    bio: '',
+    skills: [],
+    experience: [],
+    education: [],
+    links: {},
+  },
+  {
+    id: 'armin-panahi',
+    slug: 'armin-panahi',
+    name: 'آرمین پناهی',
+    role: 'اعضا و رزومه',
+    bio: '',
+    skills: [],
+    experience: [],
+    education: [],
+    links: {},
+  },
+  {
+    id: 'sam-ghorbani',
+    slug: 'sam-ghorbani',
+    name: 'سام قربانی',
+    role: 'پروژه‌ها و جست‌وجو',
+    bio: '',
+    skills: [],
+    experience: [],
+    education: [],
+    links: {},
+  },
 ]

@@ -8,7 +8,6 @@ const destinations = [
   ['/team', 'تیم', 'Team'],
   ['/projects', 'پروژه‌ها', 'Projects'],
   ['/blog', 'وبلاگ', 'Blog'],
-  ['https://team-home-mvp1.vercel.app/#contact', 'تماس با ما', 'Contact'],
 ]
 export function BlogShell({ children }: { children: ReactNode }) {
   const [en, setEn] = useState(
@@ -87,9 +86,6 @@ export function BlogShell({ children }: { children: ReactNode }) {
                   </span>
                 </span>
               </button>
-              <a className={styles.join} href={destinations[4][0]}>
-                {en ? 'Join our team →' : 'به تیم ما بپیوندید ←'}
-              </a>
               <button
                 className={styles.menu}
                 aria-label={en ? 'Menu' : 'منو'}
