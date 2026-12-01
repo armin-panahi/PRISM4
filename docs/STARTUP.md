@@ -42,7 +42,7 @@ This is a local task list, not a record of created GitHub issues. Create focused
 - [ ] URL filters with sharing, reload and Back/Forward checks.
 - [ ] Vitest setup and filter tests; command palette after core requirements.
 
-## D - Amirhossein Feyzi, member 4
+## D - Amirhossein Feizi, member 4
 
 - [ ] Review and extend baseline CI in the first PR.
 - [ ] Dockerfile that builds and runs.

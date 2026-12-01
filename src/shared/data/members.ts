@@ -1,4 +1,48 @@
 import type { Member } from '../types/content'
 
-// Add verified member information after team review.
-export const members: readonly Member[] = []
+export const members: readonly Member[] = [
+  {
+    id: 'amirhossein-feizi',
+    slug: 'amirhossein-feizi',
+    name: 'امیرحسین فیضی',
+    role: 'بلاگ و محتوا',
+    bio: '',
+    skills: [],
+    experience: [],
+    education: [],
+    links: {},
+  },
+  {
+    id: 'arman-gholamali',
+    slug: 'arman-gholamali',
+    name: 'آرمان غلامعلی',
+    role: 'خانه و طراحی',
+    bio: '',
+    skills: [],
+    experience: [],
+    education: [],
+    links: {},
+  },
+  {
+    id: 'armin-panahi',
+    slug: 'armin-panahi',
+    name: 'آرمین پناهی',
+    role: 'اعضا و رزومه',
+    bio: '',
+    skills: [],
+    experience: [],
+    education: [],
+    links: {},
+  },
+  {
+    id: 'sam-ghorbani',
+    slug: 'sam-ghorbani',
+    name: 'سام قربانی',
+    role: 'پروژه‌ها و جست‌وجو',
+    bio: '',
+    skills: [],
+    experience: [],
+    education: [],
+    links: {},
+  },
+]
