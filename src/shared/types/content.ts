@@ -39,5 +39,10 @@ export interface Article {
   authorId: string
   publishedAt: string
   tags: readonly string[]
+  /** Plain text paragraphs; no unsanitized HTML. */
+  english?: Pick<Article, 'title' | 'summary' | 'paragraphs' | 'tags'> & {
+    codeCaption?: string
+  }
   paragraphs: readonly string[]
+  codeExample?: { caption: string; code: string }
 }

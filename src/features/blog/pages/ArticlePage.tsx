@@ -1,9 +1,62 @@
-import { useParams } from 'react-router'
-import { findArticle } from '../../../shared/data/selectors'
-import { PagePlaceholder } from '../../../shared/components/PagePlaceholder'
+import { articleText } from '../../../shared/data/article-text'
+import { useEnglish } from '../../../shared/layouts/language'
+import { ArticleByline } from '../../../shared/components/ArticleByline'
+import { Link, useParams } from 'react-router'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
+import { members } from '../../../shared/data/members'
+import { findArticle, suggestedArticles } from '../../../shared/data/selectors'
+import styles from './Blog.module.css'
+
 export function ArticlePage() {
+  const english = useEnglish()
   const { slug } = useParams()
-  const item = findArticle(slug)
-  return item ? <PagePlaceholder title={item.title} /> : <NotFoundPage />
+  const article = findArticle(slug)
+  if (!article) return <NotFoundPage />
+
+  const author = members.find((member) => member.id === article.authorId)
+  if (!author) throw new Error('نویسندهٔ مقاله در فهرست اعضا پیدا نشد.')
+  const text = articleText(article, english)
+  const suggestions = suggestedArticles(article)
+
+  return (
+    <article className={styles.story} aria-labelledby="page-title">
+      <Link to="/blog">{english ? 'Back to blog' : 'بازگشت به وبلاگ'}</Link>
+      <header>
+        <h1 id="page-title" tabIndex={-1}>
+          {text.title}
+        </h1>
+        <ArticleByline article={article} author={author} />
+      </header>
+      {text.paragraphs.map((paragraph, index) => (
+        <p key={index}>{paragraph}</p>
+      ))}
+      {article.codeExample && (
+        <figure className={styles.example}>
+          <figcaption>
+            {(english && article.english?.codeCaption) ||
+              article.codeExample.caption}
+          </figcaption>
+          <pre dir="ltr" tabIndex={0}>
+            <code>{article.codeExample.code}</code>
+          </pre>
+        </figure>
+      )}
+      {suggestions.length > 0 && (
+        <nav aria-labelledby="more-articles">
+          <h2 id="more-articles">
+            {english ? 'Further reading' : 'برای مطالعهٔ بیشتر'}
+          </h2>
+          <ul>
+            {suggestions.map((suggestion) => (
+              <li key={suggestion.slug}>
+                <Link to={`/blog/${suggestion.slug}`}>
+                  {articleText(suggestion, english).title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </article>
+  )
 }
