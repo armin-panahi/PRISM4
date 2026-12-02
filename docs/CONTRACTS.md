@@ -53,3 +53,5 @@ Proposed package C filter contract: q is search text, member is the member slug,
 - A client-rendered 404 on static hosting does not necessarily return HTTP status 404.
 
 References: [React Router routing](https://reactrouter.com/start/data/routing) and [error boundaries](https://reactrouter.com/how-to/error-boundary).
+
+Articles may include an optional 'codeExample' with a plain-text caption and code string. The detail page displays it after the paragraphs in a left-to-right code block.

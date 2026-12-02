@@ -10,3 +10,27 @@ This file records actual AI usage. Each member completes their own entries.
 - Suggestions accepted or modified:
 - Verification method and result:
 - PR link:
+
+## Blog package — 2026-11-28 and 2026-11-29
+
+- Codex helped implement the blog list, shared article cards, article detail route and suggested reading, and draft the first technical article. Checks included component rendering with temporary data, linting, TypeScript and production builds.
+
+## Blog layout and code examples — 2026-11-29
+
+- Codex helped style the responsive blog list, article cards and reading view using shared tokens, and added an optional plain-text code example to the article model.
+
+## Blog integration — 2026-11-30
+
+- Codex helped transfer the blog changes onto the merged features branch, apply the approved Home theme tokens with scoped fallbacks, and load the official Vazirmatn v33.003 variable font. The font license is distributed alongside the asset.
+
+- Added three clearly labeled development-only sample articles for reviewing the four-card layout before teammates submit their own writing.
+
+- Codex helped apply the team review feedback on blog metadata colors and Persian-calendar publication dates.
+
+- Used AI assistance to align blog navigation and article surfaces with the Home design, adapt the reading palette for both themes, and draft English article translations.
+
+## Blog PR review follow-up — 2026-12-01
+
+- Codex moved the existing team identities into the shared member dataset, kept sample articles development-only, removed the temporary contact and join links, and updated the browser title when the blog language changes.
+- `npm run check` passed. Chrome against the production preview confirmed all four direct member URLs, the 404 pages for an unknown member and a development-only article, the header and footer links, and keyboard language switching on the blog list and article page. The title updated in both languages and the selected language survived a reload. The mobile menu was also checked at 390 px.
+- [PR #3 review](https://github.com/armin-panahi/PRISM4/pull/3#pullrequestreview-6122228755)
