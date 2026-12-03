@@ -8,9 +8,11 @@ import styles from './MemberPage.module.css'
 function HistorySection({
   title,
   items,
+  icon,
 }: {
   title: string
   items: readonly Experience[]
+  icon: 'education' | 'work'
 }) {
   if (!items.length) return null
   return (
@@ -27,7 +29,14 @@ function HistorySection({
             strokeLinecap="round"
             strokeLinejoin="round"
           >
-            <path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15" />
+            {icon === 'work' ? (
+              <>
+                <rect x="3" y="7" width="18" height="14" rx="2" />
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a20 20 0 0 0 18 0M12 11v4" />
+              </>
+            ) : (
+              <path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15" />
+            )}
           </svg>
         </span>
         {title}
@@ -143,8 +152,16 @@ export function MemberPage() {
               <p>{member.bio}</p>
             </section>
           )}
-          <HistorySection title="تحصیلات" items={member.education} />
-          <HistorySection title="سوابق کاری" items={member.experience} />
+          <HistorySection
+            title="تحصیلات"
+            items={member.education}
+            icon="education"
+          />
+          <HistorySection
+            title="سوابق کاری"
+            items={member.experience}
+            icon="work"
+          />
           {member.skills.length > 0 && (
             <section className={styles.section}>
               <h2>مهارت ها و ابزارها</h2>
