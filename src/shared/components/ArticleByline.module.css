@@ -15,7 +15,7 @@
   text-decoration: underline;
 }
 .byline time {
-  font-family: 'Vazirmatn', 'PRISM4 Blog Vazirmatn', sans-serif;
+  font-family: var(--font-body);
 }
 .tag {
   color: var(--article-tag, var(--color-text));

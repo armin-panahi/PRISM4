@@ -40,14 +40,6 @@
   border-radius: 0.75rem;
   background: color-mix(in srgb, var(--color-text) 5%, var(--color-background));
 }
-@font-face {
-  font-family: 'PRISM4 Blog Vazirmatn';
-  src:
-    local('Vazirmatn'),
-    url('/fonts/vazirmatn/Vazirmatn-variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
 
 .listTitle::before,
 .story h1::before {
