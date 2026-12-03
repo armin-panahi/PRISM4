@@ -94,9 +94,9 @@ export function MemberPage() {
                 className={styles.download}
                 href={`${import.meta.env.BASE_URL}${member.resumePdf.replace(/^\/+/, '')}`}
                 download={`${member.slug}-resume.pdf`}
-                aria-label={`دانلود رزومه ${member.name} (پی دی اف)`}
+                aria-label={`دانلود رزومه ${member.name} (PDF)`}
               >
-                <span aria-hidden="true">↓</span> دانلود رزومه (پی دی اف)
+                <span aria-hidden="true">↓</span> دانلود رزومه (PDF)
               </a>
             )}
             {(member.links.email ||
