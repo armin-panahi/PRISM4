@@ -2,8 +2,7 @@ import { isRouteErrorResponse, Link, useRouteError } from 'react-router'
 import { NotFoundPage } from '../../shared/components/NotFoundPage'
 export function RouteErrorPage() {
   const error = useRouteError()
-  if (isRouteErrorResponse(error) && error.status === 404)
-    return <NotFoundPage />
+  if (isRouteErrorResponse(error) && error.status === 404) return <NotFoundPage />
   return (
     <section>
       <h1 id="page-title" tabIndex={-1}>

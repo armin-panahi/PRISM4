@@ -15,8 +15,7 @@ export const previewArticles: Article[] = [
     },
     authorId: 'arman-gholamali',
     title: 'نمونهٔ موقت — کارت‌ها در صفحهٔ خانه',
-    summary:
-      'چطور عنوان و فاصلهٔ کارت‌ها به خواننده کمک می‌کنند بخش دلخواهش را پیدا کند؟',
+    summary: 'چطور عنوان و فاصلهٔ کارت‌ها به خواننده کمک می‌کنند بخش دلخواهش را پیدا کند؟',
     tags: ['طراحی', 'React'],
     publishedAt: '2026-11-30',
     paragraphs: [
@@ -37,8 +36,7 @@ export const previewArticles: Article[] = [
     },
     authorId: 'armin-panahi',
     title: 'نمونهٔ موقت — یک مسیر برای رزومهٔ هر عضو',
-    summary:
-      'وقتی نام یک عضو را انتخاب می‌کنیم، آدرس صفحه چطور به رزومهٔ درست می‌رسد؟',
+    summary: 'وقتی نام یک عضو را انتخاب می‌کنیم، آدرس صفحه چطور به رزومهٔ درست می‌رسد؟',
     tags: ['مسیریابی', 'مدل داده'],
     publishedAt: '2026-11-30',
     paragraphs: [
@@ -59,8 +57,7 @@ export const previewArticles: Article[] = [
     },
     authorId: 'sam-ghorbani',
     title: 'نمونهٔ موقت — اشتراک‌گذاری جست‌وجوی پروژه‌ها',
-    summary:
-      'چرا بهتر است لینک یک فهرست فیلترشده، انتخاب‌های کاربر را هم همراه خودش نگه دارد؟',
+    summary: 'چرا بهتر است لینک یک فهرست فیلترشده، انتخاب‌های کاربر را هم همراه خودش نگه دارد؟',
     tags: ['جست‌وجو', 'React'],
     publishedAt: '2026-11-30',
     paragraphs: [

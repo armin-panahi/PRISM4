@@ -33,8 +33,7 @@ export function ArticlePage() {
       {article.codeExample && (
         <figure className={styles.example}>
           <figcaption>
-            {(english && article.english?.codeCaption) ||
-              article.codeExample.caption}
+            {(english && article.english?.codeCaption) || article.codeExample.caption}
           </figcaption>
           <pre dir="ltr" tabIndex={0}>
             <code>{article.codeExample.code}</code>
@@ -43,9 +42,7 @@ export function ArticlePage() {
       )}
       {suggestions.length > 0 && (
         <nav aria-labelledby="more-articles">
-          <h2 id="more-articles">
-            {english ? 'Further reading' : 'برای مطالعهٔ بیشتر'}
-          </h2>
+          <h2 id="more-articles">{english ? 'Further reading' : 'برای مطالعهٔ بیشتر'}</h2>
           <ul>
             {suggestions.map((suggestion) => (
               <li key={suggestion.slug}>
