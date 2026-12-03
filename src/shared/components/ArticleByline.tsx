@@ -23,14 +23,8 @@ export function ArticleByline({ article, author }: ArticleCardProps) {
     <div className={styles.byline}>
       <Link to={`/team/${author.slug}`}>{author.name}</Link>
       <span aria-hidden="true">·</span>
-      <time
-        lang={english ? 'en' : 'fa'}
-        dir={english ? 'ltr' : 'rtl'}
-        dateTime={article.publishedAt}
-      >
-        {(english ? englishDate : persianDate).format(
-          new Date(article.publishedAt),
-        )}
+      <time lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'} dateTime={article.publishedAt}>
+        {(english ? englishDate : persianDate).format(new Date(article.publishedAt))}
       </time>
       {text.tags.map((tag) => (
         <bdi className={styles.tag} key={tag}>

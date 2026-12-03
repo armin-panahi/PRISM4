@@ -86,6 +86,12 @@ These commands only update your local branch; the reviewed PR has already update
 - Explain new dependencies in the PR.
 - Create directories when actual files need them. Initial README files document ownership boundaries.
 
+## Code formatting
+
+Prettier reads the shared `.prettierrc.json` configuration, which targets a print width of 100 by default and 200 for `.tsx` files. In VS Code, install the recommended Prettier extension to format `.js`, `.ts`, and `.tsx` files on save using the workspace settings.
+
+Run `npm run format:check` before opening or updating a PR. If it reports differences, run `npm run format` and review the diff before committing. CI checks formatting through `npm run check`.
+
 ## Ready to merge
 
 - The issue's acceptance criteria are met.
