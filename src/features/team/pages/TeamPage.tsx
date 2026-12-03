@@ -19,11 +19,7 @@ export function TeamPage() {
         </Link>
       </header>
       {members.length > 0 ? (
-        <ul
-          id="team-members"
-          className={styles.grid}
-          aria-label="اعضای تیم PRISM4"
-        >
+        <ul id="team-members" className={styles.grid} aria-label="اعضای تیم PRISM4">
           {members.map((member) => (
             <li key={member.id}>
               <MemberCard member={member} />
