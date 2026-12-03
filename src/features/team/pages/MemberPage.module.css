@@ -231,3 +231,26 @@
 .contacts svg {
   flex-shrink: 0;
 }
+
+.related {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+.related li {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+.related h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.related a {
+  display: inline-block;
+  padding-block: 8px;
+}

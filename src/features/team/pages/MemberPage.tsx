@@ -1,6 +1,10 @@
 import { SocialIcon } from '../../../shared/components/SocialIcon'
 import { Link, useParams } from 'react-router'
-import { findMember } from '../../../shared/data/selectors'
+import {
+  findMember,
+  projectsForMember,
+  articlesForMember,
+} from '../../../shared/data/selectors'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import type { Experience } from '../../../shared/types/content'
 import styles from './MemberPage.module.css'
@@ -63,6 +67,8 @@ export function MemberPage() {
   const { slug } = useParams()
   const member = findMember(slug)
   if (!member) return <NotFoundPage />
+  const projects = projectsForMember(member.id)
+  const articles = articlesForMember(member.id)
   return (
     <article className={styles.page} aria-labelledby="page-title" dir="rtl">
       <Link className={styles.back} to="/team">
@@ -174,6 +180,44 @@ export function MemberPage() {
               </ul>
             </section>
           )}
+          <section className={styles.section} aria-labelledby="member-projects">
+            <h2 id="member-projects">پروژه های من</h2>
+            {projects.length ? (
+              <ul className={styles.related}>
+                {projects.map((project) => (
+                  <li key={project.id}>
+                    <h3>
+                      <Link to={`/projects/${encodeURIComponent(project.id)}`}>
+                        {project.title}
+                      </Link>
+                    </h3>
+                    <p>{project.summary}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>هنوز پروژه ای برای این عضو ثبت نشده است.</p>
+            )}
+          </section>
+          <section className={styles.section} aria-labelledby="member-articles">
+            <h2 id="member-articles">نوشته های من</h2>
+            {articles.length ? (
+              <ul className={styles.related}>
+                {articles.map((article) => (
+                  <li key={article.slug}>
+                    <h3>
+                      <Link to={`/blog/${encodeURIComponent(article.slug)}`}>
+                        {article.title}
+                      </Link>
+                    </h3>
+                    <p>{article.summary}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>هنوز نوشته ای برای این عضو منتشر نشده است.</p>
+            )}
+          </section>
         </div>
       </div>
     </article>
