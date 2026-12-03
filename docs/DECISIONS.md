@@ -5,7 +5,7 @@
 - Vite, React and TypeScript with strict explicitly enabled.
 - npm and package-lock.json; install with `npm ci`.
 - Node.js 24, recorded in `.nvmrc`.
-- ESLint and Prettier.
+- ESLint and Prettier. The shared Prettier configuration targets a print width of 100 to keep short JSX tags compact. See [Contributing](../CONTRIBUTING.md#code-formatting) for the editor and CI workflow.
 - Four feature directories with a shared core.
 - Temporary Persian pages for verifying the scaffold, not the final visual design.
 

@@ -28,9 +28,7 @@ export function ArticleByline({ article, author }: ArticleCardProps) {
         dir={english ? 'ltr' : 'rtl'}
         dateTime={article.publishedAt}
       >
-        {(english ? englishDate : persianDate).format(
-          new Date(article.publishedAt),
-        )}
+        {(english ? englishDate : persianDate).format(new Date(article.publishedAt))}
       </time>
       {text.tags.map((tag) => (
         <bdi className={styles.tag} key={tag}>
