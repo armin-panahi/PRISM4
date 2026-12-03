@@ -1,0 +1,168 @@
+@font-face {
+  font-family: 'PRISM4 NotFound';
+  src: url('/fonts/vazirmatn/Vazirmatn-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: min(760px, 80svh);
+  padding: clamp(32px, 6vw, 72px) 24px;
+  overflow: hidden;
+  border: 1px solid #262626;
+  border-radius: 24px;
+  background: #090909;
+  color: #fafafa;
+  font-family: 'Vazirmatn', 'PRISM4 NotFound', sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.page::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 25%, rgb(255 106 0 / 9%), transparent 55%);
+  pointer-events: none;
+}
+.art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 32px);
+  margin-bottom: 32px;
+  color: #ff7a1a;
+  font-size: clamp(80px, 16vw, 180px);
+  font-weight: 800;
+  line-height: 1.2;
+  user-select: none;
+}
+.orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 0.8em;
+  height: 0.8em;
+  border: 1px solid #70401e;
+  border-radius: 50%;
+}
+.orbit::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed #49301e;
+  border-radius: 50%;
+}
+.prism {
+  width: 30%;
+  height: 30%;
+  border: 1px solid #ff7a1a;
+  background: rgb(255 106 0 / 10%);
+  transform: rotate(45deg);
+  box-shadow: 0 0 40px rgb(255 106 0 / 12%);
+}
+.content {
+  max-width: 470px;
+}
+.eyebrow {
+  margin: 0 0 12px;
+  color: #ff963f;
+  font-size: 0.85rem;
+}
+.content h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.7;
+}
+.content h1:focus {
+  outline: none;
+}
+.description {
+  margin: 16px 0 28px;
+  color: #b4b4bd;
+  line-height: 2;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 24px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition:
+    background-color 160ms,
+    border-color 160ms;
+}
+.actions .primary {
+  color: #090909;
+  background: #ff7a1a;
+}
+.actions .primary:hover {
+  background: #ff963f;
+}
+.actions .secondary {
+  color: #ededed;
+  border-color: #363636;
+  background: #141414;
+}
+.actions .secondary:hover {
+  border-color: #ff7a1a;
+  background: #202020;
+}
+.actions a:focus-visible {
+  outline: 2px solid #ffb677;
+  outline-offset: 4px;
+}
+.actions svg {
+  flex-shrink: 0;
+}
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 48px 0 0;
+  color: #97979f;
+  font-size: 0.75rem;
+}
+.signature span {
+  width: 16px;
+  height: 1px;
+  background: #ff7a1a;
+}
+@media (max-width: 480px) {
+  .page {
+    padding-inline: 20px;
+    border-radius: 16px;
+  }
+  .actions {
+    flex-direction: column;
+  }
+  .actions a {
+    width: 100%;
+  }
+  .signature {
+    margin-top: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .actions a {
+    transition: none;
+  }
+}
