@@ -16,15 +16,15 @@ TypeScript source: `src/shared/types/content.ts`.
 
 ## Card contracts
 
-Member's optional `projectRole` describes responsibility within PRISM4 and appears in the portrait badge. It is separate from the professional `role` and `skills`. When absent, the badge is omitted.
+Member's optional `projectRole` describes responsibility within PRISM4 and appears in the portrait badge. It is separate from the professional `role` and `skills`. When absent, the badge is omitted. Skills belong on the member detail page rather than the directory card.
 
 Source: `src/shared/components/card-contracts.ts`. Only props are defined; the feature owners retain responsibility for full implementations and appearance.
 
-| Card        | Input                                | Owner | Expected behavior                                     |
-| ----------- | ------------------------------------ | ----- | ----------------------------------------------------- |
-| MemberCard  | member                               | B     | Name, role, skills and link to /team/:slug            |
-| ProjectCard | project and its contributing members | C     | Summary, tags, member links and link to /projects/:id |
-| ArticleCard | article and its author               | D     | Summary, author, date and link to /blog/:slug         |
+| Card        | Input                                | Owner | Expected behavior                                                                            |
+| ----------- | ------------------------------------ | ----- | -------------------------------------------------------------------------------------------- |
+| MemberCard  | member                               | B     | Name, role, optional project responsibility, biography, social links and link to /team/:slug |
+| ProjectCard | project and its contributing members | C     | Summary, tags, member links and link to /projects/:id                                        |
+| ArticleCard | article and its author               | D     | Summary, author, date and link to /blog/:slug                                                |
 
 Cards receive props instead of importing datasets directly. The consuming page prepares the data. Home will reuse these cards. Do not nest individual links inside a parent link.
 
