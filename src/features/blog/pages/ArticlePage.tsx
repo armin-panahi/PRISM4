@@ -32,9 +32,7 @@ export function ArticlePage() {
       ))}
       {article.codeExample && (
         <figure className={styles.example}>
-          <figcaption>
-            {(english && article.english?.codeCaption) || article.codeExample.caption}
-          </figcaption>
+          <figcaption>{(english && article.english?.codeCaption) || article.codeExample.caption}</figcaption>
           <pre dir="ltr" tabIndex={0}>
             <code>{article.codeExample.code}</code>
           </pre>
@@ -46,9 +44,7 @@ export function ArticlePage() {
           <ul>
             {suggestions.map((suggestion) => (
               <li key={suggestion.slug}>
-                <Link to={`/blog/${suggestion.slug}`}>
-                  {articleText(suggestion, english).title}
-                </Link>
+                <Link to={`/blog/${suggestion.slug}`}>{articleText(suggestion, english).title}</Link>
               </li>
             ))}
           </ul>
