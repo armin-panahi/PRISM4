@@ -353,3 +353,7 @@
     top: 24px;
   }
 }
+
+.download svg {
+  flex-shrink: 0;
+}

@@ -115,7 +115,22 @@ export function MemberPage() {
                 download={`${member.slug}-resume.pdf`}
                 aria-label={`دانلود رزومه ${member.name} (PDF)`}
               >
-                <span aria-hidden="true">↓</span> دانلود رزومه (PDF)
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5" />
+                  <path d="M5 16v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4" />
+                </svg>
+                دانلود رزومه (PDF)
               </a>
             )}
             {(member.links.email ||
