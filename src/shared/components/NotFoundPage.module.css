@@ -94,7 +94,7 @@
   justify-content: center;
   gap: 12px;
 }
-.actions a {
+.actions :is(a, button) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -104,6 +104,8 @@
   border: 1px solid transparent;
   border-radius: 10px;
   text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
   font-size: 0.9rem;
   font-weight: 600;
   transition:
@@ -126,43 +128,40 @@
   border-color: #ff7a1a;
   background: #202020;
 }
-.actions a:focus-visible {
+.actions :is(a, button):focus-visible {
   outline: 2px solid #ffb677;
   outline-offset: 4px;
 }
 .actions svg {
   flex-shrink: 0;
-}
-.signature {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 48px 0 0;
-  color: #97979f;
-  font-size: 0.75rem;
-}
-.signature span {
-  width: 16px;
-  height: 1px;
-  background: #ff7a1a;
+  transition: transform 160ms;
 }
 @media (max-width: 480px) {
   .page {
-    padding-inline: 20px;
+    min-height: auto;
+    padding: 40px 20px;
     border-radius: 16px;
   }
   .actions {
     flex-direction: column;
   }
-  .actions a {
+  .actions :is(a, button) {
     width: 100%;
-  }
-  .signature {
-    margin-top: 32px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .actions a {
+  .actions :is(a, button) {
+    transition: none;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .primary:hover svg {
+    transform: translateX(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .actions svg {
     transition: none;
   }
 }

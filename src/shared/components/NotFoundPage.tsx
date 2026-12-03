@@ -1,8 +1,11 @@
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import styles from './NotFoundPage.module.css'
 
 export function NotFoundPage() {
+  const navigate = useNavigate()
+  // React Router starts direct entries at index zero, unlike history.length.
+  const canGoBack = typeof window.history.state?.idx === 'number' && window.history.state.idx > 0
   const headingRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
@@ -20,12 +23,15 @@ export function NotFoundPage() {
       </div>
       <div className={styles.content}>
         <p className={styles.eyebrow}>یک مسیر تازه پیدا کنیم</p>
-        <h1 id="page-title" ref={headingRef} tabIndex={-1}>
-          ۴۰۴ — صفحه پیدا نشد
+        <h1
+          id="page-title"
+          ref={headingRef}
+          tabIndex={-1}
+          data-document-title="۴۰۴ — صفحه پیدا نشد | PRISM4"
+        >
+          صفحه پیدا نشد
         </h1>
-        <p className={styles.description}>
-          شاید آدرس تغییر کرده باشد یا این صفحه دیگر وجود نداشته باشد. از خانه شروع کنیم؟
-        </p>
+        <p className={styles.description}>این صفحه پیدا نشد؛ شاید آدرس تغییر کرده باشد.</p>
         <div className={styles.actions}>
           <Link className={styles.primary} to="/">
             بازگشت به خانه
@@ -43,14 +49,13 @@ export function NotFoundPage() {
               <path d="m9 5-7 7 7 7M3 12h18" />
             </svg>
           </Link>
-          <Link className={styles.secondary} to="/projects">
-            مشاهده پروژه ها
-          </Link>
+          {canGoBack && (
+            <button className={styles.secondary} type="button" onClick={() => navigate(-1)}>
+              بازگشت به صفحه قبل
+            </button>
+          )}
         </div>
       </div>
-      <p className={styles.signature}>
-        <span aria-hidden="true" /> هر مسیر، یک فرصت تازه
-      </p>
     </section>
   )
 }
