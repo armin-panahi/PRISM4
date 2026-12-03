@@ -71,9 +71,12 @@ export function MemberPage() {
   const articles = articlesForMember(member.id)
   return (
     <article className={styles.page} aria-labelledby="page-title" dir="rtl">
-      <Link className={styles.back} to="/team">
-        → بازگشت به اعضای تیم
-      </Link>
+      <header className={styles.pageHeader}>
+        <Link className={styles.back} to="/team">
+          <span aria-hidden="true">→</span> بازگشت به اعضای تیم
+        </Link>
+        <p className={styles.pageLabel}>مسیر حرفه ای و رزومه</p>
+      </header>
       <div className={styles.layout}>
         <aside className={styles.profile} aria-label={`مشخصات ${member.name}`}>
           {member.avatar ? (
@@ -196,7 +199,9 @@ export function MemberPage() {
                 ))}
               </ul>
             ) : (
-              <p>هنوز پروژه ای برای این عضو ثبت نشده است.</p>
+              <p className={styles.empty}>
+                هنوز پروژه ای برای این عضو ثبت نشده است.
+              </p>
             )}
           </section>
           <section className={styles.section} aria-labelledby="member-articles">
@@ -215,7 +220,9 @@ export function MemberPage() {
                 ))}
               </ul>
             ) : (
-              <p>هنوز نوشته ای برای این عضو منتشر نشده است.</p>
+              <p className={styles.empty}>
+                هنوز نوشته ای برای این عضو منتشر نشده است.
+              </p>
             )}
           </section>
         </div>
