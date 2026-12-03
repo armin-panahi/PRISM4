@@ -1,3 +1,4 @@
+import { SocialIcon } from '../../../shared/components/SocialIcon'
 import { Link, useParams } from 'react-router'
 import { findMember } from '../../../shared/data/selectors'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
@@ -107,7 +108,9 @@ export function MemberPage() {
                 aria-label={`راه های ارتباط با ${member.name}`}
               >
                 {member.links.email && (
-                  <a href={`mailto:${member.links.email}`}>ارسال ایمیل ↗</a>
+                  <a href={`mailto:${member.links.email}`}>
+                    <SocialIcon kind="email" /> ارسال ایمیل
+                  </a>
                 )}
                 {member.links.github && (
                   <a
@@ -116,7 +119,7 @@ export function MemberPage() {
                     rel="noopener noreferrer"
                     aria-label={`گیت هاب ${member.name} (زبانه جدید)`}
                   >
-                    گیت هاب ↗
+                    <SocialIcon kind="github" /> گیت هاب
                   </a>
                 )}
                 {member.links.linkedin && (
@@ -126,7 +129,7 @@ export function MemberPage() {
                     rel="noopener noreferrer"
                     aria-label={`لینکدین ${member.name} (زبانه جدید)`}
                   >
-                    لینکدین ↗
+                    <SocialIcon kind="linkedin" /> لینکدین
                   </a>
                 )}
               </nav>
