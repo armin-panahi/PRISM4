@@ -88,7 +88,7 @@ These commands only update your local branch; the reviewed PR has already update
 
 ## Code formatting
 
-Prettier reads the shared `.prettierrc.json` configuration. In VS Code, install the recommended Prettier extension to format `.tsx` files on save using the workspace settings.
+Prettier reads the shared `.prettierrc.json` configuration, which targets a print width of 100 by default and 200 for `.tsx` files. In VS Code, install the recommended Prettier extension to format `.js`, `.ts`, and `.tsx` files on save using the workspace settings.
 
 Run `npm run format:check` before opening or updating a PR. If it reports differences, run `npm run format` and review the diff before committing. CI checks formatting through `npm run check`.
 
