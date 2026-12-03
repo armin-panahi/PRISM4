@@ -39,3 +39,8 @@ This file records actual AI usage. Each member completes their own entries.
 
 - Codex documented the editor and CI formatting workflow in `CONTRIBUTING.md` and the reason for the shared print width in `docs/DECISIONS.md`.
 - Verification: `npm run check` passed with Node 24.22.3 after the documentation updates.
+
+## File-specific formatting — 2026-12-04
+
+- Codex restored the TSX print width override, VS Code format-on-save settings for JavaScript and TypeScript, and the related documentation.
+- Verification: `npm run check` passed on Node 24.22.3. Format-on-save was not tested interactively.
