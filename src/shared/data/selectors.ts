@@ -5,8 +5,7 @@ import type { Article } from '../types/content'
 
 export const findMember = (slug: string | undefined) =>
   members.find((member) => member.slug === slug)
-export const findProject = (id: string | undefined) =>
-  projects.find((project) => project.id === id)
+export const findProject = (id: string | undefined) => projects.find((project) => project.id === id)
 export const findArticle = (slug: string | undefined) =>
   articles.find((article) => article.slug === slug)
 export const projectsForMember = (id: string) =>

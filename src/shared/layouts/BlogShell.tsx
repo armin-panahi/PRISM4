@@ -10,12 +10,8 @@ const destinations = [
   ['/blog', 'وبلاگ', 'Blog'],
 ]
 export function BlogShell({ children }: { children: ReactNode }) {
-  const [en, setEn] = useState(
-    () => localStorage.getItem('prism4-lang') === 'en',
-  )
-  const [light, setLight] = useState(
-    () => localStorage.getItem('prism4-theme') === 'light',
-  )
+  const [en, setEn] = useState(() => localStorage.getItem('prism4-lang') === 'en')
+  const [light, setLight] = useState(() => localStorage.getItem('prism4-theme') === 'light')
   const [open, setOpen] = useState(false)
   const links = destinations.map(([to, fa, english]) => (
     <Link
@@ -50,11 +46,7 @@ export function BlogShell({ children }: { children: ReactNode }) {
         <header className={styles.bar}>
           <div className={styles.row}>
             {brand}
-            <nav
-              id="blog-menu"
-              aria-label={en ? 'Main navigation' : 'منوی اصلی'}
-              data-open={open}
-            >
+            <nav id="blog-menu" aria-label={en ? 'Main navigation' : 'منوی اصلی'} data-open={open}>
               {links}
             </nav>
             <div className={styles.controls}>
@@ -77,13 +69,9 @@ export function BlogShell({ children }: { children: ReactNode }) {
                 dir="ltr"
               >
                 <span className={styles.languages}>
-                  <span className={en ? styles.activeLanguage : undefined}>
-                    EN
-                  </span>
+                  <span className={en ? styles.activeLanguage : undefined}>EN</span>
                   <span>/</span>
-                  <span className={en ? undefined : styles.activeLanguage}>
-                    FA
-                  </span>
+                  <span className={en ? undefined : styles.activeLanguage}>FA</span>
                 </span>
               </button>
               <button
@@ -101,9 +89,7 @@ export function BlogShell({ children }: { children: ReactNode }) {
         {children}
         <footer className={styles.footer}>
           {brand}
-          <nav aria-label={en ? 'Footer navigation' : 'پیوندهای پایین صفحه'}>
-            {links}
-          </nav>
+          <nav aria-label={en ? 'Footer navigation' : 'پیوندهای پایین صفحه'}>{links}</nav>
           <a href="#blog-top">{en ? 'Back to top ↑' : 'بازگشت به بالا ↑'}</a>
         </footer>
       </div>
