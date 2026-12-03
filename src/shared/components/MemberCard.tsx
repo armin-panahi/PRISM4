@@ -7,11 +7,7 @@ export function MemberCard({ member }: MemberCardProps) {
   const resumePath = `/team/${encodeURIComponent(member.slug)}`
   return (
     <article className={styles.card}>
-      <Link
-        className={styles.portrait}
-        to={resumePath}
-        aria-label={`مشاهده رزومه ${member.name}`}
-      >
+      <Link className={styles.portrait} to={resumePath} aria-label={`مشاهده رزومه ${member.name}`}>
         {member.avatar ? (
           <img
             className={styles.avatar}

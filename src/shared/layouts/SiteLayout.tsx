@@ -19,8 +19,7 @@ function SiteMain({ className }: { className?: string }) {
   useEffect(() => {
     const heading = mainRef.current?.querySelector<HTMLHeadingElement>('h1')
     document.title =
-      heading?.dataset.documentTitle ??
-      (heading ? heading.textContent + ' | PRISM4' : 'PRISM4')
+      heading?.dataset.documentTitle ?? (heading ? heading.textContent + ' | PRISM4' : 'PRISM4')
   }, [pathname, english])
 
   useEffect(() => {

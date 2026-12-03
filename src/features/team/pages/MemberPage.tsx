@@ -1,10 +1,6 @@
 import { SocialIcon } from '../../../shared/components/SocialIcon'
 import { Link, useParams } from 'react-router'
-import {
-  findMember,
-  projectsForMember,
-  articlesForMember,
-} from '../../../shared/data/selectors'
+import { findMember, projectsForMember, articlesForMember } from '../../../shared/data/selectors'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import type { Experience } from '../../../shared/types/content'
 import styles from './MemberPage.module.css'
@@ -52,8 +48,7 @@ function HistorySection({
             <p>{item.organization}</p>
             {item.startDate && (
               <p className={styles.dates}>
-                <bdi>{item.startDate}</bdi> —{' '}
-                <bdi>{item.endDate || 'تاکنون'}</bdi>
+                <bdi>{item.startDate}</bdi> — <bdi>{item.endDate || 'تاکنون'}</bdi>
               </p>
             )}
             {item.description && <p>{item.description}</p>}
@@ -97,14 +92,8 @@ export function MemberPage() {
             </div>
           )}
           <div className={styles.profileBody}>
-            {member.projectRole && (
-              <p className={styles.badge}>{member.projectRole}</p>
-            )}
-            <h1
-              id="page-title"
-              tabIndex={-1}
-              data-document-title={`PRISM4 | رزومه ${member.name}`}
-            >
+            {member.projectRole && <p className={styles.badge}>{member.projectRole}</p>}
+            <h1 id="page-title" tabIndex={-1} data-document-title={`PRISM4 | رزومه ${member.name}`}>
               {member.name}
             </h1>
             <p className={styles.role}>{member.role}</p>
@@ -133,13 +122,8 @@ export function MemberPage() {
                 دانلود رزومه (PDF)
               </a>
             )}
-            {(member.links.email ||
-              member.links.github ||
-              member.links.linkedin) && (
-              <nav
-                className={styles.contacts}
-                aria-label={`راه های ارتباط با ${member.name}`}
-              >
+            {(member.links.email || member.links.github || member.links.linkedin) && (
+              <nav className={styles.contacts} aria-label={`راه های ارتباط با ${member.name}`}>
                 {member.links.email && (
                   <a href={`mailto:${member.links.email}`}>
                     <SocialIcon kind="email" /> ارسال ایمیل
@@ -176,16 +160,8 @@ export function MemberPage() {
               <p>{member.bio}</p>
             </section>
           )}
-          <HistorySection
-            title="تحصیلات"
-            items={member.education}
-            icon="education"
-          />
-          <HistorySection
-            title="سوابق کاری"
-            items={member.experience}
-            icon="work"
-          />
+          <HistorySection title="تحصیلات" items={member.education} icon="education" />
+          <HistorySection title="سوابق کاری" items={member.experience} icon="work" />
           {member.skills.length > 0 && (
             <section className={styles.section}>
               <h2>مهارت ها و ابزارها</h2>
@@ -214,9 +190,7 @@ export function MemberPage() {
                 ))}
               </ul>
             ) : (
-              <p className={styles.empty}>
-                هنوز پروژه ای برای این عضو ثبت نشده است.
-              </p>
+              <p className={styles.empty}>هنوز پروژه ای برای این عضو ثبت نشده است.</p>
             )}
           </section>
           <section className={styles.section} aria-labelledby="member-articles">
@@ -226,18 +200,14 @@ export function MemberPage() {
                 {articles.map((article) => (
                   <li key={article.slug}>
                     <h3>
-                      <Link to={`/blog/${encodeURIComponent(article.slug)}`}>
-                        {article.title}
-                      </Link>
+                      <Link to={`/blog/${encodeURIComponent(article.slug)}`}>{article.title}</Link>
                     </h3>
                     <p>{article.summary}</p>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className={styles.empty}>
-                هنوز نوشته ای برای این عضو منتشر نشده است.
-              </p>
+              <p className={styles.empty}>هنوز نوشته ای برای این عضو منتشر نشده است.</p>
             )}
           </section>
         </div>

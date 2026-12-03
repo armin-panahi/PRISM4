@@ -1,8 +1,4 @@
-export function SocialIcon({
-  kind,
-}: {
-  kind: 'github' | 'linkedin' | 'email'
-}) {
+export function SocialIcon({ kind }: { kind: 'github' | 'linkedin' | 'email' }) {
   return (
     <svg
       width="18"
