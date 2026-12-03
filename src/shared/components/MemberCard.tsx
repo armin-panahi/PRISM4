@@ -9,14 +9,7 @@ export function MemberCard({ member }: MemberCardProps) {
     <article className={styles.card}>
       <Link className={styles.portrait} to={resumePath} aria-label={`مشاهده رزومه ${member.name}`}>
         {member.avatar ? (
-          <img
-            className={styles.avatar}
-            src={member.avatar.src}
-            alt={member.avatar.alt}
-            width={640}
-            height={640}
-            loading="lazy"
-          />
+          <img className={styles.avatar} src={member.avatar.src} alt={member.avatar.alt} width={640} height={640} loading="lazy" />
         ) : (
           <span className={styles.placeholder} aria-hidden="true">
             {member.name
@@ -47,23 +40,13 @@ export function MemberCard({ member }: MemberCardProps) {
             {(['github', 'linkedin'] as const).map(
               (kind) =>
                 member.links[kind] && (
-                  <a
-                    key={kind}
-                    href={member.links[kind]}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${kind === 'github' ? 'گیت هاب' : 'لینکدین'} ${member.name} (باز شدن در زبانه جدید)`}
-                  >
+                  <a key={kind} href={member.links[kind]} target="_blank" rel="noopener noreferrer" aria-label={`${kind === 'github' ? 'گیت هاب' : 'لینکدین'} ${member.name} (باز شدن در زبانه جدید)`}>
                     <SocialIcon kind={kind} />
                   </a>
                 ),
             )}
             {member.links.email && (
-              <a
-                href={`mailto:${member.links.email}`}
-                aria-label={`ارسال ایمیل به ${member.name}`}
-                title={`ارسال ایمیل به ${member.name}`}
-              >
+              <a href={`mailto:${member.links.email}`} aria-label={`ارسال ایمیل به ${member.name}`} title={`ارسال ایمیل به ${member.name}`}>
                 <SocialIcon kind="email" />
               </a>
             )}

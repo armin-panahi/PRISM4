@@ -5,30 +5,13 @@ import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import type { Experience } from '../../../shared/types/content'
 import styles from './MemberPage.module.css'
 
-function HistorySection({
-  title,
-  items,
-  icon,
-}: {
-  title: string
-  items: readonly Experience[]
-  icon: 'education' | 'work'
-}) {
+function HistorySection({ title, items, icon }: { title: string; items: readonly Experience[]; icon: 'education' | 'work' }) {
   if (!items.length) return null
   return (
     <section className={`${styles.section} ${styles.timeline}`}>
       <h2 className={styles.timelineHeading}>
         <span className={styles.historyIcon} aria-hidden="true">
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             {icon === 'work' ? (
               <>
                 <rect x="3" y="7" width="18" height="14" rx="2" />
@@ -75,13 +58,7 @@ export function MemberPage() {
       <div className={styles.layout}>
         <aside className={styles.profile} aria-label={`مشخصات ${member.name}`}>
           {member.avatar ? (
-            <img
-              className={styles.portrait}
-              src={member.avatar.src}
-              alt={member.avatar.alt}
-              width={640}
-              height={640}
-            />
+            <img className={styles.portrait} src={member.avatar.src} alt={member.avatar.alt} width={640} height={640} />
           ) : (
             <div className={styles.initials} aria-hidden="true">
               {member.name
@@ -104,18 +81,7 @@ export function MemberPage() {
                 download={`${member.slug}-resume.pdf`}
                 aria-label={`دانلود رزومه ${member.name} (PDF)`}
               >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                   <path d="M12 3v12m-5-5 5 5 5-5" />
                   <path d="M5 16v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4" />
                 </svg>
@@ -130,22 +96,12 @@ export function MemberPage() {
                   </a>
                 )}
                 {member.links.github && (
-                  <a
-                    href={member.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`گیت هاب ${member.name} (زبانه جدید)`}
-                  >
+                  <a href={member.links.github} target="_blank" rel="noopener noreferrer" aria-label={`گیت هاب ${member.name} (زبانه جدید)`}>
                     <SocialIcon kind="github" /> گیت هاب
                   </a>
                 )}
                 {member.links.linkedin && (
-                  <a
-                    href={member.links.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`لینکدین ${member.name} (زبانه جدید)`}
-                  >
+                  <a href={member.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`لینکدین ${member.name} (زبانه جدید)`}>
                     <SocialIcon kind="linkedin" /> لینکدین
                   </a>
                 )}
@@ -181,9 +137,7 @@ export function MemberPage() {
                 {projects.map((project) => (
                   <li key={project.id}>
                     <h3>
-                      <Link to={`/projects/${encodeURIComponent(project.id)}`}>
-                        {project.title}
-                      </Link>
+                      <Link to={`/projects/${encodeURIComponent(project.id)}`}>{project.title}</Link>
                     </h3>
                     <p>{project.summary}</p>
                   </li>
