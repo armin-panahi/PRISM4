@@ -33,6 +33,8 @@ export interface Project {
   links: { live?: string; repository?: string }
 }
 export interface Article {
+  /** Decorative cover artwork; the adjacent title provides its context. */
+  cover?: string
   slug: string
   title: string
   summary: string

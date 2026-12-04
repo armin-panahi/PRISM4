@@ -1,9 +1,11 @@
+import relatedCover from '../../assets/articles/related.svg'
 import type { Article } from '../types/content'
 import { previewArticles } from './blog-preview'
 
 export const articles: readonly Article[] = [
   {
     slug: 'suggesting-related-articles',
+    cover: relatedCover,
     authorId: 'amirhossein-feizi',
     title: 'پایین هر مقاله چه نوشته‌ای پیشنهاد بدهیم؟',
     summary:

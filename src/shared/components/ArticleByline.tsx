@@ -16,21 +16,30 @@ const englishDate = new Intl.DateTimeFormat('en', {
   timeZone: 'UTC',
 })
 
-export function ArticleByline({ article, author }: ArticleCardProps) {
+export function ArticleByline({ article, author, firstTagOnly = false }: ArticleCardProps & { firstTagOnly?: boolean }) {
   const english = useEnglish()
   const text = articleText(article, english)
+  const tags = firstTagOnly ? text.tags.slice(0, 1) : text.tags
   return (
-    <div className={styles.byline}>
-      <Link to={`/team/${author.slug}`}>{author.name}</Link>
-      <span aria-hidden="true">·</span>
-      <time lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'} dateTime={article.publishedAt}>
-        {(english ? englishDate : persianDate).format(new Date(article.publishedAt))}
-      </time>
-      {text.tags.map((tag) => (
-        <bdi className={styles.tag} key={tag}>
-          {tag}
-        </bdi>
-      ))}
+    <div className={styles.byline} role="region" tabIndex={0} aria-label={english ? 'Article author, date and topics' : 'نویسنده، تاریخ و موضوعات مقاله'}>
+      <div className={styles.details}>
+        <Link className={styles.author} to={`/team/${encodeURIComponent(author.slug)}`}>
+          {author.avatar && <img src={author.avatar.src} alt="" width={32} height={32} loading="lazy" decoding="async" />}
+          <span>{author.name}</span>
+        </Link>
+        <time lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'} dateTime={article.publishedAt}>
+          {(english ? englishDate : persianDate).format(new Date(article.publishedAt))}
+        </time>
+      </div>
+      {tags.length > 0 && (
+        <ul className={styles.tags} aria-label={english ? 'Article topics' : 'موضوعات مقاله'}>
+          {tags.map((tag) => (
+            <li className={styles.tag} key={tag}>
+              <bdi>{tag}</bdi>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }

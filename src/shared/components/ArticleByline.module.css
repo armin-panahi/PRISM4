@@ -1,25 +1,80 @@
 .byline {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 0.65rem;
-  color: var(--article-meta, var(--text-muted, var(--color-text)));
-  font-size: 0.9375rem;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 4px;
+  scrollbar-width: thin;
+  color: var(--article-meta, var(--color-muted));
+  font-size: 0.8rem;
+  line-height: 1.8;
 }
-.byline a {
+.details {
+  display: flex;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.byline .author {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
   color: var(--article-accent, var(--color-link));
   font-weight: 600;
   text-decoration: none;
 }
-.byline a:hover {
+.author img {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+}
+.author:hover span {
   text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.author:focus-visible {
+  outline: 2px solid var(--article-accent, var(--color-link));
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 .byline time {
   font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--article-meta, var(--color-muted));
+}
+.tags {
+  display: flex;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 .tag {
+  max-width: 100%;
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--article-accent, #ff6a00) 22%, transparent);
+  border-radius: 6px;
   color: var(--article-tag, var(--color-text));
-  background: var(--accent-orange-soft, #ff6a001a);
-  padding-inline: 0.6rem;
-  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--article-accent, #ff6a00) 7%, transparent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.byline:focus-visible {
+  outline: 2px solid var(--article-accent, var(--color-link));
+  outline-offset: 3px;
+  border-radius: 6px;
 }
