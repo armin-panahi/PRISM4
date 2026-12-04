@@ -44,7 +44,7 @@ export function ArticlePage() {
           <ul>
             {suggestions.map((suggestion) => (
               <li key={suggestion.slug}>
-                <Link to={`/blog/${suggestion.slug}`}>{articleText(suggestion, english).title}</Link>
+                <Link to={`/blog/${encodeURIComponent(suggestion.slug)}`}>{articleText(suggestion, english).title}</Link>
               </li>
             ))}
           </ul>

@@ -1,7 +1,8 @@
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { LanguageContext } from './language'
 import styles from './BlogShell.module.css'
+import { readPreference, writePreference } from './preferences'
 
 const destinations = [
   ['/', 'خانه', 'Home'],
@@ -10,9 +11,10 @@ const destinations = [
   ['/blog', 'وبلاگ', 'Blog'],
 ]
 export function BlogShell({ children }: { children: ReactNode }) {
-  const [en, setEn] = useState(() => localStorage.getItem('prism4-lang') === 'en')
-  const [light, setLight] = useState(() => localStorage.getItem('prism4-theme') === 'light')
+  const [en, setEn] = useState(() => readPreference('prism4-lang') === 'en')
+  const [light, setLight] = useState(() => readPreference('prism4-theme') === 'light')
   const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const links = destinations.map(([to, fa, english]) => (
     <Link key={to} to={to} onClick={() => setOpen(false)} aria-current={to === '/blog' ? 'location' : undefined}>
       {en ? english : fa}
@@ -32,18 +34,24 @@ export function BlogShell({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#main-content">
           {en ? 'Skip to content' : 'رفتن به محتوای اصلی'}
         </a>
-        <header className={styles.bar}>
+        <header
+          className={styles.bar}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && open) {
+              event.preventDefault()
+              setOpen(false)
+              menuButton.current?.focus()
+            }
+          }}
+        >
           <div className={styles.row}>
             {brand}
-            <nav id="blog-menu" aria-label={en ? 'Main navigation' : 'منوی اصلی'} data-open={open}>
-              {links}
-            </nav>
             <div className={styles.controls}>
               <button
                 aria-label={en ? 'Light theme' : 'تم روشن'}
                 aria-pressed={light}
                 onClick={() => {
-                  localStorage.setItem('prism4-theme', light ? 'dark' : 'light')
+                  writePreference('prism4-theme', light ? 'dark' : 'light')
                   setLight(!light)
                 }}
               >
@@ -52,7 +60,7 @@ export function BlogShell({ children }: { children: ReactNode }) {
               <button
                 aria-label={en ? 'تغییر زبان به فارسی' : 'Switch to English'}
                 onClick={() => {
-                  localStorage.setItem('prism4-lang', en ? 'fa' : 'en')
+                  writePreference('prism4-lang', en ? 'fa' : 'en')
                   setEn(!en)
                 }}
                 dir="ltr"
@@ -63,10 +71,13 @@ export function BlogShell({ children }: { children: ReactNode }) {
                   <span className={en ? undefined : styles.activeLanguage}>FA</span>
                 </span>
               </button>
-              <button className={styles.menu} aria-label={en ? 'Menu' : 'منو'} aria-expanded={open} aria-controls="blog-menu" onClick={() => setOpen(!open)}>
+              <button ref={menuButton} className={styles.menu} aria-label={en ? 'Menu' : 'منو'} aria-expanded={open} aria-controls="blog-menu" onClick={() => setOpen(!open)}>
                 ☰
               </button>
             </div>
+            <nav id="blog-menu" aria-label={en ? 'Main navigation' : 'منوی اصلی'} data-open={open}>
+              {links}
+            </nav>
           </div>
         </header>
         {children}

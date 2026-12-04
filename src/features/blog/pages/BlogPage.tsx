@@ -7,7 +7,7 @@ import styles from './Blog.module.css'
 export function BlogPage() {
   const english = useEnglish()
   return (
-    <section className={styles.list} aria-labelledby="page-title">
+    <section aria-labelledby="page-title">
       <header className={styles.intro}>
         <p className={styles.eyebrow}>{english ? 'From the team journal' : 'از نوشته های تیم ما بخوانید'}</p>
         <h1 className={styles.listTitle} id="page-title" tabIndex={-1} data-document-title={english ? 'Blog | PRISM4' : 'وبلاگ | PRISM4'}>

@@ -15,6 +15,12 @@
   max-width: 46rem;
   margin-inline: auto;
   line-height: 2.05;
+  overflow-wrap: anywhere;
+  padding: clamp(1.15rem, 4vw, 3.25rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
 }
 
 .story header {
@@ -25,6 +31,7 @@
 .story > p {
   margin-block: var(--space-3);
   font-size: 1.0625rem;
+  color: var(--article-summary);
 }
 
 .example {
@@ -53,17 +60,6 @@
   color: var(--article-meta);
 }
 
-.story > p {
-  color: var(--article-summary);
-}
-
-.story {
-  padding: clamp(1.15rem, 4vw, 3.25rem);
-  border: 1px solid var(--color-border);
-  border-radius: 1.5rem;
-  background: var(--glass);
-  backdrop-filter: blur(14px);
-}
 .story h1,
 .story h2 {
   color: var(--article-accent);
