@@ -115,3 +115,9 @@
     margin-bottom: 28px;
   }
 }
+
+@media (min-width: 768px) {
+  .titleBreak {
+    display: none;
+  }
+}

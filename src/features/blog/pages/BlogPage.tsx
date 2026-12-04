@@ -13,15 +13,13 @@ export function BlogPage() {
         <h1 className={styles.listTitle} id="page-title" tabIndex={-1} data-document-title={english ? 'Blog | PRISM4' : 'وبلاگ | PRISM4'}>
           {english ? (
             <>
-              Ideas and experiences in
-              <br />
+              Ideas and experiences in <br className={styles.titleBreak} />
               <span>development</span> and <span>design</span>.
             </>
           ) : (
             <>
-              از تجربه ها و ایده ها تا
-              <br />
-              <span>توسعه وب</span> و <span>طراحی</span>.
+              از تجربه ها و ایده ها <br className={styles.titleBreak} />
+              تا <span>توسعه وب</span> و <span>طراحی</span>.
             </>
           )}
         </h1>
