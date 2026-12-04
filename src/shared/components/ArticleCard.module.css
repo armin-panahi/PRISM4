@@ -48,7 +48,9 @@
   display: flex;
   align-items: center;
   height: 36px;
-  padding: 0 14px 0 38px;
+  justify-content: center;
+  padding: 0 9px 0 38px;
+  line-height: 18px;
   border-radius: 999px;
   background: var(--color-accent, #ff6a00);
   color: #050505;
@@ -82,6 +84,9 @@
     background 220ms,
     color 220ms;
   color: #fff;
+}
+.arrow svg {
+  display: block;
 }
 .body {
   display: flex;
