@@ -15,14 +15,9 @@ export function NotFoundPage() {
   return (
     <section className={styles.page} aria-labelledby="page-title" dir="rtl">
       <div className={styles.art} aria-hidden="true">
-        <span>۴</span>
-        <span className={styles.orbit}>
-          <span className={styles.prism} />
-        </span>
-        <span>۴</span>
+        ۴۰۴
       </div>
       <div className={styles.content}>
-        <p className={styles.eyebrow}>یک مسیر تازه پیدا کنیم</p>
         <h1 id="page-title" ref={headingRef} tabIndex={-1} data-document-title="۴۰۴ — صفحه پیدا نشد | PRISM4">
           صفحه پیدا نشد
         </h1>
