@@ -4,7 +4,6 @@ import styles from './NotFoundPage.module.css'
 
 export function NotFoundPage() {
   const navigate = useNavigate()
-  // React Router starts direct entries at index zero, unlike history.length.
   const canGoBack = typeof window.history.state?.idx === 'number' && window.history.state.idx > 0
   const headingRef = useRef<HTMLHeadingElement>(null)
 
@@ -18,7 +17,7 @@ export function NotFoundPage() {
         ۴۰۴
       </div>
       <div className={styles.content}>
-        <h1 id="page-title" ref={headingRef} tabIndex={-1} data-document-title="۴۰۴ — صفحه پیدا نشد | PRISM4">
+        <h1 id="page-title" ref={headingRef} tabIndex={-1} data-document-title="صفحه پیدا نشد | PRISM4">
           صفحه پیدا نشد
         </h1>
         <p className={styles.description}>این صفحه پیدا نشد؛ شاید آدرس تغییر کرده باشد.</p>
