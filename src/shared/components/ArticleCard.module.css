@@ -64,7 +64,7 @@
   line-height: 1.8;
 }
 .body p {
-  margin: 0 0 24px;
+  margin: 0;
   color: var(--article-summary, var(--color-text));
   font-size: 0.9rem;
   line-height: 2;
@@ -72,15 +72,6 @@
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-.readMore {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  margin-top: auto;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--article-accent, #ff8a1f);
 }
 .meta {
   margin: 0 24px;

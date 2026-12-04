@@ -21,9 +21,6 @@ export function ArticleCard({ article, author }: ArticleCardProps) {
         <div className={styles.body}>
           <h2>{text.title}</h2>
           <p>{text.summary}</p>
-          <span className={styles.readMore}>
-            {english ? 'Read article' : 'مطالعه مقاله'} <span aria-hidden="true">{english ? '→' : '←'}</span>
-          </span>
         </div>
       </Link>
       <footer className={styles.meta}>
