@@ -21,7 +21,7 @@ export function ArticleByline({ article, author, firstTagOnly = false }: Article
   const text = articleText(article, english)
   const tags = firstTagOnly ? text.tags.slice(0, 1) : text.tags
   return (
-    <div className={styles.byline} role="region" tabIndex={0} aria-label={english ? 'Article author, date and topics' : 'نویسنده، تاریخ و موضوعات مقاله'}>
+    <div className={styles.byline}>
       <div className={styles.details}>
         <Link className={styles.author} to={`/team/${encodeURIComponent(author.slug)}`}>
           {author.avatar && <img src={author.avatar.src} alt="" width={32} height={32} loading="lazy" decoding="async" />}
