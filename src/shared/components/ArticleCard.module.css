@@ -48,7 +48,7 @@
   display: flex;
   align-items: center;
   height: 36px;
-  padding: 0 16px 0 46px;
+  padding: 0 14px 0 38px;
   border-radius: 999px;
   background: var(--color-accent, #ff6a00);
   color: #050505;
@@ -78,7 +78,6 @@
   z-index: 1;
   border: 1px solid rgb(255 255 255 / 30%);
   background: rgb(5 5 5 / 55%);
-  font-size: 20px;
   transition:
     background 220ms,
     color 220ms;

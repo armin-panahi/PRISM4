@@ -16,7 +16,11 @@ export function ArticleCard({ article, author }: ArticleCardProps) {
           <img src={article.cover || defaultCover} alt="" width={640} height={360} loading="lazy" decoding="async" />
           <span className={styles.readAction} aria-hidden="true">
             <span className={styles.readLabel}>{english ? 'Read article' : 'مطالعه مقاله'}</span>
-            <span className={styles.arrow}>{english ? '↗' : '↖'}</span>
+            <span className={styles.arrow}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+                <path d={english ? 'M7 17 17 7M7 7h10v10' : 'M17 17 7 7M7 17V7h10'} />
+              </svg>
+            </span>
           </span>
         </div>
         <div className={styles.body}>
