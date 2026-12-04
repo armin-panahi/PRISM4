@@ -58,7 +58,7 @@ export function BlogShell({ children }: { children: ReactNode }) {
                 {light ? '☾' : '☼'}
               </button>
               <button
-                aria-label={en ? 'تغییر زبان به فارسی' : 'Switch to English'}
+                aria-label={en ? 'EN / FA: Switch to Persian' : 'EN / FA: تغییر زبان به انگلیسی'}
                 onClick={() => {
                   writePreference('prism4-lang', en ? 'fa' : 'en')
                   setEn(!en)

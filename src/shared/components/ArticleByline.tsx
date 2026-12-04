@@ -24,7 +24,7 @@ export function ArticleByline({ article, author, firstTagOnly = false }: Article
     <div className={styles.byline}>
       <div className={styles.details}>
         <Link className={styles.author} to={`/team/${encodeURIComponent(author.slug)}`}>
-          {author.avatar && <img src={author.avatar.src} alt="" width={32} height={32} loading="lazy" decoding="async" />}
+          {author.avatar && <img src={author.avatar.thumbnail ?? author.avatar.src} alt="" width={32} height={32} loading="lazy" decoding="async" />}
           <span>{author.name}</span>
         </Link>
         <time lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'} dateTime={article.publishedAt}>

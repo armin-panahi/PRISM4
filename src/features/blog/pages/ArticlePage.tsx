@@ -20,6 +20,7 @@ export function ArticlePage() {
 
   return (
     <article className={styles.story} aria-labelledby="page-title">
+      <meta name="description" content={text.summary} />
       <Link to="/blog">{english ? 'Back to blog' : 'بازگشت به وبلاگ'}</Link>
       <header>
         <h1 id="page-title" tabIndex={-1}>

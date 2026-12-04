@@ -15,7 +15,7 @@ export interface Member {
   skills: readonly string[]
   experience: readonly Experience[]
   education: readonly Experience[]
-  avatar?: { src: string; alt: string }
+  avatar?: { src: string; alt: string; thumbnail?: string }
   links: { email?: string; github?: string; linkedin?: string }
   resumePdf?: string
 }
