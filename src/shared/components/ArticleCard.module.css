@@ -63,6 +63,14 @@
     clip-path 300ms ease,
     transform 300ms ease;
 }
+.readText {
+  display: block;
+  line-height: 18px;
+}
+.readText:lang(fa) {
+  /* Compensate for the Persian font's visual center within its line box. */
+  transform: translateY(2px);
+}
 .card:hover .readLabel,
 .card:focus-within .readLabel {
   clip-path: inset(0 0 0 0);
