@@ -13,7 +13,7 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: Vazirmatn, 'PRISM4 Blog Vazirmatn', sans-serif;
+  font-family: var(--font-body);
   background:
     radial-gradient(ellipse 75% 34rem at 65% 0%, #ff760027, transparent),
     linear-gradient(#8881 1px, transparent 1px) 0 0/76px 76px,
