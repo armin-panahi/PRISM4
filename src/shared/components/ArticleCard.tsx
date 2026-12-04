@@ -14,8 +14,9 @@ export function ArticleCard({ article, author }: ArticleCardProps) {
       <Link className={styles.mainLink} to={`/blog/${encodeURIComponent(article.slug)}`}>
         <div className={styles.cover}>
           <img src={article.cover || defaultCover} alt="" width={640} height={360} loading="lazy" decoding="async" />
-          <span className={styles.arrow} aria-hidden="true">
-            {english ? '↗' : '↖'}
+          <span className={styles.readAction} aria-hidden="true">
+            <span className={styles.readLabel}>{english ? 'Read article' : 'مطالعه مقاله'}</span>
+            <span className={styles.arrow}>{english ? '↗' : '↖'}</span>
           </span>
         </div>
         <div className={styles.body}>
