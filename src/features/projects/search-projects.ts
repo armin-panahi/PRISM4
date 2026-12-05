@@ -15,3 +15,19 @@ export function searchProjects<T extends Pick<Project, 'title' | 'summary'>>(
   }
   return projects
 }
+
+export function filterProjectsByMembers<T extends Pick<Project, 'memberIds'>>(
+  projects: readonly T[],
+  memberIds: string[],
+): readonly T[] {
+  void memberIds
+  return projects // TODO after test implementation
+}
+
+export function filterProjectsByTags<T extends Pick<Project, 'tags'>>(
+  projects: readonly T[],
+  tags: string[],
+): readonly T[] {
+  void tags
+  return projects // TODO after test implementation
+}
