@@ -3,7 +3,7 @@ import { members } from '../../../shared/data/members'
 import { projects } from '../../../shared/data/projects'
 
 import { useSearchParams } from 'react-router'
-import { searchProjects, filterProjectsByMember } from '../search-projects'
+import { searchProjects, filterProjectsByMember, filterProjectsByTags } from '../search-projects'
 import { findMember } from '../../../shared/data/selectors'
 
 export function ProjectsPage() {
@@ -12,9 +12,13 @@ export function ProjectsPage() {
   const searchedProjects = searchProjects(projects, searchQuery)
   const memberSlug = searchParams.get('member') ?? ''
   const member = memberSlug ? findMember(memberSlug) : null
-  // we can filter the searchedProjects by member if memberSlug is present
+  const tags = searchParams.getAll('tag')
+  const availableTags = [...new Set(projects.flatMap((project) => project.tags))] // to be shown to user for selection
+  const formattedSelectedTags = new Set(tags.map((tag) => tag.toLowerCase().trim())) // came from URL
+  // we can filter the searchedProjects by memberand tags if they are present
   let visibleProjects = searchedProjects
   if (memberSlug) visibleProjects = member ? filterProjectsByMember(searchedProjects, member.id) : []
+  if (tags.length > 0) visibleProjects = filterProjectsByTags(visibleProjects, tags)
 
   function updateSearchQuery(value: string) {
     const nextParams = new URLSearchParams(searchParams)
@@ -27,6 +31,21 @@ export function ProjectsPage() {
     const nextParams = new URLSearchParams(searchParams)
     if (value === '') nextParams.delete('member')
     else nextParams.set('member', value)
+    setSearchParams(nextParams)
+  }
+
+  function updateTagFilter(tag: string, checked: boolean) {
+    const nextParams = new URLSearchParams(searchParams)
+    const formattedTag = tag.toLowerCase().trim()
+
+    if (checked) {
+      if (!formattedSelectedTags.has(formattedTag)) nextParams.append('tag', tag)
+    } else {
+      const remainingTags = tags.filter((value) => value.toLowerCase().trim() !== formattedTag)
+      nextParams.delete('tag')
+      remainingTags.forEach((value) => nextParams.append('tag', value))
+    }
+
     setSearchParams(nextParams)
   }
 
@@ -47,6 +66,17 @@ export function ProjectsPage() {
           </option>
         ))}
       </select>
+
+      <fieldset>
+        <legend>فیلتر بر اساس برچسب</legend>
+        <small id="tag-filter-hint">پروژه هایی نمایش داده می شوند که حداقل یکی از برچسب های انتخابی را داشته باشند.</small>
+        {availableTags.map((tag) => (
+          <label key={tag}>
+            <input type="checkbox" checked={formattedSelectedTags.has(tag.trim().toLowerCase())} onChange={(event) => updateTagFilter(tag, event.currentTarget.checked)} />
+            {tag}
+          </label>
+        ))}
+      </fieldset>
 
       {projects.length === 0 ? (
         <p>هنوز پروژه ای ثبت نشده است.</p>
