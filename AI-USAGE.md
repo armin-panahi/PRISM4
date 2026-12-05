@@ -2,11 +2,6 @@
 
 This file records actual AI usage. Each member completes their own entries.
 
-## Sam Market project entry
-
-- Codex added Sam Market to the shared project data using the local Gang of Forty shop files, the configured shop repository URL and Sam's confirmation that the week 7 production work was complete.
-- Verification passed with `npm run check`, including all 13 Vitest tests and the production build.
-
 ## Template for future entries
 
 - Member and date:
@@ -53,3 +48,8 @@ This file records actual AI usage. Each member completes their own entries.
 ## Article ideas — 2026-12-05
 
 - At Sam's request, Codex recorded his proposed article about member filtering and search results in `docs/ARTICLE-IDEAS.md`.
+
+## Sam Market project entry - 2026-12-06
+
+- Codex added Sam Market to the shared project data using the local Gang of Forty shop files, the configured shop repository URL and Sam's confirmation that the week 7 production work was complete.
+- Verification passed with `npm run check`, including all 13 Vitest tests and the production build.
