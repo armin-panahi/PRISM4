@@ -92,7 +92,7 @@ export function MemberPage() {
               <nav className={styles.contacts} aria-label={`راه های ارتباط با ${member.name}`}>
                 {member.links.email && (
                   <a href={`mailto:${member.links.email}`}>
-                    <SocialIcon kind="email" /> ارسال ایمیل
+                    <SocialIcon kind="email" /> ایمیل
                   </a>
                 )}
                 {member.links.github && (
