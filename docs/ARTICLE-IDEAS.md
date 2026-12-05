@@ -1,9 +1,17 @@
-# Article ideas
+# Article drafts
 
-## How can a member filter accidentally undo a search?
+## Sam - A1: How can a member filter accidentally undo a search?
 
-Sam's idea from package C development. Compare `projectsForMember(id)`, which reads the full project collection, with `filterProjectsByMember(searchedProjects, id)`, which narrows the list it receives.
+While working on the projects page, I wondered why I needed `filterProjectsByMember` when we already had `projectsForMember`. Both check whether a member worked on a project. The difference is which list they start with.
 
-For a walkthrough, use two example projects with the same contributor and only one title matching `shop`. Show which projects appear after applying the search and then each member filter. Use the result to explain why the full collection suits a resume while the search page needs to preserve earlier selections.
+Say I have two projects and only one matches the search term `shop`. If I call `projectsForMember(myId)` after searching, it starts with the full project list and returns both projects. That's exactly what I want on my resume. On the projects page, I pass the search results to `filterProjectsByMember` so the result still matches what I typed.
 
 Code references: [shared selector](../src/shared/data/selectors.ts) and [project filters](../src/features/projects/search-projects.ts).
+
+## Sam - A2: When should a URL filter replace a browser history entry?
+
+I wanted the search box to update the URL as I typed. If each change added a history entry, pressing Back after typing `shop` would take me through `sho`, `sh` and `s`. Passing `{ replace: true }` to React Router's `setSearchParams` keeps the latest query in the current entry.
+
+Choosing a team member felt different. If I search for `shop` and then select a member, I want one press of Back to undo that selection while keeping `shop` in the box. So the member filter adds a history entry. Reload works in both cases because the page reads the current values from the URL.
+
+Code reference: [projects list page](../src/features/projects/pages/ProjectsListPage.tsx).

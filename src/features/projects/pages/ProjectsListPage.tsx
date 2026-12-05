@@ -22,13 +22,32 @@ export function ProjectsPage() {
     else nextParams.set('q', value)
     setSearchParams(nextParams, { replace: true })
   }
+
+  function updateMemberSlug(value: string) {
+    const nextParams = new URLSearchParams(searchParams)
+    if (value === '') nextParams.delete('member')
+    else nextParams.set('member', value)
+    setSearchParams(nextParams)
+  }
+
   return (
     <section aria-labelledby="page-title">
       <h1 id="page-title" tabIndex={-1}>
         پروژه ها
       </h1>
+
       <label htmlFor="project-search">جستجو</label>
       <input id="project-search" type="text" value={searchQuery} onChange={(e) => updateSearchQuery(e.target.value)} />
+      <label htmlFor="member-filter">فیلتر بر اساس عضو</label>
+      <select id="member-filter" value={memberSlug} onChange={(e) => updateMemberSlug(e.target.value)}>
+        <option value="">همه عضوها</option>
+        {members.map((member) => (
+          <option key={member.id} value={member.slug}>
+            {member.name}
+          </option>
+        ))}
+      </select>
+
       {projects.length === 0 ? (
         <p>هنوز پروژه ای ثبت نشده است.</p>
       ) : visibleProjects.length === 0 ? (

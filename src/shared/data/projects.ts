@@ -15,6 +15,9 @@ export const projects: readonly Project[] = [
     ],
     tags: ['HTML', 'CSS', 'JS', 'React', 'TypeScript', 'Docker'],
     memberIds: ['sam-ghorbani'],
-    links: { repository: 'https://github.com/Sami-gh05/tdd-shop' },
+    links: {
+      repository: 'https://github.com/Sami-gh05/tdd-shop',
+      live: 'https://sam-market.vercel.app/',
+    },
   },
 ]
