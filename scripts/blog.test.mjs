@@ -62,3 +62,12 @@ test('preferences tolerate unavailable storage and failed writes', () => {
     else delete globalThis.localStorage
   }
 })
+
+test('rejects complete dot segments but allows dots inside slugs', () => {
+  for (const slug of ['.', '..']) {
+    assert.match(validateArticles([{ ...article, slug }], members).join(), /Invalid article slug/)
+  }
+  for (const slug of ['react.js', 'release..notes']) {
+    assert.deepEqual(validateArticles([{ ...article, slug }], members), [])
+  }
+})

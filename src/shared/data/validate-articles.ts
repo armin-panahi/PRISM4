@@ -9,7 +9,12 @@ export function validateArticles(
   const authorIds = new Set(members.map((member) => member.id))
 
   for (const article of articles) {
-    if (!article.slug.trim() || article.slug !== article.slug.trim()) {
+    if (
+      !article.slug.trim() ||
+      article.slug !== article.slug.trim() ||
+      article.slug === '.' ||
+      article.slug === '..'
+    ) {
       errors.push(`Invalid article slug: "${article.slug}"`)
     }
     if (slugs.has(article.slug)) errors.push(`Duplicate article slug: ${article.slug}`)

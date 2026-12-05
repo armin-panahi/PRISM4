@@ -36,6 +36,11 @@ export function BlogShell({ children }: { children: ReactNode }) {
         </a>
         <header
           className={styles.bar}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setOpen(false)
+            }
+          }}
           onKeyDown={(event) => {
             if (event.key === 'Escape' && open) {
               event.preventDefault()
