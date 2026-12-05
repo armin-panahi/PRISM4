@@ -21,10 +21,8 @@ export function filterProjectsByMember<T extends Pick<Project, 'memberIds'>>(
   memberId: string,
 ): readonly T[] {
   if (memberId) {
-    const formatted_memberIds = memberId.toLowerCase().trim()
     projects = projects.filter((project) => {
-      const projectMemberIds = project.memberIds.map((id) => id.toLowerCase().trim())
-      return projectMemberIds.includes(formatted_memberIds)
+      return project.memberIds.includes(memberId)
     })
   }
   return projects

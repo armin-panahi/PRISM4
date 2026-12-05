@@ -3,12 +3,19 @@ import { members } from '../../../shared/data/members'
 import { projects } from '../../../shared/data/projects'
 
 import { useSearchParams } from 'react-router'
-import { searchProjects } from '../search-projects'
+import { searchProjects, filterProjectsByMember } from '../search-projects'
+import { findMember } from '../../../shared/data/selectors'
 
 export function ProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const searchQuery = searchParams.get('q') ?? ''
-  const visibleProjects = searchProjects(projects, searchQuery)
+  const searchedProjects = searchProjects(projects, searchQuery)
+  const memberSlug = searchParams.get('member') ?? ''
+  const member = memberSlug ? findMember(memberSlug) : null
+  // we can filter the searchedProjects by member if memberSlug is present
+  let visibleProjects = searchedProjects
+  if (memberSlug) visibleProjects = member ? filterProjectsByMember(searchedProjects, member.id) : []
+
   function updateSearchQuery(value: string) {
     const nextParams = new URLSearchParams(searchParams)
     if (value === '') nextParams.delete('q')
