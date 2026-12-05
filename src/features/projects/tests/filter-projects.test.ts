@@ -10,38 +10,38 @@ const project3 = { memberIds: ['amirhossein', 'arman'], tags: ['Docker', 'UI/UX'
 const projects = [project1, project2, project3]
 
 // Member ID filtering tests
-it('should return only projects that have the specified member ID', () => {
-  const filtered = filterProjectsByMembers(projects, ['sam'])
+it('should return only projects that have the specified member IDs', () => {
+  const filtered = filterProjectsByMembers(projects, 'sam')
   expect(filtered).toEqual([project1, project2])
 })
 
-it('should return an empty array if no projects have the specified member ID', () => {
-  const filtered = filterProjectsByMembers(projects, ['nonexistent'])
+it('should return an empty array if no projects have the specified member IDs', () => {
+  const filtered = filterProjectsByMembers(projects, 'nonexistent')
   expect(filtered).toEqual([])
 })
 
 it('should return all projects if the specified member ID is empty', () => {
-  const filtered = filterProjectsByMembers(projects, [])
+  const filtered = filterProjectsByMembers(projects, '')
   expect(filtered).toEqual(projects)
 })
 
 // Tag filtering tests
-it('should return only projects that have the specified tag', () => {
-  const filtered = filterProjectsByTags(projects, ['UI/UX, TypeScript'])
-  expect(filtered).toEqual([project1])
+it('should return projects that have any of the specified tags', () => {
+  const filtered = filterProjectsByTags(projects, ['Docker', 'React'])
+  expect(filtered).toEqual([project1, project3])
 })
 
-it('should be case-insensitive when filtering by tag', () => {
+it('should be case-insensitive when filtering by tags', () => {
   const filtered = filterProjectsByTags(projects, ['react'])
   expect(filtered).toEqual([project1])
 })
 
-it('should return an empty array if no projects have the specified tag', () => {
+it('should return an empty array if no projects have the specified tags', () => {
   const filtered = filterProjectsByTags(projects, ['nonexistent'])
   expect(filtered).toEqual([])
 })
 
-it('should return all projects if the specified tag is empty', () => {
+it('should return all projects if the specified tags list is empty', () => {
   const filtered = filterProjectsByTags(projects, [])
   expect(filtered).toEqual(projects)
 })

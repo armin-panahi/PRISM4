@@ -18,16 +18,28 @@ export function searchProjects<T extends Pick<Project, 'title' | 'summary'>>(
 
 export function filterProjectsByMembers<T extends Pick<Project, 'memberIds'>>(
   projects: readonly T[],
-  memberIds: string[],
+  memberIds: string,
 ): readonly T[] {
-  void memberIds
-  return projects // TODO after test implementation
+  if (memberIds.length > 0) {
+    const formatted_memberIds = memberIds.toLowerCase().trim()
+    projects = projects.filter((project) => {
+      const projectMemberIds = project.memberIds.map((id) => id.toLowerCase().trim())
+      return projectMemberIds.includes(formatted_memberIds)
+    })
+  }
+  return projects
 }
 
 export function filterProjectsByTags<T extends Pick<Project, 'tags'>>(
   projects: readonly T[],
   tags: string[],
 ): readonly T[] {
-  void tags
-  return projects // TODO after test implementation
+  if (tags.length > 0) {
+    const formatted_tags = tags.map((tag) => tag.toLowerCase().trim())
+    projects = projects.filter((project) => {
+      const projectTags = project.tags.map((tag) => tag.toLowerCase().trim())
+      return formatted_tags.some((tag) => projectTags.includes(tag))
+    })
+  }
+  return projects
 }
