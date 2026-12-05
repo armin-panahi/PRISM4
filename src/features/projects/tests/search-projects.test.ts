@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { searchProjects } from '../search-projects'
+import { searchProjects } from '../projects-filters'
 
 it('should return only projects whose title contains the search query', () => {
   const shop = { title: 'shop', summary: 'An Online Shop Personal Project' }

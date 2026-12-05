@@ -4,7 +4,7 @@ import { projects } from '../../../shared/data/projects'
 
 import { useSearchParams } from 'react-router'
 import { useState } from 'react'
-import { searchProjects, filterProjectsByMember, filterProjectsByTags } from '../search-projects'
+import { filterProjects, searchProjects } from '../projects-filters'
 import { findMember } from '../../../shared/data/selectors'
 
 export function ProjectsPage() {
@@ -21,10 +21,7 @@ export function ProjectsPage() {
 
   const normalizedTagSearch = tagSearch.trim().toLowerCase()
   const visibleTags = availableTags.filter((tag) => tag.toLowerCase().includes(normalizedTagSearch))
-  // we can filter the searchedProjects by memberand tags if they are present
-  let visibleProjects = searchedProjects
-  if (memberSlug) visibleProjects = member ? filterProjectsByMember(searchedProjects, member.id) : []
-  if (tags.length > 0) visibleProjects = filterProjectsByTags(visibleProjects, tags)
+  const visibleProjects = memberSlug && !member ? [] : filterProjects(searchedProjects, member?.id ?? '', tags)
 
   function updateSearchQuery(value: string) {
     const nextParams = new URLSearchParams(searchParams)

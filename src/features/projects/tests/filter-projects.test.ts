@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest'
-import { filterProjectsByMember, filterProjectsByTags, filterProjects } from '../search-projects'
+import { filterProjectsByMember, filterProjectsByTags, filterProjects } from '../projects-filters'
 
 const project1 = {
   memberIds: ['sam', 'armin', 'arman', 'amirhossein'],
