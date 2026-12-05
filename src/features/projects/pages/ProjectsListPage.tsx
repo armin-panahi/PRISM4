@@ -3,11 +3,14 @@ import { members } from '../../../shared/data/members'
 import { projects } from '../../../shared/data/projects'
 
 import { useSearchParams } from 'react-router'
+import { useState } from 'react'
 import { searchProjects, filterProjectsByMember, filterProjectsByTags } from '../search-projects'
 import { findMember } from '../../../shared/data/selectors'
 
 export function ProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const [tagSearch, setTagSearch] = useState('') // for filtering the available tags to show to user
+
   const searchQuery = searchParams.get('q') ?? ''
   const searchedProjects = searchProjects(projects, searchQuery)
   const memberSlug = searchParams.get('member') ?? ''
@@ -15,6 +18,9 @@ export function ProjectsPage() {
   const tags = searchParams.getAll('tag')
   const availableTags = [...new Set(projects.flatMap((project) => project.tags))] // to be shown to user for selection
   const formattedSelectedTags = new Set(tags.map((tag) => tag.toLowerCase().trim())) // came from URL
+
+  const normalizedTagSearch = tagSearch.trim().toLowerCase()
+  const visibleTags = availableTags.filter((tag) => tag.toLowerCase().includes(normalizedTagSearch))
   // we can filter the searchedProjects by memberand tags if they are present
   let visibleProjects = searchedProjects
   if (memberSlug) visibleProjects = member ? filterProjectsByMember(searchedProjects, member.id) : []
@@ -67,10 +73,11 @@ export function ProjectsPage() {
         ))}
       </select>
 
-      <fieldset>
+      <fieldset aria-describedby="tag-filter-hint">
         <legend>فیلتر بر اساس برچسب</legend>
         <small id="tag-filter-hint">پروژه هایی نمایش داده می شوند که حداقل یکی از برچسب های انتخابی را داشته باشند.</small>
-        {availableTags.map((tag) => (
+        <input id="tag-search" type="search" value={tagSearch} onChange={(event) => setTagSearch(event.currentTarget.value)} />
+        {visibleTags.map((tag) => (
           <label key={tag}>
             <input type="checkbox" checked={formattedSelectedTags.has(tag.trim().toLowerCase())} onChange={(event) => updateTagFilter(tag, event.currentTarget.checked)} />
             {tag}
