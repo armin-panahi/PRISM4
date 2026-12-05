@@ -4,6 +4,14 @@ export function searchProjects<T extends Pick<Project, 'title' | 'summary'>>(
   projects: readonly T[],
   query: string,
 ): readonly T[] {
-  void query // TODO: Implement search logic here
-  return projects // TODO: Return filtered projects based on the query
+  if (query) {
+    const formatted_query = query.toLowerCase().trim()
+    projects = projects.filter((project) => {
+      return (
+        project.title.toLowerCase().includes(formatted_query) ||
+        project.summary.toLowerCase().includes(formatted_query)
+      )
+    })
+  }
+  return projects
 }
