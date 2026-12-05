@@ -41,7 +41,9 @@ Home, members, resumes, projects, project details, blog, article details and cat
 
 React Router uses Data Mode. Routes are in `src/app/router/routes.tsx`; RouterProvider is in `src/App.tsx`. Shared modules do not depend on features or app. Unexpected-error pages do not expose internal error details.
 
-Proposed package C filter contract: q is search text, member is the member slug, and tag is the tag value. Remove empty parameters. C owns filtering and Back/Forward behavior.
+Package C search matches text in a project's title or summary and ignores letter case. The filter accepts one member ID and zero or more tags. Selecting a member limits results to projects that include that member. Selecting tags limits results to projects with at least one matching tag, ignoring letter case. When both filters are active, a project must satisfy both. An empty member selection or tag list leaves that filter inactive.
+
+The proposed URL contract uses `q` for search text, `member` for a member slug and `tag` for a tag value. Package C will resolve the slug to a member ID before filtering, omit empty parameters and restore selections on Back/Forward navigation. The URL format for multiple tags is still open.
 
 ## Deployment and package D
 

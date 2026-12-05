@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest'
-import { filterProjectsByMembers, filterProjectsByTags } from '../search-projects'
+import { filterProjectsByMember, filterProjectsByTags, filterProjects } from '../search-projects'
 
 const project1 = {
   memberIds: ['sam', 'armin', 'arman', 'amirhossein'],
@@ -11,17 +11,17 @@ const projects = [project1, project2, project3]
 
 // Member ID filtering tests
 it('should return only projects that have the specified member IDs', () => {
-  const filtered = filterProjectsByMembers(projects, 'sam')
+  const filtered = filterProjectsByMember(projects, 'sam')
   expect(filtered).toEqual([project1, project2])
 })
 
 it('should return an empty array if no projects have the specified member IDs', () => {
-  const filtered = filterProjectsByMembers(projects, 'nonexistent')
+  const filtered = filterProjectsByMember(projects, 'nonexistent')
   expect(filtered).toEqual([])
 })
 
 it('should return all projects if the specified member ID is empty', () => {
-  const filtered = filterProjectsByMembers(projects, '')
+  const filtered = filterProjectsByMember(projects, '')
   expect(filtered).toEqual(projects)
 })
 
@@ -44,4 +44,10 @@ it('should return an empty array if no projects have the specified tags', () => 
 it('should return all projects if the specified tags list is empty', () => {
   const filtered = filterProjectsByTags(projects, [])
   expect(filtered).toEqual(projects)
+})
+
+// Combination of member ID and tag filtering tests
+it('should return projects with the selected member id and any selected tag', () => {
+  const filtered = filterProjects(projects, 'sam', ['docker', 'react'])
+  expect(filtered).toEqual([project1])
 })

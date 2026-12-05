@@ -39,8 +39,9 @@ This is a local task list, not a record of created GitHub issues. Create focused
 
 - [ ] Finalize Project and implement the shared project card.
 - [ ] Project list and details.
-- [ ] URL filters with sharing, reload and Back/Forward checks.
-- [ ] Vitest setup and filter tests; command palette after core requirements.
+- [x] Set up Vitest and test project search, member filtering, tag filtering and combined member and tag filters.
+- [ ] Connect filters to the URL and verify sharing, reload and Back/Forward behavior.
+- [ ] Optional command palette after core requirements.
 
 ## D - Amirhossein Feizi, member 4
 
