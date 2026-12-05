@@ -1,8 +1,14 @@
+import { frontendBeyondFrameworksArticle } from './blog/frontend-beyond-frameworks'
+import { authenticationBasicsArticle } from './blog/authentication-basics'
+import { programmerGrowthArticle } from './blog/programmer-growth'
 import relatedCover from '../../assets/articles/related.svg'
 import type { Article } from '../types/content'
 import { previewArticles } from './blog-preview'
 
 export const articles: readonly Article[] = [
+  programmerGrowthArticle,
+  authenticationBasicsArticle,
+  frontendBeyondFrameworksArticle,
   {
     slug: 'suggesting-related-articles',
     cover: relatedCover,

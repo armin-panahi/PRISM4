@@ -28,7 +28,8 @@
   border-block-end: 1px solid var(--color-border);
 }
 
-.story > p {
+.story > p,
+.articleSection p {
   margin-block: var(--space-3);
   font-size: 1.0625rem;
   color: var(--article-summary);
@@ -116,4 +117,13 @@
   .titleBreak {
     display: none;
   }
+}
+
+.articleSection {
+  margin-block-start: var(--space-4);
+}
+.articleSection h2 {
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  line-height: 1.8;
+  scroll-margin-top: 6rem;
 }

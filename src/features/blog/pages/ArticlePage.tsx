@@ -31,6 +31,14 @@ export function ArticlePage() {
       {text.paragraphs.map((paragraph, index) => (
         <p key={index}>{paragraph}</p>
       ))}
+      {text.sections?.map((section) => (
+        <section key={section.id} className={styles.articleSection} aria-labelledby={`section-${section.id}`}>
+          <h2 id={`section-${section.id}`}>{section.title}</h2>
+          {section.paragraphs.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </section>
+      ))}
       {article.codeExample && (
         <figure className={styles.example}>
           <figcaption>{(english && article.english?.codeCaption) || article.codeExample.caption}</figcaption>
@@ -38,6 +46,20 @@ export function ArticlePage() {
             <code>{article.codeExample.code}</code>
           </pre>
         </figure>
+      )}
+      {article.sources && article.sources.length > 0 && (
+        <section className={styles.articleSection} aria-labelledby="article-sources">
+          <h2 id="article-sources">{english ? 'Sources and further reference' : 'منابع و مطالعه تکمیلی'}</h2>
+          <ul>
+            {article.sources.map((source) => (
+              <li key={source.url}>
+                <a href={source.url}>
+                  <bdi>{source.title}</bdi>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
       {suggestions.length > 0 && (
         <nav aria-labelledby="more-articles">
