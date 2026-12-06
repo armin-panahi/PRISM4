@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate:blog && tsc -b && vite build",
+    "build": "npm run validate:blog && tsc -b && vite build --manifest && node scripts/build-blog-index.mjs",
     "lint": "eslint . --max-warnings 0",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",

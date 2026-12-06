@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { LanguageContext } from './language'
 import styles from './BlogShell.module.css'
@@ -8,21 +8,26 @@ const destinations = [
   ['/', 'خانه', 'Home'],
   ['/team', 'تیم', 'Team'],
   ['/projects', 'پروژه‌ها', 'Projects'],
-  ['/blog', 'وبلاگ', 'Blog'],
+  ['/blog', 'مقالات', 'Articles'],
 ]
-export function BlogShell({ children }: { children: ReactNode }) {
-  const [en, setEn] = useState(() => readPreference('prism4-lang') === 'en')
+export function BlogShell({ children, initialEnglish }: { children: ReactNode; initialEnglish?: boolean }) {
+  const [en, setEn] = useState(() => initialEnglish ?? readPreference('prism4-lang') === 'en')
   const [light, setLight] = useState(() => readPreference('prism4-theme') === 'light')
-  const [open, setOpen] = useState(false)
-  const menuButton = useRef<HTMLButtonElement>(null)
   const links = destinations.map(([to, fa, english]) => (
-    <Link key={to} to={to} onClick={() => setOpen(false)} aria-current={to === '/blog' ? 'location' : undefined}>
+    <Link key={to} to={to} aria-current={to === '/blog' ? 'location' : undefined}>
       {en ? english : fa}
     </Link>
   ))
+  const icons = [
+    'M3 10 12 3l9 7v11h-6v-7H9v7H3z',
+    'M15 21v-2a5 5 0 0 0-10 0v2 M10 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M18 5a4 4 0 0 1 0 7 M18 15a5 5 0 0 1 4 5',
+    'M2 8l10-5 10 5-10 5z M2 12l10 5 10-5 M2 16l10 5 10-5',
+    'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',
+    'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20 M16 8l-3 6-5 2 3-6z',
+  ]
   const brand = (
     <Link to="/" className={styles.brand} aria-label="PRISM4">
-      <span aria-hidden="true">△</span>
+      <span className={styles.mark} aria-hidden="true" />
       <b dir="ltr">
         PRISM<span>4</span>
       </b>
@@ -34,25 +39,12 @@ export function BlogShell({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#main-content">
           {en ? 'Skip to content' : 'رفتن به محتوای اصلی'}
         </a>
-        <header
-          className={styles.bar}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) {
-              setOpen(false)
-            }
-          }}
-          onKeyDown={(event) => {
-            if (event.key === 'Escape' && open) {
-              event.preventDefault()
-              setOpen(false)
-              menuButton.current?.focus()
-            }
-          }}
-        >
+        <header className={styles.bar}>
           <div className={styles.row}>
             {brand}
             <div className={styles.controls}>
               <button
+                data-action="theme"
                 aria-label={en ? 'Light theme' : 'تم روشن'}
                 aria-pressed={light}
                 onClick={() => {
@@ -63,6 +55,7 @@ export function BlogShell({ children }: { children: ReactNode }) {
                 {light ? '☾' : '☼'}
               </button>
               <button
+                data-action="language"
                 aria-label={en ? 'EN / FA: Switch to Persian' : 'EN / FA: تغییر زبان به انگلیسی'}
                 onClick={() => {
                   writePreference('prism4-lang', en ? 'fa' : 'en')
@@ -70,27 +63,33 @@ export function BlogShell({ children }: { children: ReactNode }) {
                 }}
                 dir="ltr"
               >
-                <span className={styles.languages}>
-                  <span className={en ? styles.activeLanguage : undefined}>EN</span>
-                  <span>/</span>
-                  <span className={en ? undefined : styles.activeLanguage}>FA</span>
-                </span>
-              </button>
-              <button ref={menuButton} className={styles.menu} aria-label={en ? 'Menu' : 'منو'} aria-expanded={open} aria-controls="blog-menu" onClick={() => setOpen(!open)}>
-                ☰
+                {en ? 'FA' : 'EN'}
               </button>
             </div>
-            <nav id="blog-menu" aria-label={en ? 'Main navigation' : 'منوی اصلی'} data-open={open}>
+            <nav id="blog-menu" aria-label={en ? 'Main navigation' : 'منوی اصلی'}>
               {links}
             </nav>
           </div>
         </header>
         {children}
-        <footer className={styles.footer}>
-          {brand}
+        <footer id="blog-about" className={styles.footer}>
+          <div className={styles.footerIdentity}>
+            {brand}
+            <p>{en ? 'A four-person design and development team' : 'تیم چهارنفرهٔ طراحی و توسعه'}</p>
+          </div>
           <nav aria-label={en ? 'Footer navigation' : 'پیوندهای پایین صفحه'}>{links}</nav>
           <a href="#blog-top">{en ? 'Back to top ↑' : 'بازگشت به بالا ↑'}</a>
         </footer>
+        <nav className={styles.dock} aria-label={en ? 'Mobile navigation' : 'ناوبری موبایل'}>
+          {[...destinations, ['#blog-about', 'درباره ما', 'About us']].map(([to, fa, english], index) => (
+            <a key={to} href={to} aria-current={to === '/blog' ? 'location' : undefined}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d={icons[index]} />
+              </svg>
+              {en ? english : fa}
+            </a>
+          ))}
+        </nav>
       </div>
     </LanguageContext.Provider>
   )

@@ -4,4 +4,9 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  build: {
+    assetsInlineLimit(file) {
+      if (/[/\\]assets[/\\](articles|team[/\\]thumbnails)[/\\]/.test(file)) return false
+    },
+  },
 })

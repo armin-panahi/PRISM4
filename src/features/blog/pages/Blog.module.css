@@ -6,9 +6,13 @@
 
 .grid {
   display: grid;
-  grid-auto-rows: 1fr;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
   gap: var(--space-3);
+}
+
+.grid > article {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 31rem;
 }
 
 .story {
@@ -126,4 +130,48 @@
   font-size: clamp(1.2rem, 2.5vw, 1.5rem);
   line-height: 1.8;
   scroll-margin-top: 6rem;
+}
+.banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+.storyByline {
+  border-top: 1px solid var(--color-border);
+  margin-block-start: 2rem;
+  padding-block: 1rem;
+}
+.relatedLink {
+  display: grid;
+  grid-template-columns: min(25%, 7rem) 1fr;
+  align-items: start;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  text-decoration: none;
+}
+.relatedLink img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+.relatedLink small {
+  display: block;
+  color: var(--article-summary);
+}
+.story > a:first-of-type {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.8rem;
+  background: var(--glass);
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 650;
+}
+.story > a:first-of-type:hover,
+.story > a:first-of-type:focus-visible {
+  border-color: var(--article-accent);
 }

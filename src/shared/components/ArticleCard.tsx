@@ -6,14 +6,14 @@ import type { ArticleCardProps } from './card-contracts'
 import defaultCover from '../../assets/articles/related.svg'
 import styles from './ArticleCard.module.css'
 
-export function ArticleCard({ article, author }: ArticleCardProps) {
+export function ArticleCard({ article, author, priorityCover = false }: ArticleCardProps & { priorityCover?: boolean }) {
   const english = useEnglish()
   const text = articleText(article, english)
   return (
     <article className={styles.card}>
       <Link className={styles.mainLink} to={`/blog/${encodeURIComponent(article.slug)}`}>
         <div className={styles.cover}>
-          <img src={article.cover || defaultCover} alt="" width={640} height={360} loading="lazy" decoding="async" />
+          <img src={article.cover || defaultCover} alt="" width={640} height={360} loading={priorityCover ? 'eager' : 'lazy'} fetchPriority={priorityCover ? 'high' : undefined} decoding="async" />
           <span className={styles.readAction} aria-hidden="true">
             <span className={styles.readLabel}>
               <span className={styles.readText} lang={english ? 'en' : 'fa'}>

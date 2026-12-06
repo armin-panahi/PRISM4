@@ -6,6 +6,7 @@ import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import { members } from '../../../shared/data/members'
 import { findArticle, suggestedArticles } from '../../../shared/data/selectors'
 import styles from './Blog.module.css'
+import defaultCover from '../../../assets/articles/related.svg'
 
 export function ArticlePage() {
   const english = useEnglish()
@@ -23,10 +24,10 @@ export function ArticlePage() {
       <meta name="description" content={text.summary} />
       <Link to="/blog">{english ? 'Back to blog' : 'بازگشت به وبلاگ'}</Link>
       <header>
+        <img className={styles.banner} src={article.cover || defaultCover} alt="" width={640} height={360} fetchPriority="high" />
         <h1 id="page-title" tabIndex={-1}>
           {text.title}
         </h1>
-        <ArticleByline article={article} author={author} />
       </header>
       {text.paragraphs.map((paragraph, index) => (
         <p key={index}>{paragraph}</p>
@@ -61,13 +62,22 @@ export function ArticlePage() {
           </ul>
         </section>
       )}
+      <footer className={styles.storyByline}>
+        <ArticleByline article={article} author={author} />
+      </footer>
       {suggestions.length > 0 && (
         <nav aria-labelledby="more-articles">
           <h2 id="more-articles">{english ? 'Further reading' : 'برای مطالعهٔ بیشتر'}</h2>
           <ul>
             {suggestions.map((suggestion) => (
               <li key={suggestion.slug}>
-                <Link to={`/blog/${encodeURIComponent(suggestion.slug)}`}>{articleText(suggestion, english).title}</Link>
+                <Link className={styles.relatedLink} to={`/blog/${encodeURIComponent(suggestion.slug)}`}>
+                  <img src={suggestion.cover || defaultCover} alt="" width={112} height={63} loading="lazy" />
+                  <span>
+                    <strong>{articleText(suggestion, english).title}</strong>
+                    <small>{articleText(suggestion, english).summary}</small>
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

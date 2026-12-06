@@ -1,5 +1,9 @@
 # AI usage report
 
+## Blog article drafts — 2026-12-06
+
+- Codex drafted Persian and English articles for Amirhossein Feizi to review, using the recorded blog Lighthouse measurements and a worked example of SPA deep-link troubleshooting. Each draft links to the relevant official documentation.
+
 This file records actual AI usage. Each member completes their own entries.
 
 ## Template for future entries
@@ -44,3 +48,8 @@ This file records actual AI usage. Each member completes their own entries.
 
 - Codex restored the TSX print width override, VS Code format-on-save settings for JavaScript and TypeScript, and the related documentation.
 - Verification: `npm run check` passed on Node 24.22.3. Format-on-save was not tested interactively.
+
+## Blog performance and reading view
+
+- Codex built a static, bilingual production listing from the existing blog components, prioritized the first cover, and optimized the font and card layout. The six-article mobile Lighthouse baseline scored 70, 74 and 67. The separate-cover comparison scored 86, 75 and 91.
+- Codex revised the Lighthouse article using these measurements and moved the author and date below the article, with cover images and summaries on related links.
