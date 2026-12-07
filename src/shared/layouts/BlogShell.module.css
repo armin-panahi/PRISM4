@@ -185,3 +185,17 @@
     flex-wrap: wrap;
   }
 }
+
+@media (max-width: 58rem) {
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-block: 0.75rem;
+  }
+  .controls {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+}
