@@ -54,7 +54,14 @@ This file records actual AI usage. Each member completes their own entries.
 - Codex added Sam Market to the shared project data using the local Gang of Forty shop files, the configured shop repository URL and Sam's confirmation that the week 7 production work was complete.
 - Verification passed with `npm run check`, including all 13 Vitest tests and the production build.
 
-# back/forward tests - 2026-12-7
+## back/forward tests - 2026-12-7
 
 - Codex helped via writing Vitest coverage for React Router memory history.
 - Verification: `npm run check` passed with 15 Vitest tests and a production build. The new controls were not checked in a browser.
+
+## Projects page styling - 2026-12-07 to 2026-12-08
+
+- Codex added baseline responsive styling to the project detail and list pages considering decided theme (will be polished and updated after `feat/home-page` is merged into `features`)
+- Codex restored the detail page's CSS Module wiring from the existing stash on 2026-12-08.
+- Verification: `npm run check` passed after the detail styling. Each run passed 17 Vitest tests, 5 blog tests, and the production build. Visual and keyboard checks were not run in a browser.
+- Follow-up: Once `feat/home-page` is merged into `features`, use the final shared theme to polish both pages.

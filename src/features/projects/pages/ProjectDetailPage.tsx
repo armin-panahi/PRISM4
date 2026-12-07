@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import { members } from '../../../shared/data/members'
 import { findProject } from '../../../shared/data/selectors'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
+import styles from './ProjectDetailPage.module.css'
 
 export function ProjectPage() {
   const { id } = useParams()
@@ -10,25 +11,27 @@ export function ProjectPage() {
   const contributors = members.filter((member) => project.memberIds.includes(member.id))
   const { repository, live } = project.links
   return (
-    <article aria-labelledby="page-title">
-      <header>
-        <Link to="/projects">بازگشت به پروژه ها</Link>
+    <article className={styles.page} aria-labelledby="page-title">
+      <header className={styles.hero}>
+        <Link className={styles.back} to="/projects">
+          بازگشت به پروژه ها
+        </Link>
         <h1 id="page-title" tabIndex={-1}>
           {project.title}
         </h1>
         <p>{project.summary}</p>
         {(repository || live) && (
-          <ul>
+          <ul className={styles.actions}>
             {live && (
               <li>
-                <a href={live} target="_blank">
+                <a className={styles.primary} href={live} target="_blank">
                   مشاهده نسخه آنلاین
                 </a>
               </li>
             )}
             {repository && (
               <li>
-                <a href={repository} target="_blank">
+                <a className={live ? undefined : styles.primary} href={repository} target="_blank">
                   مشاهده مخزن کد
                 </a>
               </li>
@@ -36,17 +39,19 @@ export function ProjectPage() {
           </ul>
         )}
       </header>
-      {project.image && <img src={project.image.src} alt={project.image.alt} />}
-      <section className="problem-section">
-        <h2>مسئله</h2> <p>{project.problem}</p>
+      {project.image && <img className={styles.cover} src={project.image.src} alt={project.image.alt} />}
+      <section className={styles.section}>
+        <h2>مسئله</h2>
+        <p>{project.problem}</p>
       </section>
-      <section className="solution-section">
-        <h2>راه حل</h2> <p>{project.solution}</p>
+      <section className={styles.section}>
+        <h2>راه حل</h2>
+        <p>{project.solution}</p>
       </section>
       {project.learnings.length > 0 && (
-        <section className="learnings-section">
+        <section className={`${styles.section} ${styles.wide}`}>
           <h2>آموخته ها</h2>
-          <ul>
+          <ul className={styles.learnings}>
             {project.learnings.map((learning, index) => (
               <li key={index}>{learning}</li>
             ))}
@@ -54,9 +59,9 @@ export function ProjectPage() {
         </section>
       )}
       {project.tags.length > 0 && (
-        <section className="tags-section">
+        <section className={styles.section}>
           <h2>برچسب ها</h2>
-          <ul>
+          <ul className={styles.tags}>
             {project.tags.map((tag) => (
               <li key={tag}>
                 <bdi>{tag}</bdi>
@@ -66,9 +71,9 @@ export function ProjectPage() {
         </section>
       )}
       {contributors.length > 0 && (
-        <section className="contributors-section">
+        <section className={styles.section}>
           <h2>اعضای پروژه</h2>
-          <ul>
+          <ul className={styles.contributors}>
             {contributors.map((contributor) => (
               <li key={contributor.id}>
                 <Link to={`/team/${contributor.slug}`}>{contributor.name}</Link>

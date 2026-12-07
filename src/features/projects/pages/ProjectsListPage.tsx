@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { filterProjects, searchProjects } from '../projects-filters'
 import { findMember } from '../../../shared/data/selectors'
 import { updateFilterParam, updateTagParams } from '../project-filter-params'
+import styles from './ProjectsListPage.module.css'
 
 export function ProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -38,53 +39,63 @@ export function ProjectsPage() {
   }
 
   return (
-    <section aria-labelledby="page-title">
+    <section className={styles.page} aria-labelledby="page-title">
       <h1 id="page-title" tabIndex={-1}>
         پروژه ها
       </h1>
 
-      <label htmlFor="project-search">جستجو</label>
-      <input id="project-search" type="text" value={searchQuery} onChange={(e) => updateSearchQuery(e.target.value)} />
-      <label htmlFor="member-filter">فیلتر بر اساس عضو</label>
-      <select id="member-filter" value={memberSlug} onChange={(e) => updateMemberSlug(e.target.value)}>
-        <option value="">همه عضوها</option>
-        {members.map((member) => (
-          <option key={member.id} value={member.slug}>
-            {member.name}
-          </option>
-        ))}
-      </select>
+      <div className={styles.filters}>
+        <div className={styles.fields}>
+          <div className={styles.field}>
+            <label htmlFor="project-search">جستجو</label>
+            <input id="project-search" type="text" value={searchQuery} onChange={(e) => updateSearchQuery(e.target.value)} />
+          </div>
+          <div className={styles.field}>
+            <label htmlFor="member-filter">فیلتر بر اساس عضو</label>
+            <select id="member-filter" value={memberSlug} onChange={(e) => updateMemberSlug(e.target.value)}>
+              <option value="">همه عضوها</option>
+              {members.map((member) => (
+                <option key={member.id} value={member.slug}>
+                  {member.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
 
-      <fieldset aria-describedby="tag-filter-hint">
-        <legend>فیلتر بر اساس برچسب</legend>
-        <small id="tag-filter-hint">پروژه هایی نمایش داده می شوند که حداقل یکی از برچسب های انتخابی را داشته باشند.</small>
-        <input id="tag-search" type="search" aria-label="جستجوی برچسب" value={tagSearch} onChange={(event) => setTagSearch(event.currentTarget.value)} />
-        {visibleTags.map((tag) => (
-          <label key={tag}>
-            <input type="checkbox" checked={formattedSelectedTags.has(tag.trim().toLowerCase())} onChange={(event) => updateTagFilter(tag, event.currentTarget.checked)} />
-            {tag}
-          </label>
-        ))}
-      </fieldset>
+        <fieldset className={styles.tagFilter} aria-describedby="tag-filter-hint">
+          <legend>فیلتر بر اساس برچسب</legend>
+          <small id="tag-filter-hint">پروژه هایی نمایش داده می شوند که حداقل یکی از برچسب های انتخابی را داشته باشند.</small>
+          <input id="tag-search" type="search" aria-label="جستجوی برچسب" value={tagSearch} onChange={(event) => setTagSearch(event.currentTarget.value)} />
+          <div className={styles.tagOptions}>
+            {visibleTags.map((tag) => (
+              <label key={tag}>
+                <input type="checkbox" checked={formattedSelectedTags.has(tag.trim().toLowerCase())} onChange={(event) => updateTagFilter(tag, event.currentTarget.checked)} />
+                {tag}
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
-      {activeTags.length > 0 && (
-        <ul aria-label="برچسب های انتخاب شده">
-          {activeTags.map((tag) => (
-            <li key={tag}>
-              <button type="button" onClick={() => updateTagFilter(tag, false)}>
-                حذف {tag || 'برچسب خالی'}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+        {activeTags.length > 0 && (
+          <ul className={styles.activeTags} aria-label="برچسب های انتخاب شده">
+            {activeTags.map((tag) => (
+              <li key={tag}>
+                <button type="button" onClick={() => updateTagFilter(tag, false)}>
+                  حذف {tag || 'برچسب خالی'}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
 
       {projects.length === 0 ? (
-        <p>هنوز پروژه ای ثبت نشده است.</p>
+        <p className={styles.empty}>هنوز پروژه ای ثبت نشده است.</p>
       ) : visibleProjects.length === 0 ? (
-        <p>هیچ پروژه ای با فیلترهای انتخاب شده یافت نشد.</p>
+        <p className={styles.empty}>هیچ پروژه ای با فیلترهای انتخاب شده یافت نشد.</p>
       ) : (
-        <ul>
+        <ul className={styles.results}>
           {visibleProjects.map((project) => (
             <li key={project.id}>
               <ProjectCard project={project} members={members.filter((member) => project.memberIds.includes(member.id))} />
