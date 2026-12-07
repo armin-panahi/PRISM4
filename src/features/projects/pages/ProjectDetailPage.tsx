@@ -57,8 +57,10 @@ export function ProjectPage() {
         <section className="tags-section">
           <h2>برچسب ها</h2>
           <ul>
-            {project.tags.map((tag, index) => (
-              <li key={index}>{tag}</li>
+            {project.tags.map((tag) => (
+              <li key={tag}>
+                <bdi>{tag}</bdi>
+              </li>
             ))}
           </ul>
         </section>
