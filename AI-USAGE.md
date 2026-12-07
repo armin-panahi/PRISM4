@@ -68,3 +68,6 @@ This file records actual AI usage. Each member completes their own entries.
 
 - Codex adapted the supplied Glasswork CSS example for the project tags, filters, input fields, and detail header using translucent fills, inset highlights, and CSS backdrop blur on the larger panels.
 - Glass styling verification: `npm run check` passed with 17 Vitest tests, 5 blog tests, and a production build. Browser rendering was not tested.
+
+- Gemini helped refine the glassmorphism styles in `ProjectListPage.module.css`, `ProjectDetailPage.module.css`, and `.tag` in `project-glass.module.css`, increasing transparency and backdrop blur, sharpening inset edge highlights, aligning shared tag pills with the filter switches, and adding `:focus-visible` states.
+- Modified Gemini's initial proposal to keep standard project cards, detail content sections, the cover container, and the back link in their solid surface style, limiting the updated glass effect to the filter panel, controls, tags/switches, detail hero, and action buttons.
