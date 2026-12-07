@@ -6,6 +6,7 @@ import { useSearchParams } from 'react-router'
 import { useState } from 'react'
 import { filterProjects, searchProjects } from '../projects-filters'
 import { findMember } from '../../../shared/data/selectors'
+import { updateFilterParam, updateTagParams } from '../project-filter-params'
 
 export function ProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -18,38 +19,22 @@ export function ProjectsPage() {
   const tags = searchParams.getAll('tag')
   const availableTags = [...new Set(projects.flatMap((project) => project.tags))] // to be shown to user for selection
   const formattedSelectedTags = new Set(tags.map((tag) => tag.toLowerCase().trim())) // came from URL
+  const activeTags = [...formattedSelectedTags].map((value) => availableTags.find((tag) => tag.trim().toLowerCase() === value) ?? value)
 
   const normalizedTagSearch = tagSearch.trim().toLowerCase()
   const visibleTags = availableTags.filter((tag) => tag.toLowerCase().includes(normalizedTagSearch))
   const visibleProjects = memberSlug && !member ? [] : filterProjects(searchedProjects, member?.id ?? '', tags)
 
   function updateSearchQuery(value: string) {
-    const nextParams = new URLSearchParams(searchParams)
-    if (value === '') nextParams.delete('q')
-    else nextParams.set('q', value)
-    setSearchParams(nextParams, { replace: true })
+    setSearchParams(updateFilterParam(searchParams, 'q', value), { replace: true })
   }
 
   function updateMemberSlug(value: string) {
-    const nextParams = new URLSearchParams(searchParams)
-    if (value === '') nextParams.delete('member')
-    else nextParams.set('member', value)
-    setSearchParams(nextParams)
+    setSearchParams(updateFilterParam(searchParams, 'member', value))
   }
 
   function updateTagFilter(tag: string, checked: boolean) {
-    const nextParams = new URLSearchParams(searchParams)
-    const formattedTag = tag.toLowerCase().trim()
-
-    if (checked) {
-      if (!formattedSelectedTags.has(formattedTag)) nextParams.append('tag', tag)
-    } else {
-      const remainingTags = tags.filter((value) => value.toLowerCase().trim() !== formattedTag)
-      nextParams.delete('tag')
-      remainingTags.forEach((value) => nextParams.append('tag', value))
-    }
-
-    setSearchParams(nextParams)
+    setSearchParams(updateTagParams(searchParams, tag, checked))
   }
 
   return (
@@ -81,6 +66,18 @@ export function ProjectsPage() {
           </label>
         ))}
       </fieldset>
+
+      {activeTags.length > 0 && (
+        <ul aria-label="برچسب های انتخاب شده">
+          {activeTags.map((tag) => (
+            <li key={tag}>
+              <button type="button" onClick={() => updateTagFilter(tag, false)}>
+                حذف {tag || 'برچسب خالی'}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {projects.length === 0 ? (
         <p>هنوز پروژه ای ثبت نشده است.</p>

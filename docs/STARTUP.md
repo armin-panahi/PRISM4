@@ -39,7 +39,7 @@ This is a local task list, not a record of created GitHub issues. Create focused
 
 - [ ] Finalize Project and implement the shared project card.
 - [x] Project list.
-- [ ] Complete the project detail page and verify unknown project IDs.
+- [ ] Complete the project detail page and verify unknown project IDs in a separate follow-up PR.
 - [x] Set up Vitest and test project search, member filtering, tag filtering and combined member and tag filters.
 - [x] Connect search, member and tag filters to the URL.
 - [x] Verify sharing, reload and Back/Forward behavior for the combined filters.
