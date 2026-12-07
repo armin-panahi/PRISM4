@@ -12,7 +12,9 @@
     "typecheck": "tsc -b --pretty false",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:blog && npm run build",
+    "validate:blog": "node scripts/validate-blog.mjs",
+    "test:blog": "node --test scripts/blog.test.mjs"  
   },
   "dependencies": {
     "react": "^19.3.1",
