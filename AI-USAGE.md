@@ -44,3 +44,17 @@ This file records actual AI usage. Each member completes their own entries.
 
 - Codex restored the TSX print width override, VS Code format-on-save settings for JavaScript and TypeScript, and the related documentation.
 - Verification: `npm run check` passed on Node 24.22.3. Format-on-save was not tested interactively.
+
+## Article ideas — 2026-12-05
+
+- At Sam's request, Codex recorded his proposed article about member filtering and search results in `docs/ARTICLE-IDEAS.md`.
+
+## Sam Market project entry - 2026-12-06
+
+- Codex added Sam Market to the shared project data using the local Gang of Forty shop files, the configured shop repository URL and Sam's confirmation that the week 7 production work was complete.
+- Verification passed with `npm run check`, including all 13 Vitest tests and the production build.
+
+# back/forward tests - 2026-12-7
+
+- Codex helped via writing Vitest coverage for React Router memory history.
+- Verification: `npm run check` passed with 15 Vitest tests and a production build. The new controls were not checked in a browser.
