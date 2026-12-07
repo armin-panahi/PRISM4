@@ -6,6 +6,8 @@ import { BlogPage } from '../src/features/blog/pages/BlogPage'
 import { ArticlePage } from '../src/features/blog/pages/ArticlePage'
 import { articles } from '../src/shared/data/articles'
 
+export { isSafeArticleSlug } from '../src/shared/data/validate-articles'
+
 export const slugs = articles.map((article) => article.slug)
 
 function listing(english: boolean, path: string) {

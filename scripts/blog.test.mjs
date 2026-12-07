@@ -64,7 +64,7 @@ test('preferences tolerate unavailable storage and failed writes', () => {
 })
 
 test('rejects complete dot segments but allows dots inside slugs', () => {
-  for (const slug of ['.', '..']) {
+  for (const slug of ['.', '..', '../news', 'one/two', 'one\\two', 'a%2fb', 'index', 'CON']) {
     assert.match(validateArticles([{ ...article, slug }], members).join(), /Invalid article slug/)
   }
   for (const slug of ['react.js', 'release..notes']) {

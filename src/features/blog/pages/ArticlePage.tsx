@@ -28,6 +28,9 @@ export function ArticlePage() {
         <h1 id="page-title" tabIndex={-1}>
           {text.title}
         </h1>
+        <div className={styles.storyByline}>
+          <ArticleByline article={article} author={author} />
+        </div>
       </header>
       {text.paragraphs.map((paragraph, index) => (
         <p key={index}>{paragraph}</p>
@@ -62,9 +65,6 @@ export function ArticlePage() {
           </ul>
         </section>
       )}
-      <footer className={styles.storyByline}>
-        <ArticleByline article={article} author={author} />
-      </footer>
       {suggestions.length > 0 && (
         <nav aria-labelledby="more-articles">
           <h2 id="more-articles">{english ? 'Further reading' : 'برای مطالعهٔ بیشتر'}</h2>

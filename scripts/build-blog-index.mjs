@@ -13,7 +13,10 @@ try {
       rollupOptions: { output: { entryFileNames: 'render.mjs' } },
     },
   })
-  const { documentHtml, slugs } = await import(pathToFileURL(join(temporary, 'render.mjs')).href)
+  const { documentHtml, slugs, isSafeArticleSlug } = await import(
+    pathToFileURL(join(temporary, 'render.mjs')).href
+  )
+  if (!slugs.every(isSafeArticleSlug)) throw new Error('Invalid article slug in static build')
   const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
   const styles = await Promise.all(
     manifest['index.html'].css.map((file) => readFile(join('dist', file), 'utf8')),
@@ -26,6 +29,14 @@ try {
     const path = join('dist/blog', slug)
     await mkdir(path, { recursive: true })
     const page = documentHtml(styles.join('\n'), '/blog/' + slug)
+    if (
+      !page.includes('<article') ||
+      !page.includes('<h1') ||
+      !page.includes('name="description"') ||
+      !page.includes('id="other-language"')
+    ) {
+      throw new Error('Incomplete static article: ' + slug)
+    }
     await writeFile(join(path, 'index.html'), page)
     await writeFile(path + '.html', page)
   }
