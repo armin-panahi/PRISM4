@@ -1,10 +1,12 @@
 import { SocialIcon } from './SocialIcon'
+import { MemberProjectRoleBadge } from './MemberProjectRoleBadge'
 import { Link } from 'react-router'
 import type { MemberCardProps } from './card-contracts'
 import styles from './MemberCard.module.css'
 
 export function MemberCard({ member }: MemberCardProps) {
   const resumePath = `/team/${encodeURIComponent(member.slug)}`
+
   return (
     <article className={styles.card}>
       <Link className={styles.portrait} to={resumePath} aria-label={`مشاهده رزومه ${member.name}`}>
@@ -22,12 +24,7 @@ export function MemberCard({ member }: MemberCardProps) {
         <span className={styles.arrow} aria-hidden="true">
           ↖
         </span>
-        {member.projectRole && (
-          <span className={styles.specialty}>
-            <span className={styles.dot} aria-hidden="true" />
-            <span>{member.projectRole}</span>
-          </span>
-        )}
+        {member.projectRole && <MemberProjectRoleBadge label={member.projectRole} />}
       </Link>
       <div className={styles.content}>
         <h2 className={styles.name}>

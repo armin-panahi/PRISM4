@@ -1,4 +1,5 @@
 import { SocialIcon } from '../../../shared/components/SocialIcon'
+import { MemberProjectRoleBadge } from '../../../shared/components/MemberProjectRoleBadge'
 import { Link, useParams } from 'react-router'
 import { findMember, projectsForMember, articlesForMember } from '../../../shared/data/selectors'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
@@ -41,12 +42,16 @@ function HistorySection({ title, items, icon }: { title: string; items: readonly
     </section>
   )
 }
+
 export function MemberPage() {
   const { slug } = useParams()
   const member = findMember(slug)
+
   if (!member) return <NotFoundPage />
+
   const projects = projectsForMember(member.id)
   const articles = articlesForMember(member.id)
+
   return (
     <article className={styles.page} aria-labelledby="page-title" dir="rtl">
       <header className={styles.pageHeader}>
@@ -57,19 +62,21 @@ export function MemberPage() {
       </header>
       <div className={styles.layout}>
         <aside className={styles.profile} aria-label={`مشخصات ${member.name}`}>
-          {member.avatar ? (
-            <img className={styles.portrait} src={member.avatar.src} alt={member.avatar.alt} width={640} height={640} />
-          ) : (
-            <div className={styles.initials} aria-hidden="true">
-              {member.name
-                .split(/\s+/)
-                .map((part) => part[0])
-                .slice(0, 2)
-                .join(' ')}
-            </div>
-          )}
+          <div className={styles.portraitFrame}>
+            {member.avatar ? (
+              <img className={styles.portrait} src={member.avatar.src} alt={member.avatar.alt} width={640} height={640} />
+            ) : (
+              <div className={styles.initials} aria-hidden="true">
+                {member.name
+                  .split(/\s+/)
+                  .map((part) => part[0])
+                  .slice(0, 2)
+                  .join(' ')}
+              </div>
+            )}
+            {member.projectRole && <MemberProjectRoleBadge label={member.projectRole} />}
+          </div>
           <div className={styles.profileBody}>
-            {member.projectRole && <p className={styles.badge}>{member.projectRole}</p>}
             <h1 id="page-title" tabIndex={-1} data-document-title={`PRISM4 | رزومه ${member.name}`}>
               {member.name}
             </h1>
