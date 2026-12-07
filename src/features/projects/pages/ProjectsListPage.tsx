@@ -73,7 +73,7 @@ export function ProjectsPage() {
       <fieldset aria-describedby="tag-filter-hint">
         <legend>فیلتر بر اساس برچسب</legend>
         <small id="tag-filter-hint">پروژه هایی نمایش داده می شوند که حداقل یکی از برچسب های انتخابی را داشته باشند.</small>
-        <input id="tag-search" type="search" value={tagSearch} onChange={(event) => setTagSearch(event.currentTarget.value)} />
+        <input id="tag-search" type="search" aria-label="جستجوی برچسب" value={tagSearch} onChange={(event) => setTagSearch(event.currentTarget.value)} />
         {visibleTags.map((tag) => (
           <label key={tag}>
             <input type="checkbox" checked={formattedSelectedTags.has(tag.trim().toLowerCase())} onChange={(event) => updateTagFilter(tag, event.currentTarget.checked)} />
@@ -85,7 +85,7 @@ export function ProjectsPage() {
       {projects.length === 0 ? (
         <p>هنوز پروژه ای ثبت نشده است.</p>
       ) : visibleProjects.length === 0 ? (
-        <p>پروژه ای مطابق با جستجو یافت نشد.</p>
+        <p>هیچ پروژه ای با فیلترهای انتخاب شده یافت نشد.</p>
       ) : (
         <ul>
           {visibleProjects.map((project) => (
