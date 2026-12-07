@@ -4,10 +4,12 @@ import { Link, useParams } from 'react-router'
 import { findMember, projectsForMember, articlesForMember } from '../../../shared/data/selectors'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import type { Experience } from '../../../shared/types/content'
+import defaultArticleCover from '../../../assets/articles/related.svg'
 import styles from './MemberPage.module.css'
 
 function HistorySection({ title, items, icon }: { title: string; items: readonly Experience[]; icon: 'education' | 'work' }) {
   if (!items.length) return null
+
   return (
     <section className={`${styles.section} ${styles.timeline}`}>
       <h2 className={styles.timelineHeading}>
@@ -157,13 +159,18 @@ export function MemberPage() {
           <section className={styles.section} aria-labelledby="member-articles">
             <h2 id="member-articles">نوشته های من</h2>
             {articles.length ? (
-              <ul className={styles.related}>
+              <ul className={styles.articleGrid}>
                 {articles.map((article) => (
-                  <li key={article.slug}>
-                    <h3>
-                      <Link to={`/blog/${encodeURIComponent(article.slug)}`}>{article.title}</Link>
-                    </h3>
-                    <p>{article.summary}</p>
+                  <li className={styles.articleItem} key={article.slug}>
+                    <Link className={styles.articleCard} to={`/blog/${encodeURIComponent(article.slug)}`}>
+                      <div className={styles.articleCover}>
+                        <img src={article.cover || defaultArticleCover} alt="" width={640} height={360} loading="lazy" decoding="async" />
+                      </div>
+                      <div className={styles.articleBody}>
+                        <h3>{article.title}</h3>
+                        <p>{article.summary}</p>
+                      </div>
+                    </Link>
                   </li>
                 ))}
               </ul>

@@ -253,13 +253,11 @@
 .download:hover {
   background: var(--color-accent-hover);
 }
-
 .contacts svg {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
 }
-
 .related {
   list-style: none;
   padding: 0;
@@ -282,7 +280,6 @@
   display: inline-block;
   padding-block: 8px;
 }
-
 .page::before {
   content: '';
   position: absolute;
@@ -364,7 +361,173 @@
     top: 24px;
   }
 }
-
 .download svg {
   flex-shrink: 0;
+}
+
+/* Visual article cards for the member's published writing. */
+.articleGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.articleItem {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  transition:
+    border-color 220ms,
+    box-shadow 220ms,
+    transform 220ms;
+}
+.articleItem:hover,
+.articleItem:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 18px 40px -24px rgb(255 106 0 / 45%);
+  transform: translateY(-2px);
+}
+
+/* Tablet and desktop: vertically stacked horizontal cards. */
+.articleCard {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 184px;
+  height: 100%;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.articleCover {
+  position: relative;
+  flex: 0 0 clamp(180px, 30%, 280px);
+  min-width: 0;
+  min-height: 184px;
+  overflow: hidden;
+  align-self: stretch;
+  background: #101318;
+  border-inline-start: 1px solid var(--color-border);
+}
+.articleCover img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.articleBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 20px 24px;
+}
+.articleBody h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.05rem;
+  line-height: 1.9;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  transition: color 180ms ease;
+}
+.articleBody p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 2;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.articleItem:hover .articleBody h3,
+.articleItem:focus-within .articleBody h3 {
+  color: var(--color-accent);
+}
+.articleCard:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -3px;
+}
+
+/* Phones: keep the familiar image-above-text card layout. */
+@media (max-width: 600px) {
+  .articleGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .articleItem {
+    border-radius: 14px;
+  }
+
+  .articleCard {
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  .articleCover {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    border-inline-start: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .articleBody {
+    gap: 7px;
+    padding: 16px;
+  }
+
+  .articleBody h3 {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    -webkit-line-clamp: 3;
+  }
+
+  .articleBody p {
+    font-size: 0.82rem;
+    line-height: 1.9;
+    -webkit-line-clamp: 3;
+  }
+}
+
+@media (max-width: 360px) {
+  .articleBody {
+    padding: 14px;
+  }
+
+  .articleBody h3 {
+    font-size: 0.9rem;
+  }
+
+  .articleBody p {
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .articleItem,
+  .articleBody h3 {
+    transition: none;
+  }
+
+  .articleItem:hover,
+  .articleItem:focus-within {
+    transform: none;
+  }
 }
