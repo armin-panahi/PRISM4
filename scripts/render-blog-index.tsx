@@ -25,7 +25,7 @@ function listing(english: boolean, path: string) {
   )
 }
 
-export function documentHtml(css: string, path = '/blog') {
+export function documentHtml(stylesheet: string, path = '/blog') {
   // Render the second language separately so its metadata stays inside the template.
   const alternate = renderToStaticMarkup(listing(true, path))
   return (
@@ -38,7 +38,7 @@ export function documentHtml(css: string, path = '/blog') {
           <title>{articles.find((article) => path === '/blog/' + article.slug)?.title || 'وبلاگ | PRISM4'}</title>
           <link rel="icon" href="data:," />
           <link rel="preload" href="/fonts/vazirmatn/Vazirmatn-fa-en.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-          <style dangerouslySetInnerHTML={{ __html: css }} />
+          <link rel="stylesheet" href={stylesheet} />
         </head>
         <body>
           <div id="root">{listing(false, path)}</div>

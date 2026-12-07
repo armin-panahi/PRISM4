@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -21,14 +22,25 @@ try {
   const styles = await Promise.all(
     manifest['index.html'].css.map((file) => readFile(join('dist', file), 'utf8')),
   )
-  const html = documentHtml(styles.join('\n'))
+  // Static blog pages preload Vazirmatn. Keep fallback text stable on slower connections.
+  const blogCss = styles
+    .join('\n')
+    .replace(/@font-face\s*\{[^}]*\}/g, (rule) =>
+      rule.includes('/fonts/vazirmatn/')
+        ? rule.replace(/font-display:\s*swap/, 'font-display:optional')
+        : rule,
+    )
+  const digest = createHash('sha256').update(blogCss).digest('hex').slice(0, 16)
+  const stylesheet = '/assets/blog-' + digest + '.css'
+  await writeFile(join('dist', stylesheet.slice(1)), blogCss)
+  const html = documentHtml(stylesheet)
   await mkdir('dist/blog', { recursive: true })
   await writeFile('dist/blog/index.html', html)
   await writeFile('dist/blog.html', html)
   for (const slug of slugs) {
     const path = join('dist/blog', slug)
     await mkdir(path, { recursive: true })
-    const page = documentHtml(styles.join('\n'), '/blog/' + slug)
+    const page = documentHtml(stylesheet, '/blog/' + slug)
     if (
       !page.includes('<article') ||
       !page.includes('<h1') ||

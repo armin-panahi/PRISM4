@@ -175,3 +175,12 @@
 .story > a:first-of-type:focus-visible {
   border-color: var(--article-accent);
 }
+@media (max-width: 40rem) {
+  .grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .grid > article:first-child {
+    content-visibility: visible;
+  }
+}
