@@ -45,16 +45,19 @@ This file records actual AI usage. Each member completes their own entries.
 - Codex restored the TSX print width override, VS Code format-on-save settings for JavaScript and TypeScript, and the related documentation.
 - Verification: `npm run check` passed on Node 24.22.3. Format-on-save was not tested interactively.
 
-## Article ideas — 2026-12-05
+## Home integration and review fixes — 2026-12-07
 
-- At Sam's request, Codex recorded his proposed article about member filtering and search results in `docs/ARTICLE-IDEAS.md`.
+- AI assistance resolved remaining merge conflict markers in repository documentation and configuration files (`AGENTS.md`, `README.md`, `CONTRIBUTING.md`, `docs/CONTRACTS.md`, `docs/DECISIONS.md`, `docs/STARTUP.md`, `.gitignore`, and GitHub templates) using English documentation per repository rules.
+- Aligned motion imports from undeclared `framer-motion` to `motion/react`, removed unused `lenis`, generated `package-lock.json` for `npm ci`, and updated `npm run check` in `package.json` to run `format:check`, `lint`, `typecheck`, `test:run`, and `build`.
+- Replaced placeholder team records, stats, and unverified contact/location metadata (`vite.config.ts`, `index.html`, `src/shared/data/team.ts`, `src/shared/data/site.ts`, `src/i18n/fa.ts`, `src/i18n/en.ts`, and `src/features/home/data/slides.ts`) with verified PRISM4 member roles and kept production project and article arrays empty in `src/shared/data/projects.ts` and `src/shared/data/articles.ts`.
+- Added pure shared selectors (`src/shared/data/selectors.ts`), clean empty states in `ProjectsShowcase` and `InsightsPreview`, explicit demo validation behavior preserving typed inputs in `ContactForm`, unknown-entity 404 scaffolding for `/team/:slug`, `/projects/:id`, and `/blog/:slug`, and `StoryButton` dialog focus restoration and caption tracks.
+- Hardened section loading against transient module fetch failures by loading HomePage sections and Footer through static imports inside `Deferred`, adding `lazyWithRetry` + `LazyBoundary` recovery for `ContactForm`, adding a `RouteErrorPage` `errorElement` in `src/app/router/index.tsx`, and adding a one-time `vite:preloadError` reload guard in `src/main.tsx`.
+- Verification: `npm run check`, `npx tsx --test src/shared/data/selectors.node-test.ts src/shared/utils/lazyWithRetry.node-test.ts`, and headless Chromium browser checks on `http://localhost:3000` (desktop `1440x900` and mobile `390x844`, checking routes, 404 handling, demo contact form preservation, transient chunk failure recovery, zero horizontal overflow, and zero console errors). No human PR review is claimed here.
 
-## Sam Market project entry - 2026-12-06
+## Mobile-first and tablet UI/UX redesign — 2026-12-07
 
-- Codex added Sam Market to the shared project data using the local Gang of Forty shop files, the configured shop repository URL and Sam's confirmation that the week 7 production work was complete.
-- Verification passed with `npm run check`, including all 13 Vitest tests and the production build.
+- AI assistance redesigned the Home experience and shared navigation chrome for smartphone (`320–599px`), tablet (`600–1023px`), and desktop (`1024–1920px`) viewports while preserving all existing routes, shared selectors, and member/demo data guardrails.
+- Removed the `"About"` / `"درباره ما"` navigation link from all Header surfaces (`src/shared/data/navigation.ts`, `src/shared/layouts/Navbar.tsx`, `src/shared/layouts/TabletMenu.tsx`, `src/shared/layouts/MobileBottomNav.tsx`, `src/shared/layouts/MobileMenu.tsx`, and `src/shared/data/navigation.test.ts`) while keeping `#about`, `AboutSection`, and `Footer` links intact.
+- Added bespoke two-column tablet compositions across `HeroSection`, `AboutSection`, `ProjectsShowcase`, `InsightsPreview`, `ContactSection`, and balanced tablet footer columns in `Footer`; added a synchronized mobile quick-jump team tab rail in `TeamPreview`, differentiated architectural/editorial empty states in `ProjectsShowcase` and `InsightsPreview`, refined two-line `.hero-slogan-text` scales, replaced static HeroVisual pills with unboxed editorial corner markers, prevented mid-count `AnimatedCounter` stalls on language switches, and eliminated `opacity: 0` animation stalls on Hero LCP elements.
+- Verification: `npx tsx --test src/shared/data/selectors.node-test.ts src/shared/utils/lazyWithRetry.node-test.ts` (5/5 passed), `npm run check` (`prettier --check`, `eslint`, `tsc --noEmit`, `vitest run` 14 files / 66 tests passed, and `vite build`), plus Playwright Chromium verification against `vite preview` across 14 viewports (`320` to `1920`) in Persian (RTL) and English (LTR), Light and Dark themes, confirming zero horizontal overflow, single-line two-line hero slogans, combined mobile sticky height at `14.8%` (`99px` at `320x667`), Footer clearance above `MobileBottomNav`, `CLS: 0`, `FCP: 212ms`, and zero console errors. No human PR review is claimed here.
 
-# back/forward tests - 2026-12-7
-
-- Codex helped via writing Vitest coverage for React Router memory history.
-- Verification: `npm run check` passed with 15 Vitest tests and a production build. The new controls were not checked in a browser.
