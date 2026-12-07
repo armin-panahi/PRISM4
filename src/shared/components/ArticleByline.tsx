@@ -16,17 +16,19 @@ const englishDate = new Intl.DateTimeFormat('en', {
   timeZone: 'UTC',
 })
 
-export function ArticleByline({ article, author, firstTagOnly = false }: ArticleCardProps & { firstTagOnly?: boolean }) {
+export function ArticleByline({ article, author, showAuthor = true, firstTagOnly = false }: ArticleCardProps & { firstTagOnly?: boolean }) {
   const english = useEnglish()
   const text = articleText(article, english)
   const tags = firstTagOnly ? text.tags.slice(0, 1) : text.tags
   return (
     <div className={styles.byline}>
       <div className={styles.details}>
-        <Link className={styles.author} to={`/team/${encodeURIComponent(author.slug)}`}>
-          {author.avatar && <img src={author.avatar.thumbnail ?? author.avatar.src} alt="" width={32} height={32} loading="lazy" decoding="async" />}
-          <span>{author.name}</span>
-        </Link>
+        {showAuthor && (
+          <Link className={styles.author} to={`/team/${encodeURIComponent(author.slug)}`}>
+            {author.avatar && <img src={author.avatar.thumbnail ?? author.avatar.src} alt="" width={32} height={32} loading="lazy" decoding="async" />}
+            <span>{author.name}</span>
+          </Link>
+        )}
         <time lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'} dateTime={article.publishedAt}>
           {(english ? englishDate : persianDate).format(new Date(article.publishedAt))}
         </time>

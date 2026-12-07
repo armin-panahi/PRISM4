@@ -82,12 +82,12 @@ export function BlogShell({ children, initialEnglish }: { children: ReactNode; i
         </footer>
         <nav className={styles.dock} aria-label={en ? 'Mobile navigation' : 'ناوبری موبایل'}>
           {[...destinations, ['#blog-about', 'درباره ما', 'About us']].map(([to, fa, english], index) => (
-            <a key={to} href={to} aria-current={to === '/blog' ? 'location' : undefined}>
+            <Link key={to} to={to} aria-current={to === '/blog' ? 'location' : undefined}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d={icons[index]} />
               </svg>
               {en ? english : fa}
-            </a>
+            </Link>
           ))}
         </nav>
       </div>

@@ -6,7 +6,7 @@ import type { ArticleCardProps } from './card-contracts'
 import defaultCover from '../../assets/articles/related.svg'
 import styles from './ArticleCard.module.css'
 
-export function ArticleCard({ article, author, priorityCover = false }: ArticleCardProps & { priorityCover?: boolean }) {
+export function ArticleCard({ article, author, showAuthor = true, priorityCover = false }: ArticleCardProps & { priorityCover?: boolean }) {
   const english = useEnglish()
   const text = articleText(article, english)
   return (
@@ -33,7 +33,7 @@ export function ArticleCard({ article, author, priorityCover = false }: ArticleC
         </div>
       </Link>
       <footer className={styles.meta}>
-        <ArticleByline article={article} author={author} firstTagOnly />
+        <ArticleByline article={article} author={author} showAuthor={showAuthor} firstTagOnly />
       </footer>
     </article>
   )

@@ -49,7 +49,6 @@ This file records actual AI usage. Each member completes their own entries.
 - Codex restored the TSX print width override, VS Code format-on-save settings for JavaScript and TypeScript, and the related documentation.
 - Verification: `npm run check` passed on Node 24.22.3. Format-on-save was not tested interactively.
 
-
 ## Blog performance and reading view
 
 - Codex built a static, bilingual production listing from the existing blog components, prioritized the first cover, and optimized the font and card layout. The six-article mobile Lighthouse baseline scored 70, 74 and 67. The separate-cover comparison scored 86, 75 and 91.
@@ -69,3 +68,6 @@ This file records actual AI usage. Each member completes their own entries.
 - Codex helped via writing Vitest coverage for React Router memory history.
 - Verification: `npm run check` passed with 15 Vitest tests and a production build. The new controls were not checked in a browser.
 
+## Blog review follow-up
+
+Codex updated the shared card and routing, added tests against generated HTML, and checked the layout boundary against Package A's PR #6. Package A confirmation and live deployment verification remain pending.

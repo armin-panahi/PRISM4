@@ -1,3 +1,4 @@
+import { JSDOM } from 'jsdom'
 import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
@@ -14,7 +15,7 @@ try {
       rollupOptions: { output: { entryFileNames: 'render.mjs' } },
     },
   })
-  const { documentHtml, slugs, isSafeArticleSlug } = await import(
+  const { documentHtml, slugs, expectedArticles, isSafeArticleSlug } = await import(
     pathToFileURL(join(temporary, 'render.mjs')).href
   )
   if (!slugs.every(isSafeArticleSlug)) throw new Error('Invalid article slug in static build')
@@ -37,17 +38,21 @@ try {
   await mkdir('dist/blog', { recursive: true })
   await writeFile('dist/blog/index.html', html)
   await writeFile('dist/blog.html', html)
-  for (const slug of slugs) {
+  for (const { slug, title, author, date, paragraph } of expectedArticles) {
     const path = join('dist/blog', slug)
     await mkdir(path, { recursive: true })
     const page = documentHtml(stylesheet, '/blog/' + slug)
+    const doc = new JSDOM(page).window.document
+    const article = doc.querySelector('main article')
     if (
-      !page.includes('<article') ||
-      !page.includes('<h1') ||
-      !page.includes('name="description"') ||
-      !page.includes('id="other-language"')
+      doc.title !== title ||
+      article?.querySelector('h1')?.textContent !== title ||
+      article.querySelector('header time')?.dateTime !== date ||
+      !author ||
+      !article.querySelector('header')?.textContent.includes(author) ||
+      ![...article.querySelectorAll('p')].some((p) => p.textContent === paragraph)
     ) {
-      throw new Error('Incomplete static article: ' + slug)
+      throw new Error('Static content mismatch: ' + slug)
     }
     await writeFile(join(path, 'index.html'), page)
     await writeFile(path + '.html', page)
