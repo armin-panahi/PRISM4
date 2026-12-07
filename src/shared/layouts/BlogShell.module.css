@@ -61,6 +61,18 @@
   align-items: center;
   gap: 1rem;
 }
+.row > .brand {
+  grid-column: 1;
+  grid-row: 1;
+}
+.row > nav {
+  grid-column: 2;
+  grid-row: 1;
+}
+.row > .controls {
+  grid-column: 3;
+  grid-row: 1;
+}
 .row {
   min-height: 5rem;
 }
@@ -148,6 +160,9 @@
   .row,
   .footer {
     grid-template-columns: 1fr auto;
+  }
+  .row > .controls {
+    grid-column: 2;
   }
   .bar nav {
     display: none;
