@@ -16,13 +16,15 @@ TypeScript source: `src/shared/types/content.ts`.
 
 ## Card contracts
 
+Member's optional `projectRole` describes responsibility within PRISM4 and appears in the portrait badge. It is separate from the professional `role` and `skills`. When absent, the badge is omitted. Skills belong on the member detail page rather than the directory card.
+
 Source: `src/shared/components/card-contracts.ts`. Only props are defined; the feature owners retain responsibility for full implementations and appearance.
 
-| Card        | Input                                | Owner | Expected behavior                                     |
-| ----------- | ------------------------------------ | ----- | ----------------------------------------------------- |
-| MemberCard  | member                               | B     | Name, role, skills and link to /team/:slug            |
-| ProjectCard | project and its contributing members | C     | Summary, tags, member links and link to /projects/:id |
-| ArticleCard | article and its author               | D     | Summary, author, date and link to /blog/:slug         |
+| Card        | Input                                | Owner | Expected behavior                                                                            |
+| ----------- | ------------------------------------ | ----- | -------------------------------------------------------------------------------------------- |
+| MemberCard  | member                               | B     | Name, role, optional project responsibility, biography, social links and link to /team/:slug |
+| ProjectCard | project and its contributing members | C     | Summary, tags, member links and link to /projects/:id                                        |
+| ArticleCard | article and its author               | D     | Summary, author, date and link to /blog/:slug                                                |
 
 Cards receive props instead of importing datasets directly. The consuming page prepares the data. Home will reuse these cards. Do not nest individual links inside a parent link.
 
@@ -55,3 +57,9 @@ The projects page uses `q` for search text, `member` for a member slug and one `
 References: [React Router routing](https://reactrouter.com/start/data/routing) and [error boundaries](https://reactrouter.com/how-to/error-boundary).
 
 Articles may include an optional 'codeExample' with a plain-text caption and code string. The detail page displays it after the paragraphs in a left-to-right code block.
+
+### Structured article sections
+
+Articles may include optional `sections` after their introductory `paragraphs`. Each section has a unique, stable `id`, a `title` rendered as an h2, and plain-text `paragraphs`. Existing articles without sections keep their original layout. When providing an English translation for a structured article, include translated sections with the same IDs. No raw HTML or Markdown is rendered.
+
+Articles may provide optional reference sources with a descriptive title and an HTTPS URL. The detail page renders reference links after the body. Sources are shared across translations.

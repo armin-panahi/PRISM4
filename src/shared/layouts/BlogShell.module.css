@@ -13,7 +13,7 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: Vazirmatn, 'PRISM4 Blog Vazirmatn', sans-serif;
+  font-family: var(--font-body);
   background:
     radial-gradient(ellipse 75% 34rem at 65% 0%, #ff760027, transparent),
     linear-gradient(#8881 1px, transparent 1px) 0 0/76px 76px,
@@ -60,6 +60,18 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 1rem;
+}
+.row > .brand {
+  grid-column: 1;
+  grid-row: 1;
+}
+.row > nav {
+  grid-column: 2;
+  grid-row: 1;
+}
+.row > .controls {
+  grid-column: 3;
+  grid-row: 1;
 }
 .row {
   min-height: 5rem;
@@ -148,6 +160,9 @@
   .row,
   .footer {
     grid-template-columns: 1fr auto;
+  }
+  .row > .controls {
+    grid-column: 2;
   }
   .bar nav {
     display: none;
