@@ -13,6 +13,7 @@
   text-align: center;
   overflow-wrap: anywhere;
 }
+
 .art {
   max-width: 100%;
   font-size: clamp(96px, 28vw, 340px);
@@ -27,6 +28,7 @@
   -webkit-text-fill-color: transparent;
   user-select: none;
 }
+
 .content {
   position: relative;
   color: #fafafa;
@@ -41,6 +43,7 @@
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
+
 .content::before {
   content: '';
   position: absolute;
@@ -49,26 +52,34 @@
   background: linear-gradient(90deg, transparent, rgb(255 173 110 / 55%), transparent);
   pointer-events: none;
 }
+
 .content h1 {
   margin: 0;
   font-size: clamp(1.4rem, 3vw, 1.9rem);
   font-weight: 800;
   line-height: 1.7;
 }
+
+/* The heading receives programmatic focus when the 404 page mounts. */
 .content h1:focus {
-  outline: none;
+  outline: 2px solid #ffb677;
+  outline-offset: 6px;
+  border-radius: 4px;
 }
+
 .description {
   margin: 16px 0 28px;
   color: #b4b4bd;
   line-height: 2;
 }
+
 .actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
 }
+
 .actions :is(a, button) {
   display: inline-flex;
   align-items: center;
@@ -87,49 +98,54 @@
     background-color 160ms,
     border-color 160ms;
 }
+
 .actions .primary {
   color: #090909;
   background: #ff7a1a;
 }
+
 .actions .primary:hover {
   background: #ff963f;
 }
+
 .actions .secondary {
   color: #ededed;
   border-color: #363636;
   background: #141414;
 }
+
 .actions .secondary:hover {
   border-color: #ff7a1a;
   background: #202020;
 }
+
 .actions :is(a, button):focus-visible {
   outline: 2px solid #ffb677;
   outline-offset: 4px;
 }
+
 .actions svg {
   flex-shrink: 0;
   transition: transform 160ms;
 }
+
 @media (max-width: 480px) {
   .page {
     min-height: auto;
     padding: 48px 0;
   }
+
   .content {
     margin-top: -40px;
     padding-inline: 16px;
   }
+
   .actions {
     flex-direction: column;
   }
+
   .actions :is(a, button) {
     width: 100%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .actions :is(a, button) {
-    transition: none;
   }
 }
 
@@ -138,7 +154,9 @@
     transform: translateX(-3px);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
+  .actions :is(a, button),
   .actions svg {
     transition: none;
   }
