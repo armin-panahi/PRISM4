@@ -65,3 +65,6 @@ This file records actual AI usage. Each member completes their own entries.
 - Codex restored the detail page's CSS Module wiring from the existing stash on 2026-12-08.
 - Verification: `npm run check` passed after the detail styling. Each run passed 17 Vitest tests, 5 blog tests, and the production build. Visual and keyboard checks were not run in a browser.
 - Follow-up: Once `feat/home-page` is merged into `features`, use the final shared theme to polish both pages.
+
+- Codex adapted the supplied Glasswork CSS example for the project tags, filters, input fields, and detail header using translucent fills, inset highlights, and CSS backdrop blur on the larger panels.
+- Glass styling verification: `npm run check` passed with 17 Vitest tests, 5 blog tests, and a production build. Browser rendering was not tested.

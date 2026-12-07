@@ -48,32 +48,43 @@ export function ProjectsPage() {
         <div className={styles.fields}>
           <div className={styles.field}>
             <label htmlFor="project-search">جستجو</label>
-            <input id="project-search" type="text" value={searchQuery} onChange={(e) => updateSearchQuery(e.target.value)} />
+            <input className={styles.control} id="project-search" type="text" value={searchQuery} onChange={(e) => updateSearchQuery(e.target.value)} />
           </div>
           <div className={styles.field}>
             <label htmlFor="member-filter">فیلتر بر اساس عضو</label>
-            <select id="member-filter" value={memberSlug} onChange={(e) => updateMemberSlug(e.target.value)}>
-              <option value="">همه عضوها</option>
-              {members.map((member) => (
-                <option key={member.id} value={member.slug}>
-                  {member.name}
-                </option>
-              ))}
-            </select>
+            <div className={styles.select}>
+              <select className={styles.control} id="member-filter" value={memberSlug} onChange={(e) => updateMemberSlug(e.target.value)}>
+                <option value="">همه عضوها</option>
+                {members.map((member) => (
+                  <option key={member.id} value={member.slug}>
+                    {member.name}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
 
         <fieldset className={styles.tagFilter} aria-describedby="tag-filter-hint">
           <legend>فیلتر بر اساس برچسب</legend>
           <small id="tag-filter-hint">پروژه هایی نمایش داده می شوند که حداقل یکی از برچسب های انتخابی را داشته باشند.</small>
-          <input id="tag-search" type="search" aria-label="جستجوی برچسب" value={tagSearch} onChange={(event) => setTagSearch(event.currentTarget.value)} />
-          <div className={styles.tagOptions}>
-            {visibleTags.map((tag) => (
-              <label key={tag}>
-                <input type="checkbox" checked={formattedSelectedTags.has(tag.trim().toLowerCase())} onChange={(event) => updateTagFilter(tag, event.currentTarget.checked)} />
-                {tag}
-              </label>
-            ))}
+          <div className={styles.tagLayout}>
+            <div className={styles.field}>
+              <label htmlFor="tag-search">جستجوی برچسب</label>
+              <input className={styles.control} id="tag-search" type="search" value={tagSearch} onChange={(event) => setTagSearch(event.currentTarget.value)} />
+            </div>
+            <div className={styles.tagOptions}>
+              {visibleTags.length === 0 && <p className={styles.noTags}>برچسبی پیدا نشد.</p>}
+              {visibleTags.map((tag) => {
+                const selected = formattedSelectedTags.has(tag.trim().toLowerCase())
+                return (
+                  <button className={styles.tagOption} key={tag} type="button" role="switch" aria-checked={selected} onClick={() => updateTagFilter(tag, !selected)}>
+                    <bdi>{tag}</bdi>
+                    <span className={styles.track} aria-hidden="true" />
+                  </button>
+                )
+              })}
+            </div>
           </div>
         </fieldset>
 
@@ -81,7 +92,7 @@ export function ProjectsPage() {
           <ul className={styles.activeTags} aria-label="برچسب های انتخاب شده">
             {activeTags.map((tag) => (
               <li key={tag}>
-                <button type="button" onClick={() => updateTagFilter(tag, false)}>
+                <button className={styles.removeTag} type="button" onClick={() => updateTagFilter(tag, false)}>
                   حذف {tag || 'برچسب خالی'}
                 </button>
               </li>

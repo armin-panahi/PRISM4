@@ -1,0 +1,73 @@
+.interactive {
+  transition:
+    translate 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.surface {
+  border: 1px solid rgb(255 255 255 / 24%);
+  background-color: rgb(255 255 255 / 10%);
+  background-image: linear-gradient(155deg, rgb(255 255 255 / 10%), transparent 58%);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 28%),
+    inset 0 -1px 1px rgb(255 255 255 / 7%),
+    0 5px 15px rgb(0 0 0 / 23%);
+}
+
+.panel {
+  composes: surface;
+  -webkit-backdrop-filter: blur(9px) saturate(160%);
+  backdrop-filter: blur(9px) saturate(160%);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  composes: surface;
+  composes: interactive;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.link {
+  composes: interactive;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  padding-inline: 0.35em;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  color: var(--color-accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .interactive:hover {
+    translate: 0 -2px;
+    border-color: var(--color-accent);
+    background-color: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  }
+
+  .interactive:active {
+    translate: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive,
+  .interactive:hover {
+    translate: none;
+    transition: none;
+  }
+}

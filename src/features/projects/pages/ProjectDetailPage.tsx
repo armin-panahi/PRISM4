@@ -3,6 +3,7 @@ import { members } from '../../../shared/data/members'
 import { findProject } from '../../../shared/data/selectors'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import styles from './ProjectDetailPage.module.css'
+import glass from '../../../shared/styles/project-glass.module.css'
 
 export function ProjectPage() {
   const { id } = useParams()
@@ -14,6 +15,7 @@ export function ProjectPage() {
     <article className={styles.page} aria-labelledby="page-title">
       <header className={styles.hero}>
         <Link className={styles.back} to="/projects">
+          <span aria-hidden="true">→</span>
           بازگشت به پروژه ها
         </Link>
         <h1 id="page-title" tabIndex={-1}>
@@ -24,15 +26,17 @@ export function ProjectPage() {
           <ul className={styles.actions}>
             {live && (
               <li>
-                <a className={styles.primary} href={live} target="_blank">
+                <a className={`${styles.action} ${styles.primary}`} href={live} target="_blank">
                   مشاهده نسخه آنلاین
+                  <span aria-hidden="true">↗</span>
                 </a>
               </li>
             )}
             {repository && (
               <li>
-                <a className={live ? undefined : styles.primary} href={repository} target="_blank">
+                <a className={live ? styles.action : `${styles.action} ${styles.primary}`} href={repository} target="_blank">
                   مشاهده مخزن کد
+                  <span aria-hidden="true">↗</span>
                 </a>
               </li>
             )}
@@ -61,9 +65,9 @@ export function ProjectPage() {
       {project.tags.length > 0 && (
         <section className={styles.section}>
           <h2>برچسب ها</h2>
-          <ul className={styles.tags}>
+          <ul className={glass.tags}>
             {project.tags.map((tag) => (
-              <li key={tag}>
+              <li className={glass.tag} key={tag}>
                 <bdi>{tag}</bdi>
               </li>
             ))}
@@ -76,7 +80,9 @@ export function ProjectPage() {
           <ul className={styles.contributors}>
             {contributors.map((contributor) => (
               <li key={contributor.id}>
-                <Link to={`/team/${contributor.slug}`}>{contributor.name}</Link>
+                <Link className={glass.link} to={`/team/${contributor.slug}`}>
+                  {contributor.name} <span aria-hidden="true">←</span>
+                </Link>
               </li>
             ))}
           </ul>
