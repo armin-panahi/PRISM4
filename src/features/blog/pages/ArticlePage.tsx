@@ -20,6 +20,7 @@ export function ArticlePage() {
 
   return (
     <article className={styles.story} aria-labelledby="page-title">
+      <meta name="description" content={text.summary} />
       <Link to="/blog">{english ? 'Back to blog' : 'بازگشت به وبلاگ'}</Link>
       <header>
         <h1 id="page-title" tabIndex={-1}>
@@ -30,6 +31,14 @@ export function ArticlePage() {
       {text.paragraphs.map((paragraph, index) => (
         <p key={index}>{paragraph}</p>
       ))}
+      {text.sections?.map((section) => (
+        <section key={section.id} className={styles.articleSection} aria-labelledby={`section-${section.id}`}>
+          <h2 id={`section-${section.id}`}>{section.title}</h2>
+          {section.paragraphs.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </section>
+      ))}
       {article.codeExample && (
         <figure className={styles.example}>
           <figcaption>{(english && article.english?.codeCaption) || article.codeExample.caption}</figcaption>
@@ -38,13 +47,27 @@ export function ArticlePage() {
           </pre>
         </figure>
       )}
+      {article.sources && article.sources.length > 0 && (
+        <section className={styles.articleSection} aria-labelledby="article-sources">
+          <h2 id="article-sources">{english ? 'Sources and further reference' : 'منابع و مطالعه تکمیلی'}</h2>
+          <ul>
+            {article.sources.map((source) => (
+              <li key={source.url}>
+                <a href={source.url}>
+                  <bdi>{source.title}</bdi>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {suggestions.length > 0 && (
         <nav aria-labelledby="more-articles">
           <h2 id="more-articles">{english ? 'Further reading' : 'برای مطالعهٔ بیشتر'}</h2>
           <ul>
             {suggestions.map((suggestion) => (
               <li key={suggestion.slug}>
-                <Link to={`/blog/${suggestion.slug}`}>{articleText(suggestion, english).title}</Link>
+                <Link to={`/blog/${encodeURIComponent(suggestion.slug)}`}>{articleText(suggestion, english).title}</Link>
               </li>
             ))}
           </ul>

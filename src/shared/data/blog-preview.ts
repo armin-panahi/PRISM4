@@ -1,9 +1,13 @@
+import cardsCover from '../../assets/articles/cards.svg'
+import routesCover from '../../assets/articles/routes.svg'
+import filtersCover from '../../assets/articles/filters.svg'
 import type { Article } from '../types/content'
 
 // Development fixtures for previewing the blog layout.
 export const previewArticles: Article[] = [
   {
     slug: 'preview-home-cards',
+    cover: cardsCover,
     english: {
       title: 'Temporary sample — Cards on the home page',
       summary: 'How do headings and spacing help readers find a section?',
@@ -25,6 +29,7 @@ export const previewArticles: Article[] = [
   },
   {
     slug: 'preview-member-routes',
+    cover: routesCover,
     english: {
       title: 'Temporary sample — A route for each profile',
       summary: 'How does selecting a name lead to the right profile?',
@@ -46,6 +51,7 @@ export const previewArticles: Article[] = [
   },
   {
     slug: 'preview-project-filters',
+    cover: filtersCover,
     english: {
       title: 'Temporary sample — Sharing a project search',
       summary: 'Why include active filters in the URL?',

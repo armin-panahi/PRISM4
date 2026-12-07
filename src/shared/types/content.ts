@@ -15,7 +15,7 @@ export interface Member {
   skills: readonly string[]
   experience: readonly Experience[]
   education: readonly Experience[]
-  avatar?: { src: string; alt: string }
+  avatar?: { src: string; alt: string; thumbnail?: string }
   links: { email?: string; github?: string; linkedin?: string }
   resumePdf?: string
 }
@@ -32,7 +32,15 @@ export interface Project {
   image?: { src: string; alt: string }
   links: { live?: string; repository?: string }
 }
+export interface ArticleSection {
+  id: string
+  title: string
+  paragraphs: readonly string[]
+}
+
 export interface Article {
+  /** Decorative cover artwork; the adjacent title provides its context. */
+  cover?: string
   slug: string
   title: string
   summary: string
@@ -40,9 +48,11 @@ export interface Article {
   publishedAt: string
   tags: readonly string[]
   /** Plain text paragraphs; no unsanitized HTML. */
-  english?: Pick<Article, 'title' | 'summary' | 'paragraphs' | 'tags'> & {
+  english?: Pick<Article, 'title' | 'summary' | 'paragraphs' | 'tags' | 'sections'> & {
     codeCaption?: string
   }
   paragraphs: readonly string[]
+  sources?: readonly { title: string; url: string }[]
+  sections?: readonly ArticleSection[]
   codeExample?: { caption: string; code: string }
 }

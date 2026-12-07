@@ -1,3 +1,7 @@
+import amirhosseinFeiziThumbnail from '../../assets/team/thumbnails/amirhossein-feizi.webp'
+import samQorbaniThumbnail from '../../assets/team/thumbnails/sam-ghorbani.webp'
+import arminPanahiThumbnail from '../../assets/team/thumbnails/armin-panahi.webp'
+import armanQolamaliThumbnail from '../../assets/team/thumbnails/arman-gholamali.webp'
 import type { Member } from '../types/content'
 import armanQolamaliPhoto from '../../assets/team/arman-gholamali.webp'
 import arminPanahiPhoto from '../../assets/team/armin-panahi.webp'
@@ -10,7 +14,11 @@ export const members: readonly Member[] = [
     resumePdf: 'resumes/arman-gholamali.pdf',
     name: 'آرمان غلامعلی',
     projectRole: 'صفحه اصلی و طراحی رابط کاربری',
-    avatar: { src: armanQolamaliPhoto, alt: 'تصویر آرمان غلامعلی' },
+    avatar: {
+      src: armanQolamaliPhoto,
+      thumbnail: armanQolamaliThumbnail,
+      alt: 'تصویر آرمان غلامعلی',
+    },
     role: 'توسعه دهنده فرانت اند | متخصص React.js',
     bio: 'توسعه دهنده فرانت اند با تمرکز بر ساخت رابط های کاربری مدرن، واکنش گرا و کاربرپسند. علاقه مند به توسعه محصولات وب با React.js، بهبود تجربه کاربری و پیاده سازی معماری های قابل نگهداری.',
     skills: [
@@ -62,7 +70,7 @@ export const members: readonly Member[] = [
     resumePdf: 'resumes/armin-panahi.pdf',
     name: 'آرمین پناهی',
     projectRole: 'لیدر تیم، صفحه اعضا و رزومه',
-    avatar: { src: arminPanahiPhoto, alt: 'تصویر آرمین پناهی' },
+    avatar: { src: arminPanahiPhoto, thumbnail: arminPanahiThumbnail, alt: 'تصویر آرمین پناهی' },
     role: 'مهندس نرم افزار | توسعه دهنده فرانت اند',
     bio: 'مهندس نرم افزار و توسعه دهنده وب با تمرکز بر توسعه برنامه های وب مدرن، مقیاس پذیر و بهینه. علاقه مند به معماری نرم افزار، کدنویسی تمیز، تجربه کاربری، توسعه متن باز و تولید محتوای آموزشی.',
     skills: [
@@ -129,7 +137,7 @@ export const members: readonly Member[] = [
     resumePdf: 'resumes/sam-ghorbani.pdf',
     name: 'سام قربانی',
     projectRole: 'پروژه ها، جستجو و تست',
-    avatar: { src: samQorbaniPhoto, alt: 'تصویر سام قربانی' },
+    avatar: { src: samQorbaniPhoto, thumbnail: samQorbaniThumbnail, alt: 'تصویر سام قربانی' },
     role: 'مهندس نرم افزار | توسعه دهنده فول استک',
     bio: 'دانشجوی کارشناسی علوم کامپیوتر دانشگاه صنعتی امیرکبیر و توسعه دهنده نرم افزار در پارک علم و فناوری امیرکبیر. فعال در توسعه وب با تمرکز بر فرانت اند، دارای تجربه توسعه سمت سرور و علاقه مند به داده کاوی و یادگیری ماشین.',
     skills: [
@@ -213,7 +221,11 @@ export const members: readonly Member[] = [
     resumePdf: 'resumes/amirhossein-feizi.pdf',
     name: 'امیرحسین فیضی',
     projectRole: 'وبلاگ و استقرار پروژه',
-    avatar: { src: amirhosseinFeiziPhoto, alt: 'تصویر امیرحسین فیضی' },
+    avatar: {
+      src: amirhosseinFeiziPhoto,
+      thumbnail: amirhosseinFeiziThumbnail,
+      alt: 'تصویر امیرحسین فیضی',
+    },
     role: 'مهندس نرم افزار | توسعه دهنده فرانت اند',
     bio: 'دانشجوی رشته کامپیوتر در دانشگاه تهران مرکز، ترم هفتم، و علاقه مند به توسعه فرانت اند. پس از شروع یک پروژه بازارگاه به صورت فول استک و متوقف کردن آن پیش از تکمیل، تمرکز خود را به فرانت اند تغییر دادم. یادگیری فرانت اند را از بوت کمپ آغاز کردم و تجربه پروژه ای من شامل پروژه سوپرمارکت و پروژه پایانی تیمی است.',
     skills: [
