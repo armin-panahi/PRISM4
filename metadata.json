@@ -1,0 +1,6 @@
+{
+  "name": "PRISM4",
+  "description": "PRISM4 Digital Product Studio — A collaborative team of developers, designers, and problem solvers building modern web experiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
