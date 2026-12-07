@@ -160,6 +160,7 @@
     flex-wrap: wrap;
   }
 }
+
 .shell .dock {
   display: none;
 }
@@ -293,5 +294,21 @@
   }
   .footer > a:last-child {
     justify-self: start;
+  }
+}
+
+
+@media (max-width: 58rem) {
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-block: 0.75rem;
+  }
+  .controls {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+
   }
 }
