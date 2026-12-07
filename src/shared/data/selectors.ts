@@ -1,24 +1,33 @@
-import { members } from './members'
-import { projects } from './projects'
-import { articles } from './articles'
-import type { Article } from '../types/content'
+import type { ArticleBase, MemberBase, ProjectBase } from '@/shared/types';
 
-export const findMember = (slug: string | undefined) =>
-  members.find((member) => member.slug === slug)
-export const findProject = (id: string | undefined) => projects.find((project) => project.id === id)
-export const findArticle = (slug: string | undefined) =>
-  articles.find((article) => article.slug === slug)
-export const projectsForMember = (id: string) =>
-  projects.filter((project) => project.memberIds.includes(id))
-export const articlesForMember = (id: string) =>
-  articles.filter((article) => article.authorId === id)
+export function findMemberById<T extends Pick<MemberBase, 'id'>>(
+  members: readonly T[],
+  id: string | undefined,
+): T | undefined {
+  if (!id) return undefined;
+  return members.find((member) => member.id === id);
+}
 
-export function suggestedArticles(current: Article) {
-  const others = articles.filter((article) => article.slug !== current.slug)
-  const related = others.filter(
-    (article) =>
-      article.tags.some((tag) => current.tags.includes(tag)) ||
-      article.authorId === current.authorId,
-  )
-  return related.length > 0 ? related : others
+export function findProjectById<T extends Pick<ProjectBase, 'id'>>(
+  projects: readonly T[],
+  id: string | undefined,
+): T | undefined {
+  if (!id) return undefined;
+  return projects.find((project) => project.id === id);
+}
+
+export function findArticleById<T extends Pick<ArticleBase, 'id'>>(
+  articles: readonly T[],
+  id: string | undefined,
+): T | undefined {
+  if (!id) return undefined;
+  return articles.find((article) => article.id === id);
+}
+
+export function getArticlesByAuthor<T extends Pick<ArticleBase, 'authorId'>>(
+  articles: readonly T[],
+  authorId: string | undefined,
+): T[] {
+  if (!authorId) return [];
+  return articles.filter((article) => article.authorId === authorId);
 }

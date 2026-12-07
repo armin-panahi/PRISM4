@@ -25,9 +25,8 @@ This is a local task list, not a record of created GitHub issues. Create focused
 
 ## A - Arman Gholamali, member 1
 
-- [ ] Design tokens, shared layout, navigation and footer with mobile and keyboard checks.
-- [ ] Home sections using shared data, including contact information.
-- [ ] Slider and persistent dark mode according to team priorities.
+- [x] Design tokens, shared layout, navigation and footer with mobile and keyboard checks.
+- [x] Home sections using shared data, interactive slider, persistent dark mode and honest demo contact form.
 
 ## B - Armin Panahi, member 2 and team lead
 

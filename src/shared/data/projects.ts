@@ -1,3 +1,3 @@
-import type { Project } from '../types/content'
+import type { ProjectBase } from '@/shared/types';
 
-export const projects: readonly Project[] = []
+export const projectsBase: ProjectBase[] = [];

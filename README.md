@@ -1,10 +1,8 @@
 # PRISM4
 
-A four-person frontend bootcamp capstone. This repository currently provides the shared development foundation; product features are still scaffolds.
+A four-person frontend bootcamp capstone. This repository provides the Home experience, shared design system, bilingual layout foundation, routing scaffolds, and test setup; feature subpages for Team, Projects, and Blog remain scaffolds for their respective package owners.
 
 ## Getting started
-
-These instructions apply after the setup PR is merged into `features`. Until then, use the setup branch containing these files.
 
 Install Node.js 24 and npm. The Node.js major version is recorded in `.nvmrc`.
 
@@ -16,16 +14,17 @@ npm ci
 npm run dev
 ```
 
-| Command                | Purpose                                     |
-| ---------------------- | ------------------------------------------- |
-| `npm run dev`          | Start the development server                |
-| `npm run typecheck`    | Check TypeScript                            |
-| `npm run lint`         | Run ESLint                                  |
-| `npm run format`       | Format files                                |
-| `npm run format:check` | Check formatting                            |
-| `npm run build`        | Generate the production build in dist       |
-| `npm run preview`      | Preview the production build locally        |
-| `npm run check`        | Run formatting, lint, type checks and build |
+| Command                | Purpose                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| `npm run dev`          | Start the development server                                |
+| `npm run typecheck`    | Check TypeScript                                            |
+| `npm run lint`         | Run ESLint                                                  |
+| `npm run format`       | Format files                                                |
+| `npm run format:check` | Check formatting                                            |
+| `npm run test:run`     | Run Vitest unit and integration tests                       |
+| `npm run build`        | Generate the production build in dist                       |
+| `npm run preview`      | Preview the production build locally                        |
+| `npm run check`        | Run formatting, lint, type checks, unit tests and build     |
 
 ## Branch workflow
 
@@ -38,7 +37,7 @@ Create task branches from `features` and target `features` in development PRs. R
 - `src/features/team`: members and resumes; package B.
 - `src/features/projects`: projects, search and filters; package C.
 - `src/features/blog`: blog; package D.
-- `src/shared`: models, empty datasets, selectors, card contracts, layout and base tokens.
+- `src/shared`: models, shared datasets, selectors, reusable cards, layout and base tokens.
 - `public/resumes`: real member PDFs only; do not add fabricated resumes.
 
 See [startup tasks](docs/STARTUP.md), [decisions](docs/DECISIONS.md) and [shared contracts](docs/CONTRACTS.md).
@@ -58,7 +57,7 @@ Assignments describe ownership, not completed contributions. Each member must ad
 
 - Live site: not deployed.
 - Four resume PDFs and four articles: not added.
-- React Router: installed with initial routes, temporary layout and 404 handling.
+- React Router: installed with `/` integrated for Home, section/detail route scaffolds, and 404 handling for unknown routes and entities.
 - Data models, card contracts and base styles: proposed implementation awaiting team review.
 - CI: configured; verify the GitHub run after pushing.
 - Docker and deployment: initial package D tasks.

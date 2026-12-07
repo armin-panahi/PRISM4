@@ -1,12 +1,46 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="data:," />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PRISM4</title>
+    <title>PRISM4 — استودیو محصولات دیجیتال</title>
+    <meta
+      name="description"
+      content="استودیو محصولات دیجیتال PRISM4 — تیمی از توسعه‌دهندگان و طراحان که تجربه‌های مدرن وب را خلق می‌کنند."
+    />
+    <meta property="og:title" content="PRISM4 — استودیو محصولات دیجیتال" />
+    <meta
+      property="og:description"
+      content="تیمی پرشور از توسعه‌دهندگان، طراحان و حل‌کنندگان مسئله در حال ساخت راه‌حل‌های نوآورانه وب."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var themeKey = 'prism4-theme';
+          var storedTheme = window.localStorage.getItem(themeKey);
+          var theme = storedTheme === 'light' ? 'light' : 'dark';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          }
+
+          var langKey = 'prism4-lang';
+          var storedLang = window.localStorage.getItem(langKey);
+          var lang = storedLang === 'en' ? 'en' : 'fa';
+          root.lang = lang;
+          root.dir = lang === 'fa' ? 'rtl' : 'ltr';
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body>
+  <body class="antialiased selection:bg-[#FF6A00]/25 selection:text-[#FF9D2E]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
