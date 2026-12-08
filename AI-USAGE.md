@@ -78,3 +78,9 @@ This file records actual AI usage. Each member completes their own entries.
 - Verification: `npm run check` passed with 34 Vitest tests, 5 blog tests, and the production build. Actual scroll and focus behavior were not verified in a browser.
 
 - Follow-up: ChatGPT enabled smooth scrolling after tag navigation while respecting the reduced-motion preference. `npm run check` passed with 34 Vitest tests, 5 blog tests, and the production build. Browser animation was not tested.
+
+## Project contributor carousel - 2026-12-08
+
+- ChatGPT implemented a project-scoped contributor carousel using the existing shared `MemberCard`, following the carousel pattern in the updated `features` branch. It supports single-member display without controls, multiple-member navigation, scroll snapping, RTL, keyboard controls, and reduced-motion preferences without adding dependencies.
+- Verification: added three carousel rendering tests covering zero, one, and multiple contributors. `npm run check` passed with 40 Vitest tests, 5 blog tests, and the production build. Browser interaction was not rechecked after reverting the latest styling changes.
+

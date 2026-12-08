@@ -14,7 +14,7 @@ export const projects: readonly Project[] = [
       'توسعه فروشگاه با استفاده از React و TypeScript',
     ],
     tags: ['HTML', 'CSS', 'JS', 'React', 'TypeScript', 'Docker', 'vite', 'Git'],
-    memberIds: ['sam-ghorbani'],
+    memberIds: ['sam-ghorbani', 'armin-panahi', 'amirhossein-feizi'],
     links: {
       repository: 'https://github.com/Sami-gh05/tdd-shop',
       live: 'https://sam-market.vercel.app/',
