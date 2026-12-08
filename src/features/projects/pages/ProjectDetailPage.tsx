@@ -48,70 +48,70 @@ export function ProjectPage() {
           )}
         </div>
         {project.image && <img className={styles.cover} src={project.image.src} alt={project.image.alt} />}
+        {project.tags.length > 0 && (
+          <section className={styles.tagStrip} aria-labelledby="project-tags-title">
+            <h2 id="project-tags-title" className={styles.tagTitle}>
+              <span className={styles.eyebrow}>STACK</span>
+              فناوری ها و برچسب ها
+            </h2>
+            <ProjectTags tags={project.tags} compact />
+          </section>
+        )}
       </header>
 
-      <div className={project.tags.length || contributors.length ? styles.layout : styles.layoutSingle}>
+      <div className={contributors.length ? styles.layout : styles.layoutSingle}>
         <section className={styles.panel} aria-labelledby="case-study-title">
           <span className={styles.eyebrow}>CASE STUDY</span>
           <h2 id="case-study-title" className={styles.panelTitle}>
             مسیر توسعه پروژه
           </h2>
 
-          <section className={styles.chapter}>
-            <div className={styles.chapterHeading}>
+          <ol className={styles.timeline} aria-label="مراحل توسعه پروژه">
+            <li className={styles.chapter}>
               <span className={styles.number} aria-hidden="true">
                 01
               </span>
-              <h3>مسئله</h3>
-            </div>
-            <p>{project.problem}</p>
-          </section>
-          <section className={styles.chapter}>
-            <div className={styles.chapterHeading}>
+              <div className={styles.chapterContent}>
+                <h3>مسئله</h3>
+                <p>{project.problem}</p>
+              </div>
+            </li>
+            <li className={styles.chapter}>
               <span className={styles.number} aria-hidden="true">
                 02
               </span>
-              <h3>راه حل</h3>
-            </div>
-            <p>{project.solution}</p>
-          </section>
-          {project.learnings.length > 0 && (
-            <section className={styles.chapter}>
-              <div className={styles.chapterHeading}>
+              <div className={styles.chapterContent}>
+                <h3>راه حل</h3>
+                <p>{project.solution}</p>
+              </div>
+            </li>
+            {project.learnings.length > 0 && (
+              <li className={styles.chapter}>
                 <span className={styles.number} aria-hidden="true">
                   03
                 </span>
-                <h3>آموخته ها</h3>
-              </div>
-              <ul className={styles.learnings}>
-                {project.learnings.map((learning, index) => (
-                  <li key={index}>{learning}</li>
-                ))}
-              </ul>
-            </section>
-          )}
+                <div className={styles.chapterContent}>
+                  <h3>آموخته ها</h3>
+                  <ul className={styles.learnings}>
+                    {project.learnings.map((learning, index) => (
+                      <li key={index}>{learning}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            )}
+          </ol>
         </section>
 
-        {(project.tags.length > 0 || contributors.length > 0) && (
+        {contributors.length > 0 && (
           <aside className={styles.sidebar} aria-label="اطلاعات تکمیلی پروژه">
-            {project.tags.length > 0 && (
-              <section className={styles.panel} aria-labelledby="project-tags-title">
-                <span className={styles.eyebrow}>STACK</span>
-                <h2 id="project-tags-title" className={styles.panelTitle}>
-                  برچسب ها
-                </h2>
-                <ProjectTags tags={project.tags} />
-              </section>
-            )}
-            {contributors.length > 0 && (
-              <section className={styles.panel} aria-labelledby="project-members-title">
-                <span className={styles.eyebrow}>TEAM</span>
-                <h2 id="project-members-title" className={styles.panelTitle}>
-                  اعضای پروژه
-                </h2>
-                <ProjectMemberCarousel key={project.id} members={contributors} />
-              </section>
-            )}
+            <section className={`${styles.panel} ${styles.membersPanel}`} aria-labelledby="project-members-title">
+              <span className={styles.eyebrow}>TEAM</span>
+              <h2 id="project-members-title" className={styles.panelTitle}>
+                اعضای پروژه
+              </h2>
+              <ProjectMemberCarousel key={project.id} members={contributors} />
+            </section>
           </aside>
         )}
       </div>

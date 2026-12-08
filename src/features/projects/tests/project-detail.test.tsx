@@ -33,3 +33,13 @@ test('renders the shared member card for the project contributor', () => {
   expect(html).toContain(`href="${contributor.links.github}"`)
   expect(html).not.toContain('aria-label="مشاهده رزومه آرمان غلامعلی"')
 })
+
+test('presents the case study as an ordered timeline and places tags in the hero', () => {
+  const html = renderProject('/projects/sam-market')
+  const timeline = html.match(/<ol[^>]*aria-label="مراحل توسعه پروژه"[^>]*>([\s\S]*?)<\/ol>/)?.[1]
+  expect(timeline).toBeDefined()
+  expect(timeline).toMatch(/مسئله[\s\S]*راه حل[\s\S]*آموخته ها/)
+  const hero = html.match(/<header[^>]*>\s*<div[^>]*>[\s\S]*?id="page-title"[\s\S]*?<\/header>/)?.[0]
+  expect(hero).toContain('id="project-tags-title"')
+  expect(hero).toContain('href="/projects?tag=React"')
+})
