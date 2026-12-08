@@ -62,3 +62,5 @@ This file records actual AI usage. Each member completes their own entries.
 ## Deployment preparation
 
 Codex added the main-only Pages deployment job, project base path, SPA fallback, and post-deploy smoke checks. GitHub Pages activation requires a repository administrator.
+
+The deployment review added a Chromium-enabled Docker builder and a Vercel prebuilt preview gate. A local integration build used the actual resume generator and static blog renderer, in that order around Vite. All four PDF downloads matched the generated files over local HTTP.
