@@ -1,0 +1,146 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import './tokens.css';
+@import './effects.css';
+@source '../../../features/home';
+@source '..';
+
+@layer base {
+  :where(.prism-design) {
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :where(.prism-design, .prism-design *) {
+    box-sizing: border-box;
+    border: 0 solid;
+  }
+  :where(.prism-design *)::before,
+  :where(.prism-design *)::after {
+    box-sizing: border-box;
+    border: 0 solid;
+  }
+  :where(.prism-design) :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, pre) {
+    margin: 0;
+  }
+  :where(.prism-design) :where(h1, h2, h3, h4) {
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: balance;
+  }
+  :where(.prism-design) :where(ul, ol) {
+    list-style: none;
+    padding: 0;
+  }
+  :where(.prism-design) :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  :where(.prism-design) :where(button, input, textarea, select) {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    background: transparent;
+    margin: 0;
+    padding: 0;
+  }
+  :where(.prism-design) :where(button) {
+    cursor: pointer;
+  }
+  :where(.prism-design) :where(button:disabled) {
+    cursor: not-allowed;
+  }
+  :where(.prism-design) :where(img, svg, video) {
+    display: block;
+    max-width: 100%;
+  }
+  :where(.prism-design) :where(img, video) {
+    height: auto;
+  }
+  :where(.prism-design) :where(:focus-visible) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+  :where(.prism-design) ::placeholder {
+    color: var(--fg-subtle);
+    opacity: 1;
+  }
+  :where(.prism-design) ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  html[lang='fa'] :where(.prism-design) {
+    --tracking-tight: 0em;
+    --tracking-tighter: 0em;
+    --text-display--letter-spacing: 0em;
+    --text-headline--letter-spacing: 0em;
+    --text-title--letter-spacing: 0em;
+    --text-heading--letter-spacing: 0em;
+  }
+}
+.prism-layout-body {
+  padding-block-start: var(--header-height);
+}
+.prism-home-main {
+  background: var(--canvas);
+  min-height: 65vh;
+  overflow-x: clip;
+}
+.prism-layout {
+  min-height: 100vh;
+}
+.prism-layout[data-design-page='true'] {
+  background: var(--canvas);
+}
+.prism-layout [id] {
+  scroll-margin-block-start: calc(var(--header-height) + 1rem);
+}
+.prism-layout .prism-design :focus-visible {
+  outline-color: var(--focus-ring);
+}
+html[lang='fa'] .prism-design .text-display {
+  font-size: clamp(1.65rem, 0.95rem + 2.4vw, 3.25rem);
+  line-height: 1.54;
+}
+html[lang='fa'] .prism-design .text-headline {
+  font-size: clamp(1.7rem, 1rem + 2.6vw, 3.5rem);
+  line-height: 1.54;
+}
+html[lang='fa'] .prism-design .text-title {
+  font-size: clamp(1.5rem, 1.08rem + 1.8vw, 2.75rem);
+  line-height: 1.52;
+}
+html[lang='fa'] .prism-design .text-heading {
+  line-height: 1.62;
+}
+html[lang='fa'] .prism-design .text-lead {
+  line-height: 1.98;
+}
+html[lang='fa'] .prism-design :is(p, li) {
+  line-height: 1.9;
+}
+html[lang='fa'] .prism-design .font-semibold {
+  font-weight: 700;
+}
+html[lang='en'] .prism-design .caps-en {
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  html[lang='fa'] .prism-design .text-display {
+    font-size: clamp(1.75rem, 0.55rem + 2.35vw, 2.4rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prism-design *,
+  .prism-design *::before,
+  .prism-design *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
