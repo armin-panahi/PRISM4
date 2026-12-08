@@ -90,4 +90,3 @@ This file records actual AI usage. Each member completes their own entries.
 
 - ChatGPT aligned the detail panels with consistent padding and heading scale, reduced hero spacing, moved the shared clickable tags into a compact technology strip in the hero, and presented the existing problem, solution, and learnings in an ordered timeline with visual connectors. The contributor carousel and shared MemberCard were preserved; no project data was changed.
 - Added a regression test for timeline ordering and tag placement. `npm run check` passed with 41 Vitest tests, 5 blog tests, and the production build. Headless Chrome verified matching panel top positions on desktop, three timeline steps, tag placement, and no horizontal overflow at 1440x900, 1366x768, and 390x844. Vertical scrolling remains necessary; visual screenshot review was not performed.
-

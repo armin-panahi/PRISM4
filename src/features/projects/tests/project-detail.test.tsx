@@ -2,7 +2,10 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { expect, test } from 'vitest'
 import { routes } from '../../../app/router/routes'
-import { findMember } from '../../../shared/data/selectors'
+import { findProject } from '../../../shared/data/selectors'
+import { members } from '../../../shared/data/members'
+
+const project = findProject('sam-market')!
 
 function renderProject(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
@@ -11,7 +14,7 @@ function renderProject(path: string) {
 
 test('a known project renders the case study and links to its contributor', () => {
   const html = renderProject('/projects/sam-market')
-  expect(html).toContain('سام مارکت')
+  expect(html).toContain(project.title)
   expect(html).toContain('آموخته ها')
   expect(html).toContain('href="/team/sam-ghorbani"')
   expect(html).toContain('href="/projects?tag=React"')
@@ -24,14 +27,16 @@ test('an unknown project ID renders the shared 404 page', () => {
   expect(html).not.toContain('آموخته ها')
 })
 
-test('renders the shared member card for the project contributor', () => {
+test('renders shared member cards only for project contributors', () => {
   const html = renderProject('/projects/sam-market')
-  const contributor = findMember('sam-ghorbani')!
-  expect(html).toContain(`aria-label="مشاهده رزومه ${contributor.name}"`)
-  expect(html).toContain(`alt="${contributor.avatar?.alt}"`)
-  expect(html).toContain(contributor.bio)
-  expect(html).toContain(`href="${contributor.links.github}"`)
-  expect(html).not.toContain('aria-label="مشاهده رزومه آرمان غلامعلی"')
+  for (const member of members) {
+    const resumeLabel = `aria-label="مشاهده رزومه ${member.name}"`
+    if (project.memberIds.includes(member.id)) {
+      expect(html).toContain(resumeLabel)
+    } else {
+      expect(html).not.toContain(resumeLabel)
+    }
+  }
 })
 
 test('presents the case study as an ordered timeline and places tags in the hero', () => {

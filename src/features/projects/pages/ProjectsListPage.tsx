@@ -52,7 +52,7 @@ export function ProjectsPage() {
         <div className={styles.fields}>
           <div className={styles.field}>
             <label htmlFor="project-search">جستجو</label>
-            <input className={styles.control} id="project-search" ref={searchInputRef} type="text" value={searchQuery} onChange={(e) => updateSearchQuery(e.target.value)} />
+            <input className={styles.control} id="project-search" ref={searchInputRef} type="search" value={searchQuery} onChange={(e) => updateSearchQuery(e.target.value)} />
           </div>
           <div className={styles.field}>
             <label htmlFor="member-filter">فیلتر بر اساس عضو</label>
