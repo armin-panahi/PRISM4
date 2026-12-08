@@ -2,16 +2,28 @@ import { ProjectCard } from '../../../shared/components/ProjectCard'
 import { members } from '../../../shared/data/members'
 import { projects } from '../../../shared/data/projects'
 
-import { useLocation, useNavigationType, useSearchParams } from 'react-router'
-import { useEffect, useRef, useState } from 'react'
-import { filterProjects, getVisibleTags, searchProjects } from '../projects-filters'
-import { findMember } from '../../../shared/data/selectors'
-import { hasProjectFilters, resetProjectFilters, updateFilterParam, updateTagParams } from '../project-filter-params'
+import { useLocation, useNavigationType } from 'react-router'
+import { useEffect, useRef } from 'react'
+import { useProjectFilters } from '../hooks/useProjectFilters'
 import styles from './ProjectsListPage.module.css'
 
 export function ProjectsPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const [tagSearch, setTagSearch] = useState('') // for filtering the available tags to show to user
+  const {
+    searchQuery,
+    memberSlug,
+    tagSearch,
+    setTagSearch,
+    hasFilters,
+    canReset,
+    visibleTags,
+    hasHiddenTags,
+    visibleProjects,
+    isTagSelected,
+    updateSearchQuery,
+    updateMemberSlug,
+    updateTagFilter,
+    resetFilters,
+  } = useProjectFilters()
   const searchInputRef = useRef<HTMLInputElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const { key, state } = useLocation()
@@ -25,35 +37,8 @@ export function ProjectsPage() {
     window.scrollTo({ top: 0, left: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' })
   }, [key, state, navigationType])
 
-  const searchQuery = searchParams.get('q') ?? ''
-  const searchedProjects = searchProjects(projects, searchQuery)
-  const memberSlug = searchParams.get('member') ?? ''
-  const member = memberSlug ? findMember(memberSlug) : null
-  const tags = searchParams.getAll('tag')
-  const availableTags = [...new Set(projects.flatMap((project) => project.tags))] // to be shown to user for selection
-  const formattedSelectedTags = new Set(tags.map((tag) => tag.toLowerCase().trim())) // came from URL
-  const hasFilters = hasProjectFilters(searchParams)
-  const canReset = hasFilters || tagSearch !== ''
-
-  const visibleTags = getVisibleTags(availableTags, tagSearch, tags)
-  const hasHiddenTags = !tagSearch.trim() && availableTags.length > visibleTags.length
-  const visibleProjects = memberSlug && !member ? [] : filterProjects(searchedProjects, member?.id ?? '', tags)
-
-  function updateSearchQuery(value: string) {
-    setSearchParams(updateFilterParam(searchParams, 'q', value), { replace: true })
-  }
-
-  function updateMemberSlug(value: string) {
-    setSearchParams(updateFilterParam(searchParams, 'member', value))
-  }
-
-  function updateTagFilter(tag: string, checked: boolean) {
-    setSearchParams(updateTagParams(searchParams, tag, checked))
-  }
-
-  function resetFilters() {
-    if (hasProjectFilters(searchParams)) setSearchParams(resetProjectFilters(searchParams))
-    setTagSearch('')
+  function handleResetFilters() {
+    resetFilters()
     searchInputRef.current?.focus()
   }
 
@@ -97,7 +82,7 @@ export function ProjectsPage() {
             <div className={styles.tagOptions}>
               {visibleTags.length === 0 && <p className={styles.noTags}>برچسبی پیدا نشد.</p>}
               {visibleTags.map((tag) => {
-                const selected = formattedSelectedTags.has(tag.trim().toLowerCase())
+                const selected = isTagSelected(tag)
                 return (
                   <button className={styles.tagOption} key={tag} type="button" role="switch" aria-checked={selected} onClick={() => updateTagFilter(tag, !selected)}>
                     <bdi>{tag}</bdi>
@@ -128,7 +113,7 @@ export function ProjectsPage() {
               {visibleProjects.length.toLocaleString('fa-IR')} پروژه پیدا شد
             </p>
           )}
-          <button className={styles.resetFilters} type="button" onClick={resetFilters}>
+          <button className={styles.resetFilters} type="button" onClick={handleResetFilters}>
             <span aria-hidden="true">×</span>
             پاک کردن همه فیلترها
           </button>
