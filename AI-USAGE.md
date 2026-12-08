@@ -58,3 +58,7 @@ This file records actual AI usage. Each member completes their own entries.
 
 - Codex helped via writing Vitest coverage for React Router memory history.
 - Verification: `npm run check` passed with 15 Vitest tests and a production build. The new controls were not checked in a browser.
+
+## Deployment preparation
+
+Codex added the main-only Pages deployment job, project base path, SPA fallback, and post-deploy smoke checks. GitHub Pages activation requires a repository administrator.

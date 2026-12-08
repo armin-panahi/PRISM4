@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main, features]
+  workflow_dispatch:
   pull_request:
     branches: [main, features]
 
@@ -24,7 +25,15 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run check
+      - name: Check release build at the Pages base path
+        env:
+          PRISM_BASE_PATH: /${{ github.event.repository.name }}/
+        run: npm run check
+      - name: Verify Pages assets and prepare deep-link fallback
+        run: node scripts/prepare-pages.mjs "/${{ github.event.repository.name }}/"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
   container:
     name: Docker build and smoke test
@@ -37,8 +46,8 @@ jobs:
           docker run -d --name prism4 -p 127.0.0.1:8080:8080 prism4:test
           origin=http://127.0.0.1:8080
           curl -fsS --retry 10 --retry-all-errors --retry-delay 1 "$origin/" -o /tmp/home.html
-          curl -fsS "$origin/blog/suggesting-related-articles" -o /tmp/article.html
-          cmp /tmp/home.html /tmp/article.html
+          curl -fsS "$origin/projects?member=test" -o /tmp/projects.html
+          cmp /tmp/home.html /tmp/projects.html
           entry=$(grep -oE '/assets/[^"]+\.js' /tmp/home.html | head -1)
           test -n "$entry"
           curl -fsS "$origin$entry" -o /tmp/entry.js
@@ -46,3 +55,33 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/assets/missing.js")" = 404
       - if: failure()
         run: docker logs prism4 || true
+
+  deploy:
+    name: Publish production to GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [quality, container]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish tested artifact
+        id: publish
+        uses: actions/deploy-pages@v4
+      - name: Verify published site and deep link fallback
+        env:
+          SITE: ${{ steps.publish.outputs.page_url }}
+        run: |
+          site="${SITE%/}"
+          curl -fsSL --retry 5 --retry-all-errors "$site/" -o /tmp/home.html
+          entry=$(grep -oE 'src="[^"]+\.js"' /tmp/home.html | head -1 | cut -d'"' -f2)
+          test -n "$entry"
+          origin=$(echo "$site" | cut -d/ -f1-3)
+          curl -fsSL "$origin$entry" -o /tmp/app.js
+          test -s /tmp/app.js
+          status=$(curl -sSL -w '%{http_code}' "$site/projects?member=test" -o /tmp/deep.html)
+          [[ "$status" == 200 || "$status" == 404 ]]
+          grep -Fq "$entry" /tmp/deep.html

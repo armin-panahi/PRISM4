@@ -61,9 +61,17 @@ Assignments describe ownership, not completed contributions. Each member must ad
 - React Router: installed with initial routes, temporary layout and 404 handling.
 - Data models, card contracts and base styles: proposed implementation awaiting team review.
 - CI: configured; verify the GitHub run after pushing.
-- Docker and deployment: initial package D tasks.
+- Docker and deployment: Nginx container checks and the GitHub Pages release workflow are tracked in [PR #19](https://github.com/armin-panahi/PRISM4/pull/19). Pages activation and the first release are pending.
 - Final deadline: unspecified in the original brief; confirm with the mentor.
 
 Required features include home, member list, shared resume template, project list and details, blog list and details, 404 handling, responsive layouts, accessibility and shareable URL filters. Each member provides one article of about 250 words and their own resume PDF.
 
 The hero slider is a team choice. Dark mode, print resumes, Vitest, command palette, bilingual support, extra articles and Lighthouse scores are bonus work, not substitutes for core requirements.
+
+## Production deployment
+
+GitHub Pages serves the production build from main. A repository admin must set Settings → Pages → Build and deployment → Source to GitHub Actions. The expected project URL is https://armin-panahi.github.io/PRISM4/. The first production release requires the reviewed features-to-main release PR.
+
+CI builds the app with its repository base path, checks compiled assets, and packages dist as a Pages artifact. The container job independently tests Nginx at the domain root. Publishing requires both jobs to pass. Use the CI workflow's manual run on main to redeploy. To roll back, revert the release change on main through review and deploy the resulting commit.
+
+Pages serves 404.html for an unmatched deep link. That file boots the router at the original URL (including its query). Known prerendered pages take precedence. An SPA route can therefore render correctly on direct entry even when Pages returns HTTP 404. After release, verify a direct visit and reload for /team, /projects, and /blog, switch language and theme, and open an unknown route.
