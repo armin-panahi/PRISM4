@@ -1,0 +1,184 @@
+.panel {
+  --contact-glow-x: 95%;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  min-width: 0;
+  padding: clamp(1.25rem, 4.5vw, 3rem);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse at var(--contact-glow-x) 5%, var(--glow), transparent 49%),
+    var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.panel[dir='rtl'] {
+  --contact-glow-x: 5%;
+  font-family: var(--font-body, 'Vazirmatn', sans-serif);
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+  mask-image: radial-gradient(ellipse at var(--contact-glow-x) 0%, #000 0%, transparent 85%);
+}
+
+.intro,
+.formPanel {
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--fg);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.panel[dir='rtl'] .title {
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  line-height: 1.5;
+  letter-spacing: normal;
+  font-weight: 800;
+}
+
+.description {
+  max-width: 32rem;
+  margin-block-start: 1.15rem;
+  color: var(--fg-muted);
+  font-size: clamp(0.95rem, 1.4vw, 1.0625rem);
+  line-height: 1.75;
+}
+
+.formPlaceholder {
+  display: grid;
+  min-height: 24rem;
+  place-items: center;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.label {
+  color: var(--fg);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.field .input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--canvas) 82%, transparent);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  transition:
+    border-color 180ms,
+    box-shadow 180ms;
+}
+
+.field .input:hover {
+  border-color: var(--fg-subtle);
+}
+
+.field .input:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.field .input[aria-invalid='true'] {
+  border-color: #e05252;
+}
+
+.field .textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: 0.2rem;
+}
+
+.submit {
+  min-height: 2.75rem;
+}
+
+.note {
+  color: var(--fg-muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.status {
+  display: block;
+  color: var(--fg);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.status:empty {
+  display: block;
+  height: 0;
+  margin-block-start: -1.1rem;
+}
+
+@media (max-width: 767px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
+  }
+
+  .formPlaceholder {
+    min-height: 22rem;
+  }
+}
+
+@media (max-width: 399px) {
+  .submit {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input {
+    transition: none;
+  }
+}

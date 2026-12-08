@@ -1,0 +1,210 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import './tokens.css';
+@import './effects.css';
+@source '../../../features/home/components';
+@source '../../../features/home/pages';
+@source '../components';
+@source '../layouts';
+
+@layer base {
+  :where(.prism-design) {
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :where(.prism-design, .prism-design *):not(:where(.canonical-member-card *)) {
+    box-sizing: border-box;
+    border: 0 solid;
+  }
+  :where(.prism-design *):not(:where(.canonical-member-card *))::before,
+  :where(.prism-design *):not(:where(.canonical-member-card *))::after {
+    box-sizing: border-box;
+    border: 0 solid;
+  }
+  :where(.prism-design)
+    :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, pre):not(
+      :where(.canonical-member-card *)
+    ) {
+    margin: 0;
+  }
+  :where(.prism-design) :where(h1, h2, h3, h4):not(:where(.canonical-member-card *)) {
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: balance;
+  }
+  :where(.prism-design) :where(ul, ol):not(:where(.canonical-member-card *)) {
+    list-style: none;
+    padding: 0;
+  }
+  :where(.prism-design) :where(a):not(:where(.canonical-member-card *)) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  :where(.prism-design)
+    :where(button, input, textarea, select):not(:where(.canonical-member-card *)) {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    background: transparent;
+    margin: 0;
+    padding: 0;
+  }
+  :where(.prism-design) :where(button):not(:where(.canonical-member-card *)) {
+    cursor: pointer;
+  }
+  :where(.prism-design) :where(button:disabled):not(:where(.canonical-member-card *)) {
+    cursor: not-allowed;
+  }
+  :where(.prism-design) :where(img, svg, video):not(:where(.canonical-member-card *)) {
+    display: block;
+    max-width: 100%;
+  }
+  :where(.prism-design) :where(img, video):not(:where(.canonical-member-card *)) {
+    height: auto;
+  }
+  :where(.prism-design) :where(:focus-visible):not(:where(.canonical-member-card *)) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+  :where(.prism-design) :where(:not(.canonical-member-card *))::placeholder {
+    color: var(--fg-subtle);
+    opacity: 1;
+  }
+  :where(.prism-design) :where(:not(.canonical-member-card *))::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  html[lang='fa'] :where(.prism-design) {
+    --tracking-tight: 0em;
+    --tracking-tighter: 0em;
+    --text-display--letter-spacing: 0em;
+    --text-headline--letter-spacing: 0em;
+    --text-title--letter-spacing: 0em;
+    --text-heading--letter-spacing: 0em;
+  }
+}
+/* The canonical MemberCard owns its styles in both Home and Team. */
+.canonical-member-card {
+  font-family: var(--font-body);
+  line-height: 1.8;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+  text-rendering: auto;
+  -webkit-font-smoothing: auto;
+}
+.canonical-member-card a {
+  text-underline-offset: 0.25em;
+}
+.prism-layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.prism-layout-body {
+  flex: 1 0 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-block-start: var(--header-height);
+}
+.prism-layout-body > main {
+  flex: 1 0 auto;
+  min-height: 0;
+  min-width: 0;
+}
+.prism-home-main {
+  background: var(--canvas);
+  overflow-x: clip;
+}
+/* Preserve existing dark feature tokens; bridge light theme to the same shared palette. */
+.prism-layout[data-theme='light'] {
+  --color-background: var(--canvas);
+  --color-text: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-accent: var(--accent-text);
+  --color-accent-hover: var(--accent-hover);
+  --color-link: var(--accent-text);
+  --color-border: var(--line);
+  --color-detail-text: var(--fg-muted);
+  color: var(--color-text);
+  background: var(--color-background);
+}
+/* Keep the initial decorative highlight without creating an interactive control. */
+.about-principles:not(:has(.about-principle:hover)) > li:first-child .about-principle {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background-color: color-mix(in srgb, var(--fg) 3%, transparent);
+}
+.about-principles:not(:has(.about-principle:hover)) > li:first-child .about-principle-seam {
+  opacity: 1;
+}
+.about-principles:not(:has(.about-principle:hover)) > li:first-child .about-principle-number {
+  scale: 1.05;
+  -webkit-text-stroke-color: var(--accent);
+}
+.about-principles:not(:has(.about-principle:hover)) > li:first-child .about-principle-icon {
+  scale: 1.05;
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.about-principles:not(:has(.about-principle:hover)) > li:first-child .about-principle-title {
+  color: var(--accent-text);
+}
+.prism-layout[data-design-page='true'] {
+  background: var(--canvas);
+}
+.prism-layout [id] {
+  scroll-margin-block-start: calc(var(--header-height) + 1rem);
+}
+.prism-layout .prism-design :focus-visible:not(:where(.canonical-member-card *)) {
+  outline-color: var(--focus-ring);
+}
+html[lang='fa'] .prism-design .text-display {
+  font-size: clamp(1.65rem, 0.95rem + 2.4vw, 3.25rem);
+  line-height: 1.54;
+}
+html[lang='fa'] .prism-design .text-headline {
+  font-size: clamp(1.7rem, 1rem + 2.6vw, 3.5rem);
+  line-height: 1.54;
+}
+html[lang='fa'] .prism-design .text-title {
+  font-size: clamp(1.5rem, 1.08rem + 1.8vw, 2.75rem);
+  line-height: 1.52;
+}
+html[lang='fa'] .prism-design .text-heading {
+  line-height: 1.62;
+}
+html[lang='fa'] .prism-design .text-lead {
+  line-height: 1.98;
+}
+html[lang='fa'] .prism-design :is(p, li):not(:where(.canonical-member-card *)) {
+  line-height: 1.9;
+}
+html[lang='fa'] .prism-design .font-semibold {
+  font-weight: 700;
+}
+html[lang='en'] .prism-design .caps-en {
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  html[lang='fa'] .prism-design .text-display {
+    font-size: clamp(1.75rem, 0.55rem + 2.35vw, 2.4rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prism-design *:not(:where(.canonical-member-card *)),
+  .prism-design *:not(:where(.canonical-member-card *))::before,
+  .prism-design *:not(:where(.canonical-member-card *))::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
