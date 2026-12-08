@@ -3,7 +3,7 @@ import type { Project } from '../types/content'
 export const projects: readonly Project[] = [
   {
     id: 'sam-market',
-    title: 'سام مارکت',
+    title: 'مارکت تست',
     summary: 'فروشگاه آنلاین فارسی برای خرید روزمره، ساخته شده در تمرین هفتگی بوتکمپ فرانت اند.',
     problem: 'ساده کردن مرور دسته بندی ها و انتخاب محصولات روزمره در یک فروشگاه مواد غذایی.',
     solution:
@@ -14,7 +14,7 @@ export const projects: readonly Project[] = [
       'توسعه فروشگاه با استفاده از React و TypeScript',
     ],
     tags: ['HTML', 'CSS', 'JS', 'React', 'TypeScript', 'Docker', 'vite', 'Git'],
-    memberIds: ['sam-ghorbani', 'armin-panahi', 'amirhossein-feizi'],
+    memberIds: ['sam-ghorbani', 'armin-panahi', 'amirhossein-feizi', 'arman-gholamali'],
     links: {
       repository: 'https://github.com/Sami-gh05/tdd-shop',
       live: 'https://sam-market.vercel.app/',

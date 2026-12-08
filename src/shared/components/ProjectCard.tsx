@@ -6,26 +6,30 @@ import styles from './ProjectCard.module.css'
 export function ProjectCard({ project, members }: ProjectCardProps) {
   return (
     <article className={styles.card}>
-      <div className={styles.cover}>
-        {project.image ? (
-          <img className={styles.image} src={project.image.src} alt={project.image.alt} loading="lazy" decoding="async" />
-        ) : (
-          <div className={styles.placeholder} aria-hidden="true">
-            <span>PRISM4</span>
-            <span className={styles.placeholderMark}>◇</span>
-          </div>
-        )}
+      <div className={styles.overview}>
+        <div className={styles.cover}>
+          {project.image ? (
+            <img className={styles.image} src={project.image.src} alt={project.image.alt} loading="lazy" decoding="async" />
+          ) : (
+            <div className={styles.placeholder} aria-hidden="true">
+              <span>PRISM4</span>
+              <span className={styles.placeholderMark}>◇</span>
+            </div>
+          )}
+        </div>
+        <div className={styles.intro}>
+          <h2 className={styles.title}>
+            <Link className={styles.titleLink} to={`/projects/${encodeURIComponent(project.id)}`}>
+              {project.title}
+              <span className={styles.arrow} aria-hidden="true">
+                ↖
+              </span>
+            </Link>
+          </h2>
+          <p className={styles.summary}>{project.summary}</p>
+        </div>
       </div>
       <div className={styles.content}>
-        <h2 className={styles.title}>
-          <Link className={styles.titleLink} to={`/projects/${encodeURIComponent(project.id)}`}>
-            {project.title}
-            <span className={styles.arrow} aria-hidden="true">
-              ↖
-            </span>
-          </Link>
-        </h2>
-        <p className={styles.summary}>{project.summary}</p>
         <ProjectTags tags={project.tags} compact />
         {members.length > 0 && (
           <footer className={styles.footer}>

@@ -1,4 +1,6 @@
 .card {
+  --card-padding: clamp(1rem, 2.5vw, 1.25rem);
+
   position: relative;
   isolation: isolate;
   display: flex;
@@ -13,8 +15,12 @@
     box-shadow 220ms;
 }
 
-.card:focus-within {
+.card:has(.titleLink:focus-visible) {
   border-color: var(--color-accent);
+}
+
+.overview {
+  position: relative;
 }
 
 .cover {
@@ -56,13 +62,22 @@
   line-height: 1;
 }
 
+.intro,
 .content {
   display: flex;
-  flex: 1;
   flex-direction: column;
   gap: 0.75rem;
   min-inline-size: 0;
-  padding: clamp(1rem, 2.5vw, 1.25rem);
+  padding-inline: var(--card-padding);
+}
+
+.intro {
+  padding-block-start: var(--card-padding);
+}
+
+.content {
+  flex: 1;
+  padding-block: 1.25rem var(--card-padding);
 }
 
 .title,
@@ -89,7 +104,7 @@
   position: absolute;
   z-index: 1;
   inset: 0;
-  border-radius: 1rem;
+  border-radius: 1rem 1rem 0 0;
   content: '';
 }
 
@@ -163,12 +178,12 @@
 }
 
 @media (hover: hover) {
-  .card:hover {
+  .card:has(.overview:hover) {
     border-color: var(--color-accent);
     box-shadow: 0 18px 40px -20px rgb(255 106 0 / 45%);
   }
 
-  .card:hover .image {
+  .overview:hover .image {
     transform: scale(1.035);
   }
 
@@ -190,7 +205,7 @@
     transition: none;
   }
 
-  .card:hover .image {
+  .overview:hover .image {
     transform: none;
   }
 }
