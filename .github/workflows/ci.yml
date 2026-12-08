@@ -25,24 +25,34 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - name: Install Chromium for resume generation when present
-        if: hashFiles('scripts/generate-resumes.mjs') != ''
-        run: ./node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Install Chromium for resume generation
+        run: npx playwright install --with-deps chromium
+
       - name: Check release build at the Pages base path
         env:
           PRISM_BASE_PATH: /${{ github.event.repository.name }}/
         run: npm run check
+
+      - name: Verify generated resumes
+        run: node scripts/verify-resume-downloads.mjs
+
       - name: Verify Pages assets and prepare deep-link fallback
         run: node scripts/prepare-pages.mjs "/${{ github.event.repository.name }}/"
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
-    container:
+  container:
     name: Docker build and smoke test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
       - run: docker build -t prism4:test .
 
       - name: Check the running production server
@@ -54,7 +64,7 @@ jobs:
 
           curl -fsS --retry 10 --retry-all-errors --retry-delay 1 "$origin/" -o /tmp/home.html
 
-          for route in /projects /team /projects?member=test; do
+          for route in '/projects' '/team' '/projects?member=test'; do
             curl -fsS "$origin$route" -o /tmp/route.html
             cmp /tmp/home.html /tmp/route.html
           done
@@ -94,9 +104,9 @@ jobs:
             curl -fsSIL "$origin$route" | grep -Ei '^content-type:.*text/html'
           done
 
-      - name: Verify resume downloads when integrated
-        if: hashFiles('scripts/generate-resumes.mjs') != ''
+      - name: Verify resume downloads
         run: |
+          mkdir -p dist
           docker cp prism4:/usr/share/nginx/html/. dist
           node scripts/verify-resume-downloads.mjs http://127.0.0.1:8080
 
@@ -128,6 +138,7 @@ jobs:
       - name: Publish tested artifact
         id: publish
         uses: actions/deploy-pages@v4
+
       - name: Verify published site and deep link fallback
         env:
           SITE: ${{ steps.publish.outputs.page_url }}
