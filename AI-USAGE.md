@@ -127,3 +127,9 @@ This file records actual AI usage. Each member completes their own entries.
 - Changes: document shared layout and provider ownership, current commands and test locations, production bundle reporting, current card reuse/adapters, and the post-merge test/card consolidation that Sam volunteered to coordinate. Preserve existing documentation history and AI usage entries. No runtime source, dependency or test configuration changes are included in this documentation package.
 - Verification: inspected the PR review, relevant source and documentation, package scripts, Vite configuration and successful CI job log for `f6b0a8d`. The documented test counts and build results come from that code revision. A new full `npm run check` after applying this documentation-only package has not been run at the time of writing; record its actual result before requesting review again.
 - PR: [#18](https://github.com/armin-panahi/PRISM4/pull/18). It remains open and under review; no merge or approval is claimed.
+
+## Restore shared layout after PR review - 2026-12-09
+
+- Member: Sam Ghorbani (package C).
+- ChatGPT traced the shared layout regression to revert commit `5ec937e`, restored the 114 affected paths from the previously integrated revision `12799b7`, verified their contents against that revision, and reapplied the browser-environment guard and existing unknown-project test adjustment for the shared 404 page. Projects implementation was preserved.
+- Verification: the full `npm run check` passed with 83 Vitest tests in 16 files, 5 Node blog tests, validation of 7 articles including development fixtures, and a production build (exit code 0). The restored shared layout integration suite passed. No final browser visual review was performed. The newer `origin/features` revision `f98b225` (member-resume PR #7) was fetched but is not yet merged into the Projects branch.

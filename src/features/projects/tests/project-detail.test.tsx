@@ -23,7 +23,8 @@ test('a known project renders the case study and links to its contributor', () =
 
 test('an unknown project ID renders the shared 404 page', () => {
   const html = renderProject('/projects/unknown-project')
-  expect(html).toContain('۴۰۴ — صفحه پیدا نشد')
+  expect(html).toMatch(/<h1\b[^>]*>\s*صفحه پیدا نشد\s*<\/h1>/)
+  expect(html).toContain('۴۰۴')
   expect(html).not.toContain('آموخته ها')
 })
 
