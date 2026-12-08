@@ -1,0 +1,195 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  block-size: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  transition:
+    border-color 220ms,
+    box-shadow 220ms;
+}
+
+.card:focus-within {
+  border-color: var(--color-accent);
+}
+
+.cover {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+}
+
+.image,
+.placeholder {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 300ms;
+}
+
+.placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-1);
+  background:
+    radial-gradient(ellipse at 15% 100%, rgb(255 106 0 / 20%), transparent 65%),
+    var(--color-surface-raised);
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+.placeholderMark {
+  color: var(--color-accent);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-inline-size: 0;
+  padding: clamp(1rem, 2.5vw, 1.25rem);
+}
+
+.title,
+.summary {
+  margin: 0;
+}
+
+.title {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.5;
+}
+
+.titleLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  color: var(--color-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.arrow {
+  display: grid;
+  flex: 0 0 2rem;
+  block-size: 2rem;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-accent);
+  transition:
+    background-color 220ms,
+    color 220ms;
+}
+
+.summary {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.content .tags {
+  gap: 0.375rem;
+}
+
+.tags .tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 1.75rem;
+  padding: 0.1875rem 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
+}
+
+.footer {
+  display: grid;
+  gap: var(--space-1);
+  margin-block-start: auto;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.memberLabel {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.memberLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.avatar {
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.titleLink:focus-visible .arrow {
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 18px 40px -20px rgb(255 106 0 / 45%);
+  }
+
+  .card:hover .image {
+    transform: scale(1.035);
+  }
+
+  .titleLink:hover,
+  .memberLink:hover {
+    color: var(--color-accent);
+  }
+
+  .titleLink:hover .arrow {
+    background: var(--color-accent);
+    color: var(--color-background);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .image,
+  .arrow {
+    transition: none;
+  }
+
+  .card:hover .image {
+    transform: none;
+  }
+}
