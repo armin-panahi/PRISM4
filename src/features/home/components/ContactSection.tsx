@@ -1,3 +1,4 @@
+import { useEffect, useRef, type RefObject } from 'react'
 import { MailIcon, SocialIcon, UsersIcon } from '../../../shared/prism-design/components/icons/index'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
 import { IconButton } from '../../../shared/prism-design/components/ui/IconButton'
@@ -11,20 +12,41 @@ import { usePrefersReducedMotion } from '../../../shared/prism-design/hooks/useM
 import { cn } from '../../../shared/prism-design/utils/cn'
 import { lazyWithRetry } from '../../../shared/prism-design/utils/lazyWithRetry'
 
+import { useNearViewport } from '../hooks/useNearViewport'
+
 const ContactForm = lazyWithRetry(() => import('./ContactForm'))
+
+function focusContactInput(reducedMotion: boolean): boolean {
+  const input = document.getElementById('name')
+  if (!(input instanceof HTMLInputElement)) return false
+  input.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' })
+  input.focus({ preventScroll: true })
+  return true
+}
+
+// The effect runs when the Suspense content commits, including after a retry.
+function ContactFormWithFocus({ focusRequestedRef, reducedMotion }: { focusRequestedRef: RefObject<boolean>; reducedMotion: boolean }) {
+  useEffect(() => {
+    if (focusRequestedRef.current && focusContactInput(reducedMotion)) {
+      focusRequestedRef.current = false
+    }
+  }, [focusRequestedRef, reducedMotion])
+
+  return <ContactForm />
+}
 
 export function ContactSection() {
   const { t } = useI18n()
   const reducedMotion = usePrefersReducedMotion()
 
+  const formPanelRef = useRef<HTMLDivElement>(null)
+  const focusRequestedRef = useRef(false)
+  const { ready, loadNow } = useNearViewport(formPanelRef)
+
   const focusContactForm = () => {
-    const input = document.getElementById('name')
-    if (input instanceof HTMLInputElement) {
-      input.scrollIntoView({
-        behavior: reducedMotion ? 'auto' : 'smooth',
-        block: 'center',
-      })
-      input.focus({ preventScroll: true })
+    if (!focusContactInput(reducedMotion)) {
+      focusRequestedRef.current = true
+      loadNow()
     }
   }
 
@@ -95,12 +117,16 @@ export function ContactSection() {
         </Reveal>
 
         <Reveal delay={110} kind="prismRise" className="min-w-0">
-          <div className="prism-frame rounded-panel min-w-0 p-px">
+          <div ref={formPanelRef} className="prism-frame rounded-panel min-w-0 p-px">
             <div className="glass-panel relative overflow-hidden rounded-[calc(var(--radius-panel)-1px)] p-4.5 sm:p-7 md:p-6 lg:p-9">
               <span aria-hidden="true" className="prism-seam pointer-events-none absolute inset-x-10 top-0 h-px opacity-85" />
-              <LazyBoundary fallback={<div aria-hidden="true" className="min-h-[26rem]" />}>
-                <ContactForm />
-              </LazyBoundary>
+              {ready ? (
+                <LazyBoundary fallback={<div aria-hidden="true" className="min-h-[26rem]" />}>
+                  <ContactFormWithFocus focusRequestedRef={focusRequestedRef} reducedMotion={reducedMotion} />
+                </LazyBoundary>
+              ) : (
+                <div aria-hidden="true" className="min-h-[26rem]" />
+              )}
             </div>
           </div>
         </Reveal>

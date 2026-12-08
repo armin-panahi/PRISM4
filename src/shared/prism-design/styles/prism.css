@@ -3,8 +3,10 @@
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 @import './tokens.css';
 @import './effects.css';
-@source '../../../features/home';
-@source '..';
+@source '../../../features/home/components';
+@source '../../../features/home/pages';
+@source '../components';
+@source '../layouts';
 
 @layer base {
   :where(.prism-design) {

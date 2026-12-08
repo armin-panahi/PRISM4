@@ -17,8 +17,17 @@ export function useMouseParallax(ref: RefObject<HTMLElement | null>, enabled = t
     let x = 0
     let y = 0
     let frame = 0
+    let pendingPointer: { x: number; y: number } | null = null
 
     const tick = () => {
+      if (pendingPointer) {
+        const rect = root.getBoundingClientRect()
+        if (rect.width > 0 && rect.height > 0) {
+          targetX = ((pendingPointer.x - rect.left) / rect.width - 0.5) * 2
+          targetY = ((pendingPointer.y - rect.top) / rect.height - 0.5) * 2
+        }
+        pendingPointer = null
+      }
       x += (targetX - x) * 0.08
       y += (targetY - y) * 0.08
       root.style.setProperty('--mx', x.toFixed(3))
@@ -32,12 +41,11 @@ export function useMouseParallax(ref: RefObject<HTMLElement | null>, enabled = t
       if (!frame) frame = requestAnimationFrame(tick)
     }
     const onMove = (event: PointerEvent) => {
-      const rect = root.getBoundingClientRect()
-      targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2
-      targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2
+      pendingPointer = { x: event.clientX, y: event.clientY }
       kick()
     }
     const onLeave = () => {
+      pendingPointer = null
       targetX = 0
       targetY = 0
       kick()
