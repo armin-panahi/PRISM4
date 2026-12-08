@@ -75,7 +75,9 @@ export function ProjectsPage() {
 
         <fieldset className={styles.tagFilter} aria-describedby="tag-filter-hint">
           <legend>فیلتر بر اساس برچسب</legend>
-          <small id="tag-filter-hint">پروژه هایی نمایش داده می شوند که حداقل یکی از برچسب های انتخابی را داشته باشند.</small>
+          <small id="tag-filter-hint" className={styles.tagHint}>
+            پروژه هایی نمایش داده می شوند که <strong>حداقل یکی</strong> از برچسب های انتخابی را داشته باشند.
+          </small>
           <div className={styles.tagLayout}>
             <div className={styles.field}>
               <label htmlFor="tag-search">جستجوی برچسب</label>
@@ -94,7 +96,17 @@ export function ProjectsPage() {
               })}
             </div>
           </div>
-          {hasHiddenTags && <small>برای مشاهده سایر برچسب ها جستجو کنید.</small>}
+          {hasHiddenTags && (
+            <small className={styles.tagSearchHint}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m16 16 4 4" />
+              </svg>
+              <span>
+                برای مشاهده سایر برچسب ها <strong>جستجو کنید.</strong>
+              </span>
+            </small>
+          )}
         </fieldset>
       </div>
 
