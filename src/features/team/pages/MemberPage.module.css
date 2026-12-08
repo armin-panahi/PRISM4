@@ -109,11 +109,11 @@
 .section:first-child {
   padding-top: 0;
 }
-.section h2 {
+.section > h2 {
   margin: 0 0 20px;
   font-size: 1.4rem;
 }
-.section h2::before {
+.section > h2::before {
   content: '';
   display: inline-block;
   width: 20px;
@@ -122,8 +122,10 @@
   margin-inline-end: 12px;
   background: var(--color-accent);
 }
-.section p {
-  color: #c4c4cc;
+.section > p,
+.history p,
+.related p {
+  color: var(--color-muted);
   line-height: 2.2;
   margin-block: 8px;
 }
