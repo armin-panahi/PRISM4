@@ -68,7 +68,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="min-w-0 md:col-start-2 md:row-start-1 md:self-center lg:row-span-2">
+        <div className="min-w-0 max-md:order-first md:col-start-2 md:row-start-1 md:self-center lg:row-span-2">
           <HeroVisualSlot items={items} tier={tier} />
         </div>
 
