@@ -83,16 +83,62 @@
     --text-heading--letter-spacing: 0em;
   }
 }
+.prism-layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
 .prism-layout-body {
+  flex: 1 0 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   padding-block-start: var(--header-height);
+}
+.prism-layout-body > main {
+  flex: 1 0 auto;
+  min-height: 0;
+  min-width: 0;
 }
 .prism-home-main {
   background: var(--canvas);
-  min-height: 65vh;
   overflow-x: clip;
 }
-.prism-layout {
-  min-height: 100vh;
+/* Preserve existing dark feature tokens; bridge light theme to the same shared palette. */
+.prism-layout[data-theme='light'] {
+  --color-background: var(--canvas);
+  --color-text: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-accent: var(--accent-text);
+  --color-accent-hover: var(--accent-hover);
+  --color-link: var(--accent-text);
+  --color-border: var(--line);
+  --color-detail-text: var(--fg-muted);
+  color: var(--color-text);
+  background: var(--color-background);
+}
+/* Keep the initial decorative highlight without creating an interactive control. */
+.about-principles:not(:has(.about-principle:hover)) > li:first-child .about-principle {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background-color: color-mix(in srgb, var(--fg) 3%, transparent);
+}
+.about-principles:not(:has(.about-principle:hover)) > li:first-child .about-principle-seam {
+  opacity: 1;
+}
+.about-principles:not(:has(.about-principle:hover)) > li:first-child .about-principle-number {
+  scale: 1.05;
+  -webkit-text-stroke-color: var(--accent);
+}
+.about-principles:not(:has(.about-principle:hover)) > li:first-child .about-principle-icon {
+  scale: 1.05;
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.about-principles:not(:has(.about-principle:hover)) > li:first-child .about-principle-title {
+  color: var(--accent-text);
 }
 .prism-layout[data-design-page='true'] {
   background: var(--canvas);

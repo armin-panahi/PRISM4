@@ -14,9 +14,22 @@ interface CoverImageProps {
 }
 
 export function CoverImage({ src, variant, sizes, alt = '', loading = 'lazy', fetchPriority, className }: CoverImageProps) {
-  const [errored, setErrored] = useState(false)
-  if (src && !errored) {
-    return <ResponsiveImage image={src} alt={alt} width={1200} height={900} sizes={sizes} loading={loading} fetchPriority={fetchPriority} onError={() => setErrored(true)} className={className} />
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
+  if (src && failedSrc !== src.src) {
+    return (
+      <ResponsiveImage
+        key={src.src}
+        image={src}
+        alt={alt}
+        width={1200}
+        height={900}
+        sizes={sizes}
+        loading={loading}
+        fetchPriority={fetchPriority}
+        onError={() => setFailedSrc(src.src)}
+        className={className}
+      />
+    )
   }
   return <CoverArt variant={variant} className={className} />
 }

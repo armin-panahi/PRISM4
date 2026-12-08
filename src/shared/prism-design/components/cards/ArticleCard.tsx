@@ -15,9 +15,11 @@ interface ArticleCardProps {
   featured?: boolean
   framed?: boolean
   className?: string
+  imageLoading?: 'lazy' | 'eager'
+  imageFetchPriority?: 'high' | 'low' | 'auto'
 }
 
-export function ArticleCard({ article, index, featured = false, framed = false, className }: ArticleCardProps) {
+export function ArticleCard({ article, index, featured = false, framed = false, className, imageLoading = 'lazy', imageFetchPriority }: ArticleCardProps) {
   const { t, locale } = useI18n()
   const isLead = featured || index === 0
   const metadata = [
@@ -67,7 +69,8 @@ export function ArticleCard({ article, index, featured = false, framed = false, 
           <CoverImage
             src={article.image ? { src: article.image } : resolveImage('articles', article.id)}
             variant={article.cover}
-            loading="eager"
+            loading={imageLoading}
+            fetchPriority={imageFetchPriority}
             sizes={featured ? '(min-width: 1024px) 48vw, (min-width: 768px) 46vw, 92vw' : '(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 88vw'}
             className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           />

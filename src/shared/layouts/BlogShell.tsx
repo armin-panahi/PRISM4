@@ -3,7 +3,7 @@ import { useEnglish } from './language'
 import { useTheme } from '../prism-design/hooks/useTheme'
 import styles from './BlogShell.module.css'
 
-/** Retains the blog's feature-specific surface; global navigation is provided by SiteLayout. */
+/** The shared SiteLayout owns page height and navigation; this shell owns the reading surface. */
 export function BlogShell({ children }: { children: ReactNode }) {
   const english = useEnglish()
   const { theme } = useTheme()

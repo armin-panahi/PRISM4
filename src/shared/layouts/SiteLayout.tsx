@@ -6,6 +6,7 @@ import { DesignProviders } from '../prism-design/layouts/DesignProviders'
 import { Navbar } from '../prism-design/layouts/Navbar'
 import { Footer } from '../prism-design/layouts/Footer'
 import { MobileBottomNav } from '../prism-design/layouts/MobileBottomNav'
+import { useTheme } from '../prism-design/hooks/useTheme'
 import '@fontsource-variable/geist'
 import '../prism-design/styles/prism.css'
 
@@ -29,11 +30,12 @@ function SiteMain({ className }: { className?: string }) {
     }
     const frame = requestAnimationFrame(() => {
       const target = document.getElementById(targetId)
-      if (target) {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
-        if (targetId === 'main-content') target.focus({ preventScroll: true })
-      }
+      if (!target) return
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+      // Hash links to content move keyboard focus as well as the viewport.
+      if (!target.hasAttribute('tabindex') && target.tabIndex < 0) target.tabIndex = -1
+      target.focus({ preventScroll: true })
     })
     return () => cancelAnimationFrame(frame)
   }, [pathname, hash, key])
@@ -44,6 +46,8 @@ function SiteMain({ className }: { className?: string }) {
     if (heading) {
       if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1
       heading.focus({ preventScroll: true })
+    } else {
+      mainRef.current?.focus({ preventScroll: true })
     }
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname, hash])
@@ -57,10 +61,11 @@ function SiteMain({ className }: { className?: string }) {
 
 function SiteChrome() {
   const { pathname } = useLocation()
+  const { theme } = useTheme()
   const blog = pathname === '/blog' || pathname.startsWith('/blog/')
   const home = pathname === '/'
   return (
-    <div className="prism-layout" data-design-page={home || blog}>
+    <div className="prism-layout" data-design-page={home || blog} data-theme={theme}>
       <div className="prism-design">
         <Navbar />
       </div>

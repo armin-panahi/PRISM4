@@ -13,9 +13,11 @@ interface ProjectCardProps {
   index?: number
   featured?: boolean
   className?: string
+  imageLoading?: 'lazy' | 'eager'
+  imageFetchPriority?: 'high' | 'low' | 'auto'
 }
 
-export function ProjectCard({ project, index, featured = false, className }: ProjectCardProps) {
+export function ProjectCard({ project, index, featured = false, className, imageLoading = 'lazy', imageFetchPriority }: ProjectCardProps) {
   const { t, locale } = useI18n()
 
   return (
@@ -42,7 +44,8 @@ export function ProjectCard({ project, index, featured = false, className }: Pro
         <CoverImage
           src={project.image ? { src: project.image } : resolveImage('projects', project.id)}
           variant={project.cover}
-          loading="eager"
+          loading={imageLoading}
+          fetchPriority={imageFetchPriority}
           sizes={featured ? '(min-width: 1024px) 54vw, (min-width: 768px) 48vw, 92vw' : '(min-width: 1024px) 44vw, (min-width: 640px) 46vw, 88vw'}
           className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />

@@ -14,8 +14,8 @@ interface ResponsiveImageProps {
 }
 
 export function ResponsiveImage({ image, alt, sizes, width, height, className, loading = 'lazy', fetchPriority, onError }: ResponsiveImageProps) {
-  const [failed, setFailed] = useState(false)
-  if (failed) return null
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
+  if (failedSrc === image.src) return null
 
   const img = (
     <img
@@ -25,11 +25,11 @@ export function ResponsiveImage({ image, alt, sizes, width, height, className, l
       height={image.height ?? height}
       sizes={sizes}
       loading={loading}
-      fetchPriority={fetchPriority}
+      fetchPriority={loading === 'lazy' && fetchPriority === 'high' ? undefined : fetchPriority}
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => {
-        setFailed(true)
+        setFailedSrc(image.src)
         onError?.()
       }}
       className={className}

@@ -1,6 +1,3 @@
-import { m } from 'motion/react'
-import { useState } from 'react'
-import { PRISM_SNAPPY_SPRING, TOUCH_CARD_TAP } from '../../../shared/prism-design/animations/presets'
 import { CodeIcon, PenToolIcon, SparklesIcon } from '../../../shared/prism-design/components/icons/index'
 import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { Section } from '../../../shared/prism-design/components/ui/Section'
@@ -13,7 +10,6 @@ const ICONS = [PenToolIcon, CodeIcon, SparklesIcon] as const
 
 export function AboutSection() {
   const { t, locale } = useI18n()
-  const [activeIndex, setActiveIndex] = useState(0)
 
   return (
     <Section id="about" labelledBy="about-title" tone="alt" className="cv-auto isolate overflow-x-clip">
@@ -44,35 +40,30 @@ export function AboutSection() {
           </div>
         </Reveal>
 
-        <ol className="min-w-0 md:col-span-7 lg:col-span-6">
+        <ol className="about-principles min-w-0 md:col-span-7 lg:col-span-6">
           {t.about.principles.map((principle, i) => {
             const Icon = ICONS[i] ?? SparklesIcon
-            const active = activeIndex === i
 
             return (
               <li key={principle.title} className="min-w-0">
                 <Reveal delay={i * 80} kind="prismRise" className="min-w-0">
-                  <m.div
-                    whileTap={TOUCH_CARD_TAP}
-                    transition={PRISM_SNAPPY_SPRING}
-                    onPointerEnter={() => setActiveIndex(i)}
-                    onClick={() => setActiveIndex(i)}
+                  <div
                     className={cn(
-                      'group border-line relative grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3.5 overflow-hidden border-t py-5 transition-[border-color,background-color] duration-300 last:border-b sm:gap-x-5 sm:px-4 sm:py-7 md:py-8',
-                      active ? 'border-accent/45 bg-fg/[0.03]' : 'hover:border-accent/40 hover:bg-fg/[0.02]',
+                      'about-principle group border-line relative grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3.5 overflow-hidden border-t py-5 transition-[border-color,background-color] duration-300 last:border-b sm:gap-x-5 sm:px-4 sm:py-7 md:py-8',
+                      'hover:border-accent/40 hover:bg-fg/[0.02]',
                     )}
                   >
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,rgb(255_90_0/0.82),rgb(255_176_0/0.5),transparent)] transition-opacity duration-300 rtl:bg-[linear-gradient(270deg,rgb(255_90_0/0.82),rgb(255_176_0/0.5),transparent)]',
-                        active ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
+                        'about-principle-seam pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,rgb(255_90_0/0.82),rgb(255_176_0/0.5),transparent)] transition-opacity duration-300 rtl:bg-[linear-gradient(270deg,rgb(255_90_0/0.82),rgb(255_176_0/0.5),transparent)]',
+                        'opacity-0 group-hover:opacity-100',
                       )}
                     />
                     <span
                       className={cn(
-                        'outline-num pt-0.5 text-2xl leading-none font-semibold tabular-nums transition-transform duration-300 min-[390px]:text-3xl sm:text-4xl lg:text-5xl',
-                        active && 'scale-105 [-webkit-text-stroke-color:var(--accent)]',
+                        'about-principle-number outline-num pt-0.5 text-2xl leading-none font-semibold tabular-nums transition-transform duration-300 min-[390px]:text-3xl sm:text-4xl lg:text-5xl',
+                        'group-hover:scale-105 group-hover:[-webkit-text-stroke-color:var(--accent)]',
                       )}
                     >
                       {formatNumber(i + 1, locale, 2)}
@@ -82,21 +73,19 @@ export function AboutSection() {
                         <span
                           aria-hidden="true"
                           className={cn(
-                            'grid size-9 shrink-0 place-items-center rounded-xl border shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] transition-[border-color,background-color,box-shadow,transform] duration-300 sm:size-10',
-                            active
-                              ? 'border-accent/60 bg-accent/14 text-accent-text scale-105'
-                              : 'border-line-strong/75 bg-surface/80 text-accent-text group-hover:border-accent/60 group-hover:bg-accent/12 group-hover:scale-105',
+                            'about-principle-icon grid size-9 shrink-0 place-items-center rounded-xl border shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] transition-[border-color,background-color,box-shadow,transform] duration-300 sm:size-10',
+                            'border-line-strong/75 bg-surface/80 text-accent-text group-hover:border-accent/60 group-hover:bg-accent/12 group-hover:scale-105',
                           )}
                         >
                           <Icon size={18} />
                         </span>
-                        <h3 className={cn('text-heading min-w-0 font-semibold break-words transition-colors duration-200', active ? 'text-accent-text' : 'text-fg group-hover:text-accent-text')}>
+                        <h3 className={cn('about-principle-title text-heading min-w-0 font-semibold break-words transition-colors duration-200', 'text-fg group-hover:text-accent-text')}>
                           {principle.title}
                         </h3>
                       </div>
                       <p className="text-fg-muted mt-2.5 text-sm leading-[1.82] sm:mt-3 sm:text-[0.95rem]">{principle.description}</p>
                     </div>
-                  </m.div>
+                  </div>
                 </Reveal>
               </li>
             )

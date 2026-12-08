@@ -13,9 +13,11 @@ interface MemberCardProps {
   index?: number
   showBio?: boolean
   className?: string
+  imageLoading?: 'lazy' | 'eager'
+  imageFetchPriority?: 'high' | 'low' | 'auto'
 }
 
-export function MemberCard({ member, index, showBio = false, className }: MemberCardProps) {
+export function MemberCard({ member, index, showBio = false, className, imageLoading = 'lazy', imageFetchPriority }: MemberCardProps) {
   const { t, locale } = useI18n()
   const { github, linkedin } = member.socials
   return (
@@ -39,6 +41,8 @@ export function MemberCard({ member, index, showBio = false, className }: Member
         />
         <MemberPhoto
           member={member}
+          loading={imageLoading}
+          fetchPriority={imageFetchPriority}
           sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 82vw"
           className="relative size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
