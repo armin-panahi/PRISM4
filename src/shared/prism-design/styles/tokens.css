@@ -1,0 +1,270 @@
+/*
+ * PRISM4 design tokens
+ * ---------------------------------------------------------------------------
+ * 1. Static tokens (brand palette, type scale, radii, spacing, containers,
+ *    motion) live in @theme and become Tailwind utilities.
+ * 2. Semantic colour tokens (canvas, surface, fg, line, accent…) are plain CSS
+ *    variables that change per theme, then are exposed to Tailwind with
+ *    `@theme inline` so `bg-surface`, `text-fg-muted`, `border-line`… follow
+ *    the active theme automatically.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-prism-300: #ffb000;
+  --color-prism-400: #ff9a00;
+  --color-prism-500: #ff7200;
+  --color-prism-600: #ff5a00;
+  --color-prism-700: #b84400;
+  --color-copper-400: #e08448;
+  --color-indigo-400: #6b7cff;
+  --color-violet-400: #8a5cf6;
+  --color-ink-950: #050507;
+  --color-ink-900: #0a0a0e;
+  --color-ink-800: #111116;
+  --color-ink-700: #18181f;
+
+  --font-sans:
+    'Geist Variable', 'Vazirmatn', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Tahoma,
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --text-display: clamp(2rem, 1.05rem + 3.2vw, 4.25rem);
+  --text-display--line-height: 1.16;
+  --text-display--letter-spacing: -0.03em;
+  --text-headline: clamp(1.85rem, 1.05rem + 3.1vw, 4rem);
+  --text-headline--line-height: 1.18;
+  --text-headline--letter-spacing: -0.03em;
+  --text-title: clamp(1.55rem, 1.08rem + 2.1vw, 2.95rem);
+  --text-title--line-height: 1.24;
+  --text-title--letter-spacing: -0.025em;
+  --text-heading: clamp(1.125rem, 1.02rem + 0.5vw, 1.45rem);
+  --text-heading--line-height: 1.38;
+  --text-heading--letter-spacing: -0.015em;
+  --text-lead: clamp(0.98rem, 0.94rem + 0.28vw, 1.1875rem);
+  --text-lead--line-height: 1.72;
+
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+
+  --spacing-section: clamp(3.75rem, 2.25rem + 5.5vw, 7.75rem);
+  --spacing-gutter: clamp(1rem, 0.65rem + 1.8vw, 2.5rem);
+
+  --container-page: 80rem;
+  --container-content: 68rem;
+  --container-narrow: 44rem;
+
+  --shadow-glow: 0 0 0 1px rgb(255 90 0 / 0.42), 0 18px 46px -14px rgb(255 90 0 / 0.36);
+  --shadow-cta: 0 10px 28px -10px rgb(255 90 0 / 0.58);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --default-transition-duration: 220ms;
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-float: float 10s ease-in-out infinite;
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -12px, 0);
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --dir: 1;
+  --header-height: 3rem;
+
+  --canvas: #f7f7f9;
+  --canvas-alt: #efeff3;
+  --surface: #ffffff;
+  --surface-raised: #f4f4f8;
+
+  --fg: #111115;
+  --fg-muted: #4f4f59;
+  --fg-subtle: #646470;
+
+  --line: rgb(17 17 21 / 0.09);
+  --line-strong: rgb(17 17 21 / 0.18);
+
+  --accent: #ff5a00;
+  --accent-hover: #e04f00;
+  --accent-bright: #ff7200;
+  --accent-text: #b84400;
+  --accent-fg: #140800;
+  --accent-soft: rgb(255 90 0 / 0.1);
+  --prism-cool: rgb(79 70 229 / 0.14);
+  --prism-cool-strong: rgb(67 56 202 / 0.28);
+
+  --glass-bg: rgb(255 255 255 / 0.84);
+  --glass-bg-fallback: rgb(255 255 255 / 0.96);
+  --glass-nav-bg: rgb(255 255 255 / 0.78);
+  --glass-panel-bg: rgb(255 255 255 / 0.74);
+  --glass-border: rgb(17 17 21 / 0.1);
+  --glass-shadow: 0 14px 40px -16px rgb(17 17 21 / 0.16), 0 1px 0 rgb(255 255 255 / 0.9) inset;
+  --glass-capsule-shadow:
+    0 18px 44px -14px rgb(17 17 21 / 0.22), 0 1px 0 rgb(255 255 255 / 0.95) inset;
+  --header-shell-grad:
+    radial-gradient(58% 140% at 12% 0%, rgb(255 110 0 / 0.16), transparent 62%),
+    radial-gradient(48% 130% at 88% 100%, rgb(255 176 0 / 0.14), transparent 60%),
+    radial-gradient(44% 120% at 52% 0%, rgb(99 102 241 / 0.06), transparent 64%),
+    linear-gradient(
+      135deg,
+      rgb(255 249 242 / 0.9) 0%,
+      rgb(255 255 255 / 0.93) 52%,
+      rgb(248 247 255 / 0.9) 100%
+    );
+  --header-shell-scrolled:
+    radial-gradient(62% 140% at 12% 0%, rgb(255 102 0 / 0.2), transparent 60%),
+    radial-gradient(52% 130% at 88% 100%, rgb(255 176 0 / 0.18), transparent 58%),
+    radial-gradient(46% 120% at 52% 0%, rgb(99 102 241 / 0.08), transparent 64%),
+    linear-gradient(
+      135deg,
+      rgb(255 247 238 / 0.96) 0%,
+      rgb(255 255 255 / 0.97) 52%,
+      rgb(247 246 255 / 0.96) 100%
+    );
+  --header-shell-fallback: linear-gradient(135deg, #fff8f1 0%, #ffffff 55%, #f5f5fc 100%);
+  --header-border-grad: linear-gradient(
+    125deg,
+    rgb(235 95 0 / 0.5) 0%,
+    rgb(255 176 0 / 0.34) 36%,
+    rgb(99 102 241 / 0.24) 64%,
+    rgb(235 95 0 / 0.42) 100%
+  );
+  --header-aura: 0 18px 46px -18px rgb(17 17 21 / 0.18), 0 10px 30px -14px rgb(255 106 0 / 0.24);
+  --prism-frame-grad: linear-gradient(
+    130deg,
+    rgb(235 95 0 / 0.38) 0%,
+    rgb(255 176 0 / 0.24) 34%,
+    rgb(99 102 241 / 0.22) 68%,
+    rgb(17 17 21 / 0.12) 100%
+  );
+  --grid-line: rgb(17 17 21 / 0.05);
+  --glow: rgb(255 90 0 / 0.18);
+  --grad-brand: linear-gradient(135deg, #d94a00 0%, #e65c00 50%, #c96a00 100%);
+  --card-shadow: 0 1px 2px rgb(17 17 21 / 0.04), 0 18px 36px -24px rgb(17 17 21 / 0.18);
+  --focus-ring: #b84400;
+  --scroll-track: #efeff3;
+  --section-glow-warm: rgb(255 102 0 / 0.13);
+  --section-glow-amber: rgb(255 176 0 / 0.14);
+  --section-glow-cool: rgb(79 70 229 / 0.1);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --canvas: #050507;
+  --canvas-alt: #09090d;
+  --surface: #101016;
+  --surface-raised: #16161e;
+
+  --fg: #fafafa;
+  --fg-muted: #a4a4b0;
+  --fg-subtle: #8c8c99;
+
+  --line: rgb(255 255 255 / 0.085);
+  --line-strong: rgb(255 255 255 / 0.17);
+
+  --accent: #ff5a00;
+  --accent-hover: #ff7200;
+  --accent-bright: #ff7a1a;
+  --accent-text: #ff7d2a;
+  --accent-fg: #140800;
+  --accent-soft: rgb(255 90 0 / 0.14);
+  --prism-cool: rgb(107 124 255 / 0.16);
+  --prism-cool-strong: rgb(138 92 246 / 0.28);
+
+  --glass-bg: rgb(16 16 22 / 0.78);
+  --glass-bg-fallback: rgb(16 16 22 / 0.96);
+  --glass-nav-bg: rgb(14 14 20 / 0.74);
+  --glass-panel-bg: rgb(17 17 24 / 0.72);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --glass-shadow: 0 18px 48px -14px rgb(0 0 0 / 0.76), 0 1px 0 rgb(255 255 255 / 0.08) inset;
+  --glass-capsule-shadow:
+    0 20px 50px -12px rgb(0 0 0 / 0.86), 0 0 24px -10px rgb(255 90 0 / 0.25),
+    0 1px 0 rgb(255 255 255 / 0.1) inset;
+  --header-shell-grad:
+    radial-gradient(58% 140% at 12% 0%, rgb(255 95 0 / 0.24), transparent 62%),
+    radial-gradient(48% 130% at 88% 100%, rgb(255 176 0 / 0.18), transparent 60%),
+    radial-gradient(44% 120% at 52% 0%, rgb(107 124 255 / 0.1), transparent 64%),
+    linear-gradient(
+      135deg,
+      rgb(24 14 10 / 0.87) 0%,
+      rgb(12 12 18 / 0.91) 52%,
+      rgb(17 14 24 / 0.87) 100%
+    );
+  --header-shell-scrolled:
+    radial-gradient(64% 140% at 12% 0%, rgb(255 90 0 / 0.3), transparent 60%),
+    radial-gradient(52% 130% at 88% 100%, rgb(255 176 0 / 0.22), transparent 58%),
+    radial-gradient(46% 120% at 52% 0%, rgb(107 124 255 / 0.12), transparent 64%),
+    linear-gradient(
+      135deg,
+      rgb(20 11 8 / 0.94) 0%,
+      rgb(10 10 16 / 0.95) 54%,
+      rgb(15 12 22 / 0.94) 100%
+    );
+  --header-shell-fallback: linear-gradient(135deg, #1b100b 0%, #0d0d14 52%, #13101d 100%);
+  --header-border-grad: linear-gradient(
+    125deg,
+    rgb(255 120 0 / 0.65) 0%,
+    rgb(255 176 0 / 0.34) 36%,
+    rgb(138 92 246 / 0.3) 64%,
+    rgb(255 90 0 / 0.5) 100%
+  );
+  --header-aura: 0 22px 54px -16px rgb(0 0 0 / 0.88), 0 10px 34px -12px rgb(255 95 0 / 0.34);
+  --prism-frame-grad: linear-gradient(
+    130deg,
+    rgb(255 114 0 / 0.5) 0%,
+    rgb(255 176 0 / 0.28) 34%,
+    rgb(107 124 255 / 0.28) 68%,
+    rgb(255 255 255 / 0.1) 100%
+  );
+  --grid-line: rgb(255 255 255 / 0.04);
+  --glow: rgb(255 90 0 / 0.34);
+  --grad-brand: linear-gradient(135deg, #ff5a00 0%, #ff7200 50%, #ffb000 100%);
+  --card-shadow: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 22px 44px -26px rgb(0 0 0 / 0.85);
+  --focus-ring: #ff9a00;
+  --scroll-track: #09090d;
+  --section-glow-warm: rgb(255 90 0 / 0.19);
+  --section-glow-amber: rgb(255 176 0 / 0.16);
+  --section-glow-cool: rgb(107 124 255 / 0.15);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-height: 4.875rem;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 5.25rem;
+  }
+}
+
+html[dir='rtl'] {
+  --dir: -1;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-canvas-alt: var(--canvas-alt);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-text: var(--accent-text);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --shadow-card: var(--card-shadow);
+}

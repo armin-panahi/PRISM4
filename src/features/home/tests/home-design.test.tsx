@@ -1,0 +1,128 @@
+// @vitest-environment jsdom
+import type { ReactNode } from 'react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { DesignProviders } from '../../../shared/prism-design/layouts/DesignProviders'
+import { Navbar } from '../../../shared/prism-design/layouts/Navbar'
+import { Footer } from '../../../shared/prism-design/layouts/Footer'
+import { members } from '../../../shared/data/members'
+import { projects } from '../../../shared/data/projects'
+import { HeroSection } from '../components/HeroSection'
+import { TeamPreview } from '../components/TeamPreview'
+import { ProjectsShowcase } from '../components/ProjectsShowcase'
+import ContactForm from '../components/ContactForm'
+import { mockMatchMedia } from '../hooks/mockMatchMedia'
+
+function renderDesign(children: ReactNode, locale = 'en') {
+  window.localStorage.setItem('prism4-lang', locale)
+  return render(
+    <MemoryRouter>
+      <DesignProviders>{children}</DesignProviders>
+    </MemoryRouter>,
+  )
+}
+
+beforeEach(() => {
+  mockMatchMedia((query) => query.includes('prefers-reduced-motion'))
+  if (typeof IntersectionObserver === 'undefined') {
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+        takeRecords() {
+          return []
+        }
+      },
+    )
+  }
+})
+afterEach(() => {
+  cleanup()
+  window.localStorage.clear()
+  document.documentElement.classList.remove('dark')
+  document.documentElement.lang = 'fa'
+  document.documentElement.dir = 'rtl'
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
+
+describe('Package A visual integration', () => {
+  it('uses the existing route URLs in the shared header and footer', () => {
+    const { container } = renderDesign(
+      <>
+        <Navbar />
+        <Footer />
+      </>,
+    )
+    for (const to of ['/', '/team', '/projects', '/blog', '/#contact']) {
+      expect(container.querySelector(`a[href="${to}"]`)).not.toBeNull()
+    }
+    expect(container.querySelectorAll('header')).toHaveLength(1)
+    expect(container.querySelectorAll('footer')).toHaveLength(1)
+  })
+
+  it('uses canonical member slugs and project IDs in Home cards', () => {
+    const { container } = renderDesign(
+      <>
+        <TeamPreview />
+        <ProjectsShowcase />
+      </>,
+    )
+    for (const member of members) {
+      expect(container.querySelector(`a[href="/team/${encodeURIComponent(member.slug)}"]`)).not.toBeNull()
+    }
+    for (const project of projects) {
+      expect(container.querySelector(`a[href="/projects/${encodeURIComponent(project.id)}"]`)).not.toBeNull()
+    }
+  })
+
+  it('shows both accessible slogan lines with reduced motion and can navigate the slider', () => {
+    renderDesign(<HeroSection />)
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Creative Minds.')
+    const next = screen.getByRole('button', { name: 'Next slide' })
+    fireEvent.click(next)
+    expect(screen.getByRole('button', { name: /Show slide 2 of 4/ }).getAttribute('aria-current')).toBe('true')
+  })
+
+  it('validates contact fields without claiming delivery', async () => {
+    renderDesign(<ContactForm />)
+    const submit = screen.getByRole('button', { name: 'Send Message' })
+    fireEvent.click(submit)
+    const name = screen.getByLabelText('Name')
+    expect(name.getAttribute('aria-invalid')).toBe('true')
+    expect(document.activeElement).toBe(name)
+    fireEvent.change(name, { target: { value: 'Demo' } })
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'demo@example.com' } })
+    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'This is a demo message.' } })
+    fireEvent.click(submit)
+    await waitFor(() => expect(screen.getByRole('status').textContent?.toLowerCase()).toContain('no message was sent'))
+    expect((name as HTMLInputElement).value).toBe('Demo')
+  })
+
+  it('renders Persian contact fields and keeps email left to right', () => {
+    renderDesign(<ContactForm />, 'fa')
+    expect(screen.getByRole('form', { name: 'فرم تماس با PRISM4' })).toBeDefined()
+    expect(screen.getByLabelText('ایمیل').getAttribute('dir')).toBe('ltr')
+    fireEvent.click(screen.getByRole('button', { name: 'ارسال پیام' }))
+    expect(screen.getByLabelText('نام').getAttribute('aria-invalid')).toBe('true')
+    expect(document.activeElement).toBe(screen.getByLabelText('نام'))
+  })
+
+  it('calls an explicitly provided submit handler only after validation', async () => {
+    const onSubmit = vi.fn(async () => {})
+    renderDesign(<ContactForm onSubmit={onSubmit} />)
+    const submit = screen.getByRole('button', { name: 'Send Message' })
+    fireEvent.click(submit)
+    expect(onSubmit).not.toHaveBeenCalled()
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'PRISM4' } })
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'test@example.com' } })
+    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'This is a test message.' } })
+    fireEvent.click(submit)
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+    expect(onSubmit).toHaveBeenCalledWith({ name: 'PRISM4', email: 'test@example.com', message: 'This is a test message.' })
+  })
+})
