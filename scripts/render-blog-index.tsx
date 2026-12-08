@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Routes, Route, StaticRouter } from 'react-router'
-import { BlogShell } from '../src/shared/layouts/BlogShell'
+import { SiteLayout } from '../src/shared/layouts/SiteLayout'
 import { BlogPage } from '../src/features/blog/pages/BlogPage'
 
 import { ArticlePage } from '../src/features/blog/pages/ArticlePage'
@@ -16,21 +16,17 @@ export const slugs = articles.map((article) => article.slug)
 function listing(english: boolean, path: string) {
   return (
     <StaticRouter basename={base} location={base + path.slice(1)}>
-      <BlogShell initialEnglish={english}>
-        <main id="main-content" tabIndex={-1}>
-          <Routes>
-            <Route path="/blog" element={<BlogPage />} />
-            <Route path="/blog/:slug" element={<ArticlePage />} />
-          </Routes>
-        </main>
-      </BlogShell>
+      <Routes>
+        <Route element={<SiteLayout initialLocale={english ? 'en' : 'fa'} />}>
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog/:slug" element={<ArticlePage />} />
+        </Route>
+      </Routes>
     </StaticRouter>
   )
 }
 
-export function documentHtml(stylesheet: string, path = '/blog') {
-  // Render the second language separately so its metadata stays inside the template.
-  const alternate = renderToStaticMarkup(listing(true, path))
+export function documentHtml(stylesheet: string, path: string, clientEntry: string) {
   return (
     '<!doctype html>' +
     renderToStaticMarkup(
@@ -45,8 +41,7 @@ export function documentHtml(stylesheet: string, path = '/blog') {
         </head>
         <body>
           <div id="root">{listing(false, path)}</div>
-          <template id="other-language" dangerouslySetInnerHTML={{ __html: alternate }} />
-          <script type="module" src={base + 'blog-controls.js'} />
+          <script type="module" src={base + clientEntry.slice(1)} />
         </body>
       </html>,
     )

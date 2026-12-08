@@ -71,3 +71,40 @@ This file records actual AI usage. Each member completes their own entries.
 ## Blog review follow-up
 
 Codex updated the shared card and routing, added tests against generated HTML, and checked the layout boundary against Package A's PR #6. Package A confirmation and live deployment verification remain pending.
+
+## PR #18 — Home and shared layout integration — 2026-12-08
+
+- Member: Armin Panahi (package B, team lead).
+- Tool: ChatGPT (AI-assisted code analysis, implementation suggestions, replacement files, test drafts, review and documentation).
+- PR: [#18](https://github.com/armin-panahi/PRISM4/pull/18), `fix/pr-6-home` targeting `features`.
+- Original Home visual design and implementation credit: Arman Gholamali, [PR #6](https://github.com/armin-panahi/PRISM4/pull/6).
+
+### Work and accepted changes
+
+- Reviewed the original Home PR and helped integrate its visual design with the existing architecture rather than replacing the production route tree or canonical feature implementations. Integrated Home, Header, Footer, responsive navigation and the scoped `src/shared/prism-design` system.
+- Adapted Home previews to canonical shared content; retained the existing domain models, routes, application entry points and other members' feature implementations. Connected shared theme and language preferences to the existing language context.
+- Helped resolve integration lint/type errors, including contact form ref handling, unused Error Boundary parameters, a missing Motion feature module and the AnimatedCounter capability check.
+- Added Vite/Rolldown vendor code splitting, scoped Tailwind source scanning, viewport-aware contact form loading, animation-frame mouse parallax updates and `scripts/report-bundle.mjs`.
+- Prepared review fixes for shared shell height, BlogShell reading-surface ownership, redundant styles, light-theme compatibility, image loading priorities and fallback behavior, non-interactive About principles, hash navigation and focus management.
+- Drafted unit, component and real-route integration tests for Home, carousel-related logic, viewport-aware loading, images, the shared layout, language/theme persistence, keyboard navigation and 404 handling. Corrected a test assumption about global versus local semantic header/footer elements after the first integration run failed. No existing validation suite was disabled.
+- Helped replace Home's independent member card presentation with the canonical shared MemberCard, consolidate all Home articles into one carousel, and refine the corresponding Persian and English copy.
+- Redesigned the bilingual Contact section and removed the separate team introduction/GitHub block at the user's request. The form retains local validation, deferred loading and an optional async submission callback; Formspree integration and real message delivery remain unimplemented.
+- Suggested mobile-only Hero ordering so the member slider precedes introductory copy without changing the tablet/desktop grid or DOM order.
+- Armin applied the generated files locally, ran project commands and recorded Git changes. The reported `npm audit fix` was run locally by Armin to update the vulnerable cross-spawn and minimatch dependencies.
+
+### Verification and limitations
+
+- Local baseline and integration checks were executed by Armin. The review-fix revision initially failed four route integration tests; after correcting the global-landmark assertions, `npm run check` passed with 54 Vitest tests and five Node blog tests (59 total). The build completed in 1.11 s. This result is for that earlier revision, not the latest source.
+- The bundle report after those review fixes recorded 703.65 kB initial static JS (225.29 kB gzip) and 126.03 kB initial static CSS (22.48 kB gzip). The largest JavaScript chunk was 245.50 kB. These are historical local measurements, not measurements of the current commit. The reporting script excludes dynamic imports, images, fonts and actual network/cache effects.
+- Final verified code revision for this entry: `f6b0a8d72073ebecc590eea67189b79bb91d9ad4`. The [GitHub CI run](https://github.com/armin-panahi/PRISM4/actions/runs/48011925017) on 2026-12-08 completed successfully. Its job log records successful `npm ci` (zero reported vulnerabilities) and `npm run check`, including Prettier, ESLint, TypeScript, 57 Vitest tests in 11 files, five Node blog tests, validation of seven articles including development fixtures, and a production build with no reported chunk-size warning.
+- The CI build reported the largest individual JS chunk as 237.58 kB and CSS as 128.10 kB. The bundle reporting script was not run for that commit in the recorded CI job; no exact latest initial bundle measurement is claimed.
+- AI assistance included source inspection and isolated syntax/style checks. The AI environment could not complete its own full application dependency installation/build. Local and CI results above are attributed to their actual execution environments. The user's screenshots and reports support individual visual iterations, not a complete independently executed browser matrix. Full visual QA, measured loading performance and final team approval are not asserted.
+
+## PR #18 — Documentation review follow-up — 2026-12-08
+
+- Member: Armin Panahi.
+- Tool: ChatGPT.
+- Task: review Sam Ghorbani's [review request](https://github.com/armin-panahi/PRISM4/pull/18#pullrequestreview-6236396371) and align `README.md`, `CONTRIBUTING.md`, `docs/DECISIONS.md`, `docs/CONTRACTS.md` and this report with the actual code and verification evidence for `f6b0a8d`.
+- Changes: document shared layout and provider ownership, current commands and test locations, production bundle reporting, current card reuse/adapters, and the post-merge test/card consolidation that Sam volunteered to coordinate. Preserve existing documentation history and AI usage entries. No runtime source, dependency or test configuration changes are included in this documentation package.
+- Verification: inspected the PR review, relevant source and documentation, package scripts, Vite configuration and successful CI job log for `f6b0a8d`. The documented test counts and build results come from that code revision. A new full `npm run check` after applying this documentation-only package has not been run at the time of writing; record its actual result before requesting review again.
+- PR: [#18](https://github.com/armin-panahi/PRISM4/pull/18). It remains open and under review; no merge or approval is claimed.

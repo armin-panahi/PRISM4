@@ -37,7 +37,7 @@
 body {
   margin: 0;
 }
-a {
+a:where(:not(.prism-design *)) {
   color: var(--color-link);
   text-underline-offset: 0.25em;
 }
@@ -54,7 +54,7 @@ a {
   padding-block: var(--space-2);
 }
 .site-header > div,
-nav ul {
+nav:where(:not(.prism-design *)) ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -69,12 +69,12 @@ nav ul {
 .site-header nav a:hover {
   text-decoration: underline;
 }
-nav ul {
+nav:where(:not(.prism-design *)) ul {
   list-style: none;
   padding: 0;
   margin: 0;
 }
-nav a[aria-current='page'] {
+nav:where(:not(.prism-design *)) a[aria-current='page'] {
   font-weight: bold;
 }
 .page-content {

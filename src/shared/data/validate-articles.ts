@@ -2,9 +2,8 @@ import type { Article, Member } from '../types/content.ts'
 
 export function isSafeArticleSlug(slug: string): boolean {
   return (
-    /^[a-z0-9][a-z0-9._-]*$/i.test(slug) &&
-    !slug.endsWith('.') &&
-    !/^(?:index|con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(slug)
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) &&
+    !/^(?:index|con|prn|aux|nul|com[1-9]|lpt[1-9])$/.test(slug)
   )
 }
 
@@ -20,8 +19,9 @@ export function validateArticles(
     if (!isSafeArticleSlug(article.slug)) {
       errors.push(`Invalid article slug: "${article.slug}"`)
     }
-    if (slugs.has(article.slug)) errors.push(`Duplicate article slug: ${article.slug}`)
-    slugs.add(article.slug)
+    const normalizedSlug = article.slug.toLowerCase()
+    if (slugs.has(normalizedSlug)) errors.push(`Duplicate article slug: ${article.slug}`)
+    slugs.add(normalizedSlug)
     if (!authorIds.has(article.authorId)) {
       errors.push(`Unknown author "${article.authorId}" for article "${article.slug}"`)
     }
