@@ -146,6 +146,7 @@ export interface Dictionary {
       submit: string
       sending: string
       demoResult: string
+      sentResult: string
       error: string
       errors: {
         nameRequired: string
