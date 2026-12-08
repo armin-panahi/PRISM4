@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import type { ProjectCardProps } from './card-contracts'
-import glass from '../styles/project-glass.module.css'
+import { ProjectTags } from './ProjectTags'
 import styles from './ProjectCard.module.css'
 
 export function ProjectCard({ project, members }: ProjectCardProps) {
@@ -26,15 +26,7 @@ export function ProjectCard({ project, members }: ProjectCardProps) {
           </Link>
         </h2>
         <p className={styles.summary}>{project.summary}</p>
-        {project.tags.length > 0 && (
-          <ul className={`${glass.tags} ${styles.tags}`} aria-label="برچسب های پروژه">
-            {project.tags.map((tag) => (
-              <li className={`${glass.tag} ${styles.tag}`} key={tag}>
-                <bdi>{tag}</bdi>
-              </li>
-            ))}
-          </ul>
-        )}
+        <ProjectTags tags={project.tags} compact />
         {members.length > 0 && (
           <footer className={styles.footer}>
             <span className={styles.memberLabel}>سازندگان</span>

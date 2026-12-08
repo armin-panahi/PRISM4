@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import { members } from '../../../shared/data/members'
 import { findProject } from '../../../shared/data/selectors'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
+import { ProjectTags } from '../../../shared/components/ProjectTags'
 import styles from './ProjectDetailPage.module.css'
 import glass from '../../../shared/styles/project-glass.module.css'
 
@@ -65,13 +66,7 @@ export function ProjectPage() {
       {project.tags.length > 0 && (
         <section className={styles.section}>
           <h2>برچسب ها</h2>
-          <ul className={glass.tags}>
-            {project.tags.map((tag) => (
-              <li className={glass.tag} key={tag}>
-                <bdi>{tag}</bdi>
-              </li>
-            ))}
-          </ul>
+          <ProjectTags tags={project.tags} />
         </section>
       )}
       {contributors.length > 0 && (

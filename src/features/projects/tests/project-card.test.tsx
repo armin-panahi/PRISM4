@@ -23,6 +23,7 @@ test('the card renders project information and independent contributor links', (
   expect(html).toContain(project.summary)
   expect(html).toContain('href="/projects/sam-market"')
   expect(html).toContain('href="/team/sam-ghorbani"')
+  expect(html).toContain('href="/projects?tag=React"')
   expect(html).toContain('React')
 })
 
@@ -36,4 +37,11 @@ test('the card renders a decorative fallback without a project image', () => {
   const html = renderCard({ ...project, image: undefined })
   expect(html).toContain('PRISM4')
   expect(html).not.toContain('Test project cover')
+})
+
+test('technology links encode special characters and do not nest inside the project link', () => {
+  const html = renderCard({ ...project, tags: ['C++', 'React Router'] })
+  expect(html).toContain('href="/projects?tag=C%2B%2B"')
+  expect(html).toContain('href="/projects?tag=React+Router"')
+  expect(html).not.toMatch(/<a\b[^>]*>(?:(?!<\/a>).)*<a\b/s)
 })

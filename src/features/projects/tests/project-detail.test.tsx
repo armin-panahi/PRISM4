@@ -13,6 +13,7 @@ test('a known project renders the case study and links to its contributor', () =
   expect(html).toContain('سام مارکت')
   expect(html).toContain('آموخته ها')
   expect(html).toContain('href="/team/sam-ghorbani"')
+  expect(html).toContain('href="/projects?tag=React"')
   expect(html).toContain('href="https://sam-market.vercel.app/"')
 })
 
