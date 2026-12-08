@@ -1,6 +1,6 @@
-import { Link } from 'react-router'
 import { MemberCard } from '../../../shared/components/MemberCard'
 import { members } from '../../../shared/data/members'
+import { Button } from '../../../shared/prism-design/components/ui/Button'
 import styles from './TeamPage.module.css'
 
 export function TeamPage() {
@@ -14,9 +14,11 @@ export function TeamPage() {
             <span>توسعه دهندگان</span> و <span>طراحان</span>.
           </h1>
         </div>
-        <Link className={styles.teamLink} to="/projects">
-          مشاهده پروژه های تیم <span aria-hidden="true">←</span>
-        </Link>
+        <div className="prism-design">
+          <Button to="/projects" variant="secondary" size="sm" withArrow>
+            مشاهده پروژه های تیم
+          </Button>
+        </div>
       </header>
       {members.length > 0 ? (
         <ul id="team-members" className={styles.grid} aria-label="اعضای تیم PRISM4">

@@ -59,21 +59,6 @@
 .header h1:focus {
   outline: none;
 }
-.teamLink {
-  display: inline-flex;
-  padding-inline: 16px;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  color: var(--color-accent);
-  font-size: 0.85rem;
-  text-decoration: none;
-  max-width: 100%;
-  min-width: 0;
-}
-.teamLink:hover {
-  color: var(--color-accent-hover);
-}
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -90,6 +75,11 @@
   color: var(--color-muted);
   text-align: center;
   padding: 32px;
+}
+@media (min-width: 1024px) {
+  .header > :global(.prism-design) {
+    margin-left: 16px;
+  }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .grid {
