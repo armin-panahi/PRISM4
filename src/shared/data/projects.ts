@@ -13,7 +13,7 @@ export const projects: readonly Project[] = [
       'آماده سازی خروجی فروشگاه برای انتشار',
       'توسعه فروشگاه با استفاده از React و TypeScript',
     ],
-    tags: ['HTML', 'CSS', 'JS', 'React', 'TypeScript', 'Docker'],
+    tags: ['HTML', 'CSS', 'JS', 'React', 'TypeScript', 'Docker', 'vite', 'Git'],
     memberIds: ['sam-ghorbani'],
     links: {
       repository: 'https://github.com/Sami-gh05/tdd-shop',

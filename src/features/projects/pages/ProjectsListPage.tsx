@@ -4,7 +4,7 @@ import { projects } from '../../../shared/data/projects'
 
 import { useSearchParams } from 'react-router'
 import { useRef, useState } from 'react'
-import { filterProjects, searchProjects } from '../projects-filters'
+import { filterProjects, getVisibleTags, searchProjects } from '../projects-filters'
 import { findMember } from '../../../shared/data/selectors'
 import { hasProjectFilters, resetProjectFilters, updateFilterParam, updateTagParams } from '../project-filter-params'
 import styles from './ProjectsListPage.module.css'
@@ -24,8 +24,8 @@ export function ProjectsPage() {
   const hasFilters = hasProjectFilters(searchParams)
   const canReset = hasFilters || tagSearch !== ''
 
-  const normalizedTagSearch = tagSearch.trim().toLowerCase()
-  const visibleTags = availableTags.filter((tag) => tag.toLowerCase().includes(normalizedTagSearch))
+  const visibleTags = getVisibleTags(availableTags, tagSearch, tags)
+  const hasHiddenTags = !tagSearch.trim() && availableTags.length > visibleTags.length
   const visibleProjects = memberSlug && !member ? [] : filterProjects(searchedProjects, member?.id ?? '', tags)
 
   function updateSearchQuery(value: string) {
@@ -94,6 +94,7 @@ export function ProjectsPage() {
               })}
             </div>
           </div>
+          {hasHiddenTags && <small>برای مشاهده سایر برچسب ها جستجو کنید.</small>}
         </fieldset>
       </div>
 
