@@ -38,26 +38,74 @@ jobs:
         with:
           path: dist
 
-  container:
+    container:
     name: Docker build and smoke test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t prism4:test .
+
       - name: Check the running production server
         run: |
+          set -euo pipefail
+
           docker run -d --name prism4 -p 127.0.0.1:8080:8080 prism4:test
           origin=http://127.0.0.1:8080
+
           curl -fsS --retry 10 --retry-all-errors --retry-delay 1 "$origin/" -o /tmp/home.html
-          curl -fsS "$origin/projects?member=test" -o /tmp/projects.html
-          cmp /tmp/home.html /tmp/projects.html
+
+          for route in /projects /team /projects?member=test; do
+            curl -fsS "$origin$route" -o /tmp/route.html
+            cmp /tmp/home.html /tmp/route.html
+          done
+
           entry=$(grep -oE '/assets/[^"]+\.js' /tmp/home.html | head -1)
           test -n "$entry"
+
           curl -fsS "$origin$entry" -o /tmp/entry.js
           test -s /tmp/entry.js
+
+          curl -fsSI "$origin$entry" | grep -Ei '^content-type:.*(javascript|ecmascript)'
+          curl -fsSI "$origin/" | grep -Ei '^content-type:.*text/html'
+
+          css=$(grep -oE '/assets/[^"]+\.css' /tmp/home.html | head -1)
+          test -n "$css"
+          curl -fsSI "$origin$css" | grep -Ei '^content-type:.*text/css'
+
           test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/assets/missing.js")" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/assets/missing.css")" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/resumes/missing.pdf")" = 404
+
+      - name: Verify static blog pages when integrated
+        if: hashFiles('scripts/build-blog-index.mjs') != ''
+        run: |
+          set -euo pipefail
+          origin=http://127.0.0.1:8080
+
+          docker cp prism4:/usr/share/nginx/html/blog /tmp/static-blog
+          test -s /tmp/static-blog/index.html
+
+          find /tmp/static-blog -name index.html -type f | while IFS= read -r file; do
+            route="${file#/tmp/static-blog}"
+            route="/blog${route%index.html}"
+
+            curl -fsSL "$origin$route" -o /tmp/static-page.html
+            cmp "$file" /tmp/static-page.html
+            curl -fsSIL "$origin$route" | grep -Ei '^content-type:.*text/html'
+          done
+
+      - name: Verify resume downloads when integrated
+        if: hashFiles('scripts/generate-resumes.mjs') != ''
+        run: |
+          docker cp prism4:/usr/share/nginx/html/. dist
+          node scripts/verify-resume-downloads.mjs http://127.0.0.1:8080
+
       - if: failure()
         run: docker logs prism4 || true
+
+      - name: Clean up container
+        if: always()
+        run: docker rm -f prism4 || true
 
   release-preview:
     name: Verify integrated Vercel preview before release

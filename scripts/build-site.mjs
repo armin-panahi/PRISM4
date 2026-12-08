@@ -6,6 +6,9 @@ import { build } from 'vite'
 // Feature generators become available when their reviewed branches land.
 const resumes = 'scripts/generate-resumes.mjs'
 const blog = 'scripts/build-blog-index.mjs'
+
 if (existsSync(resumes)) execFileSync(process.execPath, [resumes], { stdio: 'inherit' })
-await build({ build: { manifest: existsSync(blog) } })
+
+await build()
+
 if (existsSync(blog)) execFileSync(process.execPath, [blog], { stdio: 'inherit' })
