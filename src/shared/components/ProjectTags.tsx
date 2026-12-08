@@ -14,7 +14,11 @@ export function ProjectTags({ tags, compact = false }: ProjectTagsProps) {
     <ul className={compact ? `${glass.tags} ${styles.compactList}` : glass.tags} aria-label="برچسب های پروژه">
       {tags.map((tag) => (
         <li key={tag}>
-          <Link className={`${glass.tag} ${styles.tag}${compact ? ` ${styles.compact}` : ''}`} to={{ pathname: '/projects', search: new URLSearchParams({ tag }).toString() }}>
+          <Link
+            className={`${glass.tag} ${styles.tag}${compact ? ` ${styles.compact}` : ''}`}
+            to={{ pathname: '/projects', search: new URLSearchParams({ tag }).toString() }}
+            state={{ scrollToProjectsTop: true }}
+          >
             <bdi>{tag}</bdi>
           </Link>
         </li>

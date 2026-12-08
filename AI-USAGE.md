@@ -71,3 +71,10 @@ This file records actual AI usage. Each member completes their own entries.
 
 - Gemini helped refine the glassmorphism styles in `ProjectListPage.module.css`, `ProjectDetailPage.module.css`, and `.tag` in `project-glass.module.css`, increasing transparency and backdrop blur, sharpening inset edge highlights, aligning shared tag pills with the filter switches, and adding `:focus-visible` states.
 - Modified Gemini's initial proposal to keep standard project cards, detail content sections, the cover container, and the back link in their solid surface style, limiting the updated glass effect to the filter panel, controls, tags/switches, detail hero, and action buttons.
+
+## Scroll after project tag navigation - 2026-12-08
+
+- ChatGPT added a navigation-state flag to ProjectTags links and a destination-page effect that focuses the heading without scrolling, then scrolls instantly to the top after tag navigation. POP navigation is excluded from the new effect; ordinary filter controls do not send the flag.
+- Verification: `npm run check` passed with 34 Vitest tests, 5 blog tests, and the production build. Actual scroll and focus behavior were not verified in a browser.
+
+- Follow-up: ChatGPT enabled smooth scrolling after tag navigation while respecting the reduced-motion preference. `npm run check` passed with 34 Vitest tests, 5 blog tests, and the production build. Browser animation was not tested.

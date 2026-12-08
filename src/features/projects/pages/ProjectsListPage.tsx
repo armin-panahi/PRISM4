@@ -2,8 +2,8 @@ import { ProjectCard } from '../../../shared/components/ProjectCard'
 import { members } from '../../../shared/data/members'
 import { projects } from '../../../shared/data/projects'
 
-import { useSearchParams } from 'react-router'
-import { useRef, useState } from 'react'
+import { useLocation, useNavigationType, useSearchParams } from 'react-router'
+import { useEffect, useRef, useState } from 'react'
 import { filterProjects, getVisibleTags, searchProjects } from '../projects-filters'
 import { findMember } from '../../../shared/data/selectors'
 import { hasProjectFilters, resetProjectFilters, updateFilterParam, updateTagParams } from '../project-filter-params'
@@ -13,6 +13,17 @@ export function ProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [tagSearch, setTagSearch] = useState('') // for filtering the available tags to show to user
   const searchInputRef = useRef<HTMLInputElement>(null)
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  const { key, state } = useLocation()
+  const navigationType = useNavigationType()
+
+  useEffect(() => {
+    if (navigationType === 'POP' || state?.scrollToProjectsTop !== true) return
+
+    headingRef.current?.focus({ preventScroll: true })
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, left: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' })
+  }, [key, state, navigationType])
 
   const searchQuery = searchParams.get('q') ?? ''
   const searchedProjects = searchProjects(projects, searchQuery)
@@ -48,7 +59,7 @@ export function ProjectsPage() {
 
   return (
     <section className={styles.page} aria-labelledby="page-title">
-      <h1 id="page-title" tabIndex={-1}>
+      <h1 id="page-title" ref={headingRef} tabIndex={-1}>
         پروژه ها
       </h1>
 
