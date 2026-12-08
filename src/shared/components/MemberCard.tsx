@@ -21,8 +21,17 @@ export function MemberCard({ member }: MemberCardProps) {
               .join(' ')}
           </span>
         )}
-        <span className={styles.arrow} aria-hidden="true">
-          ↖
+        <span className={styles.readAction} aria-hidden="true">
+          <span className={styles.readLabel}>
+            <span className={styles.readText} lang="fa">
+              مشاهده رزومه
+            </span>
+          </span>
+          <span className={styles.arrow}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+              <path d="M17 17 7 7M7 17V7h10" />
+            </svg>
+          </span>
         </span>
         {member.projectRole && <MemberProjectRoleBadge label={member.projectRole} />}
       </Link>
