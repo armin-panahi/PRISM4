@@ -3,6 +3,7 @@ import { members } from '../../../shared/data/members'
 import { findProject } from '../../../shared/data/selectors'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import { ProjectTags } from '../../../shared/components/ProjectTags'
+import { LiveIcon, SocialIcon } from '../../../shared/components/icons'
 import { ProjectMemberCarousel } from '../components/ProjectMemberCarousel'
 import styles from './ProjectDetailPage.module.css'
 
@@ -33,14 +34,14 @@ export function ProjectPage() {
               {live && (
                 <li>
                   <a className={`${styles.action} ${styles.primary}`} href={live} target="_blank" rel="noopener noreferrer">
-                    مشاهده نسخه آنلاین <span aria-hidden="true">↗</span>
+                    مشاهده نسخه آنلاین <LiveIcon />
                   </a>
                 </li>
               )}
               {repository && (
                 <li>
                   <a className={live ? styles.action : `${styles.action} ${styles.primary}`} href={repository} target="_blank" rel="noopener noreferrer">
-                    مشاهده مخزن کد <span aria-hidden="true">↗</span>
+                    مشاهده مخزن کد <SocialIcon kind="github" />
                   </a>
                 </li>
               )}
