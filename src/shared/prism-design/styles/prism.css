@@ -16,32 +16,36 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  :where(.prism-design, .prism-design *) {
+  :where(.prism-design, .prism-design *):not(:where(.canonical-member-card *)) {
     box-sizing: border-box;
     border: 0 solid;
   }
-  :where(.prism-design *)::before,
-  :where(.prism-design *)::after {
+  :where(.prism-design *):not(:where(.canonical-member-card *))::before,
+  :where(.prism-design *):not(:where(.canonical-member-card *))::after {
     box-sizing: border-box;
     border: 0 solid;
   }
-  :where(.prism-design) :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, pre) {
+  :where(.prism-design)
+    :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, pre):not(
+      :where(.canonical-member-card *)
+    ) {
     margin: 0;
   }
-  :where(.prism-design) :where(h1, h2, h3, h4) {
+  :where(.prism-design) :where(h1, h2, h3, h4):not(:where(.canonical-member-card *)) {
     font-size: inherit;
     font-weight: inherit;
     text-wrap: balance;
   }
-  :where(.prism-design) :where(ul, ol) {
+  :where(.prism-design) :where(ul, ol):not(:where(.canonical-member-card *)) {
     list-style: none;
     padding: 0;
   }
-  :where(.prism-design) :where(a) {
+  :where(.prism-design) :where(a):not(:where(.canonical-member-card *)) {
     color: inherit;
     text-decoration: inherit;
   }
-  :where(.prism-design) :where(button, input, textarea, select) {
+  :where(.prism-design)
+    :where(button, input, textarea, select):not(:where(.canonical-member-card *)) {
     font: inherit;
     color: inherit;
     letter-spacing: inherit;
@@ -49,28 +53,28 @@
     margin: 0;
     padding: 0;
   }
-  :where(.prism-design) :where(button) {
+  :where(.prism-design) :where(button):not(:where(.canonical-member-card *)) {
     cursor: pointer;
   }
-  :where(.prism-design) :where(button:disabled) {
+  :where(.prism-design) :where(button:disabled):not(:where(.canonical-member-card *)) {
     cursor: not-allowed;
   }
-  :where(.prism-design) :where(img, svg, video) {
+  :where(.prism-design) :where(img, svg, video):not(:where(.canonical-member-card *)) {
     display: block;
     max-width: 100%;
   }
-  :where(.prism-design) :where(img, video) {
+  :where(.prism-design) :where(img, video):not(:where(.canonical-member-card *)) {
     height: auto;
   }
-  :where(.prism-design) :where(:focus-visible) {
+  :where(.prism-design) :where(:focus-visible):not(:where(.canonical-member-card *)) {
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
   }
-  :where(.prism-design) ::placeholder {
+  :where(.prism-design) :where(:not(.canonical-member-card *))::placeholder {
     color: var(--fg-subtle);
     opacity: 1;
   }
-  :where(.prism-design) ::selection {
+  :where(.prism-design) :where(:not(.canonical-member-card *))::selection {
     background: var(--accent);
     color: var(--accent-fg);
   }
@@ -82,6 +86,18 @@
     --text-title--letter-spacing: 0em;
     --text-heading--letter-spacing: 0em;
   }
+}
+/* The canonical MemberCard owns its styles in both Home and Team. */
+.canonical-member-card {
+  font-family: var(--font-body);
+  line-height: 1.8;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+  text-rendering: auto;
+  -webkit-font-smoothing: auto;
+}
+.canonical-member-card a {
+  text-underline-offset: 0.25em;
 }
 .prism-layout {
   min-height: 100vh;
@@ -146,7 +162,7 @@
 .prism-layout [id] {
   scroll-margin-block-start: calc(var(--header-height) + 1rem);
 }
-.prism-layout .prism-design :focus-visible {
+.prism-layout .prism-design :focus-visible:not(:where(.canonical-member-card *)) {
   outline-color: var(--focus-ring);
 }
 html[lang='fa'] .prism-design .text-display {
@@ -167,7 +183,7 @@ html[lang='fa'] .prism-design .text-heading {
 html[lang='fa'] .prism-design .text-lead {
   line-height: 1.98;
 }
-html[lang='fa'] .prism-design :is(p, li) {
+html[lang='fa'] .prism-design :is(p, li):not(:where(.canonical-member-card *)) {
   line-height: 1.9;
 }
 html[lang='fa'] .prism-design .font-semibold {
@@ -183,9 +199,9 @@ html[lang='en'] .prism-design .caps-en {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .prism-design *,
-  .prism-design *::before,
-  .prism-design *::after {
+  .prism-design *:not(:where(.canonical-member-card *)),
+  .prism-design *:not(:where(.canonical-member-card *))::before,
+  .prism-design *:not(:where(.canonical-member-card *))::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

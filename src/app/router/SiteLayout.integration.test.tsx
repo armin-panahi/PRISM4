@@ -118,6 +118,20 @@ describe('SiteLayout with the production route tree', () => {
     expect(document.activeElement).toBe(main.querySelector('h1'))
   })
 
+  it('renders identical canonical member cards in Home and Team', async () => {
+    const { container, router } = renderRoute('/')
+    const homeCards = Array.from(container.querySelectorAll('#team .canonical-member-card article'), (card) => card.outerHTML)
+    expect(homeCards).toHaveLength(members.length)
+    expect(homeCards.length).toBeGreaterThan(0)
+
+    await act(async () => {
+      await router.navigate('/team')
+    })
+
+    const teamCards = Array.from(container.querySelectorAll('#team-members article'), (card) => card.outerHTML)
+    expect(teamCards).toEqual(homeCards)
+  })
+
   it('renders the canonical Team cards and uses the same chrome when navigating to Projects', async () => {
     const { container, router } = renderRoute('/team')
     const { header, main } = sharedChrome(container)

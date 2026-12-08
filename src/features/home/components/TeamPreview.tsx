@@ -1,20 +1,20 @@
 import { m } from 'motion/react'
 import { useCallback, useRef, useState } from 'react'
 import { PRISM_SNAPPY_SPRING } from '../../../shared/prism-design/animations/presets'
-import { MemberCard } from '../../../shared/prism-design/components/cards/MemberCard'
+import { MemberCard } from '../../../shared/components/MemberCard'
+import { members } from '../../../shared/data/members'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
 import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { Section } from '../../../shared/prism-design/components/ui/Section'
 import { SectionBackdrop } from '../../../shared/prism-design/components/ui/SectionBackdrop'
 import { SectionHeader } from '../../../shared/prism-design/components/ui/SectionHeader'
 import { formatNumber } from '../../../shared/prism-design/i18n/index'
-import { useTeam } from '../../../shared/prism-design/hooks/useContent'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import { cn } from '../../../shared/prism-design/utils/cn'
 
 export function TeamPreview() {
   const { t, locale } = useI18n()
-  const team = useTeam()
+  const team = members
   const [activeSlide, setActiveSlide] = useState(0)
   const trackRef = useRef<HTMLUListElement>(null)
   const itemRefs = useRef<(HTMLLIElement | null)[]>([])
@@ -72,7 +72,6 @@ export function TeamPreview() {
               <button
                 key={member.id}
                 type="button"
-
                 aria-pressed={active}
                 onClick={() => jumpToMember(i)}
                 className={cn(
@@ -99,7 +98,7 @@ export function TeamPreview() {
       <ul
         ref={trackRef}
         onScroll={handleTrackScroll}
-        className="no-scrollbar max-sm:-mx-[var(--spacing-gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3.5 max-sm:overflow-x-auto max-sm:px-[var(--spacing-gutter)] max-sm:pt-1.5 max-sm:pb-3 sm:grid sm:grid-cols-2 sm:gap-5 md:gap-6 lg:grid-cols-4"
+        className="no-scrollbar max-sm:-mx-[var(--spacing-gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3.5 max-sm:overflow-x-auto max-sm:px-[var(--spacing-gutter)] max-sm:pt-1.5 max-sm:pb-3 sm:grid sm:grid-cols-2 sm:gap-6 lg:mx-auto lg:max-w-[var(--content-width)] lg:grid-cols-4"
       >
         {team.map((member, i) => (
           <li
@@ -107,10 +106,12 @@ export function TeamPreview() {
             ref={(el) => {
               itemRefs.current[i] = el
             }}
-            className="min-w-0 max-sm:w-[min(80vw,18.75rem)] max-sm:shrink-0 max-sm:snap-start md:[&:nth-child(even)]:mt-7 lg:[&:nth-child(even)]:mt-10"
+            className="min-w-0 max-sm:w-[min(80vw,18.75rem)] max-sm:shrink-0 max-sm:snap-start"
           >
             <Reveal delay={i * 75} kind="prismRise" className="h-full min-w-0">
-              <MemberCard member={member} index={i} />
+              <div className="canonical-member-card h-full" lang="fa" dir="rtl">
+                <MemberCard member={member} />
+              </div>
             </Reveal>
           </li>
         ))}
