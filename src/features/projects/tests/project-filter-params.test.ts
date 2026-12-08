@@ -1,6 +1,11 @@
 import { createMemoryRouter } from 'react-router'
 import { expect, it } from 'vitest'
-import { updateFilterParam, updateTagParams } from '../project-filter-params'
+import {
+  hasProjectFilters,
+  resetProjectFilters,
+  updateFilterParam,
+  updateTagParams,
+} from '../project-filter-params'
 
 it('adds and removes repeated tag parameters while preserving the other filters', () => {
   const initial = new URLSearchParams('q=shop&member=sam&tag=html')
@@ -41,6 +46,38 @@ it('restores the combined search, member and tags on Back and Forward', async ()
     expect(filters()).toEqual({ query: null, member: 'sam', tags: ['HTML'] })
     await router.navigate(1)
     expect(filters()).toEqual({ query: 'shop', member: 'sam', tags: ['HTML', 'CSS'] })
+  } finally {
+    router.dispose()
+  }
+})
+
+it('detects any project filter and ignores unrelated parameters', () => {
+  for (const search of ['q=shop', 'member=sam', 'tag=React', 'tag=', 'q=']) {
+    expect(hasProjectFilters(new URLSearchParams(search))).toBe(true)
+  }
+  expect(hasProjectFilters(new URLSearchParams('source=home'))).toBe(false)
+})
+
+it('resets all project filters without mutating the original or removing unrelated parameters', () => {
+  const initial = new URLSearchParams('q=shop&member=sam&tag=React&tag=CSS&source=home')
+  expect(resetProjectFilters(initial).toString()).toBe('source=home')
+  expect(initial.toString()).toBe('q=shop&member=sam&tag=React&tag=CSS&source=home')
+})
+
+it('restores all filters on Back after reset and clears them on Forward', async () => {
+  const original = 'q=shop&member=sam&tag=React&tag=CSS'
+  const router = createMemoryRouter([{ path: '/projects' }], {
+    initialEntries: [`/projects?${original}`],
+  })
+  try {
+    await router.navigate({
+      search: resetProjectFilters(new URLSearchParams(router.state.location.search)).toString(),
+    })
+    expect(router.state.location.search).toBe('')
+    await router.navigate(-1)
+    expect(router.state.location.search).toBe(`?${original}`)
+    await router.navigate(1)
+    expect(router.state.location.search).toBe('')
   } finally {
     router.dispose()
   }

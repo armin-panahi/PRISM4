@@ -3,15 +3,16 @@ import { members } from '../../../shared/data/members'
 import { projects } from '../../../shared/data/projects'
 
 import { useSearchParams } from 'react-router'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { filterProjects, searchProjects } from '../projects-filters'
 import { findMember } from '../../../shared/data/selectors'
-import { updateFilterParam, updateTagParams } from '../project-filter-params'
+import { hasProjectFilters, resetProjectFilters, updateFilterParam, updateTagParams } from '../project-filter-params'
 import styles from './ProjectsListPage.module.css'
 
 export function ProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [tagSearch, setTagSearch] = useState('') // for filtering the available tags to show to user
+  const searchInputRef = useRef<HTMLInputElement>(null)
 
   const searchQuery = searchParams.get('q') ?? ''
   const searchedProjects = searchProjects(projects, searchQuery)
@@ -20,7 +21,8 @@ export function ProjectsPage() {
   const tags = searchParams.getAll('tag')
   const availableTags = [...new Set(projects.flatMap((project) => project.tags))] // to be shown to user for selection
   const formattedSelectedTags = new Set(tags.map((tag) => tag.toLowerCase().trim())) // came from URL
-  const activeTags = [...formattedSelectedTags].map((value) => availableTags.find((tag) => tag.trim().toLowerCase() === value) ?? value)
+  const hasFilters = hasProjectFilters(searchParams)
+  const canReset = hasFilters || tagSearch !== ''
 
   const normalizedTagSearch = tagSearch.trim().toLowerCase()
   const visibleTags = availableTags.filter((tag) => tag.toLowerCase().includes(normalizedTagSearch))
@@ -38,6 +40,12 @@ export function ProjectsPage() {
     setSearchParams(updateTagParams(searchParams, tag, checked))
   }
 
+  function resetFilters() {
+    if (hasProjectFilters(searchParams)) setSearchParams(resetProjectFilters(searchParams))
+    setTagSearch('')
+    searchInputRef.current?.focus()
+  }
+
   return (
     <section className={styles.page} aria-labelledby="page-title">
       <h1 id="page-title" tabIndex={-1}>
@@ -48,7 +56,7 @@ export function ProjectsPage() {
         <div className={styles.fields}>
           <div className={styles.field}>
             <label htmlFor="project-search">جستجو</label>
-            <input className={styles.control} id="project-search" type="text" value={searchQuery} onChange={(e) => updateSearchQuery(e.target.value)} />
+            <input className={styles.control} id="project-search" ref={searchInputRef} type="text" value={searchQuery} onChange={(e) => updateSearchQuery(e.target.value)} />
           </div>
           <div className={styles.field}>
             <label htmlFor="member-filter">فیلتر بر اساس عضو</label>
@@ -87,19 +95,21 @@ export function ProjectsPage() {
             </div>
           </div>
         </fieldset>
-
-        {activeTags.length > 0 && (
-          <ul className={styles.activeTags} aria-label="برچسب های انتخاب شده">
-            {activeTags.map((tag) => (
-              <li key={tag}>
-                <button className={styles.removeTag} type="button" onClick={() => updateTagFilter(tag, false)}>
-                  حذف {tag || 'برچسب خالی'}
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
+
+      {canReset && (
+        <div className={styles.resultsToolbar}>
+          {hasFilters && (
+            <p className={styles.resultCount} role="status">
+              {visibleProjects.length.toLocaleString('fa-IR')} پروژه پیدا شد
+            </p>
+          )}
+          <button className={styles.resetFilters} type="button" onClick={resetFilters}>
+            <span aria-hidden="true">×</span>
+            پاک کردن همه فیلترها
+          </button>
+        </div>
+      )}
 
       {projects.length === 0 ? (
         <p className={styles.empty}>هنوز پروژه ای ثبت نشده است.</p>

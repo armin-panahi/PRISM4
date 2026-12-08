@@ -202,12 +202,6 @@
   text-align: center;
 }
 
-.activeTags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-}
-
 .tagOption {
   composes: tag from '../../../shared/styles/project-glass.module.css';
   display: inline-flex;
@@ -273,36 +267,52 @@
   background-color: var(--color-background);
 }
 
-.activeTags,
 .results {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.removeTag {
+.resultsToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  min-block-size: 2.5rem;
+}
+
+.resultCount {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.resetFilters {
   composes: tag from '../../../shared/styles/project-glass.module.css';
-  min-block-size: 2rem;
-  padding-inline: 0.75rem;
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.5rem;
+  padding-inline: 0.875rem;
+  border-color: color-mix(in srgb, var(--color-accent) 55%, rgb(255 255 255 / 18%));
+  background-color: color-mix(in srgb, var(--color-accent) 13%, transparent);
   color: var(--color-text);
   font: inherit;
   font-size: 0.875rem;
   cursor: pointer;
 }
 
-.activeTags .removeTag {
-  border-color: color-mix(in srgb, var(--color-accent) 55%, rgb(255 255 255 / 18%));
-  background-color: color-mix(in srgb, var(--color-accent) 13%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 22%),
-    0 3px 10px rgb(0 0 0 / 16%);
+.resetFilters span {
+  font-size: 1.125rem;
+  line-height: 1;
 }
 
-.activeTags .removeTag:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 26%, transparent);
+.resetFilters:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 .results {
@@ -317,7 +327,7 @@
 }
 
 @media (hover: hover) {
-  .activeTags .removeTag:hover {
+  .resultsToolbar .resetFilters:hover {
     border-color: var(--color-accent);
     background-color: color-mix(in srgb, var(--color-accent) 24%, transparent);
     box-shadow:
@@ -345,10 +355,6 @@
 
   .tagFilter {
     align-content: start;
-  }
-
-  .activeTags {
-    grid-column: 1 / -1;
   }
 
   .tagLayout {
