@@ -27,7 +27,7 @@ export const en: Dictionary = {
     home: 'Home',
     team: 'Team',
     projects: 'Projects',
-    insights: 'Insights',
+    insights: 'Articles',
     about: 'About',
     join: 'Demo Form',
   },
@@ -140,14 +140,15 @@ export const en: Dictionary = {
       'Verified project entries will appear here once teammates add them to the shared projects dataset.',
   },
   insights: {
-    title: 'Latest insights',
-    description: 'Engineering notes and articles published by PRISM4 members.',
-    viewAll: 'View all insights',
+    title: 'Latest Articles',
+    description:
+      'Knowledge, experiences and technical perspectives from PRISM4 members on programming, design and software development.',
+    viewAll: 'View All Articles',
     minRead: '{n} min read',
     read: 'Read article',
     emptyTitle: 'No articles published yet',
     emptyDescription:
-      'Verified member articles will appear here once added to the shared dataset and linked to team authors.',
+      'Technical articles and insights from PRISM4 members will be published here soon.',
   },
   contact: {
     eyebrow: 'Interactive Demo Form',
