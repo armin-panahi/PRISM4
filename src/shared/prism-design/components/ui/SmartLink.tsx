@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes } from 'react'
-import { Link } from 'react-router'
+import { RouteLink } from '../../../components/RouteLink'
 
 export function SmartLink({ href, children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
   if (/^https?:\/\//.test(href)) {
@@ -10,8 +10,8 @@ export function SmartLink({ href, children, ...props }: AnchorHTMLAttributes<HTM
     )
   }
   return (
-    <Link to={href} {...props}>
+    <RouteLink to={href} {...props}>
       {children}
-    </Link>
+    </RouteLink>
   )
 }

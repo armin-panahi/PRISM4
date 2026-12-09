@@ -1,5 +1,6 @@
 import { m } from 'motion/react'
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
+import { RouteLink } from '../../components/RouteLink'
 import { PRISM_SNAPPY_SPRING } from '../animations/presets'
 import { BookOpenIcon, HomeIcon, LayersIcon, UsersIcon } from '../components/icons/index'
 import { getActiveNavTo, navItems } from '../data/navigation'
@@ -38,7 +39,7 @@ export function MobileBottomNav() {
               return (
                 <li key={item.to} className="min-w-0">
                   <m.div whileTap={{ scale: 0.92 }} transition={PRISM_SNAPPY_SPRING}>
-                    <Link
+                    <RouteLink
                       to={item.to}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
@@ -58,7 +59,7 @@ export function MobileBottomNav() {
                         <Icon size={18} strokeWidth={active ? 2.3 : 1.75} aria-hidden="true" />
                       </m.span>
                       <span className={cn('relative z-10 max-w-full truncate text-[11px] leading-tight whitespace-nowrap', active ? 'font-semibold' : 'font-medium')}>{t.nav[item.id]}</span>
-                    </Link>
+                    </RouteLink>
                   </m.div>
                 </li>
               )

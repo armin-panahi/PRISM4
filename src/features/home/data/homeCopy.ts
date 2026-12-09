@@ -32,7 +32,7 @@ export const fa = {
     titleConnector: 'که ',
     titleHighlight: 'رو به جلو حرکت\u00A0می کنند.',
     description:
-      'تیم چهارنفره PRISM4 با همگرایی طراحی دقیق، مهندسی تایپ شده و حرکت هدفمند، رابط های وب مدرن و دسترس پذیر می سازد.',
+      'چهار توسعه دهنده که با ترکیب طراحی، مهندسی و ایده های مشترک، یک تجربه وب واکنش گرا می سازند.',
     ctaPrimary: 'مشاهده پروژه ها',
     ctaSecondary: 'داستان ما را ببینید',
     ctaTalk: 'گفتگو کنیم',
@@ -43,8 +43,8 @@ export const fa = {
     },
     stats: {
       members: 'عضو تیم',
-      packages: 'بخش اصلی محصول',
-      languages: 'زبان راست و چپ چین',
+      projects: 'پروژه ها',
+      articles: 'نوشته ها',
     },
     slider: {
       label: 'اعضای تیم PRISM4',
@@ -60,30 +60,27 @@ export const fa = {
     },
   },
   about: {
-    lines: ['چهار ذهن.', 'یک دیدگاه.', 'همکاری پیوسته.'],
+    lines: ['چهار ذهن.', 'یک دیدگاه.', 'ساخته شده با هم.'],
     intro:
-      'PRISM4 یک پروژه پایانی چهارنفره در مهندسی فرانت اند است که در آن طراحی سیستم، مسیریابی، مدیریت پروژه ها و انتشار با یک معماری مشترک پیش می رود.',
+      'PRISM4 پروژه مشترک چهار توسعه دهنده است. صفحه اصلی بر پایه طرح اولیه فیگما شکل گرفته و با ادغام و بهبود تیمی تکمیل شده است.',
     principles: [
       {
         title: 'طراحی',
-        description:
-          'رابط هایی روشن و منسجم که بر پایه توکن های مشترک و چیدمان منطقی ساخته می شوند.',
+        description: 'از طرح اولیه فیگما تا هویت بصری یکپارچه و دوزبانه.',
       },
       {
         title: 'مهندسی',
-        description:
-          'کد تمیز با TypeScript سخت گیر، مرزبندی دقیق پکیج ها و داده های مشترک تایپ شده.',
+        description: 'معماری مشترک، کامپوننت های قابل استفاده مجدد و منطق تست شده.',
       },
       {
         title: 'تجربه',
-        description:
-          'دسترس پذیری کیبورد، پشتیبانی کامل از دو زبان و تمرکز بر سرعت در موبایل و دسکتاپ.',
+        description: 'رابط کاربری واکنش گرا و دسترس پذیر، حاصل بازبینی و همکاری.',
       },
     ],
   },
   team: {
     title: 'افراد پشت PRISM4',
-    description: 'چهار عضو، چهار حوزه مالکیت، یک معماری مشترک.',
+    description: 'سهم های متفاوت، یک محصول مشترک.',
     viewAll: 'مشاهده همه اعضا',
     github: '{name} در گیت هاب',
     linkedin: '{name} در لینکدین',
@@ -180,7 +177,7 @@ export const en = {
     titleConnector: 'that ',
     titleHighlight: 'move forward.',
     description:
-      'Four capstone contributors uniting shared design tokens, strict TypeScript engineering, and responsive bilingual interfaces.',
+      'Four developers bringing design, engineering and shared ideas together to build a responsive web experience.',
     ctaPrimary: 'Explore Projects',
     ctaSecondary: 'Watch Our Story',
     ctaTalk: 'Try Contact Demo',
@@ -191,8 +188,8 @@ export const en = {
     },
     stats: {
       members: 'Team members',
-      packages: 'Core packages',
-      languages: 'RTL & LTR locales',
+      projects: 'Projects',
+      articles: 'Articles',
     },
     slider: {
       label: 'Meet the PRISM4 team',
@@ -208,30 +205,27 @@ export const en = {
     },
   },
   about: {
-    lines: ['Four minds.', 'One vision.', 'Shared engineering.'],
+    lines: ['Four minds.', 'One vision.', 'Built together.'],
     intro:
-      'PRISM4 is a four-person frontend bootcamp capstone organized around clear package ownership across Home, Team, Projects, and Blog on top of a shared design system.',
+      'PRISM4 is a collaborative frontend capstone. Its Home experience builds on an original Figma design, developed further through integration and team refinement.',
     principles: [
       {
         title: 'Design',
-        description:
-          'Clear, distinctive interfaces built on shared semantic tokens and direction-agnostic logical layouts.',
+        description: 'From the initial Figma concept to a consistent, bilingual visual identity.',
       },
       {
         title: 'Engineering',
-        description:
-          'Strict TypeScript, clean feature-to-shared boundaries, and typed shared content selectors.',
+        description: 'Shared architecture, reusable components and tested frontend logic.',
       },
       {
         title: 'Experience',
-        description:
-          'Keyboard accessibility, bilingual RTL/LTR support, and responsive layouts verified across viewports.',
+        description: 'Responsive, accessible interfaces refined through review and collaboration.',
       },
     ],
   },
   team: {
     title: 'The people behind PRISM4',
-    description: 'Four members, four package scopes, one shared architecture.',
+    description: 'Distinct contributions, one shared product.',
     viewAll: 'View all members',
     github: '{name} on GitHub',
     linkedin: '{name} on LinkedIn',

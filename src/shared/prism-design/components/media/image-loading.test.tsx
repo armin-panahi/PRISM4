@@ -3,30 +3,42 @@ import { cleanup, fireEvent, render } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DesignProviders } from '../../layouts/DesignProviders'
-import type { Article, Member, Project } from '../../types'
-import { ArticleCard } from '../cards/ArticleCard'
-import { MemberCard } from '../cards/MemberCard'
-import { ProjectCard } from '../cards/ProjectCard'
+import type { Member as DesignMember } from '../../types'
+import type { Article, Member, Project } from '../../../types/content'
+import { ArticleCard } from '../../../components/ArticleCard'
+import { MemberCard } from '../../../components/MemberCard'
+import { ProjectCard } from '../../../components/ProjectCard'
 import { ResponsiveImage } from '../ui/ResponsiveImage'
 import { CoverImage } from './CoverImage'
 import { MemberPhoto } from './MemberPhoto'
 
 const image = { src: '/fixture.webp', sources: [{ type: 'image/avif', srcSet: '/fixture.avif 800w' }] }
-const member: Member = { id: 'fixture', slug: 'fixture', portrait: 'short', skills: [], socials: {}, name: 'Fixture', role: 'Fixture', bio: '', image: image.src }
-const project: Project = { id: 'fixture', title: 'Fixture project', summary: 'Test fixture', technologies: [], cover: 'board', href: '/projects/fixture', image: image.src }
-const article: Article = {
+const designMember: DesignMember = { id: 'fixture', slug: 'fixture', portrait: 'short', skills: [], socials: {}, name: 'Fixture', role: 'Fixture', bio: '', image: image.src }
+const member: Member = {
   id: 'fixture',
-  authorId: member.id,
-  author: member.name,
-  title: 'Fixture article',
-  excerpt: 'Test fixture',
-  category: 'Test',
-  publishedAt: '2026-01-01',
-  readingMinutes: 1,
-  cover: 'editorial',
-  href: '/blog/fixture',
-  image: image.src,
+  slug: 'fixture',
+  name: 'Fixture',
+  role: 'Fixture',
+  bio: '',
+  skills: [],
+  experience: [],
+  education: [],
+  links: {},
+  avatar: { src: image.src, alt: 'Fixture portrait' },
 }
+const project: Project = {
+  id: 'fixture',
+  title: 'Fixture project',
+  summary: 'Test fixture',
+  problem: '',
+  solution: '',
+  learnings: [],
+  tags: [],
+  memberIds: [member.id],
+  links: {},
+  image: { src: image.src, alt: 'Fixture project cover' },
+}
+const article: Article = { slug: 'fixture', authorId: member.id, title: 'Fixture article', summary: 'Test fixture', publishedAt: '2026-01-01', tags: [], paragraphs: [], cover: image.src }
 
 beforeEach(() => {
   vi.stubGlobal('matchMedia', (media: string): MediaQueryList => ({
@@ -51,18 +63,18 @@ afterEach(() => {
 })
 
 describe('Design image loading', () => {
-  it('loads project, article and member cards lazily even when featured', () => {
+  it('loads canonical project, article and member card images lazily', () => {
     const { container } = render(
       <MemoryRouter>
         <DesignProviders>
-          <ProjectCard project={project} featured />
-          <ArticleCard article={article} featured />
+          <ProjectCard project={project} members={[member]} />
+          <ArticleCard article={article} author={member} />
           <MemberCard member={member} />
         </DesignProviders>
       </MemoryRouter>,
     )
     const images = Array.from(container.querySelectorAll('img'))
-    expect(images).toHaveLength(3)
+    expect(images).toHaveLength(5)
     for (const img of images) {
       expect(img.getAttribute('loading')).toBe('lazy')
       expect(img.getAttribute('fetchpriority')).not.toBe('high')
@@ -73,7 +85,7 @@ describe('Design image loading', () => {
     const { container } = render(
       <MemoryRouter>
         <DesignProviders>
-          <ProjectCard project={project} imageLoading="eager" imageFetchPriority="high" />
+          <MemberCard member={member} priorityImage />
         </DesignProviders>
       </MemoryRouter>,
     )
@@ -103,13 +115,13 @@ describe('Design image loading', () => {
   })
 
   it('falls back to portrait artwork on a broken member photo and retries a different source', () => {
-    const { container, rerender } = render(<MemberPhoto member={member} />)
+    const { container, rerender } = render(<MemberPhoto member={designMember} />)
     const img = container.querySelector('img')
     if (!img) throw new Error('Expected the member image')
     fireEvent.error(img)
     expect(container.querySelector('img')).toBeNull()
     expect(container.querySelector('svg')).not.toBeNull()
-    rerender(<MemberPhoto member={{ ...member, image: '/replacement.webp' }} />)
+    rerender(<MemberPhoto member={{ ...designMember, image: '/replacement.webp' }} />)
     expect(container.querySelector('img')?.getAttribute('src')).toBe('/replacement.webp')
   })
 })

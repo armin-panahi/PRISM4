@@ -171,6 +171,23 @@ The deployment review added a Chromium-enabled Docker builder and a Vercel prebu
 - ChatGPT assisted with correcting the historical filter documentation, extracting the disclosure shell styles into `ProjectFilterDrawer.module.css`, retaining page-specific control and grid styles in the list page, and adding five focused React Testing Library tests for toggling, results-button dismissal and focus restoration, Escape, viewport-fit changes and scroll visibility. The AND filtering behavior and UI copy are unchanged at Sam's request.
 - Verification: all five dedicated tests passed. Headless Chrome compared pre-refactor and post-refactor computed styles and geometry across 11 viewport sizes and 14 rendered states, including light and dark themes; no differences were found in the measured properties. An initial comparison exposed a composed CSS cascade issue, which was corrected and rechecked. The isolated `npm run check` passed with 90 Vitest tests, five blog tests, four resume tests and a successful production build (exit code 0). Node 22.22.0 emitted engine warnings. Physical-device and screenshot-based review were not performed.
 
+## Temporary project layout fixtures — 2026-12-09
+
+- Member: Sam Ghorbani (package C).
+- ChatGPT added nine explicitly labeled mock project records to `src/shared/data/projects.ts` for local layout and filter verification, with illustrative member assignments, varied tag counts, title lengths and three decorative covers reused from existing assets. No real project records were changed; no external project URLs were fabricated. Fixtures are included only in Vite development mode, not in tests or production.
+- Verification: Vite SSR loaded ten projects in development and one each in test and production modes. Headless Chrome rendered ten Home and Projects cards, returned four results for React and TypeScript together, and opened a mock detail route. The isolated `npm run check` passed (114 Vitest, five blog and four resume tests, production build; exit code 0). Generated resumes retained one project per member; three sampled fixture IDs were absent from the production JS bundle. Node 22.22.0 emitted engine warnings.
+
+## Redesign Home Hero with interactive team portraits - 2026-12-09
+
+- Member: Sam Ghorbani (package C).
+- ChatGPT integrated the four final transparent WebP portraits supplied in `hero-team-webp-ready.zip` into Home Hero only (SHA-256 verified), starting the slider with Sam and preserving the existing accessible controls, original editorial labels and shared member avatars. The Hero stage uses theme-aware background, border and bottom fade styling, with prism strokes behind the portraits. Active portraits scale by 1.12 with stronger brightness, contrast and an accent glow; inactive portraits are subdued. The original 43% base width and aspect ratio are retained for all four portraits, with adjusted RTL-aware horizontal offsets to provide facial clearance during selection transitions. CSS clip paths traced from the final image alpha silhouettes keep visible faces and bodies clickable without transparent rectangular hit areas blocking adjacent members.
+- Verification: added Persian and English integration tests for dedicated portrait sources, initial selection and foreground-member selection. The final `npm run check` passed formatting, lint, type checking, 116 Vitest tests, five blog tests and four resume tests; the production build stopped at resume generation because the local Playwright package is missing. Headless Chrome verified theme switching and face/body selection at 320, 390, 1366 and 1440px with zero sampled hit-test mismatches. A contour-based geometry sweep informed the horizontal spacing across sampled scale combinations; fine silhouette boundaries are approximated and physical-device review was not performed.
+
+## Light theme contrast and backgrounds - 2026-12-09
+
+- Member: Sam Ghorbani (package C). ChatGPT refined light-theme tokens, shared glass surfaces, tags, controls and geometric backgrounds while preserving dark-theme styling and layout behavior.
+- Verification: headless Chrome desktop and mobile checks and screenshots; 122 Vitest, five blog and four resume tests passed, along with formatting, lint and type checking. Production build stopped at resume generation because Playwright is missing locally.
+
 ## Final deployment verification — 2026-12-09
 
 - Member: Amirhossein

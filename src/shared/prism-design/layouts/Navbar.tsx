@@ -1,6 +1,7 @@
 import { m } from 'motion/react'
 import { useCallback, useEffect, useState, type MouseEvent } from 'react'
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
+import { RouteLink } from '../../components/RouteLink'
 import { PRISM_SPRING } from '../animations/presets'
 import { Logo } from '../components/brand/Logo'
 import { ArrowDownIcon, CloseIcon, MenuIcon } from '../components/icons/index'
@@ -89,8 +90,8 @@ export function Navbar() {
       >
         <div
           className={cn(
-            'relative flex h-12 min-h-12 w-full min-w-0 items-center justify-between gap-2 overflow-hidden sm:gap-4',
-            'px-[var(--spacing-gutter)]',
+            'relative flex h-16 min-h-16 w-full min-w-0 items-center justify-between gap-2 overflow-hidden sm:gap-4',
+            'px-[var(--spacing-gutter)] max-md:py-2',
             'transition-[background-image,box-shadow,border-color] duration-300',
             'max-md:border-b',
             scrolled ? 'max-md:header-gradient-shell-scrolled max-md:border-line-strong/80 max-md:shadow-[0_10px_30px_-14px_rgb(0_0_0/0.45)]' : 'max-md:header-gradient-shell max-md:border-line/70',
@@ -136,7 +137,7 @@ export function Navbar() {
 
                 return (
                   <li key={item.to}>
-                    <Link
+                    <RouteLink
                       to={item.to}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
@@ -153,20 +154,18 @@ export function Navbar() {
                           className="absolute inset-x-2.5 bottom-1.5 h-[2px] rounded-full bg-[linear-gradient(90deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)] shadow-[0_2px_10px_rgb(255_105_0/0.65)]"
                         />
                       ) : null}
-                    </Link>
+                    </RouteLink>
                   </li>
                 )
               })}
             </ul>
           </nav>
 
-          <div className="flex h-full min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5 lg:justify-self-end">
-            <div className="md:border-line/75 md:bg-canvas/45 max-md:contents md:inline-flex md:items-center md:gap-1 md:rounded-full md:border md:p-1 md:shadow-[inset_0_1px_0_rgb(255_255_255/0.07)]">
-              <LanguageSwitch className="max-sm:w-10 max-sm:justify-center max-sm:px-0 md:border-transparent md:bg-transparent md:shadow-none" />
+          <div className="flex h-full min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5 lg:w-full lg:justify-end lg:justify-self-stretch">
+            <div className="inline-flex shrink-0 items-center gap-3">
+              <LanguageSwitch />
 
-              <span aria-hidden="true" className="bg-line-strong/65 hidden h-4 w-px md:block" />
-
-              <ThemeToggle className="md:border-transparent md:bg-transparent md:shadow-none" />
+              <ThemeToggle />
             </div>
 
             <button
