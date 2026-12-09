@@ -13,9 +13,14 @@ test('searches all tags, including those outside the default six', () => {
   expect(getVisibleTags(tags, 'unknown', [])).toEqual([])
 })
 
-test('does not limit search results to six', () => {
+test('limits broad searches to six while still searching the entire tag collection', () => {
   const matching = Array.from({ length: 8 }, (_, index) => `Tech ${index}`)
-  expect(getVisibleTags(matching, 'tech', [])).toEqual(matching)
+  expect(getVisibleTags(matching, 'tech', [])).toEqual(matching.slice(0, 6))
+  expect(getVisibleTags(matching, 'tech 7', [])).toEqual(['Tech 7'])
+  expect(getVisibleTags([...matching, 'Tech'], 'tech', [])).toEqual([
+    'Tech',
+    ...matching.slice(0, 5),
+  ])
 })
 
 test('prioritizes selected tags from the URL when no search is active', () => {

@@ -45,3 +45,14 @@ test('technology links encode special characters and do not nest inside the proj
   expect(html).toContain('href="/projects?tag=React+Router"')
   expect(html).not.toMatch(/<a\b[^>]*>(?:(?!<\/a>).)*<a\b/s)
 })
+
+test('previews at most seven technologies and links to the full details only when needed', () => {
+  const tags = Array.from({ length: 9 }, (_, index) => `Technology ${index}`)
+  const html = renderCard({ ...project, tags })
+  expect(html.match(/href="\/projects\?tag=/g)).toHaveLength(7)
+  expect(html).toContain('Technology 6')
+  expect(html).not.toContain('Technology 7')
+  expect(html).toContain('aria-label="مشاهده همه برچسب ها (۲ برچسب دیگر)"')
+  expect(html).toMatch(/href="\/projects\/sam-market"[^>]*><span aria-hidden="true">…<\/span><\/a>/)
+  expect(renderCard({ ...project, tags: tags.slice(0, 7) })).not.toContain('مشاهده همه برچسب ها')
+})

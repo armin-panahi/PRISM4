@@ -59,7 +59,12 @@ export function getVisibleTags(
 ): readonly string[] {
   const normalizedQuery = query.trim().toLowerCase()
   if (normalizedQuery) {
-    return availableTags.filter((tag) => tag.toLowerCase().includes(normalizedQuery))
+    const matches = availableTags.filter((tag) =>
+      tag.trim().toLowerCase().includes(normalizedQuery),
+    )
+    const exact = matches.find((tag) => tag.trim().toLowerCase() === normalizedQuery)
+    const ordered = exact ? [exact, ...matches.filter((tag) => tag !== exact)] : matches
+    return ordered.slice(0, DEFAULT_VISIBLE_TAG_COUNT)
   }
 
   const selected = new Set(selectedTags.map((tag) => tag.trim().toLowerCase()))
