@@ -141,6 +141,32 @@ describe('Package A visual integration', () => {
     }
   })
 
+  it.each(['fa', 'en'] as const)('keeps Home section headings concise and carousel navigation above the cards in %s', (locale) => {
+    const { container } = renderDesign(
+      <>
+        <TeamPreview />
+        <ProjectsShowcase />
+        <InsightsPreview />
+      </>,
+      locale,
+    )
+    for (const id of ['team', 'projects', 'insights']) {
+      const section = container.querySelector('#' + id)!
+      expect(section.querySelector('.section-header-compact .text-lead')).toBeNull()
+      expect(section.querySelector('h2[id="' + id + '-title"]')).not.toBeNull()
+    }
+    const carousel = container.querySelector('#insights [aria-roledescription="carousel"]')!
+    const controls = carousel.querySelector('.carousel-controls')!
+    const track = carousel.querySelector('.carousel-track')!
+    expect(carousel.querySelector('.home-carousel-header')?.contains(controls)).toBe(true)
+    expect(controls.compareDocumentPosition(track) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const buttons = Array.from(controls.querySelectorAll('button'))
+    expect(buttons).toHaveLength(articles.length + 2)
+    expect(buttons.every((button) => button.getAttribute('aria-controls') === track.id)).toBe(true)
+    expect(buttons.every((button) => Boolean(button.getAttribute('aria-label')))).toBe(true)
+    expect(carousel.querySelector('a[href="/blog"]')).not.toBeNull()
+  })
+
   it.each(['fa', 'en'] as const)('uses the dedicated Hero portraits and selects the foreground member in %s', (locale) => {
     const { container } = renderDesign(<HeroSection />, locale)
     const expected = [

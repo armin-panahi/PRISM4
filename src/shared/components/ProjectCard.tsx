@@ -1,9 +1,19 @@
 import { Link } from 'react-router'
 import type { ProjectCardProps } from './card-contracts'
 import { ProjectTags } from './ProjectTags'
+import { SocialIcon } from './SocialIcon'
+import { PrismMark } from '../prism-design/components/brand/PrismMark'
+import { useEnglish } from '../layouts/language'
 import styles from './ProjectCard.module.css'
 
 export function ProjectCard({ project, members }: ProjectCardProps) {
+  const english = useEnglish()
+  const { repository, live } = project.links
+  const externalLinks = [
+    { kind: 'github' as const, href: repository, label: english ? 'GitHub repository' : 'مخزن گیت هاب' },
+    { kind: 'live' as const, href: live, label: english ? 'Live project' : 'مشاهده نسخه زنده' },
+  ]
+
   return (
     <article className={styles.card}>
       <div className={styles.overview}>
@@ -13,14 +23,16 @@ export function ProjectCard({ project, members }: ProjectCardProps) {
           ) : (
             <div className={styles.placeholder} aria-hidden="true">
               <span>PRISM4</span>
-              <span className={styles.placeholderMark}>◇</span>
+              <PrismMark size={48} className={styles.placeholderMark} />
             </div>
           )}
         </div>
         <div className={styles.intro}>
           <h2 className={styles.title}>
             <Link className={styles.titleLink} to={`/projects/${encodeURIComponent(project.id)}`}>
-              {project.title}
+              <span className={styles.titleText} title={project.title}>
+                {project.title}
+              </span>
               <span className={styles.arrow} aria-hidden="true">
                 ↖
               </span>
@@ -31,21 +43,34 @@ export function ProjectCard({ project, members }: ProjectCardProps) {
       </div>
       <div className={styles.content}>
         <ProjectTags tags={project.tags} compact preview={{ limit: 7, to: `/projects/${encodeURIComponent(project.id)}` }} />
-        {members.length > 0 && (
-          <footer className={styles.footer}>
-            <span className={styles.memberLabel}>سازندگان</span>
-            <ul className={styles.members} aria-label="اعضای پروژه">
-              {members.map((member) => (
-                <li key={member.id}>
-                  <Link className={styles.memberLink} to={`/team/${encodeURIComponent(member.slug)}`}>
-                    {member.avatar && <img className={styles.avatar} src={member.avatar.thumbnail ?? member.avatar.src} alt="" width={28} height={28} loading="lazy" />}
-                    {member.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </footer>
-        )}
+        <footer className={styles.footer}>
+          {members.length > 0 ? (
+            <>
+              <span className={styles.memberLabel}>سازندگان</span>
+              <ul className={styles.members} aria-label="اعضای پروژه">
+                {members.map((member) => (
+                  <li key={member.id}>
+                    <Link className={styles.memberLink} to={`/team/${encodeURIComponent(member.slug)}`}>
+                      {member.avatar && <img className={styles.avatar} src={member.avatar.thumbnail ?? member.avatar.src} alt="" width={28} height={28} loading="lazy" />}
+                      <span>{member.name}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <div className={styles.emptyMembers} aria-hidden="true" />
+          )}
+          <div className={styles.links}>
+            {externalLinks.map(({ kind, href, label }) =>
+              href ? (
+                <a key={kind} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+                  <SocialIcon kind={kind} />
+                </a>
+              ) : null,
+            )}
+          </div>
+        </footer>
       </div>
     </article>
   )

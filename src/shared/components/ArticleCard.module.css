@@ -105,14 +105,14 @@
 }
 .body h2 {
   margin: 0 0 var(--article-card-title-gap, 12px);
-  font-size: 1.15rem;
-  line-height: 1.8;
+  font-size: var(--article-card-title-size, 1.15rem);
+  line-height: var(--article-card-title-leading, 1.8);
 }
 .body p {
   margin: 0;
-  color: var(--article-summary, var(--color-text));
-  font-size: 0.9rem;
-  line-height: 2;
+  color: var(--color-muted);
+  font-size: var(--article-card-summary-size, 0.9rem);
+  line-height: var(--article-card-summary-leading, 2);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { ProjectCard } from '../../../shared/components/ProjectCard'
 import { members } from '../../../shared/data/members'
 import { projects } from '../../../shared/data/projects'
@@ -15,23 +16,30 @@ export function ProjectsShowcase() {
   const { t } = useI18n()
   const renderProject = (project: Project) => <ProjectCard project={project} members={members.filter((member) => project.memberIds.includes(member.id))} />
 
-  return (
-    <Section id="projects" labelledBy="projects-title" tone="alt" className="cv-auto isolate overflow-x-clip [--spacing-section:clamp(1.5rem,3.5svh,3rem)]">
-      <SectionBackdrop variant="projects" />
-      <Reveal kind="clipReveal" className="min-w-0">
-        <SectionHeader
-          compact
-          id="projects-title"
-          eyebrow={t.nav.projects}
-          title={t.projects.title}
-          description={t.projects.description}
-          action={
+  const renderHeader = (controls: ReactNode) => (
+    <Reveal kind="clipReveal" className="min-w-0">
+      <SectionHeader
+        compact
+        className="home-carousel-header"
+        id="projects-title"
+        eyebrow={t.nav.projects}
+        title={t.projects.title}
+        action={
+          <div className="home-carousel-actions">
+            {controls}
             <Button to="/projects" variant="secondary" size="sm" withArrow>
               {t.projects.viewAll}
             </Button>
-          }
-        />
-      </Reveal>
+          </div>
+        }
+      />
+    </Reveal>
+  )
+
+  return (
+    <Section id="projects" labelledBy="projects-title" tone="alt" className="cv-auto isolate overflow-x-clip [--spacing-section:clamp(1.5rem,3.5svh,3rem)]">
+      <SectionBackdrop variant="projects" />
+      {projects.length === 0 ? renderHeader(null) : null}
 
       {projects.length === 0 ? (
         <Reveal delay={60} kind="prismRise" className="min-w-0">
@@ -69,7 +77,8 @@ export function ProjectsShowcase() {
             items={[...projects]}
             columns={3}
             compact
-            className={projects.length === 1 ? '[&>div:first-child]:justify-center' : undefined}
+            renderHeader={renderHeader}
+            className={projects.length === 1 ? '[&>.carousel-track]:justify-center' : undefined}
             label={t.projects.title}
             getKey={(project) => project.id}
             renderItem={(project) => <div className="mx-auto h-full w-full max-w-[22rem]">{renderProject(project)}</div>}

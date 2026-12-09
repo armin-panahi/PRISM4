@@ -15,7 +15,7 @@
 .tag.compact {
   min-block-size: var(--project-tag-min-height, 1.75rem);
   padding: var(--project-tag-padding, 0.1875rem 0.625rem);
-  font-size: 0.8125rem;
+  font-size: var(--project-tag-font-size, 0.8125rem);
   font-weight: 500;
   line-height: 1.4;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);

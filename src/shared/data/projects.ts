@@ -1,7 +1,4 @@
 import type { Project } from '../types/content'
-import cardsCover from '../../assets/articles/cards.svg'
-import routesCover from '../../assets/articles/routes.svg'
-import filtersCover from '../../assets/articles/filters.svg'
 
 // Temporary layout fixtures only. Member IDs are illustrative assignments, not real contributions.
 const previewProjects: readonly Project[] = [
@@ -25,10 +22,6 @@ const previewProjects: readonly Project[] = [
     ],
     memberIds: ['sam-ghorbani', 'arman-gholamali'],
     links: {},
-    image: {
-      src: cardsCover,
-      alt: 'تصویر تزئینی آزمایشی داشبورد',
-    },
   },
   {
     id: 'preview-task-manager',
@@ -51,10 +44,6 @@ const previewProjects: readonly Project[] = [
     tags: ['Node.js', 'Express', 'PostgreSQL', 'Docker', 'REST API', 'Git'],
     memberIds: ['amirhossein-feizi', 'sam-ghorbani'],
     links: {},
-    image: {
-      src: routesCover,
-      alt: 'تصویر تزئینی آزمایشی سرویس API',
-    },
   },
   {
     id: 'preview-design-system',
@@ -104,10 +93,6 @@ const previewProjects: readonly Project[] = [
     ],
     memberIds: ['arman-gholamali', 'armin-panahi', 'amirhossein-feizi', 'sam-ghorbani'],
     links: {},
-    image: {
-      src: filtersCover,
-      alt: 'تصویر تزئینی آزمایشی سامانه آموزش',
-    },
   },
   {
     id: 'preview-cli-tool',

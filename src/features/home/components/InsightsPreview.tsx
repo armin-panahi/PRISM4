@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { ArticleCard } from '../../../shared/components/ArticleCard'
 import { articles } from '../../../shared/data/articles'
 import { members } from '../../../shared/data/members'
@@ -15,24 +16,31 @@ const sortedArticles = [...articles].sort((a, b) => b.publishedAt.localeCompare(
 export function InsightsPreview() {
   const { t } = useI18n()
 
-  return (
-    <Section id="insights" labelledBy="insights-title" className="isolate overflow-x-clip">
-      <SectionBackdrop variant="insights" />
-      <Reveal kind="clipReveal" className="min-w-0">
-        <SectionHeader
-          compact
-          id="insights-title"
-          caps
-          eyebrow={t.nav.insights}
-          title={t.insights.title}
-          description={t.insights.description}
-          action={
+  const renderHeader = (controls: ReactNode) => (
+    <Reveal kind="clipReveal" className="min-w-0">
+      <SectionHeader
+        compact
+        className="home-carousel-header"
+        id="insights-title"
+        caps
+        eyebrow={t.nav.insights}
+        title={t.insights.title}
+        action={
+          <div className="home-carousel-actions">
+            {controls}
             <Button to="/blog" variant="secondary" size="sm" withArrow>
               {t.insights.viewAll}
             </Button>
-          }
-        />
-      </Reveal>
+          </div>
+        }
+      />
+    </Reveal>
+  )
+
+  return (
+    <Section id="insights" labelledBy="insights-title" className="isolate overflow-x-clip">
+      <SectionBackdrop variant="insights" />
+      {sortedArticles.length === 0 ? renderHeader(null) : null}
 
       {sortedArticles.length === 0 ? (
         <Reveal delay={60} kind="prismRise" className="min-w-0">
@@ -66,6 +74,7 @@ export function InsightsPreview() {
             items={sortedArticles}
             columns={3}
             compact
+            renderHeader={renderHeader}
             label={t.insights.title}
             getKey={(article) => article.slug}
             renderItem={(article) => {

@@ -55,7 +55,6 @@ export function TeamPreview() {
           caps
           eyebrow={t.nav.team}
           title={t.team.title}
-          description={t.team.description}
           action={
             <Button to="/team" variant="secondary" size="sm" withArrow>
               {t.team.viewAll}

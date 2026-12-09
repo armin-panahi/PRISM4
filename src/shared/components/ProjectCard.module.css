@@ -1,6 +1,12 @@
 .card {
   --card-padding: var(--project-card-inline-padding, clamp(0.75rem, 2vw, 1rem));
   --card-block-padding: var(--project-card-block-padding, var(--card-padding));
+  --member-row: max(
+    var(--project-card-avatar-size, 28px),
+    var(--project-card-member-min-height, 1.75rem)
+  );
+  --member-row-gap: var(--project-card-member-row-gap, 0.375rem);
+  --link-size: var(--project-card-link-size, 44px);
 
   position: relative;
   isolation: isolate;
@@ -16,15 +22,22 @@
     box-shadow 220ms;
 }
 
-.card:has(.titleLink:focus-visible) {
+.card:focus-within {
   border-color: var(--color-accent);
+  box-shadow: 0 18px 40px -20px rgb(255 106 0 / 45%);
 }
 
 .overview {
   position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  min-inline-size: 0;
 }
 
 .cover {
+  position: relative;
+  flex: 0 0 auto;
   aspect-ratio: var(--project-card-cover-ratio, 16 / 7);
   overflow: hidden;
   border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
@@ -34,6 +47,8 @@
 
 .image,
 .placeholder {
+  position: absolute;
+  inset: 0;
   display: block;
   inline-size: 100%;
   block-size: 100%;
@@ -41,14 +56,19 @@
 
 .image {
   object-fit: cover;
+}
+
+.image,
+.placeholder {
   transition: transform 300ms;
 }
 
 .placeholder {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: var(--space-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
   background:
     radial-gradient(ellipse at 15% 100%, rgb(255 106 0 / 20%), transparent 65%),
     var(--color-surface-raised);
@@ -58,8 +78,13 @@
 }
 
 .placeholderMark {
-  color: var(--color-accent);
-  font-size: 2.25rem;
+  inline-size: auto;
+  block-size: clamp(20px, 40%, 48px);
+  max-block-size: 48px;
+  object-fit: contain;
+}
+
+.placeholder span {
   line-height: 1;
 }
 
@@ -78,7 +103,7 @@
 
 .content {
   flex: 1;
-  justify-content: space-evenly;
+  justify-content: space-between;
   padding-block: var(--project-card-content-top, 0.75rem) var(--card-block-padding);
 }
 
@@ -88,7 +113,7 @@
 }
 
 .title {
-  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  font-size: var(--project-card-title-size, clamp(1.0625rem, 1.6vw, 1.25rem));
   line-height: 1.5;
 }
 
@@ -99,7 +124,14 @@
   gap: var(--space-1);
   color: var(--color-text);
   text-decoration: none;
-  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+
+.titleText {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .titleLink::after {
@@ -117,8 +149,8 @@
 
 .arrow {
   display: grid;
-  flex: 0 0 2rem;
-  block-size: 2rem;
+  flex: 0 0 var(--project-card-arrow-size, 2rem);
+  block-size: var(--project-card-arrow-size, 2rem);
   place-items: center;
   border: 1px solid var(--color-border);
   border-radius: 50%;
@@ -130,20 +162,22 @@
 
 .summary {
   color: var(--color-muted);
-  font-size: 0.875rem;
+  font-size: var(--project-card-summary-size, 0.875rem);
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  min-block-size: 2lh;
   overflow: hidden;
-  line-height: 1.65;
+  line-height: var(--project-card-summary-leading, 1.65);
   overflow-wrap: anywhere;
 }
 
 .footer {
   display: grid;
+  margin-block-start: 0.25rem;
   inline-size: 100%;
   min-inline-size: 0;
-  gap: 0.375rem;
+  gap: var(--project-card-footer-gap, 0.375rem);
   padding-block-start: var(--project-card-footer-padding, 0.5rem);
   border-block-start: 1px solid var(--color-border);
 }
@@ -154,13 +188,20 @@
 }
 
 .members {
-  display: var(--project-card-member-layout, flex);
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  flex-wrap: wrap;
-  gap: var(--project-card-member-gap, 0.375rem 0.75rem);
+  grid-template-rows: repeat(2, minmax(var(--member-row), auto));
+  row-gap: var(--member-row-gap);
+  column-gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.members li {
+  display: flex;
+  min-inline-size: 0;
+  align-items: center;
 }
 
 .memberLink {
@@ -171,7 +212,48 @@
   gap: var(--space-1);
   color: var(--color-text);
   font-size: var(--project-card-member-font-size, 0.875rem);
+  line-height: 1.4;
+  min-inline-size: 0;
   text-decoration: none;
+}
+
+.memberLink span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.emptyMembers {
+  min-block-size: calc(2 * var(--member-row) + var(--member-row-gap) + 1.5rem);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--link-size);
+}
+
+.links:empty {
+  display: none;
+}
+
+/* Reserve the same bottom action row in a group with external links. */
+:global([aria-roledescription='carousel']):has(.card .links:not(:empty)) .card .links:empty,
+:global(ul):has(> li > .card .links:not(:empty)) > li > .card .links:empty {
+  display: flex;
+}
+
+.links a {
+  display: grid;
+  place-items: center;
+  inline-size: var(--link-size);
+  block-size: var(--link-size);
+  color: var(--color-muted);
+  border-radius: 8px;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  color: var(--color-accent);
 }
 
 .avatar {
@@ -188,12 +270,13 @@
 }
 
 @media (hover: hover) {
-  .card:has(.overview:hover) {
+  .card:hover {
     border-color: var(--color-accent);
     box-shadow: 0 18px 40px -20px rgb(255 106 0 / 45%);
   }
 
-  .overview:hover .image {
+  .card:hover .image,
+  .card:hover .placeholder {
     transform: scale(1.035);
   }
 
@@ -202,7 +285,7 @@
     color: var(--color-accent);
   }
 
-  .titleLink:hover .arrow {
+  .card:hover .arrow {
     background: var(--color-accent);
     color: var(--color-background);
   }
@@ -211,11 +294,13 @@
 @media (prefers-reduced-motion: reduce) {
   .card,
   .image,
+  .placeholder,
   .arrow {
     transition: none;
   }
 
-  .overview:hover .image {
+  .card:hover .image,
+  .card:hover .placeholder {
     transform: none;
   }
 }
@@ -225,7 +310,7 @@
   .card {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: var(--project-card-rows, max-content auto auto);
+    grid-template-rows: var(--project-card-rows, max-content minmax(max-content, 1fr) max-content);
     row-gap: 0;
   }
 
@@ -249,7 +334,7 @@
   .footer {
     grid-row: 2;
     justify-self: stretch;
-    align-content: center;
+    align-content: start;
     padding-block: var(--project-card-footer-padding, 0.5rem);
   }
 }
