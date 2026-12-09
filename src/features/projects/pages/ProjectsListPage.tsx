@@ -140,7 +140,7 @@ export function ProjectsPage() {
   )
 
   return (
-    <section className={styles.page} aria-labelledby="page-title">
+    <section className={showDrawer ? [styles.page, styles.responsive].join(' ') : styles.page} aria-labelledby="page-title">
       {showDrawer && (
         <ProjectFilterDrawer hasFilters={hasFilters} actions={filterActions}>
           {filterControls}

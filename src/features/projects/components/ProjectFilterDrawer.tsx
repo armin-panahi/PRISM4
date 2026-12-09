@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { ChevronDown, SlidersHorizontal } from 'lucide-react'
-import styles from '../pages/ProjectsListPage.module.css'
+import styles from './ProjectFilterDrawer.module.css'
 
 interface ProjectFilterDrawerProps {
   children: ReactNode
@@ -129,7 +129,7 @@ export function ProjectFilterDrawer({ children, actions, hasFilters }: ProjectFi
         <ChevronDown className={styles.drawerChevron} size={18} aria-hidden="true" />
       </button>
       <section className={styles.drawer} id="project-filter-drawer" ref={panelRef} aria-label="فیلتر پروژه ها" hidden={!open}>
-        <div className={styles.filters}>
+        <div className={styles.drawerPanel}>
           {children}
           <div className={styles.drawerActions}>
             {actions}
