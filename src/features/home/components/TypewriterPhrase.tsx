@@ -13,15 +13,14 @@ export function TypewriterPhrase({ phrases, className }: TypewriterPhraseProps) 
   })
 
   const caret = !isStatic ? (
-    <span className={cn('typewriter-caret ms-[0.06em] inline-block h-[0.82em] w-[0.065em] min-w-[2.5px] rounded-full align-[-0.08em]', isTypingOrDeleting && 'is-active')} />
+    <span className={cn('typewriter-caret ms-[0.08em] inline-block h-[0.82em] w-[0.065em] min-w-[2.5px] rounded-full align-[-0.08em]', isTypingOrDeleting && 'is-active')} />
   ) : null
 
   return (
     <span className="mt-2 grid w-full max-w-full min-w-0 sm:mt-3">
-      {/* Accessible full slogan announced as a complete sentence rather than per-character updates */}
       <span className="sr-only">{activeFullPhrase}</span>
 
-      {/* Ghost layers reserve exact two-line geometry for every slogan pair to keep CLS at 0 */}
+      {/* Ghost layers reserve exact two-line geometry for every phrase to keep CLS at 0 */}
       {phrases.map((slogan) => (
         <span
           key={`${slogan.line1}__${slogan.line2}`}
@@ -33,7 +32,6 @@ export function TypewriterPhrase({ phrases, className }: TypewriterPhraseProps) 
         </span>
       ))}
 
-      {/* Active typed two-line slogan composition */}
       <span aria-hidden="true" className={cn('col-start-1 row-start-1 flex min-w-0 flex-col gap-1 sm:gap-1.5', className)}>
         <span className="block min-h-[1lh] break-words">
           <span className="text-gradient">{line1Text}</span>

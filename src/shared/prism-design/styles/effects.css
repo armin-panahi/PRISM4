@@ -19,7 +19,7 @@
 }
 
 .text-gradient-secondary {
-  background-image: linear-gradient(135deg, #b84400 0%, #ff7200 45%, #5563e6 100%);
+  background-image: linear-gradient(135deg, #b84400 0%, #e96320 52%, #ff7628 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;

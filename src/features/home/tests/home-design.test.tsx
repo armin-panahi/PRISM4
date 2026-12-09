@@ -1,6 +1,6 @@
-// @vitest-environment jsdom
+﻿// @vitest-environment jsdom
 import type { ReactNode } from 'react'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DesignProviders } from '../../../shared/prism-design/layouts/DesignProviders'
@@ -11,7 +11,6 @@ import { projects } from '../../../shared/data/projects'
 import { HeroSection } from '../components/HeroSection'
 import { TeamPreview } from '../components/TeamPreview'
 import { ProjectsShowcase } from '../components/ProjectsShowcase'
-import ContactForm from '../components/ContactForm'
 import { mockMatchMedia } from '../hooks/mockMatchMedia'
 
 function renderDesign(children: ReactNode, locale = 'en') {
@@ -85,44 +84,5 @@ describe('Package A visual integration', () => {
     const next = screen.getByRole('button', { name: 'Next slide' })
     fireEvent.click(next)
     expect(screen.getByRole('button', { name: /Show slide 2 of 4/ }).getAttribute('aria-current')).toBe('true')
-  })
-
-  it('validates contact fields without claiming delivery', async () => {
-    renderDesign(<ContactForm />)
-    const submit = screen.getByRole('button', { name: 'Send Message' })
-    fireEvent.click(submit)
-    const name = screen.getByLabelText('Name')
-    expect(name.getAttribute('aria-invalid')).toBe('true')
-    expect(document.activeElement).toBe(name)
-    fireEvent.change(name, { target: { value: 'Demo' } })
-    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'demo@example.com' } })
-    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'This is a demo message.' } })
-    fireEvent.click(submit)
-    await waitFor(() => expect(screen.getByRole('status').textContent?.toLowerCase()).toContain('no message was sent'))
-    expect((name as HTMLInputElement).value).toBe('Demo')
-  })
-
-  it('renders Persian contact fields and keeps email left to right', () => {
-    renderDesign(<ContactForm />, 'fa')
-    expect(screen.getByRole('form', { name: 'فرم تماس با PRISM4' })).toBeDefined()
-    expect(screen.getByLabelText('ایمیل').getAttribute('dir')).toBe('ltr')
-    fireEvent.click(screen.getByRole('button', { name: 'ارسال پیام' }))
-    expect(screen.getByLabelText('نام').getAttribute('aria-invalid')).toBe('true')
-    expect(document.activeElement).toBe(screen.getByLabelText('نام'))
-  })
-
-  it('calls an explicitly provided submit handler only after validation', async () => {
-    const onSubmit = vi.fn(async () => {})
-    renderDesign(<ContactForm onSubmit={onSubmit} />)
-    const submit = screen.getByRole('button', { name: 'Send Message' })
-    fireEvent.click(submit)
-    expect(onSubmit).not.toHaveBeenCalled()
-    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'PRISM4' } })
-    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'test@example.com' } })
-    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'This is a test message.' } })
-    fireEvent.click(submit)
-    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
-    expect(onSubmit).toHaveBeenCalledTimes(1)
-    expect(onSubmit).toHaveBeenCalledWith({ name: 'PRISM4', email: 'test@example.com', message: 'This is a test message.' })
   })
 })

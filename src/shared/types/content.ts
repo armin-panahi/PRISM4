@@ -1,7 +1,7 @@
 export interface Experience {
   title: string
   organization: string
-  startDate?: string
+  startDate: string
   endDate?: string
   description?: string
 }
