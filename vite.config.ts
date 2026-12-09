@@ -20,11 +20,7 @@ export default defineConfig({
               test: /node_modules[\\/](react-router|react-router-dom)[\\/]/,
               priority: 20,
             },
-            {
-              name: 'motion',
-              test: /node_modules[\\/](motion|framer-motion|motion-dom|motion-utils)[\\/]/,
-              priority: 10,
-            },
+            // Let the dependency graph split Motion instead of forcing all features into one chunk.
           ],
         },
       },

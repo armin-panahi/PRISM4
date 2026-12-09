@@ -1,4 +1,6 @@
 .card {
+  position: relative;
+  isolation: isolate;
   height: 100%;
   min-width: 0;
   overflow: hidden;
@@ -8,6 +10,9 @@
   transition:
     border-color 220ms,
     box-shadow 220ms;
+}
+.card:lang(en) {
+  font-family: var(--font-sans);
 }
 .card:hover,
 .card:focus-within {
@@ -53,27 +58,73 @@
   font-size: 4rem;
   color: var(--color-accent);
 }
-.arrow {
+.readAction {
   position: absolute;
   inset-block-start: 14px;
-  inset-inline-end: 14px;
+  left: 14px;
   z-index: 1;
+  max-width: calc(100% - 28px);
+  height: 36px;
+  overflow: hidden;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.readLabel {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  justify-content: center;
+  padding: 0 9px 0 38px;
+  line-height: 18px;
+  border-radius: 999px;
+  background: var(--color-accent, #ff6a00);
+  color: #050505;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  clip-path: inset(0 100% 0 0);
+  transform: translateX(-24px);
+  transition:
+    clip-path 300ms ease,
+    transform 300ms ease;
+}
+.readText {
+  display: block;
+  line-height: 18px;
+}
+.readText:lang(fa) {
+  /* Compensate for the Persian font's visual center within its line box. */
+  transform: translateY(2px);
+}
+.card:hover .readLabel,
+.card:focus-within .readLabel {
+  clip-path: inset(0 0 0 0);
+  transform: translateX(0);
+}
+.arrow {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: grid;
   place-items: center;
   width: 36px;
   height: 36px;
-  border: 1px solid rgb(255 255 255 / 30%);
   border-radius: 50%;
+  z-index: 1;
+  border: 1px solid rgb(255 255 255 / 30%);
   background: rgb(5 5 5 / 55%);
-  font-size: 20px;
   transition:
     background 220ms,
     color 220ms;
+  color: #fff;
+}
+.arrow svg {
+  display: block;
 }
 .card:hover .arrow,
 .card:focus-within .arrow {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+  background: var(--color-accent, #ff6a00);
+  border-color: var(--color-accent, #ff6a00);
   color: #050505;
 }
 .content {
@@ -87,6 +138,25 @@
 .name a {
   color: var(--color-text);
   text-decoration: none;
+}
+/* Only the Team directory opts in. Carousel cards retain their native links. */
+.card[data-stretched-link='true'] .name a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+  border-radius: 15px;
+}
+.name a:focus-visible,
+.socials a:focus-visible,
+.portrait:focus-visible {
+  outline: 2px solid var(--color-accent, #ff6a00);
+  outline-offset: -2px;
+}
+.card[data-stretched-link='true'] .name a:focus-visible::after {
+  outline: 2px solid var(--color-accent, #ff6a00);
+  outline-offset: -3px;
 }
 .role {
   margin: 0 0 12px;
@@ -122,6 +192,8 @@
   gap: 0;
 }
 .socials a {
+  position: relative;
+  z-index: 3;
   display: grid;
   place-items: center;
   width: 44px;
@@ -149,6 +221,7 @@
 @media (prefers-reduced-motion: reduce) {
   .card,
   .avatar,
+  .readLabel,
   .arrow {
     transition: none;
   }

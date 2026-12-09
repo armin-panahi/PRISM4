@@ -32,6 +32,11 @@ test('reads a tag from the URL and prioritizes it among the six visible switches
   expect(html).toContain('href="/projects/sam-market"')
 })
 
+test('requires every selected tag from the URL', () => {
+  expect(renderList('?tag=React&tag=TypeScript')).toContain('href="/projects/sam-market"')
+  expect(renderList('?tag=React&tag=unknown')).not.toContain('href="/projects/sam-market"')
+})
+
 test('keeps the empty result state for an unknown member or tag', () => {
   for (const search of ['?member=unknown', '?tag=unknown']) {
     const html = renderList(search)

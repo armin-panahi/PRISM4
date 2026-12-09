@@ -30,7 +30,7 @@ export function ProjectCard({ project, members }: ProjectCardProps) {
         </div>
       </div>
       <div className={styles.content}>
-        <ProjectTags tags={project.tags} compact />
+        <ProjectTags tags={project.tags} compact preview={{ limit: 7, to: `/projects/${encodeURIComponent(project.id)}` }} />
         {members.length > 0 && (
           <footer className={styles.footer}>
             <span className={styles.memberLabel}>سازندگان</span>

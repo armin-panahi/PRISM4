@@ -133,3 +133,25 @@ This file records actual AI usage. Each member completes their own entries.
 - Member: Sam Ghorbani (package C).
 - ChatGPT traced the shared layout regression to revert commit `5ec937e`, restored the 114 affected paths from the previously integrated revision `12799b7`, verified their contents against that revision, and reapplied the browser-environment guard and existing unknown-project test adjustment for the shared 404 page. Projects implementation was preserved.
 - Verification: the full `npm run check` passed with 83 Vitest tests in 16 files, 5 Node blog tests, validation of 7 articles including development fixtures, and a production build (exit code 0). The restored shared layout integration suite passed. No final browser visual review was performed. The newer `origin/features` revision `f98b225` (member-resume PR #7) was fetched but is not yet merged into the Projects branch.
+
+## Brand identity integration — 2026-12-09
+
+- Member: Armin Panahi (package B, team lead).
+- Tool: ChatGPT.
+- Task: prepare replacement files for the official PRISM4 emblem, shared Navbar/Footer logo, favicons, scoped wordmark styling, README, brand guide and social preview artwork from the supplied assets and visual reference.
+- Changes: preserve the existing home link contract and theme/layout providers; use a 128 x 128 lossless WebP UI asset, keep the original transparent WebP and favicons, add explicit image dimensions and localized link semantics, and add three focused component test cases. The new social preview image is not advertised via `og:image` until a confirmed production origin is available. No dependencies or global semantic color tokens were changed.
+- Verification: inspected the GitHub `features` revision `92162c487e79181550f709387b1524a7321f2f62`; checked the source image dimensions, transparency, exact copied asset bytes, relative import and favicon paths, and isolated TSX transpilation without diagnostics. The complete application, Prettier, ESLint, TypeScript project check, Vitest, production build and Lighthouse were not executed in the assistant environment. Run `npm run check` and perform visual and keyboard QA locally before requesting review.
+- PR: not created at the time these replacement files were prepared. No merge or team review approval is claimed.
+
+## Responsive project filtering — 2026-12-09
+
+- Member: Sam Ghorbani (package C).
+- ChatGPT assisted with the initial sticky filter sidebar and an early native-dialog prototype. Sam subsequently refined the design and interaction with ChatGPT assistance, replacing the prototype with the current responsive, non-modal disclosure. The final implementation uses a regular section with the hidden attribute, an aria-expanded trigger, the existing media-query hook, active-filter feedback, Escape and results-button dismissal, explicit trigger focus restoration and reduced-motion-aware styling. It does not use a native dialog, backdrop dismissal, modal focus trapping or body scroll locking.
+- Desktop filtering remains a sticky sidebar. In responsive layouts, the disclosure matches the Navbar frame from its tablet breakpoint and groups result count, reset and results actions together. The collapsed toolbar hides after 24px of downward travel and reveals after 6px of upward travel; it remains visible near the page top and while expanded or focused. Short or zoomed viewports use normal page scrolling when the panel does not fit. Both layouts share URL-backed filtering state.
+- Verification: the later non-modal implementation was checked in headless Chrome for footer/header alignment across 11 viewport sizes, reset and closing, and in six viewport sizes for scroll hiding/revealing, focus visibility, expanded-panel visibility and focus restoration. Earlier modal-only checks applied to a superseded prototype and are not verification of the final disclosure. Physical touch devices, screen readers and screenshot-based review were not tested.
+
+## Projects PR review refinements — 2026-12-09
+
+- Member: Sam Ghorbani (package C).
+- ChatGPT assisted with correcting the historical filter documentation, extracting the disclosure shell styles into `ProjectFilterDrawer.module.css`, retaining page-specific control and grid styles in the list page, and adding five focused React Testing Library tests for toggling, results-button dismissal and focus restoration, Escape, viewport-fit changes and scroll visibility. The AND filtering behavior and UI copy are unchanged at Sam's request.
+- Verification: all five dedicated tests passed. Headless Chrome compared pre-refactor and post-refactor computed styles and geometry across 11 viewport sizes and 14 rendered states, including light and dark themes; no differences were found in the measured properties. An initial comparison exposed a composed CSS cascade issue, which was corrected and rechecked. The isolated `npm run check` passed with 90 Vitest tests, five blog tests, four resume tests and a successful production build (exit code 0). Node 22.22.0 emitted engine warnings. Physical-device and screenshot-based review were not performed.
