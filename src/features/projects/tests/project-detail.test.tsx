@@ -70,5 +70,8 @@ test('presents the case study as an ordered timeline and places tags in the hero
   expect(timeline).toMatch(/مسئله[\s\S]*راه حل[\s\S]*آموخته ها/)
   const hero = html.match(/<header[^>]*>\s*<div[^>]*>[\s\S]*?id="page-title"[\s\S]*?<\/header>/)?.[0]
   expect(hero).toContain('id="project-tags-title"')
-  expect(hero).toContain('href="/projects?tag=React"')
+  for (const tag of project.tags) {
+    expect(hero).toContain(`href="/projects?${new URLSearchParams({ tag }).toString()}"`)
+  }
+  expect(hero).not.toContain('مشاهده همه برچسب ها')
 })
