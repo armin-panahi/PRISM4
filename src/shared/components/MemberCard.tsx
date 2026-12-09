@@ -6,7 +6,7 @@ import { useEnglish } from '../layouts/language'
 import type { MemberCardProps } from './card-contracts'
 import styles from './MemberCard.module.css'
 
-export function MemberCard({ member, priorityImage = false }: MemberCardProps) {
+export function MemberCard({ member, priorityImage = false, stretchLink = false }: MemberCardProps) {
   const english = useEnglish()
   const text = memberText(member, english)
   const resumeLabel = english ? `View ${text.name}'s resume` : `مشاهده رزومه ${text.name}`
@@ -14,8 +14,8 @@ export function MemberCard({ member, priorityImage = false }: MemberCardProps) {
   const resumePath = `/team/${encodeURIComponent(member.slug)}`
 
   return (
-    <article className={styles.card} lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
-      <Link className={styles.portrait} to={resumePath} aria-label={resumeLabel}>
+    <article className={styles.card} lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'} data-stretched-link={stretchLink ? 'true' : undefined}>
+      <Link className={styles.portrait} to={resumePath} aria-label={resumeLabel} draggable={false}>
         {member.avatar ? (
           <img
             className={styles.avatar}
@@ -25,6 +25,7 @@ export function MemberCard({ member, priorityImage = false }: MemberCardProps) {
             height={640}
             loading={priorityImage ? 'eager' : 'lazy'}
             fetchPriority={priorityImage ? 'high' : undefined}
+            draggable={false}
           />
         ) : (
           <span className={styles.placeholder} aria-hidden="true">
@@ -51,7 +52,9 @@ export function MemberCard({ member, priorityImage = false }: MemberCardProps) {
       </Link>
       <div className={styles.content}>
         <h2 className={styles.name}>
-          <Link to={resumePath}>{text.name}</Link>
+          <Link to={resumePath} draggable={false}>
+            {text.name}
+          </Link>
         </h2>
         <p className={styles.role}>{text.role}</p>
         <p className={styles.bio}>{text.bio}</p>

@@ -37,7 +37,7 @@ export function TeamPage() {
         <ul id="team-members" className={styles.grid} aria-label={english ? 'PRISM4 team members' : 'اعضای تیم PRISM4'}>
           {members.map((member) => (
             <li key={member.id}>
-              <MemberCard member={member} priorityImage={member === priorityMember} />
+              <MemberCard member={member} priorityImage={member === priorityMember} stretchLink />
             </li>
           ))}
         </ul>

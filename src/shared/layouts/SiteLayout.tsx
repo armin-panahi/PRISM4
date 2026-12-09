@@ -10,16 +10,20 @@ import { useTheme } from '../prism-design/hooks/useTheme'
 import '@fontsource-variable/geist'
 import '../prism-design/styles/prism.css'
 
-function updateDescription(pathname: string, english: boolean) {
+function defaultDescription(pathname: string, english: boolean) {
   const team = pathname.replace(/\/+$/, '') === '/team'
-  const description = team
+  return team
     ? english
       ? 'Meet the PRISM4 team of web developers and designers. Explore our members, their skills, portfolios and professional resumes.'
       : 'با اعضای تیم PRISM4، توسعه‌دهندگان و طراحان وب آشنا شوید و مهارت‌ها، نمونه‌کارها و رزومه‌های حرفه‌ای آن‌ها را مشاهده کنید.'
     : english
       ? 'PRISM4: meet our web development and design team, explore our members, resumes, projects and articles.'
       : 'PRISM4؛ معرفی تیم توسعه و طراحی وب، اعضا، رزومه‌ها، پروژه‌ها و مقالات تیم.'
+}
 
+// The layout is the only owner of the document description. Pages may supply
+// their own value through data-document-description, just like document titles.
+function updateDescription(description: string) {
   let meta = document.head.querySelector<HTMLMetaElement>('meta[name="description"]')
   if (!meta) {
     meta = document.createElement('meta')
@@ -37,7 +41,8 @@ function SiteMain({ className }: { className?: string }) {
   useEffect(() => {
     const heading = mainRef.current?.querySelector<HTMLHeadingElement>('h1')
     document.title = heading?.dataset.documentTitle ?? (heading ? heading.textContent + ' | PRISM4' : 'PRISM4')
-    updateDescription(pathname, english)
+    const description = mainRef.current?.querySelector<HTMLElement>('[data-document-description]')?.dataset.documentDescription
+    updateDescription(description?.trim() ? description : defaultDescription(pathname, english))
   }, [pathname, english])
 
   useEffect(() => {

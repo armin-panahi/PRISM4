@@ -5,6 +5,8 @@ import type { Article, Member, Project } from '../types/content'
 export interface MemberCardProps {
   member: Member
   priorityImage?: boolean
+  /** Opt in only for non-carousel layouts that need a full-card resume link. */
+  stretchLink?: boolean
 }
 export interface ProjectCardProps {
   project: Project
