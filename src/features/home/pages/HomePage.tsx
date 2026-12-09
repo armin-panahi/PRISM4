@@ -4,6 +4,7 @@ import { HeroSection } from '../components/HeroSection'
 import { InsightsPreview } from '../components/InsightsPreview'
 import { ProjectsShowcase } from '../components/ProjectsShowcase'
 import { TeamPreview } from '../components/TeamPreview'
+import './HomeViewport.css'
 
 export function HomePage() {
   return (

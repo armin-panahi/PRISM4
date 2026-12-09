@@ -1,6 +1,6 @@
 import { SocialIcon } from './SocialIcon'
 import { MemberProjectRoleBadge } from './MemberProjectRoleBadge'
-import { Link } from 'react-router'
+import { RouteLink } from './RouteLink'
 import { memberText } from '../data/member-text'
 import { useEnglish } from '../layouts/language'
 import type { MemberCardProps } from './card-contracts'
@@ -15,7 +15,7 @@ export function MemberCard({ member, priorityImage = false, stretchLink = false 
 
   return (
     <article className={styles.card} lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'} data-stretched-link={stretchLink ? 'true' : undefined}>
-      <Link className={styles.portrait} to={resumePath} aria-label={resumeLabel} draggable={false}>
+      <RouteLink className={styles.portrait} to={resumePath} aria-label={resumeLabel} draggable={false}>
         {member.avatar ? (
           <img
             className={styles.avatar}
@@ -49,12 +49,12 @@ export function MemberCard({ member, priorityImage = false, stretchLink = false 
           </span>
         </span>
         {text.projectRole && <MemberProjectRoleBadge label={text.projectRole} />}
-      </Link>
+      </RouteLink>
       <div className={styles.content}>
         <h2 className={styles.name}>
-          <Link to={resumePath} draggable={false}>
+          <RouteLink to={resumePath} draggable={false}>
             {text.name}
-          </Link>
+          </RouteLink>
         </h2>
         <p className={styles.role}>{text.role}</p>
         <p className={styles.bio}>{text.bio}</p>

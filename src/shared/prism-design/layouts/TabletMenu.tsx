@@ -1,6 +1,6 @@
 import { m } from 'motion/react'
 import { useRef } from 'react'
-import { Link } from 'react-router'
+import { RouteLink } from '../../components/RouteLink'
 import { PRISM_EASE, PRISM_SNAPPY_SPRING } from '../animations/presets'
 import { ArrowUpRightIcon, BookOpenIcon, HomeIcon, LayersIcon, UsersIcon } from '../components/icons/index'
 import { Button } from '../components/ui/Button'
@@ -78,7 +78,7 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
                       }}
                       whileTap={{ scale: 0.975 }}
                     >
-                      <Link
+                      <RouteLink
                         to={item.to}
                         onClick={onClose}
                         aria-current={active ? 'page' : undefined}
@@ -116,7 +116,7 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
                               : 'text-fg-subtle group-hover:text-accent-text opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 rtl:group-hover:-translate-x-0.5',
                           )}
                         />
-                      </Link>
+                      </RouteLink>
                     </m.li>
                   )
                 })}

@@ -9,8 +9,8 @@ import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { Section } from '../../../shared/prism-design/components/ui/Section'
 import { SectionBackdrop } from '../../../shared/prism-design/components/ui/SectionBackdrop'
 import { SectionHeader } from '../../../shared/prism-design/components/ui/SectionHeader'
-import { formatNumber } from '../../../shared/prism-design/i18n/index'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
+import { HomeSectionTitle } from './HomeSectionTitle'
 import { cn } from '../../../shared/prism-design/utils/cn'
 
 export function TeamPreview() {
@@ -46,15 +46,15 @@ export function TeamPreview() {
   }, [])
 
   return (
-    <Section id="team" labelledBy="team-title" className="cv-auto isolate overflow-x-clip">
+    <Section id="team" labelledBy="team-title" className="isolate overflow-x-clip">
       <SectionBackdrop variant="team" />
       <Reveal kind="clipReveal" className="min-w-0">
         <SectionHeader
+          compact
           id="team-title"
           caps
           eyebrow={t.nav.team}
-          title={t.team.title}
-          description={t.team.description}
+          title={<HomeSectionTitle title={t.team.title} accent="brand" />}
           action={
             <Button to="/team" variant="secondary" size="sm" withArrow>
               {t.team.viewAll}
@@ -65,7 +65,7 @@ export function TeamPreview() {
 
       {/* Mobile quick-jump member selector rail */}
       {team.length > 1 ? (
-        <div role="group" aria-label={t.team.title} className="mb-4 grid grid-cols-4 gap-1.5 sm:hidden">
+        <div role="group" aria-label={t.team.title} className="mb-3 grid grid-cols-4 gap-1.5 lg:hidden">
           {team.map((member, i) => {
             const active = activeSlide === i
             const { name } = memberText(member, locale === 'en')
@@ -77,12 +77,11 @@ export function TeamPreview() {
                 aria-pressed={active}
                 onClick={() => jumpToMember(i)}
                 className={cn(
-                  'relative flex min-h-11 flex-col items-start justify-center overflow-hidden rounded-xl border px-1.5 py-1.5 text-start transition-colors',
+                  'relative flex min-h-11 flex-col items-center justify-center overflow-hidden rounded-xl border px-1.5 py-1.5 text-start transition-colors',
                   active ? 'border-accent/65 bg-surface text-fg shadow-card' : 'border-line/70 bg-surface/55 text-fg-muted hover:text-fg',
                 )}
               >
-                <span className="text-accent-text text-[10px] font-semibold tabular-nums">{formatNumber(i + 1, locale, 2)}</span>
-                <span className="w-full truncate text-[10px] font-semibold min-[414px]:text-[11px]">{firstName}</span>
+                <span className="w-full truncate text-center text-[10px] font-semibold min-[414px]:text-[11px]">{firstName}</span>
                 {active ? (
                   <m.span
                     layoutId="team-mobile-tab-bar"
@@ -100,7 +99,7 @@ export function TeamPreview() {
       <ul
         ref={trackRef}
         onScroll={handleTrackScroll}
-        className="no-scrollbar max-sm:-mx-[var(--spacing-gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3.5 max-sm:overflow-x-auto max-sm:px-[var(--spacing-gutter)] max-sm:pt-1.5 max-sm:pb-3 sm:grid sm:grid-cols-2 sm:gap-6 lg:mx-auto lg:max-w-[var(--content-width)] lg:grid-cols-4"
+        className="home-team-track no-scrollbar flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto pt-1.5 pb-2 lg:mx-auto lg:grid lg:max-w-[var(--content-width)] lg:grid-cols-4 lg:gap-6 lg:overflow-visible"
       >
         {team.map((member, i) => (
           <li
@@ -108,7 +107,7 @@ export function TeamPreview() {
             ref={(el) => {
               itemRefs.current[i] = el
             }}
-            className="min-w-0 max-sm:w-[min(80vw,18.75rem)] max-sm:shrink-0 max-sm:snap-start"
+            className="min-w-0 w-full shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-auto"
           >
             <Reveal delay={i * 75} kind="prismRise" className="h-full min-w-0">
               <div className="canonical-member-card h-full" lang={locale} dir={dir}>
@@ -119,7 +118,7 @@ export function TeamPreview() {
         ))}
       </ul>
 
-      <p className="text-fg-subtle mt-2 text-center text-xs font-medium sm:hidden">{t.carousel.hint}</p>
+      <p className="text-fg-subtle mt-2 text-center text-xs font-medium lg:hidden">{t.carousel.hint}</p>
     </Section>
   )
 }

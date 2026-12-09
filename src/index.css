@@ -45,6 +45,10 @@ a:where(:not(.prism-design *)) {
   outline: 3px solid var(--color-link);
   outline-offset: 4px;
 }
+
+.prism-layout :is(main, h1, h2, h3, h4, h5, h6, section)[tabindex='-1']:focus {
+  outline: none;
+}
 .container {
   width: min(100% - 2rem, var(--content-width));
   margin-inline: auto;

@@ -1,14 +1,14 @@
 .byline {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--article-byline-gap, 12px);
   min-width: 0;
   max-width: 100%;
   flex-wrap: wrap;
   overflow-wrap: anywhere;
   padding: 4px;
   color: var(--article-meta, var(--color-muted));
-  font-size: 0.8rem;
+  font-size: var(--article-byline-font-size, 0.8rem);
   line-height: 1.8;
 }
 .details {
@@ -18,12 +18,12 @@
   max-width: 100%;
   align-items: center;
   justify-content: flex-start;
-  gap: 12px;
+  gap: var(--article-byline-gap, 12px);
 }
 .byline .author {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--article-byline-author-gap, 8px);
   min-width: 0;
   min-height: 44px;
   color: var(--article-accent, var(--color-link));
@@ -35,8 +35,8 @@
 }
 .author img {
   flex-shrink: 0;
-  width: 26px;
-  height: 26px;
+  width: var(--article-byline-avatar-size, 26px);
+  height: var(--article-byline-avatar-size, 26px);
   object-fit: cover;
   border: 1px solid currentColor;
   padding: 0;
@@ -49,7 +49,7 @@
 }
 .byline time {
   font-family: var(--font-body);
-  font-size: 0.75rem;
+  font-size: var(--article-byline-meta-size, 0.75rem);
   color: var(--article-meta, var(--color-muted));
 }
 .tags {
@@ -62,14 +62,21 @@
   padding: 0;
   margin: 0;
 }
-.tag {
+.byline .tags .tag {
+  line-height: 1.8;
   max-width: 100%;
-  padding: 3px 8px;
+  padding: var(--article-byline-tag-padding, 3px 8px);
   border: 1px solid color-mix(in srgb, var(--article-accent, #ff6a00) 22%, transparent);
   border-radius: 6px;
   color: var(--article-tag, var(--color-text));
   background: color-mix(in srgb, var(--article-accent, #ff6a00) 7%, transparent);
-  font-size: 0.75rem;
+  font-size: var(--article-byline-meta-size, 0.75rem);
   font-weight: 500;
   min-width: 0;
+}
+
+:global(.prism-layout[data-theme='light']) .tag {
+  border-color: #99715b;
+  background: #fae7d8;
+  color: #71320f;
 }

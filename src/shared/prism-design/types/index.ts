@@ -26,24 +26,6 @@ export interface MemberBase {
   image?: string
 }
 
-export interface ProjectBase {
-  id: string
-  technologies: string[]
-  image?: string
-  cover: CoverVariant
-  href: string
-}
-
-export interface ArticleBase {
-  id: string
-  publishedAt: string
-  authorId: MemberBase['id']
-  readingMinutes: number
-  image?: string
-  cover: CoverVariant
-  href: string
-}
-
 export interface SlideBase {
   id: string
   memberId: MemberBase['id']
@@ -59,18 +41,6 @@ export interface Member extends MemberBase {
   bio: string
 }
 
-export interface Project extends ProjectBase {
-  title: string
-  summary: string
-}
-
-export interface Article extends ArticleBase {
-  title: string
-  excerpt: string
-  category: string
-  author: string
-}
-
 export interface Slide extends SlideBase {
   caption: string
   focus: readonly string[]
@@ -84,7 +54,7 @@ export interface NavItem {
 }
 
 export interface Stat {
-  id: 'members' | 'packages' | 'languages'
+  id: 'members' | 'projects' | 'articles'
   value: number
   suffix?: string
 }

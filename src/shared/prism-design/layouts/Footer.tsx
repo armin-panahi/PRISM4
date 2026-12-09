@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { RouteLink } from '../../components/RouteLink'
 import { Logo } from '../components/brand/Logo'
 import { ArrowUpIcon, MailIcon, SocialIcon } from '../components/icons/index'
 import { Button } from '../components/ui/Button'
@@ -78,9 +78,9 @@ export function Footer() {
               <ul className="mt-3 grid gap-0.5">
                 {navItems.map((item) => (
                   <li key={item.to}>
-                    <Link to={item.to} className="text-fg-muted hover:text-accent-text inline-flex min-h-11 items-center text-sm transition-colors md:min-h-9">
+                    <RouteLink to={item.to} className="text-fg-muted hover:text-accent-text inline-flex min-h-11 items-center text-sm transition-colors md:min-h-9">
                       {t.nav[item.id]}
-                    </Link>
+                    </RouteLink>
                   </li>
                 ))}
               </ul>
@@ -91,9 +91,9 @@ export function Footer() {
               <ul className="mt-3 grid gap-0.5">
                 {sectionLinks.map((link) => (
                   <li key={link.to}>
-                    <Link to={link.to} className="text-fg-muted hover:text-accent-text inline-flex min-h-11 items-center text-sm transition-colors md:min-h-9">
+                    <RouteLink to={link.to} className="text-fg-muted hover:text-accent-text inline-flex min-h-11 items-center text-sm transition-colors md:min-h-9">
                       {link.label}
-                    </Link>
+                    </RouteLink>
                   </li>
                 ))}
               </ul>
@@ -115,9 +115,9 @@ export function Footer() {
               </ul>
             ) : null}
             <p className="text-fg-muted mt-3.5 text-xs leading-relaxed sm:text-sm">{t.contact.supportingNote}</p>
-            <Link to="/team" className="text-accent-text hover:text-fg mt-3 inline-flex min-h-11 items-center text-xs font-semibold transition-colors md:min-h-9">
+            <RouteLink to="/team" className="text-accent-text hover:text-fg mt-3 inline-flex min-h-11 items-center text-xs font-semibold transition-colors md:min-h-9">
               {t.team.viewAll}
-            </Link>
+            </RouteLink>
           </div>
         </div>
 
