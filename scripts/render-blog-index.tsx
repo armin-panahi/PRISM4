@@ -5,6 +5,7 @@ import { BlogPage } from '../src/features/blog/pages/BlogPage'
 
 import { ArticlePage } from '../src/features/blog/pages/ArticlePage'
 import { articles } from '../src/shared/data/articles'
+import { articleText } from '../src/shared/data/article-text'
 
 export { isSafeArticleSlug } from '../src/shared/data/validate-articles'
 
@@ -27,6 +28,10 @@ function listing(english: boolean, path: string) {
 }
 
 export function documentHtml(stylesheet: string, path: string, clientEntry: string) {
+  const article = articles.find((item) => path === '/blog/' + item.slug)
+  const title = article?.title ?? 'وبلاگ | PRISM4'
+  const description = article ? articleText(article, false).summary : 'وبلاگ تیم PRISM4؛ تجربه ها، ایده ها و مقاله های کاربردی درباره توسعه وب، ری اکت و طراحی رابط کاربری.'
+
   return (
     '<!doctype html>' +
     renderToStaticMarkup(
@@ -34,7 +39,8 @@ export function documentHtml(stylesheet: string, path: string, clientEntry: stri
         <head>
           <meta charSet="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
-          <title>{articles.find((article) => path === '/blog/' + article.slug)?.title || 'وبلاگ | PRISM4'}</title>
+          <meta name="description" content={description} />
+          <title>{title}</title>
           <link rel="icon" href="data:," />
           <link rel="preload" href={base + 'fonts/vazirmatn/Vazirmatn-fa-en.woff2'} as="font" type="font/woff2" crossOrigin="anonymous" />
           <link rel="stylesheet" href={base + stylesheet.slice(1)} />

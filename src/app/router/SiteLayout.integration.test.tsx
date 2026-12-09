@@ -53,16 +53,19 @@ afterEach(() => {
   document.documentElement.dir = 'rtl'
   document.documentElement.classList.remove('dark')
   document.documentElement.style.removeProperty('color-scheme')
+  for (const meta of Array.from(document.head.querySelectorAll('meta[name="description"]'))) meta.remove()
   if (scrollDescriptor) Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', scrollDescriptor)
   else Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView')
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
 })
 
-function renderRoute(path: string) {
+async function renderRoute(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
   routers.push(router)
   const view = render(<RouterProvider router={router} />)
+  await waitFor(() => expect(router.state.initialized).toBe(true))
+  await screen.findByRole('main')
   return { ...view, router }
 }
 
@@ -100,9 +103,49 @@ function clickLink(root: HTMLElement, href: string) {
   fireEvent.click(link)
 }
 
+function canonicalCardMarkup(card: Element) {
+  const clone = card.cloneNode(true) as Element
+  // Only explicitly tested, layout-specific options are excluded.
+  clone.removeAttribute('data-stretched-link')
+  for (const image of Array.from(clone.querySelectorAll('img'))) {
+    image.removeAttribute('loading')
+    image.removeAttribute('fetchpriority')
+  }
+  return clone.outerHTML
+}
+
+const descriptions = {
+  en: {
+    general: 'PRISM4: meet our web development and design team, explore our members, resumes, projects and articles.',
+    team: 'Meet the PRISM4 team of web developers and designers. Explore our members, their skills, portfolios and professional resumes.',
+    blog: 'Read the PRISM4 team journal: experiences, ideas and practical articles about web development, React and interface design.',
+  },
+  fa: {
+    general: 'PRISM4؛ معرفی تیم توسعه و طراحی وب، اعضا، رزومه‌ها، پروژه‌ها و مقالات تیم.',
+    team: 'با اعضای تیم PRISM4، توسعه‌دهندگان و طراحان وب آشنا شوید و مهارت‌ها، نمونه‌کارها و رزومه‌های حرفه‌ای آن‌ها را مشاهده کنید.',
+    blog: 'وبلاگ تیم PRISM4؛ تجربه ها، ایده ها و مقاله های کاربردی درباره توسعه وب، ری اکت و طراحی رابط کاربری.',
+  },
+}
+
+function expectDescription(expected: string, original?: HTMLMetaElement) {
+  const metas = document.head.querySelectorAll<HTMLMetaElement>('meta[name="description"]')
+  expect(metas).toHaveLength(1)
+  expect(document.querySelectorAll('meta[name="description"]')).toHaveLength(1)
+  expect(metas[0]?.content).toBe(expected)
+  if (original) expect(metas[0]).toBe(original)
+}
+
+function seedDescription() {
+  const meta = document.createElement('meta')
+  meta.name = 'description'
+  meta.content = descriptions.fa.general
+  document.head.append(meta)
+  return meta
+}
+
 describe('SiteLayout with the production route tree', () => {
-  it('renders Home, the shared chrome, and non-interactive About principles', () => {
-    const { container } = renderRoute('/')
+  it('renders Home, the shared chrome, and non-interactive About principles', async () => {
+    const { container } = await renderRoute('/')
     const { main } = sharedChrome(container)
     expect(main.querySelector('#hero-title')).not.toBeNull()
     const about = main.querySelector('#about')
@@ -118,43 +161,145 @@ describe('SiteLayout with the production route tree', () => {
     expect(document.activeElement).toBe(main.querySelector('h1'))
   })
 
-  it('renders identical canonical member cards in Home and Team', async () => {
-    const { container, router } = renderRoute('/')
-    const homeCards = Array.from(container.querySelectorAll('#team .canonical-member-card article'), (card) => card.outerHTML)
-    expect(homeCards).toHaveLength(members.length)
-    expect(homeCards.length).toBeGreaterThan(0)
+  it('renders identical canonical member cards in Home and Team, apart from loading priority and stretched links', async () => {
+    const { container, router } = await renderRoute('/')
+    const home = Array.from(container.querySelectorAll('#team .canonical-member-card article'))
+    expect(home).toHaveLength(members.length)
+    expect(home.length).toBeGreaterThan(0)
+    for (const card of home) expect(card.hasAttribute('data-stretched-link')).toBe(false)
+    const homeCards = home.map(canonicalCardMarkup)
 
     await act(async () => {
       await router.navigate('/team')
     })
 
-    const teamCards = Array.from(container.querySelectorAll('#team-members article'), (card) => card.outerHTML)
-    expect(teamCards).toEqual(homeCards)
+    const team = Array.from(container.querySelectorAll('#team-members article'))
+    for (const card of team) expect(card.getAttribute('data-stretched-link')).toBe('true')
+    expect(team.map(canonicalCardMarkup)).toEqual(homeCards)
+    const images = Array.from(container.querySelectorAll('#team-members img'))
+    expect(images.length).toBeGreaterThan(0)
+    expect(images[0]?.getAttribute('loading')).toBe('eager')
+    expect(images[0]?.getAttribute('fetchpriority')).toBe('high')
+    for (const image of images.slice(1)) {
+      expect(image.getAttribute('loading')).toBe('lazy')
+      expect(image.getAttribute('fetchpriority')).not.toBe('high')
+    }
+  })
+
+  it('keeps project contributor cards free of stretched links and preserves their independent links', async () => {
+    const project = projects.find((item) => item.id === 'sam-market')
+    if (!project) throw new Error('Expected the canonical project')
+    const { container } = await renderRoute(`/projects/${encodeURIComponent(project.id)}`)
+    const cards = Array.from(container.querySelectorAll('[aria-labelledby="project-members-title"] article'))
+    expect(cards).toHaveLength(project.memberIds.length)
+    expect(cards.length).toBeGreaterThan(1)
+    for (const member of members.filter((item) => project.memberIds.includes(item.id))) {
+      const resumePath = `/team/${encodeURIComponent(member.slug)}`
+      const card = cards.find((item) => item.querySelector(`a[href="${resumePath}"]`))
+      if (!card) throw new Error(`Missing contributor card: ${member.id}`)
+      expect(card.hasAttribute('data-stretched-link')).toBe(false)
+      const links = Array.from(card.querySelectorAll('a'))
+      expect(links.filter((link) => link.getAttribute('href') === resumePath)).toHaveLength(2)
+      expect(links[0]?.getAttribute('draggable')).toBe('false')
+      const destinations = links.map((link) => link.getAttribute('href'))
+      for (const kind of ['github', 'linkedin'] as const) {
+        if (member.links[kind]) expect(destinations).toContain(member.links[kind])
+      }
+      if (member.links.email) expect(destinations).toContain(`mailto:${member.links.email}`)
+    }
+  })
+
+  it('updates the single description for the Team language and resets it on other routes', async () => {
+    const { container, router } = await renderRoute('/team')
+    const { header } = sharedChrome(container)
+    expectDescription(descriptions.en.team)
+    fireEvent.click(within(header).getByRole('button', { name: /Switch language to Persian/ }))
+    expectDescription(descriptions.fa.team)
+    await act(async () => {
+      await router.navigate('/projects')
+    })
+    expectDescription(descriptions.fa.general)
+  })
+
+  it.each(['en', 'fa'] as const)('preserves one initial description on direct Blog entry in %s', async (locale) => {
+    window.localStorage.setItem('prism4-lang', locale)
+    const original = seedDescription()
+    await renderRoute('/blog')
+    expectDescription(descriptions[locale].blog, original)
+  })
+
+  it.each(['en', 'fa'] as const)('preserves one initial description on direct Article entry in %s', async (locale) => {
+    window.localStorage.setItem('prism4-lang', locale)
+    const original = seedDescription()
+    await renderRoute(`/blog/${encodeURIComponent(article.slug)}`)
+    expectDescription(articleText(article, locale === 'en').summary, original)
+  })
+
+  it('keeps one route-specific description through navigation, language switches and unknown routes', async () => {
+    const original = seedDescription()
+    const { container, router } = await renderRoute('/team')
+    expectDescription(descriptions.en.team, original)
+    const href = `/blog/${encodeURIComponent(article.slug)}`
+    const navigate = async (path: string) => {
+      await act(async () => {
+        await router.navigate(path)
+      })
+    }
+    await navigate('/blog')
+    expectDescription(descriptions.en.blog, original)
+    const { header } = sharedChrome(container)
+    fireEvent.click(within(header).getByRole('button', { name: /Switch language to Persian/ }))
+    expectDescription(descriptions.fa.blog, original)
+    await navigate(href)
+    expectDescription(articleText(article, false).summary, original)
+    fireEvent.click(within(header).getByRole('button', { name: /تغییر زبان به انگلیسی/ }))
+    expectDescription(articleText(article, true).summary, original)
+    for (const item of articles) {
+      await navigate(`/blog/${encodeURIComponent(item.slug)}`)
+      expectDescription(articleText(item, true).summary, original)
+    }
+    await navigate('/blog/missing-article')
+    expectDescription(descriptions.en.general, original)
+    await navigate(href)
+    expectDescription(articleText(article, true).summary, original)
+    await navigate('/projects')
+    expectDescription(descriptions.en.general, original)
+    await navigate('/team')
+    expectDescription(descriptions.en.team, original)
+    await navigate('/missing-route')
+    expectDescription(descriptions.en.general, original)
+    await navigate('/blog')
+    expectDescription(descriptions.en.blog, original)
   })
 
   it('renders the canonical Team cards and uses the same chrome when navigating to Projects', async () => {
-    const { container, router } = renderRoute('/team')
+    const { container, router } = await renderRoute('/team')
     const { header, main } = sharedChrome(container)
     for (const member of members) {
       expect(main.querySelector(`a[href="/team/${encodeURIComponent(member.slug)}"]`)).not.toBeNull()
     }
     clickLink(header, '/projects')
-    await waitFor(() => expect(router.state.location.pathname).toBe('/projects'))
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/projects')
+      const current = sharedChrome(container)
+      expect(current.header).toBe(header)
+      for (const project of projects) {
+        expect(current.main.querySelector(`a[href="/projects/${encodeURIComponent(project.id)}"]`)).not.toBeNull()
+      }
+      expect(document.activeElement).toBe(current.main.querySelector('h1'))
+    })
     const current = sharedChrome(container)
-    expect(current.header).toBe(header)
-    for (const project of projects) {
-      expect(current.main.querySelector(`a[href="/projects/${encodeURIComponent(project.id)}"]`)).not.toBeNull()
-    }
-    expect(document.activeElement).toBe(current.main.querySelector('h1'))
     const project = projects[0]
     if (!project) throw new Error('Expected a canonical project')
     clickLink(current.main, `/projects/${encodeURIComponent(project.id)}`)
-    await waitFor(() => expect(router.state.location.pathname).toBe(`/projects/${encodeURIComponent(project.id)}`))
-    expect(sharedChrome(container).main.querySelector('h1')?.textContent).toBe(project.title)
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe(`/projects/${encodeURIComponent(project.id)}`)
+      expect(sharedChrome(container).main.querySelector('h1')?.textContent).toBe(project.title)
+    })
   })
 
   it('keeps BlogShell as a reading surface on the blog list and detail', async () => {
-    const { container, router } = renderRoute('/blog')
+    const { container, router } = await renderRoute('/blog')
     const { header, footer, main } = sharedChrome(container)
     const blog = container.querySelector('#blog-top')
     expect(blog?.contains(main)).toBe(true)
@@ -166,16 +311,18 @@ describe('SiteLayout with the production route tree', () => {
     }
     const href = `/blog/${encodeURIComponent(article.slug)}`
     clickLink(main, href)
-    await waitFor(() => expect(router.state.location.pathname).toBe(href))
-    const current = sharedChrome(container)
-    expect(current.header).toBe(header)
-    expect(current.footer).toBe(footer)
-    expect(current.main.querySelector('h1')?.textContent).toBe(articleText(article, true).title)
-    expect(document.activeElement).toBe(current.main.querySelector('h1'))
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe(href)
+      const current = sharedChrome(container)
+      expect(current.header).toBe(header)
+      expect(current.footer).toBe(footer)
+      expect(current.main.querySelector('h1')?.textContent).toBe(articleText(article, true).title)
+      expect(document.activeElement).toBe(current.main.querySelector('h1'))
+    })
   })
 
-  it('shares and restores language and theme across routes and a fresh router mount', { timeout: 15000 }, async () => {
-    const { container, router, unmount } = renderRoute('/blog')
+  it('shares and restores language and theme across routes and a fresh router mount', async () => {
+    const { container, router, unmount } = await renderRoute('/blog')
     const { header } = sharedChrome(container)
     fireEvent.click(within(header).getByRole('button', { name: /Switch language to Persian/ }))
     fireEvent.click(within(header).getByRole('button', { name: dictionaries.fa.a11y.switchToLight }))
@@ -195,7 +342,7 @@ describe('SiteLayout with the production route tree', () => {
       expect(document.documentElement.dir).toBe('rtl')
     }
     unmount()
-    const fresh = renderRoute('/blog')
+    const fresh = await renderRoute('/blog')
     const restored = sharedChrome(fresh.container, 'fa')
     expect(fresh.container.querySelector('#blog-top')?.getAttribute('data-theme')).toBe('light')
     expect(document.documentElement.lang).toBe('fa')
@@ -209,14 +356,17 @@ describe('SiteLayout with the production route tree', () => {
   })
 
   it('moves focus on footer hash navigation and Skip to Content without smooth scrolling in reduced motion', async () => {
-    const { container, router } = renderRoute('/blog')
+    const { container, router } = await renderRoute('/blog')
     const { footer } = sharedChrome(container)
     clickLink(footer, '/#contact')
-    await waitFor(() => expect(router.state.location.hash).toBe('#contact'))
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/')
+      expect(router.state.location.hash).toBe('#contact')
+      const target = sharedChrome(container).main.querySelector('#contact')
+      expect(target).not.toBeNull()
+      expect(document.activeElement).toBe(target)
+    })
     const { main, header } = sharedChrome(container)
-    const target = main.querySelector('#contact')
-    expect(target).not.toBeNull()
-    await waitFor(() => expect(document.activeElement).toBe(target))
     expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto', block: 'start' })
     scrollIntoView.mockClear()
     const skip = header.querySelector<HTMLAnchorElement>('a[href="#main-content"]')
@@ -228,7 +378,7 @@ describe('SiteLayout with the production route tree', () => {
   })
 
   it('preserves the shared chrome on unknown routes and unknown blog articles', async () => {
-    const { container, router } = renderRoute('/missing-route')
+    const { container, router } = await renderRoute('/missing-route')
     expect(within(sharedChrome(container).main).getByRole('heading', { name: 'Page Not Found' })).toBeDefined()
     await act(async () => {
       await router.navigate('/blog/missing-article')

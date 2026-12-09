@@ -36,7 +36,7 @@ export function filterProjectsByTags<T extends Pick<Project, 'tags'>>(
     const formatted_tags = tags.map((tag) => tag.toLowerCase().trim())
     projects = projects.filter((project) => {
       const projectTags = project.tags.map((tag) => tag.toLowerCase().trim())
-      return formatted_tags.some((tag) => projectTags.includes(tag))
+      return formatted_tags.every((tag) => projectTags.includes(tag))
     })
   }
   return projects
@@ -48,4 +48,30 @@ export function filterProjects<T extends Pick<Project, 'tags' | 'memberIds'>>(
   tags: string[],
 ): readonly T[] {
   return filterProjectsByTags(filterProjectsByMember(projects, memberId), tags)
+}
+
+export const DEFAULT_VISIBLE_TAG_COUNT = 6
+
+export function getVisibleTags(
+  availableTags: readonly string[],
+  query: string,
+  selectedTags: readonly string[],
+): readonly string[] {
+  const normalizedQuery = query.trim().toLowerCase()
+  if (normalizedQuery) {
+    const matches = availableTags.filter((tag) =>
+      tag.trim().toLowerCase().includes(normalizedQuery),
+    )
+    const exact = matches.find((tag) => tag.trim().toLowerCase() === normalizedQuery)
+    const ordered = exact ? [exact, ...matches.filter((tag) => tag !== exact)] : matches
+    return ordered.slice(0, DEFAULT_VISIBLE_TAG_COUNT)
+  }
+
+  const selected = new Set(selectedTags.map((tag) => tag.trim().toLowerCase()))
+  const isSelected = (tag: string) => selected.has(tag.trim().toLowerCase())
+  const prioritized = [
+    ...availableTags.filter(isSelected),
+    ...availableTags.filter((tag) => !isSelected(tag)),
+  ]
+  return prioritized.slice(0, DEFAULT_VISIBLE_TAG_COUNT)
 }

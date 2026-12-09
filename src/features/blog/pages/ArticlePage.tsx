@@ -20,8 +20,7 @@ export function ArticlePage() {
   const suggestions = suggestedArticles(article)
 
   return (
-    <article className={styles.story} aria-labelledby="page-title">
-      <meta name="description" content={text.summary} />
+    <article className={styles.story} aria-labelledby="page-title" data-document-description={text.summary}>
       <Link to="/blog">{english ? 'Back to blog' : 'بازگشت به وبلاگ'}</Link>
       <header>
         <img className={styles.banner} src={article.cover || defaultCover} alt="" width={640} height={360} fetchPriority="high" />

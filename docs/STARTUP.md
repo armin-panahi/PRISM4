@@ -37,12 +37,22 @@ This is a local task list, not a record of created GitHub issues. Create focused
 
 ## C - Sam Ghorbani, member 3
 
-- [ ] Finalize Project and implement the shared project card.
+- [x] Finalize Project and implement the shared project card.
 - [x] Project list.
-- [ ] Complete the project detail page and verify unknown project IDs in a separate follow-up PR.
+- [x] Complete the project detail page and verify unknown project IDs.
 - [x] Set up Vitest and test project search, member filtering, tag filtering and combined member and tag filters.
 - [x] Connect search, member and tag filters to the URL.
 - [x] Verify sharing, reload and Back/Forward behavior for the combined filters.
+- [x] Add searchable tags, reset-all-filters behavior and matching project counts.
+- [x] Extract URL-backed filter orchestration into a custom hook.
+- [x] Integrate shared project tags, action icons and member cards.
+- [x] Implement the case study timeline and contributor carousel.
+- [x] Refine the project list with a sticky desktop sidebar, a responsive scroll-aware filter disclosure and bounded tag search.
+- [x] Align shared project card sections and cover sizing, and harmonize list and detail styling.
+- [x] Require all selected tags and verify the updated filter behavior with regression tests.
+- [ ] Coordinate canonical ProjectCard reuse in Home and Member Resume, including localized presentation and any compact variants.
+- [ ] Complete Projects localization with the existing language context and coordinate final shared styling.
+- [ ] Review final project content and validate the integration with the latest features branch.
 - [ ] Optional command palette after core requirements.
 
 ## D - Amirhossein Feizi, member 4

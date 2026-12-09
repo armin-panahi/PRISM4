@@ -23,7 +23,7 @@ Member's optional `projectRole` describes responsibility within PRISM4 and appea
 The canonical prop contracts are in `src/shared/components/card-contracts.ts`. The relevant feature owners retain responsibility for the implementations and appearance of shared cards:
 
 - `MemberCard` (B): member; name, role, optional project responsibility, biography, social links and link to `/team/:slug`.
-- `ProjectCard` (C): project and its contributing members; summary, tags, member links and link to `/projects/:id`.
+- `ProjectCard` (C): project and its contributing members; cover or placeholder, summary, up to seven tags, member links and link to `/projects/:id`. Overflow tags use an accessible ellipsis link to the detail page. The shared `ProjectTags` component displays all tags unless a preview limit is explicitly supplied; the detail page remains unlimited. Tag links navigate to the project list with the corresponding URL filter.
 - `ArticleCard` (D): article and its author; summary, author, date and link to `/blog/:slug`.
 
 Cards receive props instead of importing datasets directly. The consuming page prepares the data. Do not nest individual links inside a parent link.
@@ -31,7 +31,7 @@ Cards receive props instead of importing datasets directly. The consuming page p
 ### Home integration and transitional adapters
 
 - Home's `TeamPreview.tsx` and the Team directory use the canonical `src/shared/components/MemberCard.tsx` and its CSS Module. Home passes canonical member records, not the presentation model.
-- `ProjectsShowcase.tsx` uses `src/shared/prism-design/components/cards/ProjectCard.tsx` with adapted project records; the project feature retains its canonical card. Preserve canonical IDs and detail links.
+- `ProjectsShowcase.tsx` uses `src/shared/prism-design/components/cards/ProjectCard.tsx` with adapted project records; the project feature retains its canonical card. Member Resume also retains its own project preview markup. Consolidate these consumers with the canonical shared ProjectCard in coordinated follow-up work; preserve canonical IDs, detail links, localization and context-specific layout requirements.
 - `InsightsPreview.tsx` uses `src/shared/prism-design/components/cards/ArticleCard.tsx` with adapted article records. It renders all articles in a single carousel, preserves their publication ordering and links to canonical article slugs. The Blog feature retains its canonical card.
 - An additional `prism-design/components/cards/MemberCard.tsx` remains in the current revision, including coverage in `prism-design/components/media/image-loading.test.tsx`. It is not the member card rendered by Home or Team.
 - The design card adapters support lazy image loading by default, explicit loading/priority options and image fallback components. The critical Hero image uses its own loading policy. Do not request high fetch priority for every card or break source sets, sizes or alternative text.
@@ -65,9 +65,13 @@ Home, members, resumes, projects, project details, blog, article details and cat
 
 React Router uses Data Mode. Routes are in `src/app/router/routes.tsx`; RouterProvider is in `src/App.tsx`. Shared modules do not depend on features or app. Unexpected-error pages do not expose internal error details. A test requiring the production route tree belongs at the app layer, as in `src/app/router/SiteLayout.integration.test.tsx`.
 
-Package C search matches text in a project's title or summary and ignores letter case. The filter accepts one member ID and zero or more tags. Selecting a member limits results to projects that include that member. Selecting tags limits results to projects with at least one matching tag, ignoring letter case. When both filters are active, a project must satisfy both. An empty member selection or tag list leaves that filter inactive.
+Package C search matches text in a project's title or summary and ignores letter case. The filter accepts one member ID and zero or more tags. Selecting a member limits results to projects that include that member. Selecting tags limits results to projects that include every selected tag (AND), ignoring letter case. When both filters are active, a project must satisfy both. An empty member selection or tag list leaves that filter inactive.
 
-The projects page uses `q` for search text, `member` for a member slug and one `tag` parameter per selected tag. For example, `?tag=HTML&tag=CSS` matches projects with either tag. The page resolves the member slug to an ID. Search typing replaces the current history entry. Changing the member or selected tags adds a history entry. The tag search box narrows the checkbox options locally. Selected tags stay active even when their checkboxes are hidden by that search.
+The projects page uses `q` for search text, `member` for a member slug and one `tag` parameter per selected tag. For example, `?tag=HTML&tag=CSS` matches projects containing both tags. The page resolves the member slug to an ID. Search typing replaces the current history entry. Changing the member or selected tags adds a history entry. The tag search box searches the complete tag collection locally and shows at most six options, prioritizing an exact match when searching and selected tags when the search is empty. Selected tags stay active even when their switches are hidden. The six-option limit applies to presentation, not the number of active URL filters.
+
+The Projects list uses a sticky desktop filter sidebar and a responsive, in-flow filter disclosure below 1024px or at viewport heights of 596px and below. Narrow and short layouts adapt control widths, split filter groups and paginate the bounded tag options when needed. There is no nested panel scrollbar; content that cannot fit uses normal page scrolling. The collapsed toolbar hides on downward scrolling and reveals on a short upward gesture, remains visible near the page top and while open or focused, and supports Escape, focus restoration and reduced motion. The controls share the same URL-backed state.
+
+The Projects list uses the shared content width on desktop and aligns the responsive disclosure with the Navbar frame from its tablet breakpoint. Cards use centered tracks of up to 22rem, a consistent 16:7 cover ratio and equal heights within each visual row. CSS subgrid aligns internal sections and full-width dividers when supported; the Flexbox fallback retains a usable layout. The consuming page owns grid tracks and placement. Shared card consumers are not required to use the Projects list grid.
 
 ## Verification and performance contract
 
