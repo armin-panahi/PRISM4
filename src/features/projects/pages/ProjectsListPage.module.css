@@ -426,6 +426,12 @@
 }
 
 @media (min-width: 64rem) {
+  /* Widen only the Projects list, not the shared container on other routes. */
+  :global(.container):has(> .page) {
+    width: calc(100% - 2 * var(--spacing-gutter, 2rem));
+    max-width: none;
+  }
+
   .layout {
     grid-template-columns: minmax(19rem, 21.5rem) minmax(0, 1fr);
   }
@@ -439,7 +445,37 @@
     gap: 0.625rem;
     overflow-y: auto;
     scrollbar-width: thin;
+    scrollbar-color: var(--accent-bright, #ff7200) transparent;
+    scroll-padding-block: 0.75rem;
     padding: 1rem;
+  }
+
+  /* Blink/WebKit: rounded orange thumb with a subtle glass track. */
+  @supports selector(::-webkit-scrollbar) {
+    .filters {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+
+    .filters::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .filters::-webkit-scrollbar-track {
+      margin-block: 0.875rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent, #ff5a00) 8%, transparent);
+    }
+
+    .filters::-webkit-scrollbar-thumb {
+      border: 2px solid transparent;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffb000, var(--accent, #ff5a00)) padding-box;
+    }
+
+    .filters::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #ffc34d, var(--accent-bright, #ff7200)) padding-box;
+    }
   }
 
   .fields {
