@@ -1,7 +1,10 @@
-import { cp, mkdir, writeFile } from 'node:fs/promises'
+import { cp, mkdir, rm, writeFile } from 'node:fs/promises'
 
+await rm('.vercel/output', { recursive: true, force: true })
 await mkdir('.vercel/output', { recursive: true })
+
 await cp('dist', '.vercel/output/static', { recursive: true })
+
 await writeFile(
   '.vercel/output/config.json',
   JSON.stringify({
