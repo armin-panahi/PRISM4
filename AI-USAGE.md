@@ -133,3 +133,12 @@ This file records actual AI usage. Each member completes their own entries.
 - Member: Sam Ghorbani (package C).
 - ChatGPT traced the shared layout regression to revert commit `5ec937e`, restored the 114 affected paths from the previously integrated revision `12799b7`, verified their contents against that revision, and reapplied the browser-environment guard and existing unknown-project test adjustment for the shared 404 page. Projects implementation was preserved.
 - Verification: the full `npm run check` passed with 83 Vitest tests in 16 files, 5 Node blog tests, validation of 7 articles including development fixtures, and a production build (exit code 0). The restored shared layout integration suite passed. No final browser visual review was performed. The newer `origin/features` revision `f98b225` (member-resume PR #7) was fetched but is not yet merged into the Projects branch.
+
+## Brand identity integration — 2026-12-09
+
+- Member: Armin Panahi (package B, team lead).
+- Tool: ChatGPT.
+- Task: prepare replacement files for the official PRISM4 emblem, shared Navbar/Footer logo, favicons, scoped wordmark styling, README, brand guide and social preview artwork from the supplied assets and visual reference.
+- Changes: preserve the existing home link contract and theme/layout providers; use a 128 x 128 lossless WebP UI asset, keep the original transparent WebP and favicons, add explicit image dimensions and localized link semantics, and add three focused component test cases. The new social preview image is not advertised via `og:image` until a confirmed production origin is available. No dependencies or global semantic color tokens were changed.
+- Verification: inspected the GitHub `features` revision `92162c487e79181550f709387b1524a7321f2f62`; checked the source image dimensions, transparency, exact copied asset bytes, relative import and favicon paths, and isolated TSX transpilation without diagnostics. The complete application, Prettier, ESLint, TypeScript project check, Vitest, production build and Lighthouse were not executed in the assistant environment. Run `npm run check` and perform visual and keyboard QA locally before requesting review.
+- PR: not created at the time these replacement files were prepared. No merge or team review approval is claimed.
