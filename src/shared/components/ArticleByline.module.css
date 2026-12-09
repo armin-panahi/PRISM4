@@ -73,3 +73,9 @@
   font-weight: 500;
   min-width: 0;
 }
+
+:global(.prism-layout[data-theme='light']) .tag {
+  border-color: #99715b;
+  background: #fae7d8;
+  color: #71320f;
+}

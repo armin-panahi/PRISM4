@@ -443,3 +443,21 @@
     padding-block: 0.25rem 0.5rem;
   }
 }
+
+@media (max-width: 767px) {
+  .prism-layout[data-theme='light']
+    .home-carousel-actions
+    .carousel-controls
+    > div:last-child
+    > button::before {
+    border-color: var(--line-strong);
+  }
+
+  .prism-layout[data-theme='light']
+    .home-carousel-actions
+    .carousel-controls
+    > div:last-child
+    > button:is(:hover, :focus-visible)::before {
+    border-color: var(--accent-text);
+  }
+}

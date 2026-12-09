@@ -212,6 +212,11 @@ html:has(.prism-home-main) .prism-layout > .prism-design > footer {
   --color-link: var(--accent-text);
   --color-border: var(--line);
   --color-detail-text: var(--fg-muted);
+  --glass: var(--glass-bg);
+  --article-meta: var(--fg-muted);
+  --article-accent: var(--accent-text);
+  --article-tag: #71320f;
+  --media-action-bg: var(--accent);
   color: var(--color-text);
   background: var(--color-background);
 }

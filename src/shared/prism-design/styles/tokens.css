@@ -79,33 +79,33 @@
   --dir: 1;
   --header-height: 3rem;
 
-  --canvas: #f7f7f9;
-  --canvas-alt: #efeff3;
+  --canvas: #f1f0f3;
+  --canvas-alt: #e8e7ed;
   --surface: #ffffff;
-  --surface-raised: #f4f4f8;
+  --surface-raised: #ebe9ef;
 
   --fg: #111115;
-  --fg-muted: #4f4f59;
-  --fg-subtle: #646470;
+  --fg-muted: #45434f;
+  --fg-subtle: #53515e;
 
-  --line: rgb(17 17 21 / 0.09);
-  --line-strong: rgb(17 17 21 / 0.18);
+  --line: rgb(45 37 53 / 0.22);
+  --line-strong: #817a89;
 
   --accent: #ff5a00;
   --accent-hover: #e04f00;
   --accent-bright: #ff7200;
-  --accent-text: #b84400;
+  --accent-text: #963400;
   --accent-fg: #140800;
-  --accent-soft: rgb(255 90 0 / 0.1);
-  --prism-cool: rgb(79 70 229 / 0.14);
+  --accent-soft: rgb(255 90 0 / 0.15);
+  --prism-cool: rgb(79 70 229 / 0.23);
   --prism-cool-strong: rgb(67 56 202 / 0.28);
 
-  --glass-bg: rgb(255 255 255 / 0.84);
+  --glass-bg: rgb(255 255 255 / 0.92);
   --glass-bg-fallback: rgb(255 255 255 / 0.96);
-  --glass-nav-bg: rgb(255 255 255 / 0.78);
-  --glass-panel-bg: rgb(255 255 255 / 0.74);
-  --glass-border: rgb(17 17 21 / 0.1);
-  --glass-shadow: 0 14px 40px -16px rgb(17 17 21 / 0.16), 0 1px 0 rgb(255 255 255 / 0.9) inset;
+  --glass-nav-bg: rgb(255 252 249 / 0.92);
+  --glass-panel-bg: rgb(252 250 255 / 0.93);
+  --glass-border: rgb(61 48 73 / 0.32);
+  --glass-shadow: 0 14px 34px -15px rgb(45 32 57 / 0.3), 0 1px 0 white inset;
   --glass-capsule-shadow:
     0 18px 44px -14px rgb(17 17 21 / 0.22), 0 1px 0 rgb(255 255 255 / 0.95) inset;
   --header-shell-grad:
@@ -144,16 +144,16 @@
     rgb(99 102 241 / 0.22) 68%,
     rgb(17 17 21 / 0.12) 100%
   );
-  --grid-line: rgb(17 17 21 / 0.05);
-  --glow: rgb(255 90 0 / 0.18);
-  --grad-brand: linear-gradient(135deg, #d94a00 0%, #e65c00 50%, #c96a00 100%);
-  --card-shadow: 0 1px 2px rgb(17 17 21 / 0.04), 0 18px 36px -24px rgb(17 17 21 / 0.18);
+  --grid-line: rgb(70 53 99 / 0.12);
+  --glow: rgb(255 90 0 / 0.27);
+  --grad-brand: linear-gradient(135deg, #963400 0%, #b44400 50%, #985100 100%);
+  --card-shadow: 0 1px 2px rgb(45 32 57 / 0.08), 0 16px 32px -20px rgb(45 32 57 / 0.34);
   --focus-ring: #b84400;
   --scroll-track: #efeff3;
   --scroll-thumb: #b65315;
-  --section-glow-warm: rgb(255 102 0 / 0.13);
-  --section-glow-amber: rgb(255 176 0 / 0.14);
-  --section-glow-cool: rgb(79 70 229 / 0.1);
+  --section-glow-warm: rgb(255 102 0 / 0.25);
+  --section-glow-amber: rgb(255 176 0 / 0.24);
+  --section-glow-cool: rgb(79 70 229 / 0.2);
 }
 
 .dark {

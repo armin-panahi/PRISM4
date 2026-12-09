@@ -5,7 +5,7 @@ import type { PerformanceTier } from '../../../shared/prism-design/hooks/usePerf
 export const HeroBackdrop = memo(function HeroBackdrop({ tier = 'high' }: { tier?: PerformanceTier }) {
   if (tier === 'lite') {
     return (
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-[var(--header-height)] bottom-0 -z-10 overflow-hidden [contain:strict]">
+      <div aria-hidden="true" className="hero-backdrop pointer-events-none absolute inset-x-0 -top-[var(--header-height)] bottom-0 -z-10 overflow-hidden [contain:strict]">
         <div
           className="absolute inset-0 opacity-85 dark:opacity-100"
           style={{
@@ -20,7 +20,7 @@ export const HeroBackdrop = memo(function HeroBackdrop({ tier = 'high' }: { tier
 
   if (tier === 'balanced') {
     return (
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-[var(--header-height)] bottom-0 -z-10 overflow-hidden [contain:strict]">
+      <div aria-hidden="true" className="hero-backdrop pointer-events-none absolute inset-x-0 -top-[var(--header-height)] bottom-0 -z-10 overflow-hidden [contain:strict]">
         <div
           className="absolute inset-0 opacity-80 dark:opacity-95"
           style={{
@@ -39,7 +39,7 @@ export const HeroBackdrop = memo(function HeroBackdrop({ tier = 'high' }: { tier
   }
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-[var(--header-height)] bottom-0 -z-10 overflow-hidden [contain:strict]">
+    <div aria-hidden="true" className="hero-backdrop pointer-events-none absolute inset-x-0 -top-[var(--header-height)] bottom-0 -z-10 overflow-hidden [contain:strict]">
       <div
         className="absolute inset-0 opacity-70 dark:opacity-95"
         style={{

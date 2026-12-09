@@ -435,3 +435,52 @@ html[lang='fa'] .hero-slogan-text {
 .px-layer {
   transform: translate3d(calc(var(--mx, 0) * var(--k, 0px)), calc(var(--my, 0) * var(--k, 0px)), 0);
 }
+
+/* Light surfaces need darker edge definition and visible prism geometry. */
+:root:not(.dark) .text-gradient-secondary {
+  background-image: linear-gradient(135deg, #963400, #a84800 45%, #414ab1);
+}
+
+:root:not(.dark) .section-backdrop,
+:root:not(.dark) .hero-backdrop {
+  background-image:
+    radial-gradient(ellipse at 8% 12%, rgb(255 125 40 / 14%), transparent 48%),
+    radial-gradient(ellipse at 96% 86%, rgb(101 87 198 / 14%), transparent 48%);
+}
+
+:root:not(.dark) .section-backdrop::before,
+:root:not(.dark) .hero-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(60deg, transparent 49.8%, rgb(147 70 21 / 12%) 50%, transparent 50.2%),
+    linear-gradient(-60deg, transparent 49.8%, rgb(84 65 153 / 12%) 50%, transparent 50.2%);
+  background-size: 15rem 26rem;
+  mask-image: radial-gradient(ellipse at 80% 30%, #000, transparent 78%);
+}
+
+:root:not(.dark) .section-backdrop .bg-dots {
+  opacity: 0.34;
+}
+
+:root:not(.dark) .glass-surface,
+:root:not(.dark) .glass-panel,
+:root:not(.dark) .glass-nav {
+  background-image: linear-gradient(145deg, rgb(255 255 255 / 76%), transparent 65%);
+}
+
+:root:not(.dark)
+  :is(.carousel-controls, .home-hero-controls)
+  button[aria-controls]:not([aria-current])
+  > span,
+:root:not(.dark) .home-hero-controls fieldset button:not([aria-current]) > span {
+  background-color: #746a7a;
+}
+
+:root:not(.dark)
+  :is(.carousel-controls, .home-hero-controls)
+  button:is(:hover, :focus-visible):not([aria-current])
+  > span {
+  background-color: var(--accent-text);
+}
