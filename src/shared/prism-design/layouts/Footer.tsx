@@ -76,8 +76,8 @@ export function Footer() {
             ) : null}
           </div>
 
-          <div className="border-line/70 min-w-0 border-t pt-7 md:col-span-3 md:border-s md:border-t-0 md:ps-6 md:pt-0 lg:ps-8">
-            <h3 className="text-fg text-sm font-semibold">{copy.sections}</h3>
+          <nav aria-labelledby="footer-quick-links" className="border-line/70 min-w-0 border-t pt-7 md:col-span-3 md:border-s md:border-t-0 md:ps-6 md:pt-0 lg:ps-8">
+            <h3 id="footer-quick-links" className="text-fg text-sm font-semibold">{copy.sections}</h3>
             <ul className="mt-3 grid gap-0.5">
               {sectionLinks.map((link) => (
                 <li key={link.to}>
@@ -87,16 +87,16 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="border-line/70 min-w-0 border-t pt-7 md:col-span-5 md:border-s md:border-t-0 md:ps-6 md:pt-0 lg:col-span-4 lg:ps-8">
-            <h3 className="text-fg text-sm font-semibold">{copy.latestPosts}</h3>
+          <nav aria-labelledby="footer-latest-posts" className="border-line/70 min-w-0 border-t pt-7 md:col-span-5 md:border-s md:border-t-0 md:ps-6 md:pt-0 lg:col-span-4 lg:ps-8">
+            <h3 id="footer-latest-posts" className="text-fg text-sm font-semibold">{copy.latestPosts}</h3>
             {latestArticles.length > 0 ? (
               <ul className="mt-3 grid gap-0.5">
                 {latestArticles.map((article) => (
                   <li key={article.slug} className="min-w-0">
                     <Link to={`/blog/${article.slug}`} className="text-fg-muted hover:text-accent-text inline-flex min-h-11 max-w-full items-center text-sm transition-colors max-md:w-full md:min-h-9">
-                      <span className="min-w-0 break-words max-md:truncate">{articleText(article, locale === 'en').title}</span>
+                      <span className="min-w-0 break-words max-md:line-clamp-2">{articleText(article, locale === 'en').title}</span>
                     </Link>
                   </li>
                 ))}
@@ -104,7 +104,7 @@ export function Footer() {
             ) : (
               <p className="text-fg-muted mt-3 text-sm">{copy.noPosts}</p>
             )}
-          </div>
+          </nav>
         </div>
 
         <div className="border-line text-fg-subtle flex flex-col-reverse items-stretch justify-between gap-4 border-t pt-6 text-xs sm:flex-row sm:items-center sm:text-sm">
