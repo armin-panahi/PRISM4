@@ -89,13 +89,7 @@ export const SectionBackdrop = memo(function SectionBackdrop({ variant }: { vari
     case 'footer':
       return (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
-          <div className="absolute inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_70%_100%_at_50%_0%,var(--glow),transparent)] opacity-55" />
-          <div className="absolute end-[10%] -bottom-28 size-[34rem] rounded-full bg-[radial-gradient(closest-side,var(--section-glow-amber),transparent)] max-md:hidden" />
-          <div className="absolute start-[12%] -bottom-24 size-[30rem] rounded-full bg-[radial-gradient(closest-side,var(--section-glow-cool),transparent)] opacity-55 max-md:hidden dark:opacity-85" />
-          <div className="bg-dots absolute inset-0 opacity-35 max-md:hidden" />
           <span className="prism-seam absolute inset-x-0 top-0 h-px opacity-85" />
-          <GlassPrism className="absolute start-[6%] -bottom-24 w-[26rem] rotate-180 opacity-22 max-lg:hidden" />
-          <div className="bg-grain absolute inset-0 opacity-[0.03] max-md:hidden dark:opacity-[0.06]" />
         </div>
       )
   }

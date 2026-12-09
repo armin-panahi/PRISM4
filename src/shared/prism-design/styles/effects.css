@@ -32,7 +32,7 @@
   margin-inline: -0.06em;
 }
 .dark .text-gradient-secondary {
-  background-image: linear-gradient(135deg, #ffd166 0%, #ff9a1f 52%, #a6b2ff 100%);
+  background-image: linear-gradient(135deg, #ff9d5c 0%, #ff7628 52%, #e05300 100%);
 }
 
 .hero-slogan-text {
@@ -107,16 +107,124 @@ html[lang='fa'] .hero-slogan-text {
 
 @utility header-gradient-shell {
   background-image: var(--header-shell-grad);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.14) inset;
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
-  backdrop-filter: blur(20px) saturate(165%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.1) inset;
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
 }
 
 @utility header-gradient-shell-scrolled {
   background-image: var(--header-shell-scrolled);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.18) inset;
-  -webkit-backdrop-filter: blur(24px) saturate(175%);
-  backdrop-filter: blur(24px) saturate(175%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.14) inset;
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+.header-glass {
+  background-color: var(--header-glass-bg);
+  background-image:
+    radial-gradient(ellipse 56% 130% at 14% 0%, var(--header-grad-orange), transparent 72%),
+    radial-gradient(ellipse 38% 110% at 88% 100%, var(--header-grad-blue), transparent 74%);
+  border-color: var(--header-glass-border);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(6px) saturate(112%);
+  backdrop-filter: blur(6px) saturate(112%);
+}
+
+.header-glass-scrolled {
+  background-color: var(--header-glass-bg-scrolled);
+  background-image:
+    radial-gradient(ellipse 52% 120% at 14% 0%, var(--header-grad-orange), transparent 72%),
+    radial-gradient(ellipse 36% 105% at 88% 100%, var(--header-grad-blue), transparent 74%);
+  border-color: var(--header-glass-border-scrolled);
+  box-shadow: var(--header-glass-shadow);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
+}
+
+.header-glass::before,
+.header-glass-scrolled::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background-image: var(--header-top-sheen);
+  opacity: 0.78;
+}
+
+html[dir='rtl'] .header-glass {
+  background-image:
+    radial-gradient(ellipse 56% 130% at 86% 0%, var(--header-grad-orange), transparent 72%),
+    radial-gradient(ellipse 38% 110% at 12% 100%, var(--header-grad-blue), transparent 74%);
+}
+
+html[dir='rtl'] .header-glass-scrolled {
+  background-image:
+    radial-gradient(ellipse 52% 120% at 86% 0%, var(--header-grad-orange), transparent 72%),
+    radial-gradient(ellipse 36% 105% at 12% 100%, var(--header-grad-blue), transparent 74%);
+}
+
+@media (min-width: 768px) {
+  .header-glass {
+    background-image:
+      radial-gradient(ellipse 46% 145% at 12% 0%, var(--header-grad-orange), transparent 70%),
+      radial-gradient(ellipse 40% 115% at 52% 0%, var(--header-grad-orange-soft), transparent 72%),
+      radial-gradient(ellipse 34% 120% at 90% 100%, var(--header-grad-blue), transparent 72%);
+  }
+
+  .header-glass-scrolled {
+    background-image:
+      radial-gradient(ellipse 44% 140% at 12% 0%, var(--header-grad-orange), transparent 70%),
+      radial-gradient(ellipse 38% 110% at 52% 0%, var(--header-grad-orange-soft), transparent 72%),
+      radial-gradient(ellipse 32% 115% at 90% 100%, var(--header-grad-blue), transparent 72%);
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    backdrop-filter: blur(16px) saturate(130%);
+  }
+
+  html[dir='rtl'] .header-glass {
+    background-image:
+      radial-gradient(ellipse 46% 145% at 88% 0%, var(--header-grad-orange), transparent 70%),
+      radial-gradient(ellipse 40% 115% at 48% 0%, var(--header-grad-orange-soft), transparent 72%),
+      radial-gradient(ellipse 34% 120% at 10% 100%, var(--header-grad-blue), transparent 72%);
+  }
+
+  html[dir='rtl'] .header-glass-scrolled {
+    background-image:
+      radial-gradient(ellipse 44% 140% at 88% 0%, var(--header-grad-orange), transparent 70%),
+      radial-gradient(ellipse 38% 110% at 48% 0%, var(--header-grad-orange-soft), transparent 72%),
+      radial-gradient(ellipse 32% 115% at 10% 100%, var(--header-grad-blue), transparent 72%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .header-glass {
+    background-image:
+      radial-gradient(ellipse 40% 155% at 10% 0%, var(--header-grad-orange), transparent 68%),
+      radial-gradient(ellipse 42% 120% at 48% 0%, var(--header-grad-orange-soft), transparent 72%),
+      radial-gradient(ellipse 32% 130% at 92% 100%, var(--header-grad-blue), transparent 72%);
+  }
+
+  .header-glass-scrolled {
+    background-image:
+      radial-gradient(ellipse 38% 145% at 10% 0%, var(--header-grad-orange), transparent 68%),
+      radial-gradient(ellipse 40% 115% at 48% 0%, var(--header-grad-orange-soft), transparent 72%),
+      radial-gradient(ellipse 30% 125% at 92% 100%, var(--header-grad-blue), transparent 72%);
+  }
+
+  html[dir='rtl'] .header-glass {
+    background-image:
+      radial-gradient(ellipse 40% 155% at 90% 0%, var(--header-grad-orange), transparent 68%),
+      radial-gradient(ellipse 42% 120% at 52% 0%, var(--header-grad-orange-soft), transparent 72%),
+      radial-gradient(ellipse 32% 130% at 8% 100%, var(--header-grad-blue), transparent 72%);
+  }
+
+  html[dir='rtl'] .header-glass-scrolled {
+    background-image:
+      radial-gradient(ellipse 38% 145% at 90% 0%, var(--header-grad-orange), transparent 68%),
+      radial-gradient(ellipse 40% 115% at 52% 0%, var(--header-grad-orange-soft), transparent 72%),
+      radial-gradient(ellipse 30% 125% at 8% 100%, var(--header-grad-blue), transparent 72%);
+  }
 }
 
 @utility prism-frame {
@@ -133,6 +241,25 @@ html[lang='fa'] .hero-slogan-text {
     rgb(107 124 255 / 0.36) 74%,
     transparent 100%
   );
+}
+
+.prism-progress-rail {
+  --scroll-progress: 0;
+  position: relative;
+  height: 2px;
+  width: 100%;
+  background-color: var(--header-progress-track);
+}
+
+.prism-progress-fill {
+  position: absolute;
+  inset: 0;
+  background-image: var(--header-progress-fill);
+  clip-path: inset(0 calc((1 - var(--scroll-progress, 0)) * 100%) 0 0);
+  will-change: clip-path;
+}
+[dir='rtl'] .prism-progress-fill {
+  clip-path: inset(0 0 0 calc((1 - var(--scroll-progress, 0)) * 100%));
 }
 
 .btn-prism-sheen {
@@ -177,6 +304,10 @@ html[lang='fa'] .hero-slogan-text {
   .glass-nav,
   .glass-panel {
     background-color: var(--glass-bg-fallback);
+  }
+  .header-glass,
+  .header-glass-scrolled {
+    background-color: var(--header-glass-fallback);
   }
   .header-gradient-shell,
   .header-gradient-shell-scrolled,
@@ -360,8 +491,8 @@ html[lang='fa'] .hero-slogan-text {
   }
 }
 .typewriter-caret {
-  background: linear-gradient(180deg, #ffb000 0%, #ff5a00 100%);
-  box-shadow: 0 0 10px rgb(255 114 0 / 0.45);
+  background: linear-gradient(180deg, #ff8533 0%, #ff5a00 100%);
+  box-shadow: 0 0 8px rgb(255 114 0 / 0.32);
   animation: caret-blink 1.05s ease-in-out infinite;
 }
 .typewriter-caret.is-active {
