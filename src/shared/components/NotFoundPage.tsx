@@ -6,7 +6,7 @@ import styles from './NotFoundPage.module.css'
 export function NotFoundPage() {
   const english = useEnglish()
   const navigate = useNavigate()
-  const canGoBack = typeof window.history.state?.idx === 'number' && window.history.state.idx > 0
+  const canGoBack = typeof window !== 'undefined' && typeof window.history.state?.idx === 'number' && window.history.state.idx > 0
   const headingRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
