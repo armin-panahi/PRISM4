@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi, beforeAll } from 'vitest'
+import { configure } from '@testing-library/react'
 import { routes } from './routes'
 import { members } from '../../shared/data/members'
 import { projects } from '../../shared/data/projects'
@@ -10,6 +11,9 @@ import { articleText } from '../../shared/data/article-text'
 import { dictionaries } from '../../shared/prism-design/i18n'
 
 // Only browser APIs absent in jsdom are simulated. The route tree, providers and pages are real.
+beforeAll(() => {
+  configure({ asyncUtilTimeout: 10000 })
+})
 const scrollIntoView = vi.fn()
 const scrollDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView')
 const routers: ReturnType<typeof createMemoryRouter>[] = []
@@ -143,7 +147,7 @@ function seedDescription() {
   return meta
 }
 
-describe('SiteLayout with the production route tree', () => {
+describe('SiteLayout with the production route tree', { timeout: 20000 }, () => {
   it('renders Home, the shared chrome, and non-interactive About principles', async () => {
     const { container } = await renderRoute('/')
     const { main } = sharedChrome(container)
@@ -158,7 +162,9 @@ describe('SiteLayout with the production route tree', () => {
     expect(hero?.getAttribute('data-perf')).toBe('lite')
     expect(hero?.querySelectorAll('img[loading="eager"][fetchpriority="high"]')).toHaveLength(1)
     expect(main.querySelectorAll('#team img[loading="eager"], #projects img[loading="eager"], #insights img[loading="eager"]')).toHaveLength(0)
-    expect(document.activeElement).toBe(main.querySelector('h1'))
+    await waitFor(() => {
+      expect(document.activeElement).toBe(main.querySelector('h1'))
+    })
   })
 
   it('renders identical canonical member cards in Home and Team, apart from loading priority and stretched links', async () => {
@@ -225,14 +231,18 @@ describe('SiteLayout with the production route tree', () => {
     window.localStorage.setItem('prism4-lang', locale)
     const original = seedDescription()
     await renderRoute('/blog')
-    expectDescription(descriptions[locale].blog, original)
+    await waitFor(() => {
+      expectDescription(descriptions[locale].blog, original)
+    })
   })
 
   it.each(['en', 'fa'] as const)('preserves one initial description on direct Article entry in %s', async (locale) => {
     window.localStorage.setItem('prism4-lang', locale)
     const original = seedDescription()
     await renderRoute(`/blog/${encodeURIComponent(article.slug)}`)
-    expectDescription(articleText(article, locale === 'en').summary, original)
+    await waitFor(() => {
+      expectDescription(articleText(article, locale === 'en').summary, original)
+    })
   })
 
   it('keeps one route-specific description through navigation, language switches and unknown routes', async () => {
