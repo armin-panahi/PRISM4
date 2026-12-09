@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict'
+import assert from 'node:assert/strict'
 import process from 'node:process'
 import console from 'node:console'
 import { URL } from 'node:url'
@@ -18,17 +18,20 @@ try {
     errors.push(error.message)
   })
 
-  const routes = [
-    { path: '', selector: 'main h1#hero-title' },
-    { path: 'team', title: 'Team | PRISM4' },
-    { path: 'projects', title: 'Ù¾Ø±ÙˆÚ˜Ù‡ Ù‡Ø§ | PRISM4' },
-    { path: 'projects?member=test', title: 'Ù¾Ø±ÙˆÚ˜Ù‡ Ù‡Ø§ | PRISM4' },
-    { path: 'blog', title: 'Blog | PRISM4' },
-  ]
-
   await page.addInitScript(() => {
     globalThis.localStorage.setItem('prism4-lang', 'en')
   })
+
+  const routes = [
+    { path: '', selector: 'main h1#hero-title' },
+    { path: 'team', selector: 'main h1[data-document-title="Team | PRISM4"]' },
+    { path: 'projects', selector: 'main h1#page-title[data-document-title]' },
+    {
+      path: 'projects?member=test',
+      selector: 'main h1#page-title[data-document-title]',
+    },
+    { path: 'blog', selector: 'main h1[data-document-title="Blog | PRISM4"]' },
+  ]
 
   for (const route of routes) {
     const url = new URL(route.path, base)
@@ -39,18 +42,23 @@ try {
         : await page.goto(url.href, { waitUntil: 'load' })
 
       assert.ok(response)
-      assert.ok([200, 404].includes(response.status()))
 
-      const selector = route.selector ?? `main h1[data-document-title="${route.title}"]`
+      const allowedStatuses = base.pathname === '/' ? [200] : [200, 404]
+      assert.ok(allowedStatuses.includes(response.status()))
 
-      await page.locator(selector).waitFor({
-        state: 'visible',
-      })
+      const heading = page.locator(route.selector)
+      await heading.waitFor({ state: 'visible' })
+
+      if (route.path.startsWith('projects')) {
+        const title = await heading.getAttribute('data-document-title')
+
+        assert.equal(title, '\u067e\u0631\u0648\u0698\u0647 \u0647\u0627 | PRISM4')
+      }
 
       const current = new URL(page.url())
 
+      assert.equal(current.origin, url.origin)
       assert.equal(current.pathname.replace(/\/$/, ''), url.pathname.replace(/\/$/, ''))
-
       assert.equal(current.search, url.search)
 
       console.log(`PASS: ${route.path || '/'} ${reload ? '(reload)' : ''}`)
@@ -63,10 +71,14 @@ try {
 
   await heading.waitFor({ state: 'visible' })
 
-  assert.match(await heading.innerText(), /404|not found|Ù¾ÛŒØ¯Ø§ Ù†Ø´Ø¯|ÛŒØ§ÙØª Ù†Ø´Ø¯/i)
+  assert.match(
+    await heading.innerText(),
+    /404|not found|\u067e\u06cc\u062f\u0627 \u0646\u0634\u062f|\u06cc\u0627\u0641\u062a \u0646\u0634\u062f/i,
+  )
 
   assert.deepEqual(errors, [])
 
+  console.log('PASS: unknown route')
   console.log('Deployment browser checks passed.')
 } finally {
   await browser.close()
