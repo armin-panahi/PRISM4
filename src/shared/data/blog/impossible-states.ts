@@ -31,6 +31,32 @@ export const impossibleStatesArticle: Article = {
   },
   codeExample: {
     caption: 'نمونه کد TypeScript',
-    code: 'const [loading, setLoading] = useState(false)\nconst [error, setError] = useState<string | null>(null)\nconst [data, setData] = useState<User | null>(null)\n\n// Instead:\ntype FetchState<T> =\n  | { status: "idle" }\n  | { status: "loading" }\n  | { status: "success"; data: T }\n  | { status: "error"; message: string }\n\nfunction UserCard({ state }: { state: FetchState<User> }) {\n  switch (state.status) {\n    case "idle":\n      return <p>Press the button</p>\n    case "loading":\n      return <Spinner />\n    case "success":\n      return <h2>{state.data.name}</h2>\n    case "error":\n      return <Alert>{state.message}</Alert>\n    default: {\n      const _exhaustive: never = state\n      return _exhaustive\n    }\n  }\n}',
+    code: `const [loading, setLoading] = useState(false)
+const [error, setError] = useState<string | null>(null)
+const [data, setData] = useState<User | null>(null)
+
+// Instead:
+type FetchState<T> =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "success"; data: T }
+  | { status: "error"; message: string }
+
+function UserCard({ state }: { state: FetchState<User> }) {
+  switch (state.status) {
+    case "idle":
+      return <p>Press the button</p>
+    case "loading":
+      return <Spinner />
+    case "success":
+      return <h2>{state.data.name}</h2>
+    case "error":
+      return <Alert>{state.message}</Alert>
+    default: {
+      const _exhaustive: never = state
+      return _exhaustive
+    }
+  }
+}`,
   },
 }
