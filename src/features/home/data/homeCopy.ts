@@ -43,8 +43,8 @@ export const fa = {
     },
     stats: {
       members: 'عضو تیم',
-      packages: 'بخش اصلی محصول',
-      languages: 'زبان راست و چپ چین',
+      projects: 'پروژه ها',
+      articles: 'نوشته ها',
     },
     slider: {
       label: 'اعضای تیم PRISM4',
@@ -191,8 +191,8 @@ export const en = {
     },
     stats: {
       members: 'Team members',
-      packages: 'Core packages',
-      languages: 'RTL & LTR locales',
+      projects: 'Projects',
+      articles: 'Articles',
     },
     slider: {
       label: 'Meet the PRISM4 team',

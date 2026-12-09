@@ -82,8 +82,8 @@ export const fa: Dictionary = {
     },
     stats: {
       members: 'عضو تیم',
-      packages: 'بخش اصلی محصول',
-      languages: 'زبان راست و چپ چین',
+      projects: 'پروژه ها',
+      articles: 'نوشته ها',
     },
     slider: {
       label: 'اعضای تیم PRISM4',

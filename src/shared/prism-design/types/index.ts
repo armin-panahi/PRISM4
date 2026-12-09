@@ -54,7 +54,7 @@ export interface NavItem {
 }
 
 export interface Stat {
-  id: 'members' | 'packages' | 'languages'
+  id: 'members' | 'projects' | 'articles'
   value: number
   suffix?: string
 }

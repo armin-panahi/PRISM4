@@ -82,8 +82,8 @@ export const en: Dictionary = {
     },
     stats: {
       members: 'Team members',
-      packages: 'Core packages',
-      languages: 'RTL & LTR locales',
+      projects: 'Projects',
+      articles: 'Articles',
     },
     slider: {
       label: 'Meet the PRISM4 team',

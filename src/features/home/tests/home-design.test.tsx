@@ -19,6 +19,8 @@ import { ProjectCard } from '../../../shared/components/ProjectCard'
 import { ArticleCard } from '../../../shared/components/ArticleCard'
 import { InsightsPreview } from '../components/InsightsPreview'
 import { HeroSection } from '../components/HeroSection'
+import { HeroStats } from '../components/HeroStats'
+import { formatNumber } from '../../../shared/prism-design/i18n/index'
 import { TeamPreview } from '../components/TeamPreview'
 import { ProjectsShowcase } from '../components/ProjectsShowcase'
 import ContactForm from '../components/ContactForm'
@@ -60,6 +62,16 @@ afterEach(() => {
 })
 
 describe('Package A visual integration', () => {
+  it.each(['fa', 'en'] as const)('shows canonical content counts in Hero stats in %s', (locale) => {
+    const { container } = renderDesign(<HeroStats />, locale)
+    const labels = locale === 'fa' ? ['پروژه ها', 'نوشته ها'] : ['Projects', 'Articles']
+    const terms = Array.from(container.querySelectorAll('dt'))
+    const values = Array.from(container.querySelectorAll('dd .sr-only'))
+    expect(terms).toHaveLength(3)
+    expect(terms.slice(1).map((term) => term.textContent)).toEqual(labels)
+    expect(values.map((value) => value.textContent)).toEqual([members.length, projects.length, articles.length].map((count) => formatNumber(count, locale)))
+  })
+
   it('uses the existing route URLs in the shared header and footer', () => {
     const { container } = renderDesign(
       <>

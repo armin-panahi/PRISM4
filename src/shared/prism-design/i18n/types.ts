@@ -75,7 +75,7 @@ export interface Dictionary {
       vision: string
       craft: string
     }
-    stats: { members: string; packages: string; languages: string }
+    stats: { members: string; projects: string; articles: string }
     slider: {
       label: string
       stageHint: string
