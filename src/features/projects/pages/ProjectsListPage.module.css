@@ -833,32 +833,6 @@
 }
 
 /* Match the shared light glass palette without changing the filter layout. */
-:global(.prism-layout[data-theme='light']) .page {
-  position: relative;
-  isolation: isolate;
-}
-
-:global(.prism-layout[data-theme='light']) .page::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -1.5rem -1rem 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 88% 0%, var(--section-glow-warm), transparent 40%),
-    radial-gradient(ellipse at 0% 15%, var(--section-glow-cool), transparent 40%),
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size:
-    auto,
-    auto,
-    56px 56px,
-    56px 56px;
-  mask-image:
-    linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
-    linear-gradient(180deg, transparent, #000 6rem, #000 65%, transparent);
-  mask-composite: intersect;
-}
 
 :global(.prism-layout[data-theme='light']) .page .filters {
   border-color: var(--glass-border);

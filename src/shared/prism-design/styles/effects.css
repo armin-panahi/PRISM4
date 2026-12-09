@@ -187,11 +187,16 @@ html[lang='fa'] .hero-slogan-text {
   }
 }
 
-.bg-grid {
-  background-image:
+:root {
+  --prism-grid:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
+  --prism-grid-size: 56px 56px;
+}
+
+.bg-grid {
+  background-image: var(--prism-grid);
+  background-size: var(--prism-grid-size);
   -webkit-mask-image: radial-gradient(ellipse 75% 65% at 65% 35%, #000 15%, transparent 75%);
   mask-image: radial-gradient(ellipse 75% 65% at 65% 35%, #000 15%, transparent 75%);
 }

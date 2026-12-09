@@ -3,6 +3,7 @@
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 @import './tokens.css';
 @import './effects.css';
+@import './page-backdrop.css';
 @source '../../../features/home/components';
 @source '../../../features/home/pages';
 @source '../components';
