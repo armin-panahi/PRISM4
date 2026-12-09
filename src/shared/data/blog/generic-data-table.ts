@@ -31,6 +31,49 @@ export const genericDataTableArticle: Article = {
   },
   codeExample: {
     caption: 'نمونه کد TypeScript',
-    code: 'type Column<T> = {\n  [K in keyof T]: {\n    key: K\n    header: string\n    render?: (value: T[K], row: T) => React.ReactNode\n  }\n}[keyof T]\n\ntype DataTableProps<T extends { id: string | number }> = {\n  rows: T[]\n  columns: Column<T>[]\n}\n\nfunction DataTable<T extends { id: string | number }>({ rows, columns }: DataTableProps<T>) {\n  return (\n    <table>\n      <thead>\n        <tr>{columns.map((c) => <th key={String(c.key)}>{c.header}</th>)}</tr>\n      </thead>\n      <tbody>\n        {rows.map((row) => (\n          <tr key={row.id}>\n            {columns.map((c) => (\n              <td key={String(c.key)}>\n                {c.render\n                  ? (c.render as (v: unknown, r: T) => React.ReactNode)(row[c.key], row)\n                  : String(row[c.key])}\n              </td>\n            ))}\n          </tr>\n        ))}\n      </tbody>\n    </table>\n  )\n}\n\ntype User = { id: number; name: string; age: number; active: boolean }\nconst columns: Column<User>[] = [\n  { key: "name", header: "Name" },\n  { key: "age", header: "Age", render: (v) => v + " years" },\n  { key: "active", header: "Status", render: (v) => (v ? "Online" : "Offline") },\n  // { key: "naem", header: "Typo" }, // Error\n]\n<DataTable rows={users} columns={columns} />',
+    code: `type Column<T> = {
+  [K in keyof T]: {
+    key: K
+    header: string
+    render?: (value: T[K], row: T) => React.ReactNode
+  }
+}[keyof T]
+
+type DataTableProps<T extends { id: string | number }> = {
+  rows: T[]
+  columns: Column<T>[]
+}
+
+function DataTable<T extends { id: string | number }>({ rows, columns }: DataTableProps<T>) {
+  return (
+    <table>
+      <thead>
+        <tr>{columns.map((c) => <th key={String(c.key)}>{c.header}</th>)}</tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.id}>
+            {columns.map((c) => (
+              <td key={String(c.key)}>
+                {c.render
+                  ? (c.render as (v: unknown, r: T) => React.ReactNode)(row[c.key], row)
+                  : String(row[c.key])}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+type User = { id: number; name: string; age: number; active: boolean }
+const columns: Column<User>[] = [
+  { key: "name", header: "Name" },
+  { key: "age", header: "Age", render: (v) => v + " years" },
+  { key: "active", header: "Status", render: (v) => (v ? "Online" : "Offline") },
+  // { key: "naem", header: "Typo" }, // Error
+]
+<DataTable rows={users} columns={columns} />`,
   },
 }
