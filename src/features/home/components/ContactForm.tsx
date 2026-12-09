@@ -87,12 +87,7 @@ async function submitToFormspree(values: ContactValues, locale: string): Promise
     body: JSON.stringify(values),
   })
 
-  let payload: FormspreeResponsePayload = {}
-  try {
-    payload = (await response.json()) as FormspreeResponsePayload
-  } catch {
-    payload = {}
-  }
+  const payload: FormspreeResponsePayload = await response.json().catch(() => ({}))
 
   if (!response.ok) {
     const err = new Error(payload.error || getHttpErrorMessage(response.status, locale)) as ContactSubmitError
