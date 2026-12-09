@@ -7,8 +7,7 @@ export const genericDataTableArticle: Article = {
   authorId: 'arman-gholamali',
   publishedAt: '2026-12-10',
   title: 'جدولی که تایپ داده‌هایش را خودش می‌فهمد',
-  summary:
-    'Generic Components؛ ساخت جدول قابل استفاده مجدد با ستون‌های type-safe.',
+  summary: 'Generic Components؛ ساخت جدول قابل استفاده مجدد با ستون‌های type-safe.',
   tags: ['React', 'TypeScript'],
   paragraphs: [
     'کپی کردن جدول برای هر مدل داده باعث تکرار کد و خطاهای پنهان هنگام تغییر نام فیلدها می‌شود. Generic به جای any انعطاف‌پذیری را همراه با ایمنی نوع فراهم می‌کند.',
@@ -32,6 +31,7 @@ export const genericDataTableArticle: Article = {
   },
   codeExample: {
     caption: 'نمونه کد TypeScript',
-    code: 'type Column<T> = {\n  [K in keyof T]: {\n    key: K\n    header: string\n    render?: (value: T[K], row: T) => React.ReactNode\n  }\n}[keyof T]\n\ntype DataTableProps<T extends { id: string | number }> = {\n  rows: T[]\n  columns: Column<T>[]\n}\n\nfunction DataTable<T extends { id: string | number }>({ rows, columns }: DataTableProps<T>) {\n  return (\n    <table>\n      <thead>\n        <tr>{columns.map((c) => <th key={String(c.key)}>{c.header}</th>)}</tr>\n      </thead>\n      <tbody>\n        {rows.map((row) => (\n          <tr key={row.id}>\n            {columns.map((c) => (\n              <td key={String(c.key)}>\n                {c.render\n                  ? (c.render as (v: unknown, r: T) => React.ReactNode)(row[c.key], row)\n                  : String(row[c.key])}\n              </td>\n            ))}\n          </tr>\n        ))}\n      </tbody>\n    </table>\n  )\n}\n\ntype User = { id: number; name: string; age: number; active: boolean }\nconst columns: Column<User>[] = [\n  { key: "name", header: "Name" },\n  { key: "age", header: "Age", render: (v) => v + " years" },\n  { key: "active", header: "Status", render: (v) => (v ? "Online" : "Offline") },\n  // { key: "naem", header: "Typo" }, // Error\n]\n<DataTable rows={users} columns={columns} />',
+    code:
+      'type Column<T> = {\n  [K in keyof T]: {\n    key: K\n    header: string\n    render?: (value: T[K], row: T) => React.ReactNode\n  }\n}[keyof T]\n\ntype DataTableProps<T extends { id: string | number }> = {\n  rows: T[]\n  columns: Column<T>[]\n}\n\nfunction DataTable<T extends { id: string | number }>({ rows, columns }: DataTableProps<T>) {\n  return (\n    <table>\n      <thead>\n        <tr>{columns.map((c) => <th key={String(c.key)}>{c.header}</th>)}</tr>\n      </thead>\n      <tbody>\n        {rows.map((row) => (\n          <tr key={row.id}>\n            {columns.map((c) => (\n              <td key={String(c.key)}>\n                {c.render\n                  ? (c.render as (v: unknown, r: T) => React.ReactNode)(row[c.key], row)\n                  : String(row[c.key])}\n              </td>\n            ))}\n          </tr>\n        ))}\n      </tbody>\n    </table>\n  )\n}\n\ntype User = { id: number; name: string; age: number; active: boolean }\nconst columns: Column<User>[] = [\n  { key: "name", header: "Name" },\n  { key: "age", header: "Age", render: (v) => v + " years" },\n  { key: "active", header: "Status", render: (v) => (v ? "Online" : "Offline") },\n  // { key: "naem", header: "Typo" }, // Error\n]\n<DataTable rows={users} columns={columns} />',
   },
 }
