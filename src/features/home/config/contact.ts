@@ -1,5 +1,15 @@
-const DEFAULT_FORMSPREE_ENDPOINT = 'https://formspree.io/f/mgayvndb'
+const FORMSPREE_ENDPOINT_PATTERN = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/
 
-const configuredEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim()
+export function resolveFormspreeEndpoint(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined
 
-export const FORMSPREE_ENDPOINT = configuredEndpoint || DEFAULT_FORMSPREE_ENDPOINT
+  const endpoint = value.trim()
+  return FORMSPREE_ENDPOINT_PATTERN.test(endpoint) ? endpoint : undefined
+}
+
+export const FORMSPREE_ENDPOINT = resolveFormspreeEndpoint(import.meta.env?.VITE_FORMSPREE_ENDPOINT)
+
+export function requireFormspreeEndpoint(endpoint = FORMSPREE_ENDPOINT): string {
+  if (!endpoint) throw new Error('Formspree endpoint is not configured')
+  return endpoint
+}
