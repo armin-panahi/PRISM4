@@ -8,22 +8,8 @@ import { useProjectFilters } from '../hooks/useProjectFilters'
 import styles from './ProjectsListPage.module.css'
 
 export function ProjectsPage() {
-  const {
-    searchQuery,
-    memberSlug,
-    tagSearch,
-    setTagSearch,
-    hasFilters,
-    canReset,
-    visibleTags,
-    hasHiddenTags,
-    visibleProjects,
-    isTagSelected,
-    updateSearchQuery,
-    updateMemberSlug,
-    updateTagFilter,
-    resetFilters,
-  } = useProjectFilters()
+  const { searchQuery, memberSlug, tagSearch, setTagSearch, hasFilters, canReset, visibleTags, visibleProjects, isTagSelected, updateSearchQuery, updateMemberSlug, updateTagFilter, resetFilters } =
+    useProjectFilters()
   const searchInputRef = useRef<HTMLInputElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const { key, state } = useLocation()
@@ -73,11 +59,8 @@ export function ProjectsPage() {
             </div>
           </div>
 
-          <fieldset className={styles.tagFilter} aria-describedby="tag-filter-hint">
+          <fieldset className={styles.tagFilter}>
             <legend>فیلتر بر اساس برچسب</legend>
-            <small id="tag-filter-hint" className={styles.tagHint}>
-              پروژه هایی نمایش داده می شوند که <strong>حداقل یکی</strong> از برچسب های انتخابی را داشته باشند.
-            </small>
             <div className={styles.tagLayout}>
               <div className={styles.field}>
                 <label htmlFor="tag-search">جستجوی برچسب</label>
@@ -96,17 +79,6 @@ export function ProjectsPage() {
                 })}
               </div>
             </div>
-            {hasHiddenTags && (
-              <small className={styles.tagSearchHint}>
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
-                  <circle cx="10.5" cy="10.5" r="6.5" />
-                  <path d="m16 16 4 4" />
-                </svg>
-                <span>
-                  برای مشاهده سایر برچسب ها <strong>جستجو کنید.</strong>
-                </span>
-              </small>
-            )}
           </fieldset>
 
           {canReset && (
