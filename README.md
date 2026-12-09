@@ -160,10 +160,10 @@ The final Home experience is the result of these complementary contributions; th
 
 Reported local production Home Lighthouse performance measurements before the final navigation and visual refinements:
 
-| Device | Performance |
-| --- | ---: |
-| Mobile | 77 |
-| Desktop | 98 |
+| Device  | Performance |
+| ------- | ----------: |
+| Mobile  |          77 |
+| Desktop |          98 |
 
 These are historical measurements, not certification of the final integrated release. A new production audit remains pending.
 
