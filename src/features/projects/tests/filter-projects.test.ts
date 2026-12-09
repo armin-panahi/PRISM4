@@ -26,13 +26,14 @@ it('should return all projects if the specified member ID is empty', () => {
 })
 
 // Tag filtering tests
-it('should return projects that have any of the specified tags', () => {
-  const filtered = filterProjectsByTags(projects, ['Docker', 'React'])
-  expect(filtered).toEqual([project1, project3])
+it('should return only projects that have all of the specified tags', () => {
+  expect(filterProjectsByTags(projects, ['TypeScript', 'UI/UX'])).toEqual([project1, project3])
+  expect(filterProjectsByTags(projects, ['Docker', 'React'])).toEqual([])
+  expect(filterProjectsByTags(projects, ['React', 'unknown'])).toEqual([])
 })
 
 it('should be case-insensitive when filtering by tags', () => {
-  const filtered = filterProjectsByTags(projects, ['react'])
+  const filtered = filterProjectsByTags(projects, [' react ', 'TYPESCRIPT'])
   expect(filtered).toEqual([project1])
 })
 
@@ -47,7 +48,7 @@ it('should return all projects if the specified tags list is empty', () => {
 })
 
 // Combination of member ID and tag filtering tests
-it('should return projects with the selected member id and any selected tag', () => {
-  const filtered = filterProjects(projects, 'sam', ['docker', 'react'])
-  expect(filtered).toEqual([project1])
+it('should return projects with the selected member id and all selected tags', () => {
+  expect(filterProjects(projects, 'sam', ['typescript', 'ui/ux'])).toEqual([project1])
+  expect(filterProjects(projects, 'sam', ['docker', 'typescript'])).toEqual([])
 })

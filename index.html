@@ -7,13 +7,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="PRISM4 یک پروژه تیمی چهار نفره برای طراحی و ساخت تجربه های وب مدرن، سریع و دسترس پذیر است."
+      content="PRISM4؛ معرفی تیم توسعه و طراحی وب، اعضا، رزومه‌ها، پروژه‌ها و مقالات تیم."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="PRISM4 | Team Project" />
     <meta
       property="og:description"
       content="A four-person frontend capstone building modern, accessible and bilingual web experiences."
+    />
+    <!-- Vite rewrites the source URL to the hashed production asset. -->
+    <!-- team-preload.test.ts enforces that this matches TeamPage's first available portrait. -->
+    <link
+      id="team-lcp-preload"
+      rel="preload"
+      as="image"
+      href="/src/assets/team/arman-gholamali.webp"
+      fetchpriority="high"
+      media="not all"
+    />
+    <script>
+      // Only a direct visit to the team directory needs this early image request.
+      const teamPreload = document.getElementById('team-lcp-preload')
+      const teamPath = '%BASE_URL%'.replace(/\/+$/, '') + '/team'
+      if (window.location.pathname.replace(/\/+$/, '') === teamPath) {
+        teamPreload.media = 'all'
+      } else {
+        teamPreload.remove()
+      }
+    </script>
+    <link
+      rel="preload"
+      href="/fonts/vazirmatn/Vazirmatn-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <title>PRISM4</title>
   </head>
