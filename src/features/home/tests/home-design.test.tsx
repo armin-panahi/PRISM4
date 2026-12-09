@@ -97,6 +97,9 @@ describe('Package A visual integration', () => {
     const projectCards = Array.from(container.querySelectorAll('#projects article'))
     const articleCards = Array.from(container.querySelectorAll('#insights article'))
     expect(projectCards).toHaveLength(projects.length)
+    const projectCarousels = container.querySelectorAll('#projects [aria-roledescription="carousel"]')
+    expect(projectCarousels).toHaveLength(1)
+    expect(projectCarousels[0]?.querySelectorAll('[aria-roledescription="slide"] article')).toHaveLength(projects.length)
     expect(articleCards).toHaveLength(sortedArticles.length)
     const reference = renderDesign(
       <>

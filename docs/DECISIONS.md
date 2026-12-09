@@ -42,7 +42,7 @@ The following decisions describe the implementation at `f6b0a8d72073ebecc590eea6
 
 - Preserve canonical content in `src/shared/data` and canonical TypeScript contracts in `src/shared/types/content.ts`. `prism-design/hooks/useContent.ts` retains the member and slide presentation helpers used by the Home Hero; the Home card sections consume canonical records directly.
 - Home's `TeamPreview` and Team page use the same `src/shared/components/MemberCard.tsx` and its CSS Module. Home retains its responsive horizontal scrolling presentation.
-- Home ProjectsShowcase and InsightsPreview now use the canonical shared ProjectCard and ArticleCard. Home retains the lead-project/additional-project carousel structure and publication-date ordering for articles. The three duplicate design-system cards have been removed, completing the Home card-reuse follow-up recorded in [PR #18](https://github.com/armin-panahi/PRISM4/pull/18#pullrequestreview-6236396371). Member Resume project previews and full localization remain separate follow-ups. Shared card ownership and Header/Footer are unchanged.
+- Home ProjectsShowcase and InsightsPreview now use the canonical shared ProjectCard and ArticleCard. Home presents all projects in one horizontal carousel, without a separate lead card, and retains publication-date ordering for articles. The three duplicate design-system cards have been removed, completing the Home card-reuse follow-up recorded in [PR #18](https://github.com/armin-panahi/PRISM4/pull/18#pullrequestreview-6236396371). Member Resume project previews and full localization remain separate follow-ups. Shared card ownership and Header/Footer are unchanged.
 
 ### Interaction and performance
 

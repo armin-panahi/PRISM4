@@ -13,7 +13,6 @@ import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 
 export function ProjectsShowcase() {
   const { t } = useI18n()
-  const [lead, ...rest] = projects
   const renderProject = (project: Project) => <ProjectCard project={project} members={members.filter((member) => project.memberIds.includes(member.id))} />
 
   return (
@@ -64,25 +63,16 @@ export function ProjectsShowcase() {
           </div>
         </Reveal>
       ) : (
-        <div className="grid min-w-0 gap-7 sm:gap-8 lg:gap-10">
-          {lead ? (
-            <Reveal delay={60} kind="prismRise" className="min-w-0">
-              <div className="mx-auto w-full max-w-[22rem]">{renderProject(lead)}</div>
-            </Reveal>
-          ) : null}
-
-          {rest.length > 0 ? (
-            <Reveal delay={110} kind="fadeUp" className="min-w-0">
-              <Carousel
-                items={rest}
-                columns={2}
-                label={t.projects.title}
-                getKey={(project) => project.id}
-                renderItem={(project) => <div className="mx-auto h-full w-full max-w-[22rem]">{renderProject(project)}</div>}
-              />
-            </Reveal>
-          ) : null}
-        </div>
+        <Reveal delay={60} kind="fadeUp" className="min-w-0">
+          <Carousel
+            items={[...projects]}
+            columns={3}
+            className={projects.length === 1 ? '[&>div:first-child]:justify-center' : undefined}
+            label={t.projects.title}
+            getKey={(project) => project.id}
+            renderItem={(project) => <div className="mx-auto h-full w-full max-w-[22rem]">{renderProject(project)}</div>}
+          />
+        </Reveal>
       )}
     </Section>
   )

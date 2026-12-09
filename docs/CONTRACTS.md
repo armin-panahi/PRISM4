@@ -31,7 +31,7 @@ Cards receive props instead of importing datasets directly. The consuming page p
 ### Home integration
 
 - Home's Team, Projects and Insights sections use the canonical shared MemberCard, ProjectCard and ArticleCard respectively, passing canonical records and resolving contributors or authors by ID. The three transitional design-system card implementations and the project/article presentation adapters have been removed.
-- Home retains its responsive member rail, lead project and additional-project carousel, and one article carousel sorted by descending publication date. Project cards are constrained to the standard 22rem track width. Carousel wrappers own their layout; the shared card prop contracts are unchanged.
+- Home retains its responsive member rail, one horizontal carousel containing all projects, and one article carousel sorted by descending publication date. Project cards are constrained to the standard 22rem track width. Carousel wrappers own their layout; the shared card prop contracts are unchanged.
 - Non-critical canonical card images load lazily. MemberCard supports explicit eager/high-priority loading for critical portraits. The Hero retains its own image loading policy and presentation model. Tests for canonical card image loading replace those for the deleted design adapters; independent image utilities retain their coverage.
 - Member Resume still has its own project preview markup. Its migration and application-wide localization remain coordinated follow-up work. Shared card implementations remain owned by the relevant feature owners.
 
