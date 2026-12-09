@@ -421,8 +421,26 @@
 
 .results {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  /* Keep a consistent card width; add or remove columns as space permits. */
+  grid-template-columns: repeat(auto-fill, min(100%, 22rem));
+  justify-content: center;
   gap: var(--space-2);
+}
+
+/* Each visual row shares the overview, technology and contributor tracks. */
+@supports (grid-template-rows: subgrid) {
+  .results > li {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    --project-card-rows: subgrid;
+  }
+
+  .results > li > article {
+    grid-row: 1 / -1;
+    block-size: auto;
+  }
 }
 
 .results h2,
