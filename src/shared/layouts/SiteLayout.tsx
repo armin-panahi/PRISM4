@@ -10,6 +10,25 @@ import { useTheme } from '../prism-design/hooks/useTheme'
 import '@fontsource-variable/geist'
 import '../prism-design/styles/prism.css'
 
+function updateDescription(pathname: string, english: boolean) {
+  const team = pathname.replace(/\/+$/, '') === '/team'
+  const description = team
+    ? english
+      ? 'Meet the PRISM4 team of web developers and designers. Explore our members, their skills, portfolios and professional resumes.'
+      : 'با اعضای تیم PRISM4، توسعه‌دهندگان و طراحان وب آشنا شوید و مهارت‌ها، نمونه‌کارها و رزومه‌های حرفه‌ای آن‌ها را مشاهده کنید.'
+    : english
+      ? 'PRISM4: meet our web development and design team, explore our members, resumes, projects and articles.'
+      : 'PRISM4؛ معرفی تیم توسعه و طراحی وب، اعضا، رزومه‌ها، پروژه‌ها و مقالات تیم.'
+
+  let meta = document.head.querySelector<HTMLMetaElement>('meta[name="description"]')
+  if (!meta) {
+    meta = document.createElement('meta')
+    meta.name = 'description'
+    document.head.append(meta)
+  }
+  meta.content = description
+}
+
 function SiteMain({ className }: { className?: string }) {
   const { pathname, hash, key } = useLocation()
   const english = useEnglish()
@@ -18,6 +37,7 @@ function SiteMain({ className }: { className?: string }) {
   useEffect(() => {
     const heading = mainRef.current?.querySelector<HTMLHeadingElement>('h1')
     document.title = heading?.dataset.documentTitle ?? (heading ? heading.textContent + ' | PRISM4' : 'PRISM4')
+    updateDescription(pathname, english)
   }, [pathname, english])
 
   useEffect(() => {

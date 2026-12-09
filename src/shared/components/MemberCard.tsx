@@ -6,7 +6,7 @@ import { useEnglish } from '../layouts/language'
 import type { MemberCardProps } from './card-contracts'
 import styles from './MemberCard.module.css'
 
-export function MemberCard({ member }: MemberCardProps) {
+export function MemberCard({ member, priorityImage = false }: MemberCardProps) {
   const english = useEnglish()
   const text = memberText(member, english)
   const resumeLabel = english ? `View ${text.name}'s resume` : `مشاهده رزومه ${text.name}`
@@ -17,7 +17,15 @@ export function MemberCard({ member }: MemberCardProps) {
     <article className={styles.card} lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
       <Link className={styles.portrait} to={resumePath} aria-label={resumeLabel}>
         {member.avatar ? (
-          <img className={styles.avatar} src={member.avatar.src} alt={english ? `Photo of ${text.name}` : member.avatar.alt} width={640} height={640} loading="lazy" />
+          <img
+            className={styles.avatar}
+            src={member.avatar.src}
+            alt={english ? `Photo of ${text.name}` : member.avatar.alt}
+            width={640}
+            height={640}
+            loading={priorityImage ? 'eager' : 'lazy'}
+            fetchPriority={priorityImage ? 'high' : undefined}
+          />
         ) : (
           <span className={styles.placeholder} aria-hidden="true">
             {text.name

@@ -6,6 +6,7 @@ import styles from './TeamPage.module.css'
 
 export function TeamPage() {
   const english = useEnglish()
+  const priorityMember = members.find((member) => member.avatar)
 
   return (
     <section className={styles.page} aria-labelledby="page-title" lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
@@ -36,7 +37,7 @@ export function TeamPage() {
         <ul id="team-members" className={styles.grid} aria-label={english ? 'PRISM4 team members' : 'اعضای تیم PRISM4'}>
           {members.map((member) => (
             <li key={member.id}>
-              <MemberCard member={member} />
+              <MemberCard member={member} priorityImage={member === priorityMember} />
             </li>
           ))}
         </ul>
