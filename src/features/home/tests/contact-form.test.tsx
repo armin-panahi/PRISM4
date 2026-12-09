@@ -297,13 +297,10 @@ it('resets values and errors after success and allows a new message', async () =
 })
 
 
-it.each([
-  [200, 'unexpected response'],
-  [500, 'Server error'],
-] as const)('handles a non-JSON response with HTTP %s without clearing the form', async (status, expectedMessage) => {
+it('handles a non-JSON HTTP error without crashing or clearing the form', async () => {
   const fetchMock = vi.fn().mockResolvedValue({
-    ok: status < 400,
-    status,
+    ok: false,
+    status: 500,
     json: async () => {
       throw new SyntaxError('Invalid JSON')
     },
@@ -316,10 +313,33 @@ it.each([
   fireEvent.click(screen.getByRole('button', { name: 'Send Message' }))
 
   await waitFor(() => {
-    expect(screen.getByRole('alert').textContent).toContain(expectedMessage)
+    expect(screen.getByRole('alert').textContent).toContain('Server error')
   })
 
   expect((screen.getByLabelText('Full name') as HTMLInputElement).value).toBe('Arman')
+  expect(fetchMock).toHaveBeenCalledTimes(1)
+})
+
+it('accepts a successful HTTP response even when its optional body is not JSON', async () => {
+  const fetchMock = vi.fn().mockResolvedValue({
+    ok: true,
+    status: 200,
+    json: async () => {
+      throw new SyntaxError('Invalid JSON')
+    },
+  } as unknown as Response)
+
+  vi.stubGlobal('fetch', fetchMock)
+  renderContact(<ContactForm />)
+  fillForm()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Send Message' }))
+
+  await waitFor(() => {
+    expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.')
+  })
+
+  expect((screen.getByLabelText('Full name') as HTMLInputElement).value).toBe('')
   expect(fetchMock).toHaveBeenCalledTimes(1)
 })
 

@@ -29,7 +29,6 @@ interface FormspreeResponsePayload {
 interface ContactSubmitError extends Error {
   payload?: FormspreeResponsePayload
   status?: number
-  unexpectedResponse?: boolean
 }
 
 const EMPTY: ContactValues = {
@@ -91,15 +90,12 @@ function normalizeContactValues(values: ContactValues): ContactValues {
  * Formspree accepts a browser FormData payload.
  * Do not set Content-Type manually: the browser must add the multipart boundary.
  */
-function getUnexpectedResponseMessage(locale: string): string {
-  return locale === 'fa'
-    ? 'پاسخ غیرمنتظره‌ای از سرویس فرم دریافت شد. لطفاً دوباره تلاش کنید.'
-    : 'The form service returned an unexpected response. Please try again.'
-}
-
 /**
  * Formspree accepts FormData from browsers. Do not set Content-Type manually:
  * the browser must add the multipart boundary.
+ *
+ * Formspree's documented AJAX success signal is response.ok. The JSON body is
+ * parsed defensively for validation errors, but is not required for success.
  */
 async function submitToFormspree(
   values: ContactValues,
@@ -119,7 +115,7 @@ async function submitToFormspree(
     body: formData,
   })
 
-  let payload: FormspreeResponsePayload | null = null
+  let payload: FormspreeResponsePayload = {}
 
   try {
     const result: unknown = await response.json()
@@ -132,29 +128,16 @@ async function submitToFormspree(
       payload = result as FormspreeResponsePayload
     }
   } catch {
-    // Invalid or non-JSON responses are handled below.
+    // Invalid or non-JSON bodies must not crash the form.
   }
 
-  if (!response.ok) {
+  if (!response.ok || payload.ok === false) {
     const error = new Error(
       getHttpErrorMessage(response.status, locale),
     ) as ContactSubmitError
 
-    error.payload = payload ?? undefined
+    error.payload = payload
     error.status = response.status
-    throw error
-  }
-
-  // A resolved fetch is not proof of delivery. Formspree must explicitly
-  // return { ok: true } before the form can be marked as sent.
-  if (!payload || payload.ok !== true) {
-    const error = new Error(
-      getUnexpectedResponseMessage(locale),
-    ) as ContactSubmitError
-
-    error.payload = payload ?? undefined
-    error.status = response.status
-    error.unexpectedResponse = true
     throw error
   }
 
@@ -275,9 +258,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
         }
       }
 
-      if (submitError?.unexpectedResponse) {
-        setServerErrorMessage(getUnexpectedResponseMessage(locale))
-      } else if (httpStatus && httpStatus >= 400) {
+      if (httpStatus && httpStatus >= 400) {
         setServerErrorMessage(getHttpErrorMessage(httpStatus, locale))
       } else {
         setServerErrorMessage(
