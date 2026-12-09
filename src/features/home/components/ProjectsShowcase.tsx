@@ -1,4 +1,7 @@
-import { ProjectCard } from '../../../shared/prism-design/components/cards/ProjectCard'
+import { ProjectCard } from '../../../shared/components/ProjectCard'
+import { members } from '../../../shared/data/members'
+import { projects } from '../../../shared/data/projects'
+import type { Project } from '../../../shared/types/content'
 import { Carousel } from '../../../shared/prism-design/components/carousel/Carousel'
 import { LayersIcon } from '../../../shared/prism-design/components/icons/index'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
@@ -6,13 +9,12 @@ import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { Section } from '../../../shared/prism-design/components/ui/Section'
 import { SectionBackdrop } from '../../../shared/prism-design/components/ui/SectionBackdrop'
 import { SectionHeader } from '../../../shared/prism-design/components/ui/SectionHeader'
-import { useProjects } from '../../../shared/prism-design/hooks/useContent'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 
 export function ProjectsShowcase() {
   const { t } = useI18n()
-  const projects = useProjects()
   const [lead, ...rest] = projects
+  const renderProject = (project: Project) => <ProjectCard project={project} members={members.filter((member) => project.memberIds.includes(member.id))} />
 
   return (
     <Section id="projects" labelledBy="projects-title" tone="alt" className="cv-auto isolate overflow-x-clip">
@@ -65,15 +67,19 @@ export function ProjectsShowcase() {
         <div className="grid min-w-0 gap-7 sm:gap-8 lg:gap-10">
           {lead ? (
             <Reveal delay={60} kind="prismRise" className="min-w-0">
-              <div className="prism-frame min-w-0 rounded-[calc(var(--radius-card)+1px)] p-px">
-                <ProjectCard project={lead} index={0} featured className="border-0 shadow-none" />
-              </div>
+              <div className="mx-auto w-full max-w-[22rem]">{renderProject(lead)}</div>
             </Reveal>
           ) : null}
 
           {rest.length > 0 ? (
             <Reveal delay={110} kind="fadeUp" className="min-w-0">
-              <Carousel items={rest} columns={2} label={t.projects.title} getKey={(project) => project.id} renderItem={(project, i) => <ProjectCard project={project} index={i + 1} />} />
+              <Carousel
+                items={rest}
+                columns={2}
+                label={t.projects.title}
+                getKey={(project) => project.id}
+                renderItem={(project) => <div className="mx-auto h-full w-full max-w-[22rem]">{renderProject(project)}</div>}
+              />
             </Reveal>
           ) : null}
         </div>

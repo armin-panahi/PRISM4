@@ -1,4 +1,6 @@
-import { ArticleCard } from '../../../shared/prism-design/components/cards/ArticleCard'
+import { ArticleCard } from '../../../shared/components/ArticleCard'
+import { articles } from '../../../shared/data/articles'
+import { members } from '../../../shared/data/members'
 import { Carousel } from '../../../shared/prism-design/components/carousel/Carousel'
 import { BookOpenIcon } from '../../../shared/prism-design/components/icons/index'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
@@ -6,12 +8,12 @@ import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { Section } from '../../../shared/prism-design/components/ui/Section'
 import { SectionBackdrop } from '../../../shared/prism-design/components/ui/SectionBackdrop'
 import { SectionHeader } from '../../../shared/prism-design/components/ui/SectionHeader'
-import { useArticles } from '../../../shared/prism-design/hooks/useContent'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
+
+const sortedArticles = [...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
 
 export function InsightsPreview() {
   const { t } = useI18n()
-  const articles = useArticles()
 
   return (
     <Section id="insights" labelledBy="insights-title" className="cv-auto isolate overflow-x-clip">
@@ -31,7 +33,7 @@ export function InsightsPreview() {
         />
       </Reveal>
 
-      {articles.length === 0 ? (
+      {sortedArticles.length === 0 ? (
         <Reveal delay={60} kind="prismRise" className="min-w-0">
           <div className="border-line-strong/80 bg-surface/65 relative grid items-center gap-5 overflow-hidden border-y py-6 sm:px-6 sm:py-8 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-7">
             <span aria-hidden="true" className="prism-seam pointer-events-none absolute inset-x-0 top-0 h-px opacity-75" />
@@ -59,7 +61,21 @@ export function InsightsPreview() {
         </Reveal>
       ) : (
         <Reveal delay={60} kind="fadeUp" className="min-w-0">
-          <Carousel items={articles} columns={3} label={t.insights.title} getKey={(article) => article.id} renderItem={(article, i) => <ArticleCard article={article} index={i} />} />
+          <Carousel
+            items={sortedArticles}
+            columns={3}
+            label={t.insights.title}
+            getKey={(article) => article.slug}
+            renderItem={(article) => {
+              const author = members.find((member) => member.id === article.authorId)
+              if (!author) throw new Error('Missing article author: ' + article.authorId)
+              return (
+                <div className="h-full [&>article]:h-full">
+                  <ArticleCard article={article} author={author} />
+                </div>
+              )
+            }}
+          />
         </Reveal>
       )}
     </Section>

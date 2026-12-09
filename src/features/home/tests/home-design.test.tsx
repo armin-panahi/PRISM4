@@ -8,6 +8,12 @@ import { Navbar } from '../../../shared/prism-design/layouts/Navbar'
 import { Footer } from '../../../shared/prism-design/layouts/Footer'
 import { members } from '../../../shared/data/members'
 import { projects } from '../../../shared/data/projects'
+import { articles } from '../../../shared/data/articles'
+import { articleText } from '../../../shared/data/article-text'
+import { memberText } from '../../../shared/data/member-text'
+import { ProjectCard } from '../../../shared/components/ProjectCard'
+import { ArticleCard } from '../../../shared/components/ArticleCard'
+import { InsightsPreview } from '../components/InsightsPreview'
 import { HeroSection } from '../components/HeroSection'
 import { TeamPreview } from '../components/TeamPreview'
 import { ProjectsShowcase } from '../components/ProjectsShowcase'
@@ -76,6 +82,43 @@ describe('Package A visual integration', () => {
     }
     for (const project of projects) {
       expect(container.querySelector(`a[href="/projects/${encodeURIComponent(project.id)}"]`)).not.toBeNull()
+    }
+  })
+
+  it.each(['fa', 'en'] as const)('renders canonical project and article cards in Home in %s', (locale) => {
+    const sortedArticles = [...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    const { container } = renderDesign(
+      <>
+        <ProjectsShowcase />
+        <InsightsPreview />
+      </>,
+      locale,
+    )
+    const projectCards = Array.from(container.querySelectorAll('#projects article'))
+    const articleCards = Array.from(container.querySelectorAll('#insights article'))
+    expect(projectCards).toHaveLength(projects.length)
+    expect(articleCards).toHaveLength(sortedArticles.length)
+    const reference = renderDesign(
+      <>
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} members={members.filter((member) => project.memberIds.includes(member.id))} />
+        ))}
+        {sortedArticles.map((article) => {
+          const author = members.find((member) => member.id === article.authorId)
+          if (!author) throw new Error('Expected canonical author')
+          return <ArticleCard key={article.slug} article={article} author={author} />
+        })}
+      </>,
+      locale,
+    )
+    const canonicalCards = Array.from(reference.container.querySelectorAll('article'))
+    expect([...projectCards, ...articleCards].map((card) => card.outerHTML)).toEqual(canonicalCards.map((card) => card.outerHTML))
+    expect(articleCards.map((card) => card.querySelector('h2')?.textContent)).toEqual(sortedArticles.map((article) => articleText(article, locale === 'en').title))
+    for (const [index, article] of sortedArticles.entries()) {
+      const author = members.find((member) => member.id === article.authorId)
+      if (!author) throw new Error('Expected canonical author')
+      const authorLink = articleCards[index]?.querySelector('a[href="/team/' + encodeURIComponent(author.slug) + '"]')
+      expect(authorLink?.textContent).toBe(memberText(author, locale === 'en').name)
     }
   })
 

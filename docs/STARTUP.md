@@ -50,7 +50,8 @@ This is a local task list, not a record of created GitHub issues. Create focused
 - [x] Refine the project list with a sticky desktop sidebar, a responsive scroll-aware filter disclosure and bounded tag search.
 - [x] Align shared project card sections and cover sizing, and harmonize list and detail styling.
 - [x] Require all selected tags and verify the updated filter behavior with regression tests.
-- [ ] Coordinate canonical ProjectCard reuse in Home and Member Resume, including localized presentation and any compact variants.
+- [x] Reuse canonical MemberCard, ProjectCard and ArticleCard in Home and remove duplicate design-system cards.
+- [ ] Coordinate canonical ProjectCard reuse in Member Resume, including localized presentation and any compact variant.
 - [ ] Complete Projects localization with the existing language context and coordinate final shared styling.
 - [ ] Review final project content and validate the integration with the latest features branch.
 - [ ] Optional command palette after core requirements.

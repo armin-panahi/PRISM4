@@ -14,7 +14,7 @@ TypeScript source: `src/shared/types/content.ts`. Canonical records and selector
 - Route slugs and ids should be short, stable and contain lowercase Latin letters, numbers and hyphens. Member ids are independent of slugs. Record personal details only from information provided by members.
 - resumePdf points to a real file under `public/resumes`. All four members need one for final delivery. Never display a download link to a nonexistent PDF.
 
-`src/shared/prism-design/types/index.ts` defines presentation models for the integrated visual system. `src/shared/prism-design/hooks/useContent.ts` adapts canonical members, projects and articles for Home; article previews are sorted by descending publication date and use the existing localized article text helper. These presentation types and dictionaries do not replace the canonical models or establish a second source of content. Do not add independent fake records to fill empty states.
+`src/shared/prism-design/types/index.ts` defines presentation models for the integrated visual system. `src/shared/prism-design/hooks/useContent.ts` adapts canonical members for the Home Hero; the Home card sections use canonical records directly. These presentation types and dictionaries do not replace the canonical models or establish a second source of content. Do not add independent fake records to fill empty states.
 
 ## Card contracts
 
@@ -28,15 +28,12 @@ The canonical prop contracts are in `src/shared/components/card-contracts.ts`. T
 
 Cards receive props instead of importing datasets directly. The consuming page prepares the data. Do not nest individual links inside a parent link.
 
-### Home integration and transitional adapters
+### Home integration
 
-- Home's `TeamPreview.tsx` and the Team directory use the canonical `src/shared/components/MemberCard.tsx` and its CSS Module. Home passes canonical member records, not the presentation model.
-- `ProjectsShowcase.tsx` uses `src/shared/prism-design/components/cards/ProjectCard.tsx` with adapted project records; the project feature retains its canonical card. Member Resume also retains its own project preview markup. Consolidate these consumers with the canonical shared ProjectCard in coordinated follow-up work; preserve canonical IDs, detail links, localization and context-specific layout requirements.
-- `InsightsPreview.tsx` uses `src/shared/prism-design/components/cards/ArticleCard.tsx` with adapted article records. It renders all articles in a single carousel, preserves their publication ordering and links to canonical article slugs. The Blog feature retains its canonical card.
-- An additional `prism-design/components/cards/MemberCard.tsx` remains in the current revision, including coverage in `prism-design/components/media/image-loading.test.tsx`. It is not the member card rendered by Home or Team.
-- The design card adapters support lazy image loading by default, explicit loading/priority options and image fallback components. The critical Hero image uses its own loading policy. Do not request high fetch priority for every card or break source sets, sizes or alternative text.
-
-The long-term target is one canonical shared component per card type, with visual variants agreed by the relevant owners. Sam's [PR #18 review](https://github.com/armin-panahi/PRISM4/pull/18#pullrequestreview-6236396371) records follow-up after merge: move image loading coverage to the canonical MemberCard, remove the extra design MemberCard, and consolidate Home project/article styling into the shared cards. Coordinate with package D on ArticleCard. This migration is not complete and must not be presented as a pre-merge requirement from that review.
+- Home's Team, Projects and Insights sections use the canonical shared MemberCard, ProjectCard and ArticleCard respectively, passing canonical records and resolving contributors or authors by ID. The three transitional design-system card implementations and the project/article presentation adapters have been removed.
+- Home retains its responsive member rail, lead project and additional-project carousel, and one article carousel sorted by descending publication date. Project cards are constrained to the standard 22rem track width. Carousel wrappers own their layout; the shared card prop contracts are unchanged.
+- Non-critical canonical card images load lazily. MemberCard supports explicit eager/high-priority loading for critical portraits. The Hero retains its own image loading policy and presentation model. Tests for canonical card image loading replace those for the deleted design adapters; independent image utilities retain their coverage.
+- Member Resume still has its own project preview markup. Its migration and application-wide localization remain coordinated follow-up work. Shared card implementations remain owned by the relevant feature owners.
 
 ## Styling and layout
 
