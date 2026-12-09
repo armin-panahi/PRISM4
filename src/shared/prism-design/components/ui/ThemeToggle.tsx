@@ -24,18 +24,13 @@ export function ThemeToggle({ className }: { className?: string }) {
         className,
       )}
     >
-      <span
-        className="relative grid size-6 place-items-center"
-        aria-hidden="true"
-      >
+      <span className="relative grid size-6 place-items-center" aria-hidden="true">
         <SunIcon
           size={21}
           className={cn(
             'col-start-1 row-start-1 text-[#ffb629]',
             'transition-[transform,opacity] duration-300 ease-[var(--ease-out-expo)]',
-            isDark
-              ? 'scale-100 rotate-0 opacity-100'
-              : 'scale-50 rotate-90 opacity-0',
+            isDark ? 'scale-100 rotate-0 opacity-100' : 'scale-50 rotate-90 opacity-0',
           )}
         />
 
@@ -44,9 +39,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           className={cn(
             'col-start-1 row-start-1 text-[#2d60bf]',
             'transition-[transform,opacity] duration-300 ease-[var(--ease-out-expo)]',
-            !isDark
-              ? 'scale-100 rotate-0 opacity-100'
-              : 'scale-50 -rotate-90 opacity-0',
+            !isDark ? 'scale-100 rotate-0 opacity-100' : 'scale-50 -rotate-90 opacity-0',
           )}
         />
       </span>

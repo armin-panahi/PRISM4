@@ -1,8 +1,7 @@
 import { useI18n } from '../../hooks/useI18n'
 import { cn } from '../../utils/cn'
 
-const chipBase =
-  'inline-grid h-full min-w-0 flex-1 place-items-center rounded-lg px-1 text-sm font-bold transition-[color,background-color] duration-200'
+const chipBase = 'inline-grid h-full min-w-0 flex-1 place-items-center rounded-lg px-1 text-sm font-bold transition-[color,background-color] duration-200'
 
 const chipActive = 'bg-[#fe5b02] text-[#111111]'
 
@@ -25,23 +24,11 @@ export function LanguageSwitch({ className }: { className?: string }) {
         className,
       )}
     >
-      <span
-        lang="en"
-        className={cn(
-          chipBase,
-          locale === 'en' ? chipActive : chipIdle,
-        )}
-      >
+      <span lang="en" className={cn(chipBase, locale === 'en' ? chipActive : chipIdle)}>
         EN
       </span>
 
-      <span
-        lang="fa"
-        className={cn(
-          chipBase,
-          locale === 'fa' ? chipActive : chipIdle,
-        )}
-      >
+      <span lang="fa" className={cn(chipBase, locale === 'fa' ? chipActive : chipIdle)}>
         FA
       </span>
 
