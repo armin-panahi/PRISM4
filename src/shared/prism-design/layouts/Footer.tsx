@@ -77,7 +77,9 @@ export function Footer() {
           </div>
 
           <nav aria-labelledby="footer-quick-links" className="border-line/70 min-w-0 border-t pt-7 md:col-span-3 md:border-s md:border-t-0 md:ps-6 md:pt-0 lg:ps-8">
-            <h3 id="footer-quick-links" className="text-fg text-sm font-semibold">{copy.sections}</h3>
+            <h3 id="footer-quick-links" className="text-fg text-sm font-semibold">
+              {copy.sections}
+            </h3>
             <ul className="mt-3 grid gap-0.5">
               {sectionLinks.map((link) => (
                 <li key={link.to}>
@@ -90,7 +92,9 @@ export function Footer() {
           </nav>
 
           <nav aria-labelledby="footer-latest-posts" className="border-line/70 min-w-0 border-t pt-7 md:col-span-5 md:border-s md:border-t-0 md:ps-6 md:pt-0 lg:col-span-4 lg:ps-8">
-            <h3 id="footer-latest-posts" className="text-fg text-sm font-semibold">{copy.latestPosts}</h3>
+            <h3 id="footer-latest-posts" className="text-fg text-sm font-semibold">
+              {copy.latestPosts}
+            </h3>
             {latestArticles.length > 0 ? (
               <ul className="mt-3 grid gap-0.5">
                 {latestArticles.map((article) => (

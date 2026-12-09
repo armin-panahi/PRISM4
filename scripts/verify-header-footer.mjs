@@ -55,43 +55,46 @@ async function verifyHeader(header, width, locale, theme) {
   assert.equal(await desktopNav.isVisible(), width >= 1024)
   assert.equal(await tabletMenu.isVisible(), width >= 768 && width < 1024)
 
-  const problems = await header.locator('div.overflow-hidden').first().evaluate((shell) => {
-    const bounds = shell.getBoundingClientRect()
-    const controls = [...shell.querySelectorAll('a, button')]
-      .filter((element) => {
-        if (element.getAttribute('href') === '#main-content') return false
-        const style = globalThis.getComputedStyle(element)
-        return element.getClientRects().length > 0 && style.visibility !== 'hidden'
-      })
-      .map((element) => ({
-        name: element.getAttribute('aria-label') || element.textContent.trim(),
-        rect: element.getBoundingClientRect(),
-      }))
-    const errors = []
-    const tolerance = 1
-    for (const { name, rect } of controls) {
-      if (
-        rect.left < bounds.left - tolerance ||
-        rect.right > bounds.right + tolerance ||
-        rect.top < bounds.top - tolerance ||
-        rect.bottom > bounds.bottom + tolerance
-      ) {
-        errors.push(`Clipped control: ${name}`)
-      }
-    }
-    for (let i = 0; i < controls.length; i++) {
-      for (let j = i + 1; j < controls.length; j++) {
-        const a = controls[i]
-        const b = controls[j]
-        const overlapX = Math.min(a.rect.right, b.rect.right) - Math.max(a.rect.left, b.rect.left)
-        const overlapY = Math.min(a.rect.bottom, b.rect.bottom) - Math.max(a.rect.top, b.rect.top)
-        if (overlapX > tolerance && overlapY > tolerance) {
-          errors.push(`Overlapping controls: ${a.name} / ${b.name}`)
+  const problems = await header
+    .locator('div.overflow-hidden')
+    .first()
+    .evaluate((shell) => {
+      const bounds = shell.getBoundingClientRect()
+      const controls = [...shell.querySelectorAll('a, button')]
+        .filter((element) => {
+          if (element.getAttribute('href') === '#main-content') return false
+          const style = globalThis.getComputedStyle(element)
+          return element.getClientRects().length > 0 && style.visibility !== 'hidden'
+        })
+        .map((element) => ({
+          name: element.getAttribute('aria-label') || element.textContent.trim(),
+          rect: element.getBoundingClientRect(),
+        }))
+      const errors = []
+      const tolerance = 1
+      for (const { name, rect } of controls) {
+        if (
+          rect.left < bounds.left - tolerance ||
+          rect.right > bounds.right + tolerance ||
+          rect.top < bounds.top - tolerance ||
+          rect.bottom > bounds.bottom + tolerance
+        ) {
+          errors.push(`Clipped control: ${name}`)
         }
       }
-    }
-    return errors
-  })
+      for (let i = 0; i < controls.length; i++) {
+        for (let j = i + 1; j < controls.length; j++) {
+          const a = controls[i]
+          const b = controls[j]
+          const overlapX = Math.min(a.rect.right, b.rect.right) - Math.max(a.rect.left, b.rect.left)
+          const overlapY = Math.min(a.rect.bottom, b.rect.bottom) - Math.max(a.rect.top, b.rect.top)
+          if (overlapX > tolerance && overlapY > tolerance) {
+            errors.push(`Overlapping controls: ${a.name} / ${b.name}`)
+          }
+        }
+      }
+      return errors
+    })
   assert.deepEqual(problems, [], `Header at ${width}px (${locale}, ${theme})`)
 }
 

@@ -32,7 +32,11 @@ describe('Footer navigation', () => {
     const quickNav = within(footer).getByRole('navigation', { name: quick })
     const latestNav = within(footer).getByRole('navigation', { name: latest })
 
-    expect(within(quickNav).getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(['/#about', '/#team', '/#projects', '/#insights', '/#contact'])
+    expect(
+      within(quickNav)
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(['/#about', '/#team', '/#projects', '/#insights', '/#contact'])
 
     const expected = [...articles].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).slice(0, 4)
     const links = within(latestNav).queryAllByRole('link')
