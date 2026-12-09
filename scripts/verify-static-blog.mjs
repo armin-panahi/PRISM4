@@ -134,9 +134,16 @@ for (const file of files) {
       assert.equal(document.querySelector('script[src$="blog-controls.js"]'), null)
 
       if (file !== 'dist/blog/index.html') {
-        assert.ok(document.querySelector('main article'))
-        assert.ok(document.querySelector('article header h1'))
-        assert.ok(document.querySelector('article header time'))
+        const article = document.querySelector('main article')
+        assert.ok(article)
+        assert.ok(article.querySelector(':scope > header h1'))
+
+        const byline = article.querySelector(':scope > [data-article-byline]')
+        assert.ok(byline, 'Missing article byline')
+        assert.ok(
+          byline.querySelector('time[datetime]')?.dateTime,
+          'Missing article publication date',
+        )
       }
     } finally {
       dom.window.close()

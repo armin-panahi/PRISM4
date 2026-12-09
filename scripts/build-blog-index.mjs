@@ -95,14 +95,18 @@ try {
     try {
       const doc = dom.window.document
       const article = doc.querySelector('main article')
+      const byline = article?.querySelector(':scope > [data-article-byline]')
 
       if (
         doc.title !== title ||
-        article?.querySelector('h1')?.textContent !== title ||
-        article.querySelector('header time')?.dateTime !== date ||
+        !article ||
+        article.querySelector(':scope > header h1')?.textContent !== title ||
+        byline?.querySelector('time')?.dateTime !== date ||
         !author ||
-        !article.querySelector('header')?.textContent.includes(author) ||
-        ![...article.querySelectorAll('p')].some((p) => p.textContent === paragraph)
+        !byline?.textContent.includes(author) ||
+        ![...article.querySelectorAll(':scope > p, :scope > section p')].some(
+          (p) => p.textContent === paragraph,
+        )
       ) {
         throw new Error('Static content mismatch: ' + slug)
       }

@@ -68,7 +68,7 @@ export function ArticlePage() {
           </ul>
         </section>
       )}
-      <div className={styles.storyByline}>
+      <div className={styles.storyByline} data-article-byline="">
         <ArticleByline article={article} author={author} maxTags={3} />
       </div>
       {suggestions.length > 0 && (
