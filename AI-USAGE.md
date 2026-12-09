@@ -170,3 +170,13 @@ The deployment review added a Chromium-enabled Docker builder and a Vercel prebu
 - Member: Sam Ghorbani (package C).
 - ChatGPT assisted with correcting the historical filter documentation, extracting the disclosure shell styles into `ProjectFilterDrawer.module.css`, retaining page-specific control and grid styles in the list page, and adding five focused React Testing Library tests for toggling, results-button dismissal and focus restoration, Escape, viewport-fit changes and scroll visibility. The AND filtering behavior and UI copy are unchanged at Sam's request.
 - Verification: all five dedicated tests passed. Headless Chrome compared pre-refactor and post-refactor computed styles and geometry across 11 viewport sizes and 14 rendered states, including light and dark themes; no differences were found in the measured properties. An initial comparison exposed a composed CSS cascade issue, which was corrected and rechecked. The isolated `npm run check` passed with 90 Vitest tests, five blog tests, four resume tests and a successful production build (exit code 0). Node 22.22.0 emitted engine warnings. Physical-device and screenshot-based review were not performed.
+
+## Final deployment verification — 2026-12-09
+
+- Member: Amirhossein
+- Tool: ChatGPT
+- Changes: Restricted nginx static asset routing, strengthened deployment browser checks, automated deployed static blog verification, and improved Vercel preview preparation.
+- Verification: The integrated local quality check passed all 130 automated tests. The public Vercel preview served all seven static blog pages with HTML matching the local build. All four resume PDFs matched the generated files. Direct navigation, reloads, query parameters, unknown routes, and browser runtime errors were checked successfully.
+- Preview: https://prism4-preview-59q108kmg-a-h-feizi.vercel.app
+- Limitations: Docker was not run locally. The latest integrated Docker workflow, automated Vercel preview, and production GitHub Pages deployment still require verification.
+- PR: https://github.com/armin-panahi/PRISM4/pull/19
