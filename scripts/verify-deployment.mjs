@@ -1,11 +1,10 @@
-import assert from 'node:assert/strict'
+﻿import assert from 'node:assert/strict'
 import process from 'node:process'
-import { chromium } from 'playwright'
 import console from 'node:console'
 import { URL } from 'node:url'
+import { chromium } from 'playwright'
 
 const site = process.argv[2]
-
 assert.ok(site, 'Deployment URL is required')
 
 const base = new URL(site.replace(/\/?$/, '/'))
@@ -19,10 +18,20 @@ try {
     errors.push(error.message)
   })
 
-  const routes = ['', 'team', 'projects', 'projects?member=test', 'blog']
+  const routes = [
+    { path: '', selector: 'main h1#hero-title' },
+    { path: 'team', title: 'Team | PRISM4' },
+    { path: 'projects', title: 'Ù¾Ø±ÙˆÚ˜Ù‡ Ù‡Ø§ | PRISM4' },
+    { path: 'projects?member=test', title: 'Ù¾Ø±ÙˆÚ˜Ù‡ Ù‡Ø§ | PRISM4' },
+    { path: 'blog', title: 'Blog | PRISM4' },
+  ]
+
+  await page.addInitScript(() => {
+    globalThis.localStorage.setItem('prism4-lang', 'en')
+  })
 
   for (const route of routes) {
-    const url = new URL(route, base)
+    const url = new URL(route.path, base)
 
     for (const reload of [false, true]) {
       const response = reload
@@ -32,25 +41,29 @@ try {
       assert.ok(response)
       assert.ok([200, 404].includes(response.status()))
 
-      await page.locator('main h1').first().waitFor({
+      const selector = route.selector ?? `main h1[data-document-title="${route.title}"]`
+
+      await page.locator(selector).waitFor({
         state: 'visible',
       })
 
-      assert.equal(new URL(page.url()).search, url.search)
+      const current = new URL(page.url())
 
-      console.log(`PASS: ${route || '/'} ${reload ? '(reload)' : ''}`)
+      assert.equal(current.pathname.replace(/\/$/, ''), url.pathname.replace(/\/$/, ''))
+
+      assert.equal(current.search, url.search)
+
+      console.log(`PASS: ${route.path || '/'} ${reload ? '(reload)' : ''}`)
     }
   }
 
   await page.goto(new URL('unknown-deployment-route', base).href)
 
-  await page.locator('main h1').first().waitFor({
-    state: 'visible',
-  })
+  const heading = page.locator('main h1').first()
 
-  const heading = await page.locator('main h1').first().innerText()
+  await heading.waitFor({ state: 'visible' })
 
-  assert.match(heading, /404|not found|پیدا نشد|یافت نشد/i)
+  assert.match(await heading.innerText(), /404|not found|Ù¾ÛŒØ¯Ø§ Ù†Ø´Ø¯|ÛŒØ§ÙØª Ù†Ø´Ø¯/i)
 
   assert.deepEqual(errors, [])
 
