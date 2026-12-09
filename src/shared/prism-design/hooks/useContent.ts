@@ -9,13 +9,13 @@ export function useTeam(): Member[] {
     () =>
       members.map((member): Member => {
         const translated = locale === 'en' ? t.content.team[member.id] : undefined
+        const contributionRole = t.content.team[member.id]?.role ?? member.projectRole
         return {
           id: member.id,
           slug: member.slug,
-          projectRole:
-            locale === 'en' ? (translated?.role ?? member.projectRole) : member.projectRole,
+          projectRole: contributionRole,
           name: translated?.name ?? member.name,
-          role: translated?.role ?? member.role,
+          role: contributionRole ?? member.role,
           bio: translated?.bio ?? member.bio,
           skills: [...member.skills],
           image: member.avatar?.src,

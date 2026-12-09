@@ -71,7 +71,7 @@ export const en: Dictionary = {
     titleConnector: 'that ',
     titleHighlight: 'move forward.',
     description:
-      'Four capstone contributors uniting shared design tokens, strict TypeScript engineering, and responsive bilingual interfaces.',
+      'Four developers bringing design, engineering and shared ideas together to build a responsive web experience.',
     ctaPrimary: 'Explore Projects',
     ctaSecondary: 'Watch Our Story',
     ctaTalk: 'Get in Touch',
@@ -99,30 +99,27 @@ export const en: Dictionary = {
     },
   },
   about: {
-    lines: ['Four minds.', 'One vision.', 'Shared engineering.'],
+    lines: ['Four minds.', 'One vision.', 'Built together.'],
     intro:
-      'PRISM4 is a four-person frontend bootcamp capstone organized around clear package ownership across Home, Team, Projects, and Blog on top of a shared design system.',
+      'PRISM4 is a collaborative frontend capstone. Its Home experience builds on an original Figma design, developed further through integration and team refinement.',
     principles: [
       {
         title: 'Design',
-        description:
-          'Clear, distinctive interfaces built on shared semantic tokens and direction-agnostic logical layouts.',
+        description: 'From the initial Figma concept to a consistent, bilingual visual identity.',
       },
       {
         title: 'Engineering',
-        description:
-          'Strict TypeScript, clean feature-to-shared boundaries, and typed shared content selectors.',
+        description: 'Shared architecture, reusable components and tested frontend logic.',
       },
       {
         title: 'Experience',
-        description:
-          'Keyboard accessibility, bilingual RTL/LTR support, and responsive layouts verified across viewports.',
+        description: 'Responsive, accessible interfaces refined through review and collaboration.',
       },
     ],
   },
   team: {
     title: 'The people behind PRISM4',
-    description: 'Four members, four package scopes, one shared architecture.',
+    description: 'Distinct contributions, one shared product.',
     viewAll: 'View all members',
     github: '{name} on GitHub',
     linkedin: '{name} on LinkedIn',
@@ -185,8 +182,9 @@ export const en: Dictionary = {
     },
   },
   footer: {
-    tagline: 'PRISM4 four-member capstone — shared design system, routing, and bilingual UI.',
-    ctaTitle: 'Home integrated with the shared architecture',
+    tagline:
+      'A collaborative frontend portfolio shaped by four developers, from design to development.',
+    ctaTitle: 'Different strengths. One shared vision.',
     ctaDescription: 'Explore our team, projects and articles, or get in touch with PRISM4.',
     ctaAction: 'Get in Touch',
     explore: 'Explore',
@@ -213,22 +211,22 @@ export const en: Dictionary = {
     team: {
       'arman-gholamali': {
         name: 'Arman Gholamali',
-        role: 'Member 1 · Package A (Home & Design System)',
-        bio: 'Responsible for the Home experience, design tokens, shared layout architecture, and dual theme.',
+        role: 'Initial Home & UI Design',
+        bio: 'Contributed the initial Figma design, Home concept and original Home implementation.',
       },
       'armin-panahi': {
         name: 'Armin Panahi',
-        role: 'Team Lead · Package B (Team & Routing)',
-        bio: 'Team lead responsible for the Team directory, shared resumes, React Router setup, and 404 handling.',
+        role: 'Team Lead | Team & Integration',
+        bio: 'Led the team, implemented Team, resumes and routing, and integrated the original Home design into the shared application.',
       },
       'sam-ghorbani': {
         name: 'Sam Ghorbani',
-        role: 'Member 3 · Package C (Projects & Testing)',
-        bio: 'Responsible for the Projects directory, URL-backed search/filters, and Vitest test infrastructure.',
+        role: 'Projects | Testing & UI Refinement',
+        bio: 'Implemented Projects, URL-backed filtering and testing, and refined Home, reusable cards and visual consistency across pages.',
       },
       'amirhossein-feizi': {
         name: 'Amirhossein Feizi',
-        role: 'Member 4 · Package D (Blog & Deployment)',
+        role: 'Blog & Deployment',
         bio: 'Responsible for the Blog feature, Docker and CI workflows, deployment, and Lighthouse coordination.',
       },
     },
@@ -236,19 +234,19 @@ export const en: Dictionary = {
     articles: {},
     slides: {
       'slide-arman': {
-        caption: 'Home experience, shared design tokens, and bilingual RTL/LTR layout craft.',
-        focus: ['Home', 'Design System', 'Layout & Theme'],
+        caption: 'Created the initial Figma design and defined the Home page experience.',
+        focus: ['Figma', 'Home Concept', 'UI Design'],
       },
       'slide-armin': {
-        caption: 'Team leadership, React Router infrastructure, member records, and 404 handling.',
-        focus: ['React Router', 'Team & Resumes', '404'],
+        caption: 'Team leadership, member resumes, routing and integration of the Home design.',
+        focus: ['Team Lead', 'Routing', 'Integration'],
       },
       'slide-sam': {
-        caption: 'Projects showcase, shareable URL filters, and automated testing with Vitest.',
-        focus: ['Projects', 'URL Filters', 'Vitest'],
+        caption: 'Projects, URL-backed filters, testing and refinement of Home and shared UI.',
+        focus: ['Projects', 'Testing', 'UI Refinement'],
       },
       'slide-amirhossein': {
-        caption: 'Blog architecture, reproducible Docker/CI pipelines, and deployment.',
+        caption: 'Blog development, Docker, CI/CD and deployment.',
         focus: ['Blog', 'Docker & CI', 'Deployment'],
       },
     },

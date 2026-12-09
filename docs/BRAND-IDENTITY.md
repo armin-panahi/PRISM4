@@ -24,7 +24,7 @@ The UI asset is resized from the original transparent PNG using Lanczos resampli
 | Pure black    | `#000000` | Brand artwork reference       |
 | White         | `#FFFFFF` | Wordmark on dark artwork      |
 
-These are brand reference colors, not replacements for every application semantic token. Existing surface, action, focus, error, and text colors remain unchanged. The shared logo uses the existing theme foreground for the wordmark, the orange/golden gradient in dark mode, and a darker `#B84400` orange in light mode for contrast. Do not globally replace the existing palette without testing every affected component and coordinating with feature owners.
+These are brand reference colors, not replacements for every application semantic token. Semantic surface, action, focus, error and text colors remain defined by design tokens, not by the brand reference table. The Home follow-up strengthens light-theme glass, border and text contrast without replacing the brand identity. The shared logo uses the existing theme foreground for the wordmark, the orange/golden gradient in dark mode, and a darker `#B84400` orange in light mode for contrast. Do not globally replace the existing palette without testing every affected component and coordinating with feature owners.
 
 ## Shared component usage
 

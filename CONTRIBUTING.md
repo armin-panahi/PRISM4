@@ -82,7 +82,7 @@ These commands only update your local branch; the reviewed PR has already update
 
 - Features may import shared modules. Shared modules must not import features or app modules.
 - Do not import another feature's internal files.
-- Reusable cards belong in `src/shared/components`; the relevant feature owner implements each card. The current Home-only visual adapters in `src/shared/prism-design/components/cards` are transitional; coordinate consolidation with the feature owners.
+- Reusable cards belong in `src/shared/components`; the relevant feature owner implements each card. Home uses canonical shared cards; the former Home-only adapters have been removed. Coordinate remaining Member Resume preview reuse and shared changes with the feature owners.
 - Do not duplicate member, project or article data. Link records with stable identifiers. `src/shared/prism-design/hooks/useContent.ts` adapts canonical records for the Home presentation layer.
 - Keep routing in `src/app/router`. `SiteLayout` owns the global chrome and outlet; `BlogShell` owns the reading surface only. Do not add independent global headers, footers or mobile navigation to feature pages.
 - Use the existing language and theme providers instead of creating feature-specific preference stores. Use scoped styles and logical CSS properties for RTL/LTR support.
@@ -105,7 +105,7 @@ npm ci
 npm run check
 ```
 
-`npm run check` runs `format:check`, `lint`, `typecheck`, `test`, `test:blog` and `build` in that order. The build also runs `validate:blog`. A failure stops the sequence; a pre-existing `dist` directory is not evidence that the new build succeeded. Run `npm audit` when reviewing dependency changes, and inspect and test lockfile updates before committing. Do not bypass checks or use forced dependency upgrades to make warnings disappear.
+`npm run check` runs `format:check`, `lint`, `typecheck`, `test`, `test:blog`, `test:resumes` and `build` in that order. The build also runs `validate:blog`, TypeScript compilation and `resumes:generate` before Vite. Install Playwright Chromium with `npx playwright install chromium`; CI installs it with system dependencies. See [RESUME-PDFS.md](docs/RESUME-PDFS.md). A failure stops the sequence; a pre-existing `dist` directory is not evidence that the new build succeeded. Run `npm audit` when reviewing dependency changes, and inspect and test lockfile updates before committing. Do not bypass checks or use forced dependency upgrades to make warnings disappear.
 
 ### Tests and current configuration
 
@@ -116,18 +116,21 @@ npm run check
 - Route/layout integration: `src/app/router/SiteLayout.integration.test.tsx`. It belongs at the app layer so tests can use the production route tree without introducing a shared-to-app dependency.
 - Design image loading: `src/shared/prism-design/components/media/image-loading.test.tsx`.
 - Blog tests and article validation: `scripts/blog.test.mjs` and `scripts/validate-blog.mjs`.
+- Resume tests and generation: `scripts/resume.test.mjs` and `scripts/generate-resumes.mjs`.
+- Team tests: `src/features/team/tests/`; brand and navigation tests live alongside shared visual components.
 
 ```sh
 npm test
 npx vitest run src/app/router/SiteLayout.integration.test.tsx
 npx vitest run src/shared/prism-design/components/media/image-loading.test.tsx
 npm run test:blog
+npm run test:resumes
 npm run validate:blog
 ```
 
-`npm test` invokes `vitest run --exclude scripts/blog.test.mjs`; run `npm run test:blog` separately when not using `npm run check`. Do not remove existing tests, relax assertions without a justified behavioral reason, or disable lint/type rules. Report exact test counts from the executed revision, not the expected number of tests.
+`npm test` invokes `vitest run --exclude scripts/blog.test.mjs --exclude scripts/resume.test.mjs`; run both Node test scripts separately when not using `npm run check`. Do not remove existing tests, relax assertions without a justified behavioral reason, or disable lint/type rules. Report exact test counts from the executed revision, not the expected number of tests.
 
-Package C coordinates shared Vitest configuration. Sam's PR #18 review records planned post-merge consolidation of Home and Projects tests, then Blog and Resume tests when their changes are integrated. It also records the card consolidation follow-up. These are future tasks, not work completed in this PR. Keep the current commands and tests working until the coordinated migration is reviewed.
+Package C coordinates shared Vitest configuration. Sam's PR #18 review records planned post-merge consolidation of Home and Projects tests, then Blog and Resume tests when their changes are integrated. It also records the card consolidation follow-up. Home card consolidation is implemented on the Home follow-up branch. Broader test migration remains a coordinated follow-up; keep the current commands and tests working until that migration is reviewed.
 
 ### Bundle reporting
 

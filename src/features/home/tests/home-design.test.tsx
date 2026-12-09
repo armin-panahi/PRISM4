@@ -21,6 +21,8 @@ import { InsightsPreview } from '../components/InsightsPreview'
 import { HeroSection } from '../components/HeroSection'
 import { HeroStats } from '../components/HeroStats'
 import { formatNumber } from '../../../shared/prism-design/i18n/index'
+import { en } from '../../../shared/prism-design/i18n/en'
+import { fa } from '../../../shared/prism-design/i18n/fa'
 import { TeamPreview } from '../components/TeamPreview'
 import { ProjectsShowcase } from '../components/ProjectsShowcase'
 import ContactForm from '../components/ContactForm'
@@ -183,6 +185,12 @@ describe('Package A visual integration', () => {
       expect(portrait.querySelector('img')?.getAttribute('loading')).toBe('eager')
       fireEvent.click(portrait)
       expect(portrait.getAttribute('aria-current')).toBe('true')
+      const dictionary = locale === 'en' ? en : fa
+      const memberId = portrait.dataset.memberId!
+      const slideId = 'slide-' + memberId.split('-')[0]
+      const caption = container.querySelector('.home-hero-caption')?.textContent
+      expect(caption).toContain(dictionary.content.team[memberId]?.role)
+      expect(caption).toContain(dictionary.content.slides[slideId]?.caption)
       expect(portraits.filter((button) => button.getAttribute('aria-current') === 'true')).toHaveLength(1)
     }
   })
