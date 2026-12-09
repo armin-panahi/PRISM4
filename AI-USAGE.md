@@ -54,10 +54,42 @@ This file records actual AI usage. Each member completes their own entries.
 - Codex added Sam Market to the shared project data using the local Gang of Forty shop files, the configured shop repository URL and Sam's confirmation that the week 7 production work was complete.
 - Verification passed with `npm run check`, including all 13 Vitest tests and the production build.
 
-# back/forward tests - 2026-12-7
+## back/forward tests - 2026-12-7
 
 - Codex helped via writing Vitest coverage for React Router memory history.
 - Verification: `npm run check` passed with 15 Vitest tests and a production build. The new controls were not checked in a browser.
+
+## Projects page styling - 2026-12-07 to 2026-12-08
+
+- Codex added baseline responsive styling to the project detail and list pages considering decided theme (will be polished and updated after `feat/home-page` is merged into `features`)
+- Codex restored the detail page's CSS Module wiring from the existing stash on 2026-12-08.
+- Verification: `npm run check` passed after the detail styling. Each run passed 17 Vitest tests, 5 blog tests, and the production build. Visual and keyboard checks were not run in a browser.
+- Follow-up: Once `feat/home-page` is merged into `features`, use the final shared theme to polish both pages.
+
+- Codex adapted the supplied Glasswork CSS example for the project tags, filters, input fields, and detail header using translucent fills, inset highlights, and CSS backdrop blur on the larger panels.
+- Glass styling verification: `npm run check` passed with 17 Vitest tests, 5 blog tests, and a production build. Browser rendering was not tested.
+
+- Gemini helped refine the glassmorphism styles in `ProjectListPage.module.css`, `ProjectDetailPage.module.css`, and `.tag` in `project-glass.module.css`, increasing transparency and backdrop blur, sharpening inset edge highlights, aligning shared tag pills with the filter switches, and adding `:focus-visible` states.
+- Modified Gemini's initial proposal to keep standard project cards, detail content sections, the cover container, and the back link in their solid surface style, limiting the updated glass effect to the filter panel, controls, tags/switches, detail hero, and action buttons.
+
+## Scroll after project tag navigation - 2026-12-08
+
+- ChatGPT added a navigation-state flag to ProjectTags links and a destination-page effect that focuses the heading without scrolling, then scrolls instantly to the top after tag navigation. POP navigation is excluded from the new effect; ordinary filter controls do not send the flag.
+- Verification: `npm run check` passed with 34 Vitest tests, 5 blog tests, and the production build. Actual scroll and focus behavior were not verified in a browser.
+
+- Follow-up: ChatGPT enabled smooth scrolling after tag navigation while respecting the reduced-motion preference. `npm run check` passed with 34 Vitest tests, 5 blog tests, and the production build. Browser animation was not tested.
+
+## Project contributor carousel - 2026-12-08
+
+- ChatGPT implemented a project-scoped contributor carousel using the existing shared `MemberCard`, following the carousel pattern in the updated `features` branch. It supports single-member display without controls, multiple-member navigation, scroll snapping, RTL, keyboard controls, and reduced-motion preferences without adding dependencies.
+- Verification: added three carousel rendering tests covering zero, one, and multiple contributors. `npm run check` passed with 40 Vitest tests, 5 blog tests, and the production build. Browser interaction was not rechecked after reverting the latest styling changes.
+
+- Follow-up: ChatGPT adjusted the contributor carousel and its enclosing panel together, preserving the shared vertical MemberCard and narrowing the detail sidebar on desktop. `npm run check` passed with 40 Vitest tests, 5 blog tests, and the production build. Headless Chrome verified the panel/card widths, vertical card layout, absence of horizontal overflow at 1366x768 and 390x844, and next-slide navigation at desktop width. Visual screenshot review was not performed.
+
+## Project detail alignment and case study timeline - 2026-12-08
+
+- ChatGPT aligned the detail panels with consistent padding and heading scale, reduced hero spacing, moved the shared clickable tags into a compact technology strip in the hero, and presented the existing problem, solution, and learnings in an ordered timeline with visual connectors. The contributor carousel and shared MemberCard were preserved; no project data was changed.
+- Added a regression test for timeline ordering and tag placement. `npm run check` passed with 41 Vitest tests, 5 blog tests, and the production build. Headless Chrome verified matching panel top positions on desktop, three timeline steps, tag placement, and no horizontal overflow at 1440x900, 1366x768, and 390x844. Vertical scrolling remains necessary; visual screenshot review was not performed.
 
 ## PR #18 — Home and shared layout integration — 2026-12-08
 
@@ -95,3 +127,9 @@ This file records actual AI usage. Each member completes their own entries.
 - Changes: document shared layout and provider ownership, current commands and test locations, production bundle reporting, current card reuse/adapters, and the post-merge test/card consolidation that Sam volunteered to coordinate. Preserve existing documentation history and AI usage entries. No runtime source, dependency or test configuration changes are included in this documentation package.
 - Verification: inspected the PR review, relevant source and documentation, package scripts, Vite configuration and successful CI job log for `f6b0a8d`. The documented test counts and build results come from that code revision. A new full `npm run check` after applying this documentation-only package has not been run at the time of writing; record its actual result before requesting review again.
 - PR: [#18](https://github.com/armin-panahi/PRISM4/pull/18). It remains open and under review; no merge or approval is claimed.
+
+## Restore shared layout after PR review - 2026-12-09
+
+- Member: Sam Ghorbani (package C).
+- ChatGPT traced the shared layout regression to revert commit `5ec937e`, restored the 114 affected paths from the previously integrated revision `12799b7`, verified their contents against that revision, and reapplied the browser-environment guard and existing unknown-project test adjustment for the shared 404 page. Projects implementation was preserved.
+- Verification: the full `npm run check` passed with 83 Vitest tests in 16 files, 5 Node blog tests, validation of 7 articles including development fixtures, and a production build (exit code 0). The restored shared layout integration suite passed. No final browser visual review was performed. The newer `origin/features` revision `f98b225` (member-resume PR #7) was fetched but is not yet merged into the Projects branch.
