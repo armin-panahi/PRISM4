@@ -7,13 +7,36 @@ import { members } from '../../../shared/data/members'
 
 const project = findProject('sam-market')!
 
-function renderProject(path: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [path] })
-  return renderToStaticMarkup(<RouterProvider router={router} />)
+async function renderProject(path: string) {
+  const router = createMemoryRouter(routes, {
+    initialEntries: [path],
+  })
+
+  try {
+    if (!router.state.initialized) {
+      await new Promise<void>((resolve) => {
+        const unsubscribe = router.subscribe((state) => {
+          if (state.initialized) {
+            unsubscribe()
+            resolve()
+          }
+        })
+
+        if (router.state.initialized) {
+          unsubscribe()
+          resolve()
+        }
+      })
+    }
+
+    return renderToStaticMarkup(<RouterProvider router={router} />)
+  } finally {
+    router.dispose()
+  }
 }
 
-test('a known project renders the case study and links to its contributor', () => {
-  const html = renderProject('/projects/sam-market')
+test('a known project renders the case study and links to its contributor', async () => {
+  const html = await renderProject('/projects/sam-market')
   expect(html).toContain(project.title)
   expect(html).toContain('آموخته ها')
   expect(html).toContain('href="/team/sam-ghorbani"')
@@ -21,15 +44,15 @@ test('a known project renders the case study and links to its contributor', () =
   expect(html).toContain('href="https://sam-market.vercel.app/"')
 })
 
-test('an unknown project ID renders the shared 404 page', () => {
-  const html = renderProject('/projects/unknown-project')
+test('an unknown project ID renders the shared 404 page', async () => {
+  const html = await renderProject('/projects/unknown-project')
   expect(html).toMatch(/<h1\b[^>]*>\s*صفحه پیدا نشد\s*<\/h1>/)
   expect(html).toContain('۴۰۴')
   expect(html).not.toContain('آموخته ها')
 })
 
-test('renders shared member cards only for project contributors', () => {
-  const html = renderProject('/projects/sam-market')
+test('renders shared member cards only for project contributors', async () => {
+  const html = await renderProject('/projects/sam-market')
   for (const member of members) {
     const resumeLabel = `aria-label="مشاهده رزومه ${member.name}"`
     if (project.memberIds.includes(member.id)) {
@@ -40,8 +63,8 @@ test('renders shared member cards only for project contributors', () => {
   }
 })
 
-test('presents the case study as an ordered timeline and places tags in the hero', () => {
-  const html = renderProject('/projects/sam-market')
+test('presents the case study as an ordered timeline and places tags in the hero', async () => {
+  const html = await renderProject('/projects/sam-market')
   const timeline = html.match(/<ol[^>]*aria-label="مراحل توسعه پروژه"[^>]*>([\s\S]*?)<\/ol>/)?.[1]
   expect(timeline).toBeDefined()
   expect(timeline).toMatch(/مسئله[\s\S]*راه حل[\s\S]*آموخته ها/)

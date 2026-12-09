@@ -3,6 +3,7 @@ import { useCallback, useRef, useState } from 'react'
 import { PRISM_SNAPPY_SPRING } from '../../../shared/prism-design/animations/presets'
 import { MemberCard } from '../../../shared/components/MemberCard'
 import { members } from '../../../shared/data/members'
+import { memberText } from '../../../shared/data/member-text'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
 import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { Section } from '../../../shared/prism-design/components/ui/Section'
@@ -13,7 +14,7 @@ import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import { cn } from '../../../shared/prism-design/utils/cn'
 
 export function TeamPreview() {
-  const { t, locale } = useI18n()
+  const { t, locale, dir } = useI18n()
   const team = members
   const [activeSlide, setActiveSlide] = useState(0)
   const trackRef = useRef<HTMLUListElement>(null)
@@ -67,7 +68,8 @@ export function TeamPreview() {
         <div role="group" aria-label={t.team.title} className="mb-4 grid grid-cols-4 gap-1.5 sm:hidden">
           {team.map((member, i) => {
             const active = activeSlide === i
-            const firstName = member.name.split(' ')[0] ?? member.name
+            const { name } = memberText(member, locale === 'en')
+            const firstName = name.split(' ')[0] ?? name
             return (
               <button
                 key={member.id}
@@ -109,7 +111,7 @@ export function TeamPreview() {
             className="min-w-0 max-sm:w-[min(80vw,18.75rem)] max-sm:shrink-0 max-sm:snap-start"
           >
             <Reveal delay={i * 75} kind="prismRise" className="h-full min-w-0">
-              <div className="canonical-member-card h-full" lang="fa" dir="rtl">
+              <div className="canonical-member-card h-full" lang={locale} dir={dir}>
                 <MemberCard member={member} />
               </div>
             </Reveal>
