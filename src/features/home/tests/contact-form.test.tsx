@@ -28,10 +28,7 @@ function LocaleToggle() {
   )
 }
 
-function fillForm(
-  overrides: Partial<{ name: string; email: string; subject: string; message: string }> = {},
-  locale = 'en',
-) {
+function fillForm(overrides: Partial<{ name: string; email: string; subject: string; message: string }> = {}, locale = 'en') {
   const values = {
     name: 'Arman',
     email: 'arman@example.com',
@@ -40,10 +37,9 @@ function fillForm(
     ...overrides,
   }
 
-  const labels =
-    locale === 'fa'
-      ? { name: 'نام و نام خانوادگی', email: 'ایمیل', subject: 'موضوع پیام', message: 'متن پیام' }
-      : { name: 'Full name', email: 'Email', subject: 'Subject', message: 'Message' }
+  const labels = locale === 'fa'
+    ? { name: 'نام و نام خانوادگی', email: 'ایمیل', subject: 'موضوع پیام', message: 'متن پیام' }
+    : { name: 'Full name', email: 'Email', subject: 'Subject', message: 'Message' }
 
   fireEvent.change(screen.getByLabelText(labels.name), { target: { value: values.name } })
   fireEvent.change(screen.getByLabelText(labels.email), { target: { value: values.email } })
