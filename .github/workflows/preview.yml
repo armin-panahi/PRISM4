@@ -1,0 +1,71 @@
+name: Vercel preview
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    environment: preview
+    env:
+      PRISM_BASE_PATH: /
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Require integrated PDF and static blog build
+        run: |
+          test -f scripts/generate-resumes.mjs
+          test -f scripts/build-blog-index.mjs
+          ./node_modules/.bin/playwright install --with-deps chromium
+          rm -f public/resumes/*.pdf
+          npm run build
+          test -s dist/blog/index.html
+          node scripts/verify-resume-downloads.mjs
+          node --test scripts/verify-static-blog.mjs
+
+      - name: Verify integrated blog in browser
+        run: |
+          set -euo pipefail
+
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 1 \
+            http://127.0.0.1:4173/ -o /dev/null
+
+          npm run test:blog:browser
+
+      - name: Prepare Vercel preview
+        run: node scripts/prepare-vercel-preview.mjs
+
+      - name: Deploy and verify Vercel preview
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+
+          : "${VERCEL_TOKEN:?Set the preview environment secrets}"
+          : "${VERCEL_ORG_ID:?Missing Vercel organization}"
+          : "${VERCEL_PROJECT_ID:?Missing Vercel project}"
+
+          preview=$(npx --yes vercel@50 deploy --prebuilt --yes --token "$VERCEL_TOKEN")
+
+          node scripts/verify-resume-downloads.mjs "$preview"
+          node scripts/verify-deployment.mjs "$preview"
+          node scripts/verify-deployed-blog.mjs "$preview"
+
+          echo "Verified preview: $preview" >> "$GITHUB_STEP_SUMMARY"
