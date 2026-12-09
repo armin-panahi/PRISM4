@@ -11,6 +11,9 @@
     border-color 220ms,
     box-shadow 220ms;
 }
+.card:lang(en) {
+  font-family: var(--font-sans);
+}
 .card:hover,
 .card:focus-within {
   border-color: var(--color-accent);

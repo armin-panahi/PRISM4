@@ -3,6 +3,9 @@
   isolation: isolate;
   padding-block: 28px 80px;
 }
+.page:lang(en) {
+  font-family: var(--font-sans);
+}
 .page::before {
   content: '';
   position: absolute;
@@ -78,7 +81,7 @@
 }
 @media (min-width: 1024px) {
   .header > :global(.prism-design) {
-    margin-left: 16px;
+    margin-inline-end: 16px;
   }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
