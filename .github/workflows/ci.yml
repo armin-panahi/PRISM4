@@ -64,7 +64,7 @@ jobs:
 
           curl -fsS --retry 10 --retry-all-errors --retry-delay 1 "$origin/" -o /tmp/home.html
 
-          for route in '/projects' '/team' '/projects?member=test'; do
+          for route in '/projects' '/team' '/projects?member=test' '/projects/example.v2'; do
             curl -fsS "$origin$route" -o /tmp/route.html
             cmp /tmp/home.html /tmp/route.html
           done
@@ -85,6 +85,8 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/assets/missing.js")" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/assets/missing.css")" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/resumes/missing.pdf")" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/fonts/missing.woff2")" = 404
+test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/brand/missing.png")" = 404
 
       - name: Verify static blog pages when integrated
         if: hashFiles('scripts/build-blog-index.mjs') != ''
