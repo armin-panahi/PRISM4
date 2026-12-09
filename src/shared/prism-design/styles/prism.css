@@ -132,6 +132,57 @@
   }
 }
 
+/* Brand the page scrollbar without exposing the hidden carousel scrollbars. */
+html {
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  scrollbar-width: thin;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+  html::-webkit-scrollbar {
+    width: 7px;
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+  }
+  html::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 999px;
+  }
+  html::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+}
+
+/* Only Home snaps. Short screens and reduced-motion users retain free scrolling. */
+html:has(.prism-home-main) {
+  scroll-snap-type: y proximity;
+}
+html:has(.prism-home-main) .prism-home-main > section[id] {
+  scroll-snap-align: start;
+}
+html:has(.prism-home-main) .prism-layout > .prism-design > footer {
+  scroll-snap-align: end;
+}
+@media (min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  html:has(.prism-home-main) {
+    scroll-snap-type: y mandatory;
+  }
+  .prism-home-main > section[id] {
+    scroll-snap-stop: always;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.prism-home-main) {
+    scroll-snap-type: none;
+  }
+}
+
 /* A screen-sized section is a minimum, never a fixed or clipped height. */
 .prism-layout .prism-home-main > section[id] {
   box-sizing: border-box;

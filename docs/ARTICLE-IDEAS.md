@@ -15,3 +15,15 @@ I wanted the search box to update the URL as I typed. If each change added a his
 Choosing a team member felt different. If I search for `shop` and then select a member, I want one press of Back to undo that selection while keeping `shop` in the box. So the member filter adds a history entry. Reload works in both cases because the page reads the current values from the URL.
 
 Code reference: [projects list page](../src/features/projects/pages/ProjectsListPage.tsx).
+
+## Sam - A3: How can CSS scroll snapping align sections without trapping the reader?
+
+I wanted the Home page to stop at the start of each section rather than halfway through one. The challenge was that a fixed header takes up part of the viewport, while some sections contain more content than fits on a small screen. I also needed normal scrolling on the other pages and a way to reach the footer.
+
+The solution uses the document itself as the scroll container. With `html:has(.prism-home-main)`, snapping applies only on Home. Each section uses `scroll-snap-align: start` and a scroll margin equal to the shared header height, so its top lands below the header rather than underneath it. The footer has its own end-aligned snap point.
+
+On viewports at least 768px wide and 700px high, `scroll-snap-type: y mandatory` and `scroll-snap-stop: always` keep vertical scrolling aligned to section boundaries. On smaller screens, `y proximity` allows the reader to scroll through longer sections instead of forcing every stop to a boundary. Snapping is disabled for reduced-motion preferences. The existing viewport-based minimum section heights let content grow naturally, and horizontal card carousels retain their own scrolling behavior.
+
+The article can compare a naive full-page snap implementation with the final responsive approach, using before-and-after scroll positions below the header and checking footer access, mobile reading, keyboard navigation and nested carousels.
+
+Code references: [shared layout and snapping rules](../src/shared/prism-design/styles/prism.css), [header height and scrollbar tokens](../src/shared/prism-design/styles/tokens.css), and [Home viewport styles](../src/features/home/pages/HomeViewport.css).
