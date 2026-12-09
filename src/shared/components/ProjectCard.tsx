@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { RouteLink } from './RouteLink'
 import type { ProjectCardProps } from './card-contracts'
 import { ProjectTags } from './ProjectTags'
 import { SocialIcon } from './SocialIcon'
@@ -29,14 +29,14 @@ export function ProjectCard({ project, members }: ProjectCardProps) {
         </div>
         <div className={styles.intro}>
           <h2 className={styles.title}>
-            <Link className={styles.titleLink} to={`/projects/${encodeURIComponent(project.id)}`}>
+            <RouteLink className={styles.titleLink} to={`/projects/${encodeURIComponent(project.id)}`}>
               <span className={styles.titleText} title={project.title}>
                 {project.title}
               </span>
               <span className={styles.arrow} aria-hidden="true">
                 ↖
               </span>
-            </Link>
+            </RouteLink>
           </h2>
           <p className={styles.summary}>{project.summary}</p>
         </div>
@@ -50,10 +50,10 @@ export function ProjectCard({ project, members }: ProjectCardProps) {
               <ul className={styles.members} aria-label="اعضای پروژه">
                 {members.map((member) => (
                   <li key={member.id}>
-                    <Link className={styles.memberLink} to={`/team/${encodeURIComponent(member.slug)}`}>
+                    <RouteLink className={styles.memberLink} to={`/team/${encodeURIComponent(member.slug)}`}>
                       {member.avatar && <img className={styles.avatar} src={member.avatar.thumbnail ?? member.avatar.src} alt="" width={28} height={28} loading="lazy" />}
                       <span>{member.name}</span>
-                    </Link>
+                    </RouteLink>
                   </li>
                 ))}
               </ul>

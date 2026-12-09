@@ -159,6 +159,23 @@ html {
   }
 }
 
+/* React Router captures the previous viewport and crossfades to the new route.
+   Same-page anchors retain native scrolling and the header/section geometry stays intact. */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
 /* Only Home snaps. Short screens and reduced-motion users retain free scrolling. */
 html:has(.prism-home-main) {
   scroll-snap-type: y proximity;

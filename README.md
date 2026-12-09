@@ -108,4 +108,6 @@ The [CI run for commit `f6b0a8d`](https://github.com/armin-panahi/PRISM4/actions
 
 Four generated PDF files and their download paths are present. Regeneration, final content completeness, full production browser QA, review approval, deployment and Lighthouse measurements must be verified on the integrated revision. The current task checklist is in [STARTUP.md](docs/STARTUP.md).
 
+Reported local production Home Lighthouse baseline (before the navigation transition follow-up): Performance 77 on mobile and 98 on desktop, as measured by Sam. The final integrated production audit remains pending.
+
 Required features include Home, member list, shared resume template, project list and details, blog list and details, 404 handling, responsive layouts, accessibility and shareable URL filters. Each member provides one article of about 250 words and their own resume PDF. The hero slider is a team choice. Dark mode, print resumes, Vitest, command palette, bilingual support, extra articles and Lighthouse scores are bonus work, not substitutes for core requirements. Confirm the final deadline with the mentor.

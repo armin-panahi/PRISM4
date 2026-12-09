@@ -27,3 +27,13 @@ On viewports at least 768px wide and 700px high, `scroll-snap-type: y mandatory`
 The article can compare a naive full-page snap implementation with the final responsive approach, using before-and-after scroll positions below the header and checking footer access, mobile reading, keyboard navigation and nested carousels.
 
 Code references: [shared layout and snapping rules](../src/shared/prism-design/styles/prism.css), [header height and scrollbar tokens](../src/shared/prism-design/styles/tokens.css), and [Home viewport styles](../src/features/home/pages/HomeViewport.css).
+
+## Sam - A4: How can View Transitions prevent abrupt jumps between React routes?
+
+While refining Home, I noticed that navigating from a lower section to another page could cause a visible jump. The outgoing page disappeared while the document was still scrolled down, and the destination then reset its scroll position.
+
+I introduced a shared RouteLink that opts into React Router's View Transition support for pathname changes. A short 220ms crossfade connects the old and new views, while SiteLayout resets the destination scroll position in a layout effect before the browser paints and preserves heading focus without additional scrolling.
+
+The transition is skipped for hash links, query-only filter updates, reduced-motion preferences and browsers without View Transition support. Existing Home scroll snapping remains unchanged. The article can compare a plain scroll reset with the crossfade approach and discuss browser support, accessibility and navigation from a deeply scrolled page.
+
+Code references: [RouteLink](../src/shared/components/RouteLink.tsx), [SiteLayout](../src/shared/layouts/SiteLayout.tsx), [transition styles](../src/shared/prism-design/styles/prism.css), and [navigation tests](../src/shared/components/RouteLink.test.tsx).
