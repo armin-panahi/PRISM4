@@ -1,7 +1,8 @@
 import { articleText } from '../../../shared/data/article-text'
 import { useEnglish } from '../../../shared/layouts/language'
 import { ArticleByline } from '../../../shared/components/ArticleByline'
-import { Link, useParams } from 'react-router'
+import { ArticleCard } from '../../../shared/components/ArticleCard'
+import { useParams } from 'react-router'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import { members } from '../../../shared/data/members'
 import { findArticle, suggestedArticles } from '../../../shared/data/selectors'
@@ -19,7 +20,7 @@ export function ArticlePage() {
   const author = members.find((member) => member.id === article.authorId)
   if (!author) throw new Error('نویسندهٔ مقاله در فهرست اعضا پیدا نشد.')
   const text = articleText(article, english)
-  const suggestions = suggestedArticles(article)
+  const suggestions = suggestedArticles(article).slice(0, 2)
 
   return (
     <article className={styles.story} aria-labelledby="page-title" data-document-description={text.summary}>
@@ -33,9 +34,6 @@ export function ArticlePage() {
         <h1 id="page-title" tabIndex={-1}>
           {text.title}
         </h1>
-        <div className={styles.storyByline}>
-          <ArticleByline article={article} author={author} />
-        </div>
       </header>
       {text.paragraphs.map((paragraph, index) => (
         <p key={index}>{paragraph}</p>
@@ -57,7 +55,7 @@ export function ArticlePage() {
         </figure>
       )}
       {article.sources && article.sources.length > 0 && (
-        <section className={styles.articleSection} aria-labelledby="article-sources">
+        <section className={`${styles.articleSection} ${styles.sources}`} aria-labelledby="article-sources">
           <h2 id="article-sources">{english ? 'Sources and further reference' : 'منابع و مطالعه تکمیلی'}</h2>
           <ul>
             {article.sources.map((source) => (
@@ -70,21 +68,22 @@ export function ArticlePage() {
           </ul>
         </section>
       )}
+      <div className={styles.storyByline}>
+        <ArticleByline article={article} author={author} maxTags={3} />
+      </div>
       {suggestions.length > 0 && (
-        <nav aria-labelledby="more-articles">
+        <nav className={styles.related} aria-labelledby="more-articles">
           <h2 id="more-articles">{english ? 'Further reading' : 'برای مطالعهٔ بیشتر'}</h2>
-          <ul>
-            {suggestions.map((suggestion) => (
-              <li key={suggestion.slug}>
-                <Link className={styles.relatedLink} to={`/blog/${encodeURIComponent(suggestion.slug)}`}>
-                  <img src={suggestion.cover || defaultCover} alt="" width={112} height={63} loading="lazy" />
-                  <span>
-                    <strong>{articleText(suggestion, english).title}</strong>
-                    <small>{articleText(suggestion, english).summary}</small>
-                  </span>
-                </Link>
-              </li>
-            ))}
+          <ul role="list">
+            {suggestions.map((suggestion) => {
+              const suggestionAuthor = members.find((member) => member.id === suggestion.authorId)
+              if (!suggestionAuthor) throw new Error('نویسندهٔ مقاله در فهرست اعضا پیدا نشد.')
+              return (
+                <li key={suggestion.slug}>
+                  <ArticleCard article={suggestion} author={suggestionAuthor} />
+                </li>
+              )
+            })}
           </ul>
         </nav>
       )}

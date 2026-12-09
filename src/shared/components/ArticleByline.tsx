@@ -16,10 +16,10 @@ const englishDate = new Intl.DateTimeFormat('en', {
   timeZone: 'UTC',
 })
 
-export function ArticleByline({ article, author, showAuthor = true, firstTagOnly = false }: ArticleCardProps & { firstTagOnly?: boolean }) {
+export function ArticleByline({ article, author, showAuthor = true, firstTagOnly = false, maxTags }: ArticleCardProps & { firstTagOnly?: boolean; maxTags?: number }) {
   const english = useEnglish()
   const text = articleText(article, english)
-  const tags = firstTagOnly ? text.tags.slice(0, 1) : text.tags
+  const tags = text.tags.slice(0, firstTagOnly ? 1 : maxTags)
   return (
     <div className={styles.byline}>
       <div className={styles.details}>
