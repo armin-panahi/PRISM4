@@ -2,12 +2,18 @@ import { execFileSync } from 'node:child_process'
 import process from 'node:process'
 import { build } from 'vite'
 
-execFileSync(process.execPath, ['scripts/generate-resumes.mjs'], {
+const resumes = 'scripts/generate-resumes.mjs'
+const blog = 'scripts/build-blog-index.mjs'
+
+// Resume generation must succeed before the production build.
+execFileSync(process.execPath, [resumes], {
   stdio: 'inherit',
 })
 
+// Preserve the existing Vite configuration and manifest.
 await build()
 
-execFileSync(process.execPath, ['scripts/build-blog-index.mjs'], {
+// Static blog generation must succeed after Vite creates its manifest.
+execFileSync(process.execPath, [blog], {
   stdio: 'inherit',
 })
