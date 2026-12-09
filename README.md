@@ -63,7 +63,7 @@ The report reads `dist/.vite/manifest.json` and traverses entry chunks and their
 - `src/shared/layouts`: `SiteLayout`, `BlogShell`, language context and preference helpers. `SiteLayout` owns the shared page shell; `BlogShell` only provides the blog reading surface.
 - `src/shared/prism-design`: integrated visual components, animation presets, hooks, translation dictionaries, design providers and scoped styles. Some Home card adapters are transitional and are scheduled for consolidation after PR #18.
 - `src/shared/styles/tokens.css`: base tokens used by existing feature styles.
-- `scripts`: blog validation/tests and production bundle reporting.
+- scripts: blog validation, static generation, resume generation, deployment verification, browser tests and production bundle reporting.
 - `public/resumes`: real member PDFs only; do not add fabricated resumes.
 - `.github/workflows/ci.yml`: quality checks on pushes to and PRs targeting `main` or `features`.
 
@@ -96,13 +96,15 @@ Assignments describe ownership, not completed contributions or review approval. 
 
 ## Delivery and verification status
 
-- Resume generation: implemented and all four generated PDFs verified.
-- Blog: static generation and article verification implemented in PR #21.
-- CI: quality checks and Docker smoke tests are passing on the latest reviewed CI/CD revision.
-- Vercel preview: manually deployed and verified, including direct routes, reloads, query parameters, resume downloads, static blog pages and 404 handling.
+- Resume generation: implemented; all four generated PDFs verified locally.
+- Blog: static generation, article rendering and browser verification implemented in PR #21.
+- CI: quality checks and Docker smoke tests are configured. Latest reviewed CI checks passed.
+- Vercel preview: manually deployed and locally/publicly verified, including direct routes, reloads, query parameters, resume downloads, static blog pages and 404 handling.
 - GitHub Pages: production workflow configured; first production release and live verification are pending.
+- Deployment verification: extended browser checks cover Persian and English, route navigation, reloads, query parameters and unknown routes.
+- Local verification: production build, TypeScript checks and all 22 deployment browser checks passed.
 - Final integration: PR #19 and PR #21 must be integrated into a single production build pipeline before release.
-- Final visual QA and automated deployment verification remain required before delivery.
+- Final visual QA and GitHub Pages production verification remain required before delivery.
 
 The hero slider is a team choice. Dark mode, print resumes, Vitest, command palette, bilingual support, extra articles and Lighthouse scores are bonus work, not substitutes for core requirements.
 
@@ -118,4 +120,6 @@ Pages serves 404.html for an unmatched deep link. That file boots the router at 
 
 Before releasing to main, build an integration revision containing the resume generator and static blog renderer. Run validation and TypeScript, generate the four resume PDFs, build Vite with its manifest, then render the static blog from that manifest. Install Chromium from the locked Playwright dependency before the build. The Docker browser and its system libraries live in the Node build stage.
 
-The Vercel preview workflow runs automatically for release pull requests from features to main and before production publishing on main. Configure VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID in the preview environment. The workflow builds on Ubuntu, deploys prebuilt static output to Vercel, and verifies resume downloads, browser navigation, and generated static blog pages. Production publishing requires successful preview verification.
+The Vercel preview workflow runs automatically for eligible release pull requests from features to main and before production publishing on main. Configure VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID in the preview environment. The workflow builds on Ubuntu, deploys prebuilt static output to Vercel, and verifies resume downloads, browser navigation and generated static blog pages.
+
+The GitHub Pages deployment job additionally downloads and inspects the published Pages artifact, verifies all four resume downloads, checks deployed static blog pages and runs the browser-based deployment verification script. These production checks must pass before delivery can be considered complete.

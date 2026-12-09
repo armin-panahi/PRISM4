@@ -136,6 +136,7 @@ jobs:
     needs: release-preview
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -150,6 +151,8 @@ jobs:
         env:
           SITE: ${{ steps.publish.outputs.page_url }}
         run: |
+          set -euo pipefail
+
           site="${SITE%/}"
           curl -fsSL --retry 5 --retry-all-errors "$site/" -o /tmp/home.html
           entry=$(grep -oE 'src="[^"]+\.js"' /tmp/home.html | head -1 | cut -d'"' -f2)
@@ -160,6 +163,7 @@ jobs:
           status=$(curl -sSL -w '%{http_code}' "$site/projects?member=test" -o /tmp/deep.html)
           [[ "$status" == 200 || "$status" == 404 ]]
           grep -Fq "$entry" /tmp/deep.html
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
@@ -168,6 +172,31 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      - name: Download published Pages artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: /tmp/pages-artifact
+
+      - name: Extract published build
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          tar -xf /tmp/pages-artifact/artifact.tar -C dist
+          test -s dist/index.html
+          test -s dist/blog/index.html
+          test -d dist/resumes
+
+      - name: Verify published resume downloads
+        env:
+          SITE: ${{ steps.publish.outputs.page_url }}
+        run: node scripts/verify-resume-downloads.mjs "$SITE"
+
+      - name: Verify published static blog pages
+        env:
+          SITE: ${{ steps.publish.outputs.page_url }}
+        run: node scripts/verify-deployed-blog.mjs "$SITE"
 
       - name: Install Chromium for deployment verification
         run: npx playwright install --with-deps chromium

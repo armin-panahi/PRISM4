@@ -9,7 +9,7 @@ export function TeamPage() {
   const priorityMember = members.find((member) => member.avatar)
 
   return (
-    <section className={styles.page} aria-labelledby="page-title" lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
+    <section className={styles.page} data-page="team" aria-labelledby="page-title" lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
       <header className={styles.header}>
         <div>
           <p className={styles.eyebrow}>{english ? 'Meet our team' : 'با تیم ما آشنا شوید'}</p>
