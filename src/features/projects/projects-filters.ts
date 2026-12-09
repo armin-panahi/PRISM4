@@ -36,7 +36,7 @@ export function filterProjectsByTags<T extends Pick<Project, 'tags'>>(
     const formatted_tags = tags.map((tag) => tag.toLowerCase().trim())
     projects = projects.filter((project) => {
       const projectTags = project.tags.map((tag) => tag.toLowerCase().trim())
-      return formatted_tags.some((tag) => projectTags.includes(tag))
+      return formatted_tags.every((tag) => projectTags.includes(tag))
     })
   }
   return projects

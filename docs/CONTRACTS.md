@@ -65,9 +65,9 @@ Home, members, resumes, projects, project details, blog, article details and cat
 
 React Router uses Data Mode. Routes are in `src/app/router/routes.tsx`; RouterProvider is in `src/App.tsx`. Shared modules do not depend on features or app. Unexpected-error pages do not expose internal error details. A test requiring the production route tree belongs at the app layer, as in `src/app/router/SiteLayout.integration.test.tsx`.
 
-Package C search matches text in a project's title or summary and ignores letter case. The filter accepts one member ID and zero or more tags. Selecting a member limits results to projects that include that member. Selecting tags limits results to projects with at least one matching tag, ignoring letter case. When both filters are active, a project must satisfy both. An empty member selection or tag list leaves that filter inactive.
+Package C search matches text in a project's title or summary and ignores letter case. The filter accepts one member ID and zero or more tags. Selecting a member limits results to projects that include that member. Selecting tags limits results to projects that include every selected tag (AND), ignoring letter case. When both filters are active, a project must satisfy both. An empty member selection or tag list leaves that filter inactive.
 
-The projects page uses `q` for search text, `member` for a member slug and one `tag` parameter per selected tag. For example, `?tag=HTML&tag=CSS` matches projects with either tag. The page resolves the member slug to an ID. Search typing replaces the current history entry. Changing the member or selected tags adds a history entry. The tag search box narrows the checkbox options locally. Selected tags stay active even when their checkboxes are hidden by that search.
+The projects page uses `q` for search text, `member` for a member slug and one `tag` parameter per selected tag. For example, `?tag=HTML&tag=CSS` matches projects containing both tags. The page resolves the member slug to an ID. Search typing replaces the current history entry. Changing the member or selected tags adds a history entry. The tag search box narrows the checkbox options locally. Selected tags stay active even when their checkboxes are hidden by that search.
 
 ## Verification and performance contract
 
