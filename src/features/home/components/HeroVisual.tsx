@@ -1,4 +1,8 @@
 import { Fragment, type CSSProperties } from 'react'
+import samPortrait from '../../../assets/hero/sam.webp'
+import amirhosseinPortrait from '../../../assets/hero/amirhossein.webp'
+import armanPortrait from '../../../assets/hero/arman.webp'
+import arminPortrait from '../../../assets/hero/armin.webp'
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from '../../../shared/prism-design/components/icons/index'
 import { GlassPrism } from '../../../shared/prism-design/components/brand/GlassPrism'
 import { MemberPhoto } from '../../../shared/prism-design/components/media/MemberPhoto'
@@ -10,9 +14,17 @@ import { useSwipe } from '../../../shared/prism-design/hooks/useSwipe'
 import { cn } from '../../../shared/prism-design/utils/cn'
 import type { HeroItem } from '../data/heroItems'
 import { useHeroSlider } from '../hooks/useHeroSlider'
+import styles from './HeroVisual.module.css'
 
-const BASE_SCALE = [0.94, 1, 0.97, 0.91]
-const LIFT = ['1%', '-1%', '0%', '2%']
+const BASE_SCALE = [1, 0.96, 0.94, 0.92]
+// Give the center portraits enough horizontal clearance during the active scale transition.
+const FOUR_MEMBER_OFFSETS = [-35.5, -9.5, 14, 37.5]
+const HERO_PORTRAITS: Partial<Record<string, string>> = {
+  'sam-ghorbani': samPortrait,
+  'amirhossein-feizi': amirhosseinPortrait,
+  'arman-gholamali': armanPortrait,
+  'armin-panahi': arminPortrait,
+}
 
 function Trails() {
   return (
@@ -68,10 +80,7 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
       onKeyDown={handlers.onKeyDown}
     >
       <div
-        className={cn(
-          'hero-scale-in max-md:border-line/75 max-md:shadow-card relative mx-auto aspect-[1/0.94] w-full max-w-[36rem] min-w-0 touch-pan-y overflow-hidden rounded-[1.6rem] max-md:border sm:aspect-[1/0.88] md:aspect-[1/0.92] md:rounded-[2rem] lg:max-w-none',
-          isLite ? 'max-md:bg-surface/94' : 'max-md:bg-surface/55 max-md:backdrop-blur-md',
-        )}
+        className={cn('hero-scale-in relative mx-auto w-full max-w-[36rem] min-w-0 touch-pan-y overflow-hidden rounded-[1.6rem] md:rounded-[2rem] lg:max-w-none', styles.stage)}
         style={{ '--d': '220ms' } as CSSProperties}
         {...swipe}
       >
@@ -94,16 +103,16 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
           </div>
         </div>
 
-        <div className={cn('pointer-events-none absolute -inset-[18%] rounded-full bg-[radial-gradient(closest-side,var(--slide-glow),transparent_72%)]', isHigh && 'px-layer [--k:9px]')} />
+        <div aria-hidden="true" className={cn(styles.glow, isHigh && 'px-layer [--k:9px]')} />
 
         {isHigh ? (
-          <svg viewBox="0 0 520 520" fill="none" aria-hidden="true" className="prism-orbit-slow pointer-events-none absolute inset-x-[6%] top-[-4%] size-[88%] opacity-40">
+          <svg viewBox="0 0 520 520" fill="none" aria-hidden="true" className="prism-orbit-slow pointer-events-none absolute inset-x-[6%] top-[-4%] size-[88%] opacity-20">
             <circle cx="260" cy="260" r="246" stroke="url(#hv-trail)" strokeWidth="0.9" strokeDasharray="6 14 28 14" />
             <circle cx="260" cy="260" r="218" className="stroke-indigo-400/20" strokeDasharray="2 12" />
           </svg>
         ) : null}
 
-        <div className={cn('pointer-events-none absolute inset-x-[4%] top-[7%] bottom-0 md:top-[4%]', isHigh && 'px-layer [--k:5px]')}>
+        <div className={cn('pointer-events-none absolute inset-x-[5%] top-[4%] bottom-[3%]', isHigh && 'px-layer [--k:5px]')}>
           <GlassPrism draw={isHigh} className="size-full" />
         </div>
 
@@ -116,14 +125,14 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
           </>
         ) : null}
 
-        <ul className={cn('absolute inset-0', isHigh && 'px-layer [--k:3px]')}>
+        <ul className={cn('absolute inset-0 z-10', isHigh && 'px-layer [--k:3px]')}>
           {items.map((item, i) => {
             const active = i === index
+            const portrait = HERO_PORTRAITS[item.member.id]
             const style = {
-              '--x': `${(i - (count - 1) / 2) * 16}%`,
+              '--x': `${count === 4 ? FOUR_MEMBER_OFFSETS[i] : (i - (count - 1) / 2) * (count > 1 ? 60 / (count - 1) : 0)}%`,
               '--s': BASE_SCALE[i] ?? 1,
-              '--ty': LIFT[i] ?? '0%',
-              zIndex: 20 - Math.abs(i - index),
+              zIndex: active ? 20 : 10 - i,
             } as CSSProperties
             return (
               <li key={item.slide.id}>
@@ -131,6 +140,7 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
                   type="button"
                   tabIndex={-1}
                   data-active={active}
+                  data-member-id={item.member.id}
                   onClick={() => slider.goTo(i)}
                   aria-label={fmt(s.show, {
                     name: item.member.name,
@@ -138,24 +148,30 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
                   })}
                   aria-current={active ? 'true' : undefined}
                   style={style}
-                  className={cn('cast-member cast-fade absolute bottom-0 aspect-[4/5] w-[46%] sm:w-[45%]', active ? 'cursor-default' : 'cursor-pointer')}
+                  className={cn(styles.portrait, active ? 'cursor-default' : 'cursor-pointer')}
                 >
                   <MemberPhoto
-                    member={item.member}
+                    member={portrait ? { ...item.member, image: portrait } : item.member}
                     accent={item.slide.accent}
-                    blend
+                    blend={!portrait}
                     loading="eager"
                     fetchPriority={i === 0 ? 'high' : 'low'}
-                    sizes="(min-width: 1024px) 24vw, (min-width: 768px) 30vw, 46vw"
+                    sizes="(min-width: 1024px) 23vw, (min-width: 768px) 26vw, 44vw"
                     className="size-full object-contain object-bottom"
                   />
+                  <span aria-hidden="true" className={styles.hitArea} />
                 </button>
               </li>
             )
           })}
         </ul>
 
-        <div aria-hidden="true" className="from-canvas/45 pointer-events-none absolute inset-x-0 bottom-0 z-25 h-10 bg-linear-to-t to-transparent" />
+        <div aria-hidden="true" className={styles.bottomFade} />
+        <div aria-hidden="true" className={styles.foregroundPrism}>
+          <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMax meet" className="size-full" fill="none">
+            <path d="M108 350 20 500H580L492 350" stroke="#ff9a45" strokeOpacity="0.5" strokeWidth="1.5" />
+          </svg>
+        </div>
       </div>
 
       {/* Caption & semantic focus strip */}

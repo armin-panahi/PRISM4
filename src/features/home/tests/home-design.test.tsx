@@ -1,5 +1,9 @@
 // @vitest-environment jsdom
 import type { ReactNode } from 'react'
+import samPortrait from '../../../assets/hero/sam.webp'
+import amirhosseinPortrait from '../../../assets/hero/amirhossein.webp'
+import armanPortrait from '../../../assets/hero/arman.webp'
+import arminPortrait from '../../../assets/hero/armin.webp'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -122,6 +126,25 @@ describe('Package A visual integration', () => {
       if (!author) throw new Error('Expected canonical author')
       const authorLink = articleCards[index]?.querySelector('a[href="/team/' + encodeURIComponent(author.slug) + '"]')
       expect(authorLink?.textContent).toBe(memberText(author, locale === 'en').name)
+    }
+  })
+
+  it.each(['fa', 'en'] as const)('uses the dedicated Hero portraits and selects the foreground member in %s', (locale) => {
+    const { container } = renderDesign(<HeroSection />, locale)
+    const expected = [
+      ['sam-ghorbani', samPortrait],
+      ['amirhossein-feizi', amirhosseinPortrait],
+      ['arman-gholamali', armanPortrait],
+      ['armin-panahi', arminPortrait],
+    ]
+    const portraits = Array.from(container.querySelectorAll<HTMLButtonElement>('#top button[data-member-id]'))
+    expect(portraits.map((button) => [button.dataset.memberId, button.querySelector('img')?.getAttribute('src')])).toEqual(expected)
+    expect(portraits[0]?.getAttribute('aria-current')).toBe('true')
+    for (const portrait of portraits) {
+      expect(portrait.querySelector('img')?.getAttribute('loading')).toBe('eager')
+      fireEvent.click(portrait)
+      expect(portrait.getAttribute('aria-current')).toBe('true')
+      expect(portraits.filter((button) => button.getAttribute('aria-current') === 'true')).toHaveLength(1)
     }
   })
 
