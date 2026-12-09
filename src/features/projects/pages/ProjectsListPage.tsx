@@ -146,9 +146,13 @@ export function ProjectsPage() {
           {filterControls}
         </ProjectFilterDrawer>
       )}
-      <h1 id="page-title" ref={headingRef} tabIndex={-1}>
-        پروژه ها
-      </h1>
+      <header className={styles.pageHeader} dir="rtl">
+        <p className={styles.pageEyebrow}>نگاهی به مسیر یادگیری تیم</p>
+        <h1 id="page-title" ref={headingRef} tabIndex={-1} data-document-title="پروژه ها | PRISM4">
+          از ایده تا اجرا، <br className={styles.titleBreak} />
+          <span>پروژه های تیم ما</span>.
+        </h1>
+      </header>
 
       <div className={styles.layout}>
         {!showDrawer && (
