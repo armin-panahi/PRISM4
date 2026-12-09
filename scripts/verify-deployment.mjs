@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict'
+import assert from 'node:assert/strict'
 import process from 'node:process'
 import console from 'node:console'
 import { URL } from 'node:url'
@@ -48,6 +48,11 @@ try {
 
     async function verifyHeading(selector) {
       const heading = page.locator(selector)
+
+      await page.waitForFunction(
+        (language) => globalThis.document.documentElement.lang === language,
+        locale,
+      )
 
       await heading.waitFor({ state: 'visible' })
 
