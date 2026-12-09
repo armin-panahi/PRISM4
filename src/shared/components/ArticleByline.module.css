@@ -62,7 +62,8 @@
   padding: 0;
   margin: 0;
 }
-.tag {
+.byline .tags .tag {
+  line-height: 1.8;
   max-width: 100%;
   padding: var(--article-byline-tag-padding, 3px 8px);
   border: 1px solid color-mix(in srgb, var(--article-accent, #ff6a00) 22%, transparent);
