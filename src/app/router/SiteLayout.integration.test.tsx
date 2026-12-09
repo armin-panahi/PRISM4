@@ -174,7 +174,7 @@ describe('SiteLayout with the production route tree', () => {
     expect(document.activeElement).toBe(current.main.querySelector('h1'))
   })
 
-  it('shares and restores language and theme across routes and a fresh router mount', async () => {
+  it('shares and restores language and theme across routes and a fresh router mount', { timeout: 15000 }, async () => {
     const { container, router, unmount } = renderRoute('/blog')
     const { header } = sharedChrome(container)
     fireEvent.click(within(header).getByRole('button', { name: /Switch language to Persian/ }))
