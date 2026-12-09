@@ -40,7 +40,6 @@ describe('validateContact', () => {
   })
 })
 
-
 describe('contact length validation', () => {
   it('rejects values exceeding the maximum length for every field', () => {
     const errors = validateContact({

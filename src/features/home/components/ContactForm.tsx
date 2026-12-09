@@ -87,20 +87,13 @@ function normalizeContactValues(values: ContactValues): ContactValues {
 }
 
 /**
- * Formspree accepts a browser FormData payload.
- * Do not set Content-Type manually: the browser must add the multipart boundary.
- */
-/**
  * Formspree accepts FormData from browsers. Do not set Content-Type manually:
  * the browser must add the multipart boundary.
  *
  * Formspree's documented AJAX success signal is response.ok. The JSON body is
  * parsed defensively for validation errors, but is not required for success.
  */
-async function submitToFormspree(
-  values: ContactValues,
-  locale: string,
-): Promise<FormspreeResponsePayload> {
+async function submitToFormspree(values: ContactValues, locale: string): Promise<FormspreeResponsePayload> {
   const formData = new FormData()
   formData.append('name', values.name)
   formData.append('email', values.email)
@@ -120,11 +113,7 @@ async function submitToFormspree(
   try {
     const result: unknown = await response.json()
 
-    if (
-      typeof result === 'object' &&
-      result !== null &&
-      !Array.isArray(result)
-    ) {
+    if (typeof result === 'object' && result !== null && !Array.isArray(result)) {
       payload = result as FormspreeResponsePayload
     }
   } catch {
@@ -132,9 +121,7 @@ async function submitToFormspree(
   }
 
   if (!response.ok || payload.ok === false) {
-    const error = new Error(
-      getHttpErrorMessage(response.status, locale),
-    ) as ContactSubmitError
+    const error = new Error(getHttpErrorMessage(response.status, locale)) as ContactSubmitError
 
     error.payload = payload
     error.status = response.status

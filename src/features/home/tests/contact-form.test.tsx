@@ -296,7 +296,6 @@ it('resets values and errors after success and allows a new message', async () =
   await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
 })
 
-
 it('handles a non-JSON HTTP error without crashing or clearing the form', async () => {
   const fetchMock = vi.fn().mockResolvedValue({
     ok: false,
