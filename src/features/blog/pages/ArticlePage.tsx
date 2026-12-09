@@ -5,6 +5,8 @@ import { Link, useParams } from 'react-router'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import { members } from '../../../shared/data/members'
 import { findArticle, suggestedArticles } from '../../../shared/data/selectors'
+import { Button } from '../../../shared/prism-design/components/ui/Button'
+import { ArrowRightIcon } from '../../../shared/prism-design/components/icons/index'
 import styles from './Blog.module.css'
 import defaultCover from '../../../assets/articles/related.svg'
 
@@ -21,7 +23,11 @@ export function ArticlePage() {
 
   return (
     <article className={styles.story} aria-labelledby="page-title" data-document-description={text.summary}>
-      <Link to="/blog">{english ? 'Back to blog' : 'بازگشت به وبلاگ'}</Link>
+      <div className={`prism-design ${styles.backButton}`} dir={english ? 'ltr' : 'rtl'}>
+        <Button to="/blog" variant="secondary" size="sm" leadingIcon={<ArrowRightIcon size={16} aria-hidden="true" className={styles.backIcon} />}>
+          {english ? 'Back to all articles' : 'بازگشت به همه مقالات'}
+        </Button>
+      </div>
       <header>
         <img className={styles.banner} src={article.cover || defaultCover} alt="" width={640} height={360} fetchPriority="high" />
         <h1 id="page-title" tabIndex={-1}>

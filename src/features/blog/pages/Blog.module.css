@@ -20,11 +20,58 @@
   margin-inline: auto;
   line-height: 2.05;
   overflow-wrap: anywhere;
-  padding: clamp(1.15rem, 4vw, 3.25rem);
+  --story-padding: clamp(1.15rem, 4vw, 3.25rem);
+  padding: var(--story-padding);
   border: 1px solid var(--color-border);
   border-radius: 1.5rem;
   background: var(--glass);
   backdrop-filter: blur(14px);
+}
+
+/* Move only the back button toward the article's logical top corner. */
+.backButton {
+  --back-inset: clamp(0.85rem, 2vw, 1.5rem);
+  position: relative;
+  inset-block-start: calc(var(--back-inset) - var(--story-padding));
+  margin-inline-start: calc(var(--back-inset) - var(--story-padding));
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* Keep the label and arrow white in the resting state only. */
+.story .backButton > a:not(:hover, :focus-visible),
+.story .backButton > a:not(:hover, :focus-visible) .backIcon {
+  color: #fff;
+}
+
+/* Animate the leading arrow toward the previous page in each language. */
+.backButton .backIcon {
+  --back-arrow-offset: 0px;
+  --back-arrow-rotation: 0deg;
+  transform: translateX(var(--back-arrow-offset)) rotate(var(--back-arrow-rotation));
+  transition: transform 200ms ease;
+}
+
+.backButton[dir='ltr'] .backIcon {
+  --back-arrow-rotation: 180deg;
+}
+
+.backButton[dir='rtl'] > a:is(:hover, :focus-visible) .backIcon {
+  --back-arrow-offset: 4px;
+}
+
+.backButton[dir='ltr'] > a:is(:hover, :focus-visible) .backIcon {
+  --back-arrow-offset: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backButton .backIcon {
+    transition: none;
+  }
+
+  .backButton[dir] > a:is(:hover, :focus-visible) .backIcon {
+    --back-arrow-offset: 0px;
+  }
 }
 
 .story header {
@@ -59,10 +106,6 @@
   height: 0.2rem;
   margin-block-end: var(--space-2);
   background: var(--accent-orange, #ff6a00);
-}
-
-.story > a {
-  color: var(--article-meta);
 }
 
 .story h1,
@@ -158,22 +201,6 @@
 .relatedLink small {
   display: block;
   color: var(--article-summary);
-}
-.story > a:first-of-type {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0.45rem 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.8rem;
-  background: var(--glass);
-  color: var(--color-text);
-  text-decoration: none;
-  font-weight: 650;
-}
-.story > a:first-of-type:hover,
-.story > a:first-of-type:focus-visible {
-  border-color: var(--article-accent);
 }
 @media (max-width: 40rem) {
   .grid {
