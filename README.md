@@ -1,8 +1,16 @@
 # PRISM4
 
+<p align="center">
+  <img src="src/assets/brand/prism4-logo.webp" alt="PRISM4 team emblem" width="144" height="144" />
+</p>
+
 PRISM4 is a four-person frontend bootcamp capstone: a collaborative team portfolio built with React, strict TypeScript, Vite, and React Router. The application includes a Home page, team directory and member details, project directory and details, a blog and article details, and 404 handling. The shared visual shell supports Persian (RTL), English (LTR), and light and dark themes. Individual feature content may have different translation coverage.
 
 This documentation describes the implementation in [PR #18](https://github.com/armin-panahi/PRISM4/pull/18), based on commit `f6b0a8d72073ebecc590eea67189b79bb91d9ad4`. The PR is under review and is not a statement that these changes have already been merged into `features`.
+
+## Brand identity
+
+The shared application shell uses the team-provided four-point interlocking emblem and the PRISM4 wordmark. See [Brand identity](docs/BRAND-IDENTITY.md) for asset locations, color references, accessibility guidance, and social-preview deployment requirements.
 
 ## Getting started
 
