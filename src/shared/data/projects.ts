@@ -1,3 +1,26 @@
+import samMarketCover from '../../assets/projects/sam-market.webp'
+import prism4Cover from '../../assets/projects/prism4.webp'
+import shahravaCover from '../../assets/projects/shahrava.webp'
+import martoCover from '../../assets/projects/marto.webp'
+import strategicShopCover from '../../assets/projects/strategic-shop.webp'
+import sabzkaleCover from '../../assets/projects/sabzkale.webp'
+import atlasWorkspaceCover from '../../assets/projects/atlas-workspace.webp'
+import startupPortalCover from '../../assets/projects/startup-portal.webp'
+import molecularPlanetCover from '../../assets/projects/molecular-planet.webp'
+import neonAirHockeyCover from '../../assets/projects/neon-air-hockey.webp'
+import beautyClinicCover from '../../assets/projects/beauty-clinic.webp'
+import safirsazanCover from '../../assets/projects/safirsazan.webp'
+import b2bAzadCover from '../../assets/projects/b2b-azad.webp'
+import arminPortfolioCover from '../../assets/projects/armin-portfolio.webp'
+import resumeTemplateCover from '../../assets/projects/resume-template.webp'
+import novaCalculatorCover from '../../assets/projects/nova-calculator.webp'
+import lifeFlowCover from '../../assets/projects/life-flow.webp'
+import gleamGameCover from '../../assets/projects/gleam-game.webp'
+import arisaShopCover from '../../assets/projects/arisa-shop.webp'
+import samPortfolioCover from '../../assets/projects/sam-portfolio.webp'
+import dataMiningCover from '../../assets/projects/data-mining.webp'
+import computerSimulationCover from '../../assets/projects/computer-simulation.webp'
+import urlShortenerCover from '../../assets/projects/url-shortener.webp'
 import type { Project } from '../types/content'
 
 // Canonical portfolio records curated from public member repositories and their source documentation.
@@ -24,6 +47,7 @@ export const projects: readonly Project[] = [
       'Fuse.js',
     ],
     memberIds: ['sam-ghorbani'],
+    image: { src: samMarketCover, alt: 'Sam Market grocery storefront screenshot' },
     links: {
       repository: 'https://github.com/Sami-gh05/tdd-shop',
       live: 'https://sam-market.vercel.app/',
@@ -49,6 +73,7 @@ export const projects: readonly Project[] = [
       'GitHub Actions',
     ],
     memberIds: ['arman-gholamali', 'armin-panahi', 'sam-ghorbani', 'amirhossein-feizi'],
+    image: { src: prism4Cover, alt: 'PRISM4 team portfolio home page screenshot' },
     links: {
       repository: 'https://github.com/armin-panahi/PRISM4',
     },
@@ -71,6 +96,7 @@ export const projects: readonly Project[] = [
       'PWA',
     ],
     memberIds: ['arman-gholamali'],
+    image: { src: shahravaCover, alt: 'Shahrava interactive city explorer screenshot' },
     links: {
       repository: 'https://github.com/ArmanGhM/shahrava-app',
       live: 'https://shahrava-app.vercel.app',
@@ -94,6 +120,7 @@ export const projects: readonly Project[] = [
       'GitHub Actions',
     ],
     memberIds: ['amirhossein-feizi'],
+    image: { src: martoCover, alt: 'MARTO grocery storefront screenshot' },
     links: {
       repository: 'https://github.com/A-H-FEIZI/dry-shop',
       live: 'https://dry-shop-sepia.vercel.app',
@@ -108,6 +135,7 @@ export const projects: readonly Project[] = [
     learnings: ['اعتبارسنجی داده خارجی', 'مدیریت وضعیت خرید', 'اجرای Docker'],
     tags: ['React', 'TypeScript', 'Vite', 'Zustand', 'TanStack Router', 'Docker', 'REST API'],
     memberIds: ['armin-panahi'],
+    image: { src: strategicShopCover, alt: 'Armin Supermarket product catalog screenshot' },
     links: {
       repository: 'https://github.com/armin-panahi/strategic-shop',
       live: 'https://strategic-shop.vercel.app/',
@@ -122,6 +150,7 @@ export const projects: readonly Project[] = [
     learnings: ['معماری لایه ای', 'TypeScript سخت گیرانه', 'مدیریت خطا'],
     tags: ['React', 'TypeScript', 'Vite', 'CSS', 'Fuse.js', 'Swiper', 'REST API'],
     memberIds: ['arman-gholamali'],
+    image: { src: sabzkaleCover, alt: 'Sabzkale grocery storefront screenshot' },
     links: {
       repository: 'https://github.com/ArmanGhM/shop-deep-module',
       live: 'https://shop-deep-module.vercel.app',
@@ -136,6 +165,7 @@ export const projects: readonly Project[] = [
     learnings: ['رابط دوزبانه', 'کامپوننت های مدیریتی', 'مصورسازی داده'],
     tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Chart.js', 'Express'],
     memberIds: ['arman-gholamali'],
+    image: { src: atlasWorkspaceCover, alt: 'Atlas Workspace bilingual company portal screenshot' },
     links: {
       repository: 'https://github.com/ArmanGhM/Bilingual-Company-Portal',
       live: 'https://test-app-md.vercel.app',
@@ -150,6 +180,7 @@ export const projects: readonly Project[] = [
     learnings: ['مسیریابی', 'تفکیک بخش عمومی و خصوصی', 'مدیریت زبان و تم'],
     tags: ['React', 'JavaScript', 'React Router', 'Tailwind CSS', 'i18next', 'Vite'],
     memberIds: ['arman-gholamali'],
+    image: { src: startupPortalCover, alt: 'Startup Digital digital twin platform screenshot' },
     links: {
       repository: 'https://github.com/ArmanGhM/startMpv',
       live: 'https://startup-digtale.vercel.app',
@@ -204,6 +235,7 @@ export const projects: readonly Project[] = [
     learnings: ['رندر سه بعدی', 'پردازش ژست دست', 'طراحی تعامل'],
     tags: ['JavaScript', 'Three.js', 'MediaPipe', 'WebGL', 'HTML', 'CSS'],
     memberIds: ['armin-panahi'],
+    image: { src: molecularPlanetCover, alt: 'Molecular Planet WebGL molecular visualization' },
     links: {
       repository: 'https://github.com/armin-panahi/Molecular-Planet',
       live: 'https://armin-panahi.github.io/Molecular-Planet/',
@@ -218,6 +250,7 @@ export const projects: readonly Project[] = [
     learnings: ['حلقه اجرای بازی', 'فیزیک برخورد', 'رندر Canvas'],
     tags: ['JavaScript', 'HTML', 'CSS', 'Canvas'],
     memberIds: ['armin-panahi'],
+    image: { src: neonAirHockeyCover, alt: 'Neon Air Hockey Canvas game menu screenshot' },
     links: {
       repository: 'https://github.com/armin-panahi/hockey-game',
       live: 'https://armin-panahi.github.io/hockey-game/',
@@ -232,6 +265,7 @@ export const projects: readonly Project[] = [
     learnings: ['طراحی Mobile-first', 'رابط RTL', 'ساختار محتوای وب'],
     tags: ['HTML', 'CSS', 'JavaScript', 'RTL'],
     memberIds: ['armin-panahi'],
+    image: { src: beautyClinicCover, alt: 'Beauty clinic website hero screenshot' },
     links: {
       repository: 'https://github.com/armin-panahi/dr-aligolpour.ir',
       live: 'https://armin-panahi.github.io/dr-aligolpour.ir/',
@@ -246,6 +280,7 @@ export const projects: readonly Project[] = [
     learnings: ['وب سایت چندصفحه ای', 'فیلتر داده آگهی', 'طراحی واکنش گرا'],
     tags: ['HTML', 'CSS', 'JavaScript'],
     memberIds: ['armin-panahi'],
+    image: { src: safirsazanCover, alt: 'Safirsazan real estate website screenshot' },
     links: {
       repository: 'https://github.com/armin-panahi/safirsazan.ir',
     },
@@ -259,6 +294,7 @@ export const projects: readonly Project[] = [
     learnings: ['رابط کسب و کار', 'ساختار محتوا', 'چیدمان واکنش گرا'],
     tags: ['HTML', 'CSS', 'JavaScript'],
     memberIds: ['armin-panahi'],
+    image: { src: b2bAzadCover, alt: 'B2B Azad marketplace landing page screenshot' },
     links: {
       repository: 'https://github.com/armin-panahi/b2b-azad',
     },
@@ -272,6 +308,7 @@ export const projects: readonly Project[] = [
     learnings: ['طراحی پورتفولیو', 'محتوای حرفه ای', 'طراحی RTL'],
     tags: ['HTML', 'CSS', 'JavaScript'],
     memberIds: ['armin-panahi'],
+    image: { src: arminPortfolioCover, alt: 'Armin Panahi portfolio content screenshot' },
     links: {
       repository: 'https://github.com/armin-panahi/arminpanahi.ir',
       live: 'https://arminpanahi.ir/',
@@ -286,6 +323,7 @@ export const projects: readonly Project[] = [
     learnings: ['رندر مبتنی بر داده', 'قالب قابل استفاده مجدد', 'پشتیبانی RTL'],
     tags: ['JavaScript', 'Vite', 'Tailwind CSS', 'HTML', 'CSS'],
     memberIds: ['armin-panahi'],
+    image: { src: resumeTemplateCover, alt: 'Persian personal resume template screenshot' },
     links: {
       repository: 'https://github.com/armin-panahi/personal-resume-template',
       live: 'https://armin-panahi.github.io/personal-resume-template/',
@@ -300,6 +338,7 @@ export const projects: readonly Project[] = [
     learnings: ['تفکیک ماژول ها', 'ذخیره سازی محلی', 'طراحی PWA'],
     tags: ['HTML', 'CSS', 'JavaScript', 'PWA'],
     memberIds: ['armin-panahi'],
+    image: { src: novaCalculatorCover, alt: 'NOVA Calculator application screenshot' },
     links: {
       repository: 'https://github.com/armin-panahi/nova-calculator',
       live: 'https://armin-panahi.github.io/nova-calculator/',
@@ -314,6 +353,7 @@ export const projects: readonly Project[] = [
     learnings: ['معماری ماژولار', 'مدیریت رویداد', 'طراحی داشبورد'],
     tags: ['HTML', 'CSS', 'JavaScript'],
     memberIds: ['armin-panahi'],
+    image: { src: lifeFlowCover, alt: 'LifeOS personal productivity dashboard screenshot' },
     links: {
       repository: 'https://github.com/armin-panahi/life-flow',
     },
@@ -327,6 +367,7 @@ export const projects: readonly Project[] = [
     learnings: ['مدیریت وضعیت بازی', 'طراحی تعامل', 'ساخت بازی مرورگری'],
     tags: ['HTML', 'CSS', 'JavaScript'],
     memberIds: ['armin-panahi'],
+    image: { src: gleamGameCover, alt: 'GLEAM jewel puzzle game menu screenshot' },
     links: {
       repository: 'https://github.com/armin-panahi/gleam-game',
       live: 'https://armin-panahi.github.io/gleam-game/',
@@ -341,6 +382,10 @@ export const projects: readonly Project[] = [
     learnings: ['چیدمان فروشگاه', 'استایل دهی وب', 'رفتار عناصر صفحه'],
     tags: ['HTML', 'CSS', 'JavaScript'],
     memberIds: ['armin-panahi'],
+    image: {
+      src: arisaShopCover,
+      alt: 'Arisa Shop storefront design reference from the repository',
+    },
     links: {
       repository: 'https://github.com/armin-panahi/arisa-shop',
     },
@@ -354,6 +399,7 @@ export const projects: readonly Project[] = [
     learnings: ['طراحی پورتفولیو', 'چیدمان واکنش گرا', 'انتشار با GitHub Pages'],
     tags: ['HTML', 'CSS', 'JavaScript'],
     memberIds: ['sam-ghorbani'],
+    image: { src: samPortfolioCover, alt: 'Sam Ghorbani portfolio home page screenshot' },
     links: {
       repository: 'https://github.com/Sami-gh05/personal-portfolio-website',
       live: 'https://sami-gh05.github.io/personal-portfolio-website/',
@@ -369,6 +415,10 @@ export const projects: readonly Project[] = [
     learnings: ['پیش پردازش داده', 'تحلیل اکتشافی', 'ارزیابی مدل'],
     tags: ['Python', 'Jupyter Notebook', 'Pandas', 'NumPy', 'scikit-learn', 'Data Mining'],
     memberIds: ['sam-ghorbani'],
+    image: {
+      src: dataMiningCover,
+      alt: 'Actual correlation heatmap and ROC curves from the data mining notebooks',
+    },
     links: {
       repository: 'https://github.com/Sami-gh05/Data-Mining-projects',
     },
@@ -383,6 +433,10 @@ export const projects: readonly Project[] = [
     learnings: ['مدل سازی آماری', 'تحلیل سری زمانی', 'نمونه گیری مونت کارلو'],
     tags: ['Python', 'Jupyter Notebook', 'Pandas', 'NumPy', 'SciPy', 'statsmodels', 'Matplotlib'],
     memberIds: ['sam-ghorbani'],
+    image: {
+      src: computerSimulationCover,
+      alt: 'Actual website traffic and sampling plots from the simulation notebooks',
+    },
     links: {
       repository: 'https://github.com/Sami-gh05/Computer-Simulation-Projects',
     },
@@ -424,6 +478,10 @@ export const projects: readonly Project[] = [
     learnings: ['طراحی REST API', 'معماری لایه ای', 'مدیریت خطا'],
     tags: ['Python', 'FastAPI', 'Alembic', 'REST API'],
     memberIds: ['sam-ghorbani'],
+    image: {
+      src: urlShortenerCover,
+      alt: 'Postman API request and response for the URL shortener',
+    },
     links: {
       repository: 'https://github.com/Sami-gh05/URL-Shortener',
     },
