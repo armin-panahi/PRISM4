@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" rx="20" fill="#101b30"/>
+  <text x="32" y="46" fill="#8bd8ff" font-family="sans-serif" font-size="17">REACT × TYPESCRIPT</text>
+  <text x="32" y="91" fill="#fff" font-family="sans-serif" font-size="30">Type Safe Router</text>
+  <path d="M110 190H530" stroke="#75c7ff" stroke-width="3"/>
+  <rect x="24" y="150" width="184" height="80" rx="12" fill="#203653" stroke="#75c7ff"/><text x="116" y="195" text-anchor="middle" fill="#fff" font-family="monospace" font-size="15">/users/:id</text>
+  <rect x="228" y="150" width="184" height="80" rx="12" fill="#203653" stroke="#75c7ff"/><text x="320" y="195" text-anchor="middle" fill="#fff" font-family="monospace" font-size="15">infer</text>
+  <rect x="432" y="150" width="184" height="80" rx="12" fill="#203653" stroke="#75c7ff"/><text x="524" y="195" text-anchor="middle" fill="#fff" font-family="monospace" font-size="15">{ id: string }</text>
+  <text x="32" y="322" fill="#a9bfd8" font-family="sans-serif" font-size="16">PRISM4 · Arman Gholamali</text>
+</svg>
