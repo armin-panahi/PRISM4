@@ -27,7 +27,36 @@ interface FormspreeResponsePayload {
   errors?: FormspreeErrorItem[]
 }
 
+interface ContactSubmitError extends Error {
+  payload?: FormspreeResponsePayload
+  status?: number
+}
+
 const EMPTY: ContactValues = { name: '', email: '', subject: '', message: '' }
+
+/**
+ * Returns a localized, human-readable message for a given HTTP status code.
+ * Used as a fallback when Formspree does not provide an explicit `payload.error`.
+ */
+function getHttpErrorMessage(status: number, locale: string): string {
+  const isFa = locale === 'fa'
+
+  const messages: Record<number, string> = {
+    400: isFa ? 'اطلاعات ارسال‌شده نامعتبر است. لطفاً فیلدها را بررسی کنید.' : 'The submitted data is invalid. Please review the fields.',
+    403: isFa ? 'دسترسی به این فرم محدود شده است. لطفاً بعداً تلاش کنید.' : 'Access to this form is restricted. Please try again later.',
+    404: isFa ? 'سرویس فرم در دسترس نیست.' : 'The form service is unavailable.',
+    422: isFa ? 'اطلاعات فرم قابل پردازش نیست. لطفاً مقادیر را بررسی کنید.' : 'The form data could not be processed. Please review the values.',
+    429: isFa ? 'تعداد درخواست‌ها زیاد است. لطفاً چند دقیقه صبر کنید و دوباره تلاش کنید.' : 'Too many requests. Please wait a few minutes and try again.',
+    500: isFa ? 'خطای سرور. لطفاً بعداً دوباره تلاش کنید.' : 'Server error. Please try again later.',
+    503: isFa ? 'سرویس موقتاً در دسترس نیست. لطفاً دوباره تلاش کنید.' : 'The service is temporarily unavailable. Please try again.',
+  }
+
+  return messages[status] ?? (isFa ? 'ارسال پیام ناموفق بود. لطفاً دوباره تلاش کنید.' : 'Failed to send the message. Please try again.')
+}
+
+function getNetworkErrorMessage(locale: string): string {
+  return locale === 'fa' ? 'خطای شبکه. اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.' : 'Network error. Please check your internet connection and try again.'
+}
 
 function Field({ id, label, meta, error, children }: { id: string; label: string; meta?: string; error?: string; children: ReactNode }) {
   return (
@@ -48,7 +77,7 @@ function Field({ id, label, meta, error, children }: { id: string; label: string
   )
 }
 
-async function submitToFormspree(values: ContactValues): Promise<FormspreeResponsePayload> {
+async function submitToFormspree(values: ContactValues, locale: string): Promise<FormspreeResponsePayload> {
   const response = await fetch(FORMSPREE_ENDPOINT, {
     method: 'POST',
     headers: {
@@ -58,7 +87,7 @@ async function submitToFormspree(values: ContactValues): Promise<FormspreeRespon
     body: JSON.stringify(values),
   })
 
-  let payload: FormspreeResponsePayload
+  let payload: FormspreeResponsePayload = {}
   try {
     payload = (await response.json()) as FormspreeResponsePayload
   } catch {
@@ -66,10 +95,9 @@ async function submitToFormspree(values: ContactValues): Promise<FormspreeRespon
   }
 
   if (!response.ok) {
-    const err = new Error(payload.error || 'Formspree submission failed') as Error & {
-      payload?: FormspreeResponsePayload
-    }
+    const err = new Error(payload.error || getHttpErrorMessage(response.status, locale)) as ContactSubmitError
     err.payload = payload
+    err.status = response.status
     throw err
   }
 
@@ -86,6 +114,9 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
   const [serverErrorMessage, setServerErrorMessage] = useState<string | null>(null)
   const [status, setStatus] = useState<Status>('idle')
 
+  // Synchronous double-submit guard. The `disabled` button is a UX hint,
+  // but the ref is the real lock — clicks queued within a single tick are
+  // rejected here before any network call is made.
   const submittingRef = useRef(false)
   const nameRef = useRef<HTMLInputElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
@@ -113,6 +144,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
   }
 
   const executeSubmit = async () => {
+    // Guard against concurrent submissions (double-click, Enter key, etc.).
     if (submittingRef.current || status === 'sending') return
 
     const found = validateContact(values)
@@ -133,12 +165,25 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
       if (onSubmit) {
         await onSubmit(values)
       } else {
-        await submitToFormspree(values)
+        await submitToFormspree(values, locale)
       }
       setValues(EMPTY)
       setStatus('sent')
+      // Restore focus to the first field so screen-reader users can
+      // immediately compose a new message after a successful send.
+      requestAnimationFrame(() => nameRef.current?.focus())
     } catch (err) {
-      const payload = (err as { payload?: FormspreeResponsePayload } | null)?.payload
+      // Network error: fetch() throws TypeError when offline or blocked by CORS.
+      if (err instanceof TypeError || (err instanceof Error && err.name === 'TypeError')) {
+        setServerErrorMessage(getNetworkErrorMessage(locale))
+        setStatus('error')
+        return
+      }
+
+      const payload = (err as ContactSubmitError | null)?.payload
+      const httpStatus = (err as ContactSubmitError | null)?.status
+
+      // Map Formspree per-field validation errors back to inputs.
       if (payload?.errors && Array.isArray(payload.errors)) {
         const mapped: ServerFieldErrors = {}
         for (const item of payload.errors) {
@@ -150,11 +195,22 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
         const firstServerInvalid = CONTACT_FIELDS.find((field) => mapped[field])
         if (firstServerInvalid) focusField(firstServerInvalid)
       }
+
+      // Priority for the top-level message:
+      //   1. explicit Formspree message (payload.error)
+      //   2. HTTP-status-specific message (429, 500, etc.)
+      //   3. generic fallback
       if (payload?.error) {
         setServerErrorMessage(payload.error)
+      } else if (httpStatus) {
+        setServerErrorMessage(getHttpErrorMessage(httpStatus, locale))
+      } else {
+        setServerErrorMessage(locale === 'fa' ? 'ارسال پیام ناموفق بود. لطفاً دوباره تلاش کنید.' : 'Failed to send the message. Please try again.')
       }
       setStatus('error')
     } finally {
+      // Always release the lock, in both success and failure paths,
+      // so the user can retry without reloading the page.
       submittingRef.current = false
     }
   }
@@ -170,7 +226,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
     setServerErrors({})
     setServerErrorMessage(null)
     setStatus('idle')
-    nameRef.current?.focus()
+    requestAnimationFrame(() => nameRef.current?.focus())
   }
 
   const fieldError = (field: ContactField) => {
