@@ -1,4 +1,5 @@
 import { RouteLink } from './RouteLink'
+import { CardTitleWords } from './CardTitleWords'
 import type { ProjectCardProps } from './card-contracts'
 import { ProjectTags } from './ProjectTags'
 import { SocialIcon } from './SocialIcon'
@@ -31,7 +32,7 @@ export function ProjectCard({ project, members }: ProjectCardProps) {
           <h2 className={styles.title}>
             <RouteLink className={styles.titleLink} to={`/projects/${encodeURIComponent(project.id)}`}>
               <span className={styles.titleText} title={project.title}>
-                {project.title}
+                <CardTitleWords title={project.title} />
               </span>
               <span className={styles.arrow} aria-hidden="true">
                 ↖

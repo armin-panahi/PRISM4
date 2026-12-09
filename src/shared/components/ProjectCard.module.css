@@ -144,6 +144,9 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition:
+    color 220ms,
+    transform 220ms;
 }
 
 .titleLink::after {
@@ -277,6 +280,11 @@
   object-fit: cover;
 }
 
+.card:focus-within .titleText {
+  color: var(--accent-text);
+  transform: translateY(-2px);
+}
+
 .titleLink:focus-visible .arrow {
   background: var(--color-accent);
   color: var(--color-background);
@@ -293,8 +301,9 @@
     transform: scale(1.12);
   }
 
-  .titleLink:hover {
-    color: var(--color-accent);
+  .card:hover .titleText {
+    color: var(--accent-text);
+    transform: translateY(-2px);
   }
 
   .memberLink:hover {
@@ -312,12 +321,15 @@
   .card,
   .image,
   .placeholder,
+  .titleText,
   .arrow {
     transition: none;
   }
 
   .card:hover .image,
-  .card:hover .placeholder {
+  .card:hover .placeholder,
+  .card:hover .titleText,
+  .card:focus-within .titleText {
     transform: none;
   }
 }
