@@ -10,6 +10,8 @@ jobs:
   preview:
     runs-on: ubuntu-latest
     environment: preview
+    env:
+      PRISM_BASE_PATH: /
 
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +33,22 @@ jobs:
           test -s dist/blog/index.html
           node scripts/verify-resume-downloads.mjs
           node --test scripts/verify-static-blog.mjs
-          node scripts/prepare-vercel-preview.mjs
+
+      - name: Verify integrated blog in browser
+        run: |
+          set -euo pipefail
+
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 1 \
+            http://127.0.0.1:4173/ -o /dev/null
+
+          npm run test:blog:browser
+
+      - name: Prepare Vercel preview
+        run: node scripts/prepare-vercel-preview.mjs
 
       - name: Deploy and verify Vercel preview
         env:

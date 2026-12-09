@@ -204,3 +204,92 @@ The deployment review added a Chromium-enabled Docker builder and a Vercel prebu
 - The updated GitHub Pages deployment workflow has not yet been executed.
 - Final static blog integration remains pending PR #21.
 - Published artifact extraction and production file comparisons remain unverified.
+
+## Blog article drafts — 2026-12-06
+
+- Codex drafted Persian and English articles for Amirhossein Feizi to review, using the recorded blog Lighthouse measurements and a worked example of SPA deep-link troubleshooting. Each draft links to the relevant official documentation.
+
+## Blog performance and reading view
+
+- Codex built a static, bilingual production listing from the existing blog components, prioritized the first cover, and optimized the font and card layout.
+- The six-article mobile Lighthouse baseline scored 70, 74 and 67. The separate-cover comparison scored 86, 75 and 91.
+- Codex revised the Lighthouse article using these measurements and moved the author and date below the article, with cover images and summaries on related links.
+- These measurements are historical and do not represent the final integrated implementation.
+
+## Blog review follow-up
+
+- Codex updated the shared card and routing, added tests against generated HTML, and checked the layout boundary against Package A's PR #6.
+- Package A confirmation and live deployment verification were pending at the time of the original review.
+
+## PR #21 — Final verification follow-up
+
+- Member: Amirhossein Feizi.
+- AI tool: ChatGPT.
+- Integrated member resume generation into the blog build.
+- Extended static asset and real-browser verification.
+- Verified shared typography and font coverage.
+- Evaluated hydration and route-level code splitting.
+- Reverted experimental router changes after integration regressions.
+- Recorded the Lighthouse baseline and remaining performance limitations.
+- The reported local npm run check passed with 75 tests before the latest features integration.
+- Final CI/CD integration and deployment verification remain pending.
+
+## PR #21 — Final review corrections — 2026-12-09
+
+- Member: Amirhossein Feizi.
+- AI tool: ChatGPT.
+- Addressed the final review feedback from Armin Panahi and Sam Ghorbani.
+- Preserved the favicon and document title corrections introduced in commit `61a5335`.
+- Extended manifest CSS traversal to include dynamic imports, ensuring lazy-loaded blog styles are included in the generated static stylesheet.
+- Corrected browser assertions to distinguish the primary article from related ArticleCard elements.
+- Corrected related article selectors to count only direct list items and wait for visible content.
+- Preserved the maximum of two related articles without weakening the assertions.
+
+### Verification
+
+- Production builds passed under both `/` and `/PRISM4/`.
+- All eight static verification tests passed under both base paths.
+- All 32 browser verification tests passed under each base path.
+- Verified direct navigation, reloads, metadata, favicons, images, fonts, language and theme persistence, responsive navigation, related articles, back navigation and unknown article routes.
+- Confirmed that lazy-loaded blog CSS is included in the generated stylesheet.
+- Tests were executed locally by Amirhossein Feizi using Playwright and Node.js.
+
+### Remaining limitations
+
+- Recursive dynamic import traversal may include CSS from other features.
+- Static pages use Persian as the initial locale and React createRoot for client rendering.
+- Additional hydration and Lighthouse optimization are non-blocking follow-up work.
+- Final CI/CD integration, Docker static blog verification and automated production deployment remain pending.
+- No new Lighthouse score or complete manual visual QA result is claimed.
+
+## PR #19 and PR #21 integration — 2026-12-09
+
+- Member: Amirhossein Feizi.
+- AI tool: ChatGPT.
+- Synchronized the CI/CD branch with features after PR #21 was merged.
+- Resolved integration conflicts while preserving both PRs' implementation and documentation.
+- Consolidated the production build into a single mandatory pipeline.
+- Preserved Vite configuration and manifest generation.
+- Made resume generation and static blog generation mandatory.
+- Removed conditional Chromium installation from the Docker build.
+- Made Docker static blog verification mandatory.
+- Added the documented npm run test:blog:browser command.
+- Integrated browser verification into the Pages quality job and Vercel release preview workflow.
+
+### Verification
+
+- All 130 automated tests passed on the integrated local revision.
+- All 32 blog browser tests passed at the root base path.
+- All 22 deployment browser checks passed across Persian and English.
+- All seven generated static blog pages matched the locally served HTML.
+- All four generated resume downloads passed verification.
+- Prettier, ESLint, TypeScript and Git diff checks passed.
+- No browser runtime errors were detected during deployment verification.
+
+### Remaining limitations
+
+- Clean installation and integrated Pages base-path verification passed. All 130 automated tests, 32 blog browser tests and 22 deployment browser checks passed at /PRISM4/. All four resume downloads and seven static blog pages passed local verification.
+- The updated Docker and GitHub Actions workflows have not yet been executed.
+- Automated Vercel release preview and GitHub Pages production verification remain pending.
+- Member and project detail deployment browser coverage remains follow-up work.
+- No new Lighthouse score or complete manual visual QA result is claimed.

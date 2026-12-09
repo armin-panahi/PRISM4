@@ -14,5 +14,6 @@ export interface ProjectCardProps {
 }
 export interface ArticleCardProps {
   article: Article
+  showAuthor?: boolean
   author: Member
 }

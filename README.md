@@ -6,7 +6,7 @@
 
 PRISM4 is a four-person frontend bootcamp capstone: a collaborative team portfolio built with React, strict TypeScript, Vite, and React Router. The application includes a Home page, team directory and member details, project directory and details, a blog and article details, and 404 handling. The shared visual shell supports Persian (RTL), English (LTR), and light and dark themes. Individual feature content may have different translation coverage.
 
-This documentation describes the implementation in [PR #18](https://github.com/armin-panahi/PRISM4/pull/18), based on commit `f6b0a8d72073ebecc590eea67189b79bb91d9ad4`. The PR is under review and is not a statement that these changes have already been merged into `features`.
+This documentation describes the integrated PRISM4 application and its production build and deployment workflow.
 
 ## Brand identity
 
@@ -24,8 +24,6 @@ npm ci
 npm run dev
 ```
 
-To inspect the implementation in PR #18 before it is merged, use its existing `fix/pr-6-home` branch instead of `features`. Do not commit directly to shared branches.
-
 ## Commands
 
 - `npm run dev`: start the Vite development server.
@@ -36,9 +34,35 @@ To inspect the implementation in PR #18 before it is merged, use its existing `f
 - `npm test`: run Vitest unit and component/integration tests; the separate Node blog test file is excluded.
 - `npm run test:blog`: run `scripts/blog.test.mjs` with the Node test runner.
 - `npm run validate:blog`: validate article data, including development fixtures.
-- `npm run build`: validate blog data, compile TypeScript and create the production build in `dist`.
+- `npm run build`: validate blog data, compile TypeScript, regenerate member resume PDFs, build the Vite application and generate static blog HTML using the production manifest.
 - `npm run preview`: serve the existing production build locally.
-- `npm run check`: run formatting, lint, type checking, Vitest, blog tests and the production build in sequence.
+- `npm run test:blog:browser`: run Playwright browser verification against the production preview.
+- `npm run check`: run formatting, lint, type checking, Vitest, blog tests, resume tests, the production build and static blog verification in sequence.
+
+### Browser verification
+
+Install Chromium using the locked Playwright dependency:
+
+```sh
+npx playwright install --with-deps chromium
+```
+
+Build the application and start the production preview:
+
+```sh
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+In a separate terminal, run:
+
+```sh
+npm run test:blog:browser
+```
+
+Use the same `PRISM_BASE_PATH` for the build, preview server and browser verification. The default base path is `/`; GitHub Pages uses `/PRISM4/`.
+
+CI runs browser verification at the GitHub Pages base path, while the Vercel release preview workflow verifies the root build.
 
 ### Production bundle report
 
@@ -63,7 +87,7 @@ The report reads `dist/.vite/manifest.json` and traverses entry chunks and their
 - `src/shared/layouts`: `SiteLayout`, `BlogShell`, language context and preference helpers. `SiteLayout` owns the shared page shell; `BlogShell` only provides the blog reading surface.
 - `src/shared/prism-design`: integrated visual components, animation presets, hooks, translation dictionaries, design providers and scoped styles. Some Home card adapters are transitional and are scheduled for consolidation after PR #18.
 - `src/shared/styles/tokens.css`: base tokens used by existing feature styles.
-- scripts: blog validation, static generation, resume generation, deployment verification, browser tests and production bundle reporting.
+- `scripts`: blog validation, static generation, resume generation, deployment verification, browser tests and production bundle reporting.
 - `public/resumes`: real member PDFs only; do not add fabricated resumes.
 - `.github/workflows/ci.yml`: quality checks on pushes to and PRs targeting `main` or `features`.
 
@@ -96,17 +120,17 @@ Assignments describe ownership, not completed contributions or review approval. 
 
 ## Delivery and verification status
 
-- Resume generation: implemented; all four generated PDFs verified locally.
-- Blog: static generation, article rendering and browser verification implemented in PR #21.
-- CI: quality checks and Docker smoke tests are configured. Latest reviewed CI checks passed.
-- Vercel preview: manually deployed and locally/publicly verified, including direct routes, reloads, query parameters, resume downloads, static blog pages and 404 handling.
-- GitHub Pages: production workflow configured; first production release and live verification are pending.
-- Deployment verification: extended browser checks cover Persian and English, route navigation, reloads, query parameters and unknown routes.
-- Local verification: production build, TypeScript checks and all 22 deployment browser checks passed.
-- Final integration: PR #19 and PR #21 must be integrated into a single production build pipeline before release.
-- Final visual QA and GitHub Pages production verification remain required before delivery.
-
-The hero slider is a team choice. Dark mode, print resumes, Vitest, command palette, bilingual support, extra articles and Lighthouse scores are bonus work, not substitutes for core requirements.
+- Resume generation: mandatory in the production build; all four generated PDFs verified locally.
+- Blog: PR #21 merged into features, including static article generation and browser verification.
+- Build pipeline: resume generation, Vite manifest generation and static blog generation are integrated locally.
+- Local quality verification: all 130 automated tests passed.
+- Integrated browser verification: all 32 blog browser tests and 22 deployment browser checks passed at each base path (/ and /PRISM4/).
+- Static blog verification: all seven generated pages matched the locally served HTML.
+- CI: quality checks, mandatory Docker static blog verification and browser checks are configured.
+- Vercel preview: manual public preview verification passed; automated release preview verification remains pending.
+- GitHub Pages: production deployment and published artifact verification remain pending.
+- Final integrated GitHub Actions results and manual visual QA remain required.
+  The hero slider is a team choice. Dark mode, print resumes, Vitest, command palette, bilingual support, extra articles and Lighthouse scores are bonus work, not substitutes for core requirements.
 
 ## Production deployment
 

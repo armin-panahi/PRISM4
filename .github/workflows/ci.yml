@@ -34,6 +34,21 @@ jobs:
           PRISM_BASE_PATH: /${{ github.event.repository.name }}/
         run: npm run check
 
+      - name: Verify blog in browser at the Pages base path
+        env:
+          PRISM_BASE_PATH: /${{ github.event.repository.name }}/
+        run: |
+          set -euo pipefail
+
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 1 \
+            "http://127.0.0.1:4173${PRISM_BASE_PATH}" -o /dev/null
+
+          npm run test:blog:browser
+
       - name: Verify generated resumes
         run: node scripts/verify-resume-downloads.mjs
 
@@ -88,8 +103,7 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/fonts/missing.woff2")" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/brand/missing.png")" = 404
 
-      - name: Verify static blog pages when integrated
-        if: hashFiles('scripts/build-blog-index.mjs') != ''
+      - name: Verify static blog pages
         run: |
           set -euo pipefail
           origin=http://127.0.0.1:8080

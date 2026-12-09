@@ -1,7 +1,7 @@
 FROM node:24-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci && if [ -x ./node_modules/.bin/playwright ]; then ./node_modules/.bin/playwright install --with-deps chromium; fi
+RUN npm ci && ./node_modules/.bin/playwright install --with-deps chromium
 COPY . .
 RUN npm run build
 

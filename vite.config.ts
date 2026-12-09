@@ -7,6 +7,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     manifest: true,
+    assetsInlineLimit(file) {
+      if (/[/\\]assets[/\\](articles|team[/\\]thumbnails)[/\\]/.test(file)) return false
+    },
     rolldownOptions: {
       output: {
         codeSplitting: {
