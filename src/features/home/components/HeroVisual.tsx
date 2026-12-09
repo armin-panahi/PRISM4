@@ -1,43 +1,50 @@
-import { Fragment, type CSSProperties } from 'react'
-import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from '../../../shared/prism-design/components/icons/index'
+import { m, useReducedMotion } from 'motion/react'
+import { Fragment, useId, type CSSProperties } from 'react'
+import { PRISM_EASE, PRISM_SNAPPY_SPRING } from '../../../shared/prism-design/animations/presets'
 import { GlassPrism } from '../../../shared/prism-design/components/brand/GlassPrism'
+import { ArrowUpRightIcon, ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from '../../../shared/prism-design/components/icons/index'
 import { MemberPhoto } from '../../../shared/prism-design/components/media/MemberPhoto'
 import { IconButton } from '../../../shared/prism-design/components/ui/IconButton'
-import { fmt, formatNumber } from '../../../shared/prism-design/i18n/index'
+import { SmartLink } from '../../../shared/prism-design/components/ui/SmartLink'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import type { PerformanceTier } from '../../../shared/prism-design/hooks/usePerformanceProfile'
 import { useSwipe } from '../../../shared/prism-design/hooks/useSwipe'
+import { fmt, formatNumber } from '../../../shared/prism-design/i18n/index'
 import { cn } from '../../../shared/prism-design/utils/cn'
 import type { HeroItem } from '../data/heroItems'
+import { homeCopy } from '../data/homeCopy'
 import { useHeroSlider } from '../hooks/useHeroSlider'
+import sliderStyles from './HeroVisual.module.css'
 
-const BASE_SCALE = [0.94, 1, 0.97, 0.91]
-const LIFT = ['1%', '-1%', '0%', '2%']
+const SLIDE_ACCENTS = ['#FF6A14', '#FF7628', '#E95B14', '#FF8533'] as const
 
-function Trails() {
+function StageFacetLines() {
+  const uid = useId().replace(/:/g, '')
+  const gradId = `${uid}-stage-facet`
+
   return (
-    <svg viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" className="pointer-events-none absolute inset-0 size-full opacity-65">
+    <svg viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" className="pointer-events-none absolute inset-0 size-full opacity-55">
       <defs>
-        <linearGradient id="hv-trail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0">
-          <stop offset="0" stopColor="#ffb000" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#ffb000" stopOpacity="0.85" />
-          <stop offset="1" stopColor="#ff5a00" stopOpacity="0" />
+        <linearGradient id={gradId} gradientUnits="userSpaceOnUse" x1="300" y1="12" x2="580" y2="380">
+          <stop offset="0" stopColor="var(--accent)" stopOpacity="0.62" />
+          <stop offset="0.55" stopColor="#ff8533" stopOpacity="0.28" />
+          <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <path d="M-20 400C150 320 360 270 640 120" stroke="url(#hv-trail)" strokeWidth="1" />
-      <path d="M-20 460C190 400 430 350 640 240" stroke="url(#hv-trail)" strokeWidth="0.8" />
-      <path d="M40 80C220 150 420 120 640 40" stroke="url(#hv-trail)" strokeWidth="0.8" />
-      <circle cx="486" cy="188" r="2.5" fill="#ffb000" />
-      <circle cx="132" cy="352" r="2" fill="#ff7200" />
+      <polygon points="300,14 522,350 78,350" stroke={`url(#${gradId})`} strokeWidth="0.9" opacity="0.5" />
+      <line x1="300" y1="14" x2="32" y2="380" stroke={`url(#${gradId})`} strokeWidth="0.85" />
+      <line x1="300" y1="14" x2="568" y2="380" stroke={`url(#${gradId})`} strokeWidth="0.85" />
     </svg>
   )
 }
 
 export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?: PerformanceTier }) {
   const { t, dir, locale } = useI18n()
+  const copy = homeCopy[locale]
   const rtl = dir === 'rtl'
+  const reducedMotion = useReducedMotion()
   const num = (n: number) => formatNumber(n, locale)
-  const slider = useHeroSlider({ count: items.length, interval: 6500, rtl })
+  const slider = useHeroSlider({ count: items.length, interval: 7500, rtl })
   const swipe = useSwipe({
     onSwipeLeft: rtl ? slider.prev : slider.next,
     onSwipeRight: rtl ? slider.next : slider.prev,
@@ -51,120 +58,113 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
   const isHigh = tier === 'high'
   const isLite = tier === 'lite'
 
+  const activeAccent = SLIDE_ACCENTS[index % SLIDE_ACCENTS.length]
+
   return (
     <section
       aria-roledescription="carousel"
       aria-label={s.label}
       style={
         {
-          '--slide-glow': `color-mix(in srgb, ${slide.accent} 58%, transparent)`,
+          '--slide-accent': activeAccent,
         } as CSSProperties
       }
-      className="relative w-full max-w-full min-w-0 [transition:--slide-glow_900ms_ease]"
+      className={sliderStyles.sliderRoot}
       onPointerEnter={handlers.onPointerEnter}
       onPointerLeave={handlers.onPointerLeave}
       onFocus={handlers.onFocus}
       onBlur={handlers.onBlur}
       onKeyDown={handlers.onKeyDown}
     >
-      <div
-        className={cn(
-          'hero-scale-in max-md:border-line/75 max-md:shadow-card relative mx-auto aspect-[1/0.94] w-full max-w-[36rem] min-w-0 touch-pan-y overflow-hidden rounded-[1.6rem] max-md:border sm:aspect-[1/0.88] md:aspect-[1/0.92] md:rounded-[2rem] lg:max-w-none',
-          isLite ? 'max-md:bg-surface/94' : 'max-md:bg-surface/55 max-md:backdrop-blur-md',
-        )}
-        style={{ '--d': '220ms' } as CSSProperties}
-        {...swipe}
-      >
-        <span aria-hidden="true" className="prism-seam pointer-events-none absolute inset-x-8 top-0 z-30 h-px opacity-80 md:hidden" />
+      {/* 1. Studio Portrait Spotlight Stage */}
+      <div className={sliderStyles.stage} {...swipe}>
+        <div aria-hidden="true" className={sliderStyles.stageGrid} />
 
-        {/* Unboxed editorial top strip across viewports — no static pill overlays */}
-        <div
-          aria-hidden="true"
-          className="from-canvas/75 via-canvas/20 pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 bg-linear-to-b to-transparent px-4 pt-3.5 pb-6 md:px-5 md:pt-4"
-        >
-          <div className="border-accent/65 border-s-2 ps-2.5">
-            <p className="text-accent-text text-[10px] font-semibold tracking-wider uppercase sm:text-[11px]">{t.hero.visualLabels.studio}</p>
-            <p className="text-fg mt-0.5 text-xs font-semibold max-md:hidden">{t.hero.visualLabels.vision}</p>
-          </div>
-          <div className="border-line-strong/70 border-e-2 pe-2.5 text-end">
-            <p className="text-fg text-[11px] font-semibold tabular-nums sm:text-xs">
-              {num(index + 1)} / {num(count)}
-            </p>
-            <p className="text-fg-muted mt-0.5 text-[10px] font-medium max-md:hidden">{t.hero.visualLabels.craft}</p>
-          </div>
+        <div className={sliderStyles.prismBackdrop}>
+          <GlassPrism draw={isHigh} tone="orange" className="size-full" />
         </div>
 
-        <div className={cn('pointer-events-none absolute -inset-[18%] rounded-full bg-[radial-gradient(closest-side,var(--slide-glow),transparent_72%)]', isHigh && 'px-layer [--k:9px]')} />
+        {!isLite ? <StageFacetLines /> : null}
 
-        {isHigh ? (
-          <svg viewBox="0 0 520 520" fill="none" aria-hidden="true" className="prism-orbit-slow pointer-events-none absolute inset-x-[6%] top-[-4%] size-[88%] opacity-40">
-            <circle cx="260" cy="260" r="246" stroke="url(#hv-trail)" strokeWidth="0.9" strokeDasharray="6 14 28 14" />
-            <circle cx="260" cy="260" r="218" className="stroke-indigo-400/20" strokeDasharray="2 12" />
-          </svg>
-        ) : null}
-
-        <div className={cn('pointer-events-none absolute inset-x-[4%] top-[7%] bottom-0 md:top-[4%]', isHigh && 'px-layer [--k:5px]')}>
-          <GlassPrism draw={isHigh} className="size-full" />
+        <div aria-hidden="true" className={sliderStyles.stageHeader}>
+          <span className={sliderStyles.stageKicker}>{t.hero.visualLabels.studio}</span>
         </div>
 
-        {!isLite ? <Trails /> : null}
+        <span aria-hidden="true" className={sliderStyles.watermarkIndex}>
+          {formatNumber(index + 1, locale, 2)}
+        </span>
 
-        {isHigh ? (
-          <>
-            <span aria-hidden="true" className="animate-float border-accent/60 absolute start-[6%] top-[16%] size-3.5 rotate-45 border will-change-transform" />
-            <span aria-hidden="true" className="animate-float border-prism-300/40 absolute start-[3%] bottom-[28%] size-6 rounded-full border will-change-transform [animation-delay:-6s]" />
-          </>
-        ) : null}
-
-        <ul className={cn('absolute inset-0', isHigh && 'px-layer [--k:3px]')}>
+        {/* Equal-polish spotlight portraits for all 4 slides */}
+        <div className={sliderStyles.portraitDeck}>
           {items.map((item, i) => {
             const active = i === index
-            const style = {
-              '--x': `${(i - (count - 1) / 2) * 16}%`,
-              '--s': BASE_SCALE[i] ?? 1,
-              '--ty': LIFT[i] ?? '0%',
-              zIndex: 20 - Math.abs(i - index),
-            } as CSSProperties
             return (
-              <li key={item.slide.id}>
-                <button
-                  type="button"
-                  tabIndex={-1}
-                  data-active={active}
-                  onClick={() => slider.goTo(i)}
-                  aria-label={fmt(s.show, {
-                    name: item.member.name,
-                    role: item.member.role,
-                  })}
-                  aria-current={active ? 'true' : undefined}
-                  style={style}
-                  className={cn('cast-member cast-fade absolute bottom-0 aspect-[4/5] w-[46%] sm:w-[45%]', active ? 'cursor-default' : 'cursor-pointer')}
-                >
+              <div key={item.slide.id} data-active={active} aria-hidden={!active} className={sliderStyles.portraitSlide}>
+                <div className={sliderStyles.portraitFrame}>
+                  <span aria-hidden="true" className={sliderStyles.portraitGlow} />
                   <MemberPhoto
                     member={item.member}
-                    accent={item.slide.accent}
+                    accent={SLIDE_ACCENTS[i % SLIDE_ACCENTS.length]}
                     blend
                     loading="eager"
                     fetchPriority={i === 0 ? 'high' : 'low'}
-                    sizes="(min-width: 1024px) 24vw, (min-width: 768px) 30vw, 46vw"
-                    className="size-full object-contain object-bottom"
+                    sizes="(min-width: 1024px) 28vw, (min-width: 768px) 38vw, 72vw"
+                    className={sliderStyles.portraitImg}
                   />
-                </button>
-              </li>
+                </div>
+              </div>
             )
           })}
-        </ul>
-
-        <div aria-hidden="true" className="from-canvas/45 pointer-events-none absolute inset-x-0 bottom-0 z-25 h-10 bg-linear-to-t to-transparent" />
+        </div>
       </div>
 
-      {/* Caption & semantic focus strip */}
-      <div className="mx-auto mt-3.5 min-h-[9.25rem] max-w-md min-w-0 text-center min-[360px]:min-h-[8.5rem] sm:mt-4.5 sm:min-h-[7.75rem]">
-        <div key={slide.id} className={isLite ? undefined : 'caption-in'}>
-          <p className="text-heading text-fg font-semibold">{member.name}</p>
-          <p className="text-accent-text mt-0.5 text-sm font-medium">{member.role}</p>
-          <p className="text-fg-muted mt-2 text-sm leading-relaxed sm:mt-2.5">{slide.caption}</p>
-          <ul className="text-fg-subtle mt-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-medium sm:mt-3 sm:gap-x-2.5" aria-label={t.a11y.focusAreas}>
+      {/* 2. Integrated 4-Member Interactive Roster */}
+      <div role="group" aria-label={copy.hero.rosterLabel} className={sliderStyles.rosterRail}>
+        {items.map((item, i) => {
+          const active = i === index
+          return (
+            <button key={item.member.id} type="button" onClick={() => slider.goTo(i)} aria-pressed={active} className={sliderStyles.rosterTab}>
+              <span className={sliderStyles.rosterNum}>{formatNumber(i + 1, locale, 2)}</span>
+              <span className={sliderStyles.rosterName}>{item.member.name}</span>
+              {active ? (
+                reducedMotion || isLite ? (
+                  <span aria-hidden="true" className={sliderStyles.rosterActiveBar} />
+                ) : (
+                  <m.span layoutId="hero-roster-active" aria-hidden="true" transition={PRISM_SNAPPY_SPRING} className={sliderStyles.rosterActiveBar} />
+                )
+              ) : null}
+            </button>
+          )
+        })}
+      </div>
+
+      {/* 3. Active Slide Readout & Restrained Navigation Controls */}
+      <m.div
+        key={slide.id}
+        initial={reducedMotion || isLite ? false : { opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.26, ease: PRISM_EASE }}
+        className={sliderStyles.readout}
+      >
+        <div className={sliderStyles.memberInfoGlass}>
+          <div className={sliderStyles.readoutHeader}>
+            <div className="min-w-0">
+              <p className={sliderStyles.memberName}>{member.name}</p>
+              <p className={sliderStyles.memberRole}>{member.role}</p>
+            </div>
+            <SmartLink href={`/team/${encodeURIComponent(member.slug)}`} className={sliderStyles.profileLink}>
+              <span>{copy.hero.viewProfile}</span>
+              <ArrowUpRightIcon size={14} className="rtl:-scale-x-100" />
+            </SmartLink>
+          </div>
+
+          <p dir="auto" className={sliderStyles.caption}>
+            {slide.caption}
+          </p>
+        </div>
+
+        <div className={sliderStyles.controlsRow}>
+          <ul className={sliderStyles.focusList} aria-label={t.a11y.focusAreas}>
             {slide.focus.map((tag, tagIdx) => (
               <Fragment key={tag}>
                 {tagIdx > 0 ? <li aria-hidden="true">·</li> : null}
@@ -172,8 +172,62 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
               </Fragment>
             ))}
           </ul>
+
+          <div className={sliderStyles.navCluster}>
+            <IconButton label={s.previous} variant="outline" onClick={slider.prev} className="bg-surface/75 size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8">
+              <ChevronLeftIcon size={15} className="rtl:-scale-x-100" />
+            </IconButton>
+
+            <fieldset className={sliderStyles.dotFieldset}>
+              <legend className="sr-only">{s.choose}</legend>
+              {items.map((item, i) => {
+                const isActive = i === index
+                return (
+                  <button
+                    key={item.slide.id}
+                    type="button"
+                    onClick={() => slider.goTo(i)}
+                    aria-label={fmt(s.slideLabel, {
+                      current: num(i + 1),
+                      total: num(count),
+                      name: item.member.name,
+                    })}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={sliderStyles.dotButton}
+                  >
+                    <span className={sliderStyles.dotTrack}>
+                      {isActive ? (
+                        canAutoplay && isPlaying ? (
+                          <span
+                            key={index}
+                            className={cn('slider-progress', sliderStyles.dotFill)}
+                            style={{
+                              animationDuration: `${interval}ms`,
+                              animationPlayState: running ? 'running' : 'paused',
+                            }}
+                          />
+                        ) : (
+                          <span className={sliderStyles.dotFill} />
+                        )
+                      ) : null}
+                    </span>
+                  </button>
+                )
+              })}
+            </fieldset>
+
+            <IconButton label={s.next} variant="outline" onClick={slider.next} className="bg-surface/75 size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8">
+              <ChevronRightIcon size={15} className="rtl:-scale-x-100" />
+            </IconButton>
+
+            {canAutoplay ? (
+              <IconButton label={isPlaying ? s.pause : s.play} variant="ghost" aria-pressed={!isPlaying} onClick={slider.toggle} className="size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8">
+                {isPlaying ? <PauseIcon size={14} fill="currentColor" /> : <PlayIcon size={14} fill="currentColor" className="ms-0.5 rtl:-scale-x-100" />}
+              </IconButton>
+            ) : null}
+          </div>
         </div>
-      </div>
+      </m.div>
 
       <p className="sr-only" aria-live={isPlaying ? 'off' : 'polite'} aria-atomic="true">
         {fmt(s.announce, {
@@ -183,65 +237,6 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
           role: member.role,
         })}
       </p>
-
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-2 md:flex-nowrap md:gap-x-1.5 lg:gap-x-2.5">
-        <IconButton label={s.previous} variant="outline" onClick={slider.prev}>
-          <ChevronLeftIcon className="rtl:-scale-x-100" />
-        </IconButton>
-
-        <fieldset className="flex min-w-0 items-center max-sm:order-first max-sm:w-full max-sm:justify-center">
-          <legend className="sr-only">{s.choose}</legend>
-          {items.map((item, i) => {
-            const isActive = i === index
-            return (
-              <button
-                key={item.slide.id}
-                type="button"
-                onClick={() => slider.goTo(i)}
-                aria-label={fmt(s.slideLabel, {
-                  current: num(i + 1),
-                  total: num(count),
-                  name: item.member.name,
-                })}
-                aria-current={isActive ? 'true' : undefined}
-                className="group/dot flex h-11 min-w-9 items-center justify-center px-0.5 sm:min-w-0 sm:px-1 md:px-0.5 lg:px-1"
-              >
-                <span
-                  className={cn(
-                    'bg-fg/15 relative block h-1 overflow-hidden rounded-full transition-[width,background-color] duration-300',
-                    isActive ? 'w-9 sm:w-10 lg:w-12' : 'group-hover/dot:bg-fg/30 w-3.5 sm:w-4 lg:w-5',
-                  )}
-                >
-                  {isActive ? (
-                    canAutoplay && isPlaying ? (
-                      <span
-                        key={index}
-                        className="slider-progress absolute inset-0 rounded-full bg-[linear-gradient(90deg,#ff5a00,#ffb000)]"
-                        style={{
-                          animationDuration: `${interval}ms`,
-                          animationPlayState: running ? 'running' : 'paused',
-                        }}
-                      />
-                    ) : (
-                      <span className="bg-accent absolute inset-0 rounded-full" />
-                    )
-                  ) : null}
-                </span>
-              </button>
-            )
-          })}
-        </fieldset>
-
-        <IconButton label={s.next} variant="outline" onClick={slider.next}>
-          <ChevronRightIcon className="rtl:-scale-x-100" />
-        </IconButton>
-
-        {canAutoplay ? (
-          <IconButton label={isPlaying ? s.pause : s.play} variant="ghost" aria-pressed={!isPlaying} onClick={slider.toggle}>
-            {isPlaying ? <PauseIcon size={16} fill="currentColor" /> : <PlayIcon size={16} fill="currentColor" className="ms-0.5 rtl:-scale-x-100" />}
-          </IconButton>
-        ) : null}
-      </div>
     </section>
   )
 }

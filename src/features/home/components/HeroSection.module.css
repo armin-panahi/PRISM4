@@ -1,0 +1,225 @@
+/* ============================================================================
+ * PRISM4 Hero Section — Prismatic Studio Typography & Layered Atmosphere
+ * Scoped strictly to src/features/home/components/HeroSection.tsx
+ * ============================================================================ */
+
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-block: 1.1rem 1.75rem;
+  --grad-brand: linear-gradient(132deg, #c84200 0%, #e96320 55%, #ff7628 100%);
+}
+
+:global(.dark) .section {
+  --grad-brand: linear-gradient(132deg, #ff6a1a 0%, #ff7a28 55%, #ff944d 100%);
+}
+
+@media (min-width: 640px) {
+  .section {
+    padding-block: 1.4rem 2.15rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: 1.85rem 2.75rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  .section {
+    padding-block: 1.15rem 1.85rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .section {
+    padding-block: 2.35rem 3.25rem;
+  }
+}
+
+.layoutGrid {
+  display: grid;
+  min-width: 0;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .layoutGrid {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .layoutGrid {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    gap: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .layoutGrid {
+    gap: 3.25rem;
+  }
+}
+
+.introColumn {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* 1. Refined PRISM4 Welcome Label (Above Main Headline, Zero Pill) */
+.welcomeRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block-end: 0.9rem;
+}
+
+.welcomeMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.welcomeRule {
+  width: 1.5rem;
+  height: 1px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, var(--accent), rgb(255 118 40 / 0.35), transparent);
+}
+
+:global([dir='rtl']) .welcomeRule {
+  background: linear-gradient(270deg, var(--accent), rgb(255 118 40 / 0.35), transparent);
+}
+
+.welcomeLabel {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+:global(html[lang='fa']) .welcomeLabel {
+  font-size: 0.92rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* 2. Main Team Introduction Heading — Suppress unwanted programmatic load outline */
+.heading {
+  width: 100%;
+  min-width: 0;
+  font-size: clamp(1.65rem, 1.15rem + 1.65vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: var(--fg);
+  border: 0;
+}
+
+:global(#hero-title):focus,
+:global(#hero-title):focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+:global(html[lang='fa']) .heading {
+  font-size: clamp(1.5rem, 1.05rem + 1.45vw, 2.38rem);
+  line-height: 1.42;
+  letter-spacing: 0;
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  .heading {
+    font-size: clamp(1.55rem, 1.1rem + 1.45vw, 2.42rem);
+  }
+
+  :global(html[lang='fa']) .heading {
+    font-size: clamp(1.42rem, 1.02rem + 1.25vw, 2.18rem);
+  }
+}
+
+.slogan {
+  font-size: clamp(1.28rem, 0.92rem + 1.25vw, 2.18rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+:global(html[lang='fa']) .slogan {
+  font-size: clamp(1.18rem, 0.88rem + 1.05vw, 1.92rem);
+  line-height: 1.48;
+  letter-spacing: 0;
+}
+
+/* 3. Supporting Description */
+.description {
+  margin-block-start: 1rem;
+  max-width: 34rem;
+  color: var(--fg-muted);
+  font-size: clamp(0.92rem, 0.88rem + 0.18vw, 1.02rem);
+  line-height: 1.72;
+}
+
+:global(html[lang='fa']) .description {
+  line-height: 1.88;
+}
+
+/* 4. Action Cluster */
+.actions {
+  margin-block-start: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  .welcomeRow {
+    margin-block-end: 0.65rem;
+  }
+
+  .description {
+    margin-block-start: 0.75rem;
+  }
+
+  .actions {
+    margin-block-start: 1.05rem;
+  }
+}
+
+/* Clean Section Seam into #about */
+.bottomSeam {
+  pointer-events: none;
+  margin-block-start: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(233 99 32 / 0.32) 30%,
+    rgb(255 118 40 / 0.42) 50%,
+    rgb(233 99 32 / 0.32) 70%,
+    transparent 100%
+  );
+}
+
+:global(.dark) .bottomSeam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(255 118 40 / 0.42) 30%,
+    rgb(255 138 66 / 0.5) 50%,
+    rgb(255 118 40 / 0.42) 70%,
+    transparent 100%
+  );
+}
