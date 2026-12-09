@@ -11,7 +11,7 @@ import { SectionBackdrop } from '../../../shared/prism-design/components/ui/Sect
 import { SectionHeader } from '../../../shared/prism-design/components/ui/SectionHeader'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 
-const sortedArticles = [...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+const previewArticles = [...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 6)
 
 export function InsightsPreview() {
   const { t } = useI18n()
@@ -40,9 +40,9 @@ export function InsightsPreview() {
   return (
     <Section id="insights" labelledBy="insights-title" className="isolate overflow-x-clip">
       <SectionBackdrop variant="insights" />
-      {sortedArticles.length === 0 ? renderHeader(null) : null}
+      {previewArticles.length === 0 ? renderHeader(null) : null}
 
-      {sortedArticles.length === 0 ? (
+      {previewArticles.length === 0 ? (
         <Reveal delay={60} kind="prismRise" className="min-w-0">
           <div className="border-line-strong/80 bg-surface/65 relative grid items-center gap-5 overflow-hidden border-y py-6 sm:px-6 sm:py-8 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-7">
             <span aria-hidden="true" className="prism-seam pointer-events-none absolute inset-x-0 top-0 h-px opacity-75" />
@@ -71,7 +71,7 @@ export function InsightsPreview() {
       ) : (
         <Reveal delay={60} kind="fadeUp" className="min-w-0">
           <Carousel
-            items={sortedArticles}
+            items={previewArticles}
             columns={3}
             compact
             renderHeader={renderHeader}

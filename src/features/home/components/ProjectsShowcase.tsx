@@ -12,6 +12,8 @@ import { SectionBackdrop } from '../../../shared/prism-design/components/ui/Sect
 import { SectionHeader } from '../../../shared/prism-design/components/ui/SectionHeader'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 
+const previewProjects = projects.slice(0, 6)
+
 export function ProjectsShowcase() {
   const { t } = useI18n()
   const renderProject = (project: Project) => <ProjectCard project={project} members={members.filter((member) => project.memberIds.includes(member.id))} />
@@ -39,9 +41,9 @@ export function ProjectsShowcase() {
   return (
     <Section id="projects" labelledBy="projects-title" tone="alt" className="cv-auto isolate overflow-x-clip [--spacing-section:clamp(1.5rem,3.5svh,3rem)]">
       <SectionBackdrop variant="projects" />
-      {projects.length === 0 ? renderHeader(null) : null}
+      {previewProjects.length === 0 ? renderHeader(null) : null}
 
-      {projects.length === 0 ? (
+      {previewProjects.length === 0 ? (
         <Reveal delay={60} kind="prismRise" className="min-w-0">
           <div className="prism-frame rounded-card min-w-0 p-px">
             <div className="bg-surface/94 relative grid items-center gap-6 overflow-hidden rounded-[calc(var(--radius-card)-1px)] p-5 sm:p-8 md:grid-cols-[1.25fr_0.75fr]">
@@ -74,11 +76,11 @@ export function ProjectsShowcase() {
       ) : (
         <Reveal delay={60} kind="fadeUp" className="min-w-0">
           <Carousel
-            items={[...projects]}
+            items={previewProjects}
             columns={3}
             compact
             renderHeader={renderHeader}
-            className={projects.length === 1 ? '[&>.carousel-track]:justify-center' : undefined}
+            className={previewProjects.length === 1 ? '[&>.carousel-track]:justify-center' : undefined}
             label={t.projects.title}
             getKey={(project) => project.id}
             renderItem={(project) => <div className="mx-auto h-full w-full max-w-[22rem]">{renderProject(project)}</div>}

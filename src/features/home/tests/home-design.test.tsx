@@ -96,13 +96,14 @@ describe('Package A visual integration', () => {
     for (const member of members) {
       expect(container.querySelector(`a[href="/team/${encodeURIComponent(member.slug)}"]`)).not.toBeNull()
     }
-    for (const project of projects) {
+    for (const project of projects.slice(0, 6)) {
       expect(container.querySelector(`a[href="/projects/${encodeURIComponent(project.id)}"]`)).not.toBeNull()
     }
   })
 
   it.each(['fa', 'en'] as const)('renders canonical project and article cards in Home in %s', (locale) => {
-    const sortedArticles = [...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    const sortedArticles = [...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 6)
+    const previewProjects = projects.slice(0, 6)
     const { container } = renderDesign(
       <>
         <ProjectsShowcase />
@@ -112,14 +113,14 @@ describe('Package A visual integration', () => {
     )
     const projectCards = Array.from(container.querySelectorAll('#projects article'))
     const articleCards = Array.from(container.querySelectorAll('#insights article'))
-    expect(projectCards).toHaveLength(projects.length)
+    expect(projectCards).toHaveLength(previewProjects.length)
     const projectCarousels = container.querySelectorAll('#projects [aria-roledescription="carousel"]')
     expect(projectCarousels).toHaveLength(1)
-    expect(projectCarousels[0]?.querySelectorAll('[aria-roledescription="slide"] article')).toHaveLength(projects.length)
+    expect(projectCarousels[0]?.querySelectorAll('[aria-roledescription="slide"] article')).toHaveLength(previewProjects.length)
     expect(articleCards).toHaveLength(sortedArticles.length)
     const reference = renderDesign(
       <>
-        {projects.map((project) => (
+        {previewProjects.map((project) => (
           <ProjectCard key={project.id} project={project} members={members.filter((member) => project.memberIds.includes(member.id))} />
         ))}
         {sortedArticles.map((article) => {
@@ -161,7 +162,7 @@ describe('Package A visual integration', () => {
     expect(carousel.querySelector('.home-carousel-header')?.contains(controls)).toBe(true)
     expect(controls.compareDocumentPosition(track) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     const buttons = Array.from(controls.querySelectorAll('button'))
-    expect(buttons).toHaveLength(articles.length + 2)
+    expect(buttons).toHaveLength(Math.min(articles.length, 6) + 2)
     expect(buttons.every((button) => button.getAttribute('aria-controls') === track.id)).toBe(true)
     expect(buttons.every((button) => Boolean(button.getAttribute('aria-label')))).toBe(true)
     expect(carousel.querySelector('a[href="/blog"]')).not.toBeNull()
