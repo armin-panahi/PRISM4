@@ -6,7 +6,7 @@
   "scripts": {
     "test": "vitest run --exclude scripts/blog.test.mjs --exclude scripts/resume.test.mjs",
     "dev": "vite",
-    "build": "npm run validate:blog && tsc -b && npm run resumes:generate && vite build && node scripts/build-blog-index.mjs",
+    "build": "npm run validate:blog && tsc -b && node scripts/build-site.mjs",
     "lint": "eslint . --max-warnings 0",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
@@ -15,6 +15,7 @@
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:blog && npm run test:resumes && npm run build && node --test scripts/verify-static-blog.mjs",
     "validate:blog": "node scripts/validate-blog.mjs",
     "test:blog": "node --test scripts/blog.test.mjs",
+    "test:blog:browser": "node --test scripts/verify-blog-browser.mjs",
     "resumes:generate": "node scripts/generate-resumes.mjs",
     "test:resumes": "node --test scripts/resume.test.mjs"
   },
