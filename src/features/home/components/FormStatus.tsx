@@ -2,7 +2,7 @@ import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import { PRISM_EASE } from '../../../shared/prism-design/animations/presets'
 import { CheckIcon } from '../../../shared/prism-design/components/icons/index'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
-import pageStyles from '../pages/Home.module.css'
+import styles from './Contact.module.css'
 
 interface FormStatusProps {
   status: 'idle' | 'sending' | 'sent' | 'error'
@@ -52,7 +52,7 @@ export default function FormStatus({ status, successTitle, successBody, errorTit
             </div>
           </div>
           {onReset && resetLabel ? (
-            <Button type="button" variant="secondary" size="sm" onClick={onReset} className={`${pageStyles.gradientOutlineBtn} shrink-0 self-start sm:self-center`}>
+            <Button type="button" variant="secondary" size="sm" onClick={onReset} className={`${styles.gradientOutlineBtn} shrink-0 self-start sm:self-center`}>
               {resetLabel}
             </Button>
           ) : null}
@@ -71,7 +71,7 @@ export default function FormStatus({ status, successTitle, successBody, errorTit
             <p className="mt-0.5 text-xs leading-relaxed text-red-700/90 sm:text-sm dark:text-red-300/90">{errorBody}</p>
           </div>
           {onRetry && retryLabel ? (
-            <Button type="button" variant="secondary" size="sm" onClick={onRetry} className={`${pageStyles.gradientOutlineBtn} shrink-0 self-start sm:self-center`}>
+            <Button type="button" variant="secondary" size="sm" onClick={onRetry} className={`${styles.gradientOutlineBtn} shrink-0 self-start sm:self-center`}>
               {retryLabel}
             </Button>
           ) : null}

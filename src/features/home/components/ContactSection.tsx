@@ -9,9 +9,8 @@ import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import { usePrefersReducedMotion } from '../../../shared/prism-design/hooks/useMediaQuery'
 import { formatNumber } from '../../../shared/prism-design/i18n/index'
 import { lazyWithRetry } from '../../../shared/prism-design/utils/lazyWithRetry'
-import { homeCopy } from '../data/homeCopy'
+import { contactCopy } from '../data/contactCopy'
 import { useNearViewport } from '../hooks/useNearViewport'
-import pageStyles from '../pages/Home.module.css'
 import styles from './Contact.module.css'
 
 const ContactForm = lazyWithRetry(() => import('./ContactForm'))
@@ -40,7 +39,7 @@ function ContactFormWithFocus({ focusRequestedRef, reducedMotion }: { focusReque
 
 export function ContactSection() {
   const { dir, locale } = useI18n()
-  const copy = homeCopy[locale].contact
+  const copy = contactCopy[locale]
   const reducedMotion = usePrefersReducedMotion()
   const formPanelRef = useRef<HTMLDivElement>(null)
   const focusRequestedRef = useRef(false)
@@ -59,7 +58,7 @@ export function ContactSection() {
 
       <Reveal kind="fadeUp" className="min-w-0">
         <div className={styles.closingStage} dir={dir}>
-          <span aria-hidden="true" className={`${pageStyles.spectralHairline} pointer-events-none absolute inset-x-0 top-0 opacity-85`} />
+          <span aria-hidden="true" className={`${styles.spectralHairline} pointer-events-none absolute inset-x-0 top-0 opacity-85`} />
 
           {/* Architectural Wireframe Prism Silhouette Behind Closing Invitation */}
           <svg aria-hidden="true" viewBox="0 0 440 360" fill="none" className="pointer-events-none absolute -top-4 -start-8 -z-10 h-56 w-auto opacity-55 max-md:hidden rtl:-scale-x-100">
@@ -75,7 +74,7 @@ export function ContactSection() {
                 aria-hidden="true"
                 className="h-px w-6 shrink-0 bg-[linear-gradient(90deg,var(--accent),var(--prism-secondary)_55%,var(--prism-gold))] rtl:bg-[linear-gradient(270deg,var(--accent),var(--prism-secondary)_55%,var(--prism-gold))]"
               />
-              <span className={pageStyles.gradientTextAccent}>{copy.eyebrow}</span>
+              <span className={styles.gradientTextAccent}>{copy.eyebrow}</span>
             </p>
 
             <h2 id="contact-title" className={styles.title}>
@@ -96,14 +95,14 @@ export function ContactSection() {
 
           <div ref={formPanelRef} className={styles.formPanel}>
             <div className={styles.formShell}>
-              <span aria-hidden="true" className={`${pageStyles.spectralHairline} pointer-events-none absolute inset-x-0 top-0 opacity-85`} />
+              <span aria-hidden="true" className={`${styles.spectralHairline} pointer-events-none absolute inset-x-0 top-0 opacity-85`} />
               {ready ? (
                 <LazyBoundary fallback={<div className={styles.formPlaceholder} aria-hidden="true" />}>
                   <ContactFormWithFocus focusRequestedRef={focusRequestedRef} reducedMotion={reducedMotion} />
                 </LazyBoundary>
               ) : (
                 <div className={styles.formPlaceholder}>
-                  <Button variant="secondary" size="md" onClick={focusContactForm} className={pageStyles.gradientOutlineBtn}>
+                  <Button variant="secondary" size="md" onClick={focusContactForm} className={styles.gradientOutlineBtn}>
                     {copy.cta}
                   </Button>
                 </div>

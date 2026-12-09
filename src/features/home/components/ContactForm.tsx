@@ -5,8 +5,7 @@ import { Button } from '../../../shared/prism-design/components/ui/Button'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import { usePrefersReducedMotion } from '../../../shared/prism-design/hooks/useMediaQuery'
 import { fmt, formatNumber } from '../../../shared/prism-design/i18n/index'
-import { homeCopy } from '../data/homeCopy'
-import pageStyles from '../pages/Home.module.css'
+import { contactCopy } from '../data/contactCopy'
 import { FORMSPREE_ENDPOINT } from '../config/contact'
 import { CONTACT_FIELDS, CONTACT_LIMITS, validateContact, type ContactErrors, type ContactField, type ContactValues } from '../utils/contactValidation'
 import styles from './Contact.module.css'
@@ -143,7 +142,7 @@ async function submitToFormspree(values: ContactValues, locale: string): Promise
 export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactValues) => Promise<void> }) {
   const { locale } = useI18n()
   const reducedMotion = usePrefersReducedMotion()
-  const f = homeCopy[locale].contact.form
+  const f = contactCopy[locale].form
 
   const [values, setValues] = useState<ContactValues>(EMPTY)
   const [errors, setErrors] = useState<ContactErrors>({})
@@ -385,10 +384,10 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
           transition={PRISM_SNAPPY_SPRING}
           className="max-[420px]:w-full"
         >
-          <Button type="submit" size="md" withArrow={status !== 'sending'} disabled={status === 'sending'} className={`${styles.submit} ${pageStyles.gradientPrimaryBtn}`}>
+          <Button type="submit" size="md" withArrow={status !== 'sending'} disabled={status === 'sending'} className={`${styles.submit} ${styles.gradientPrimaryBtn}`}>
             {status === 'sending' ? (
               <span className="inline-flex items-center gap-2">
-                <span aria-hidden="true" className={pageStyles.spinner} />
+                <span aria-hidden="true" className={styles.spinner} />
                 <span>{f.sending}</span>
               </span>
             ) : (

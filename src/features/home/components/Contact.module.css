@@ -301,3 +301,70 @@
     transition: none;
   }
 }
+
+
+/* Contact-local visual helpers: keep the form independent from Home styles. */
+.closingStage {
+  --prism-secondary: #ff7628;
+  --prism-gold: #e96320;
+  --card-shadow: 0 1px 2px rgb(17 17 21 / 0.04), 0 18px 36px -24px rgb(17 17 21 / 0.18);
+}
+
+.spectralHairline {
+  display: block;
+  height: 1px;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(233 99 32 / 0.6) 25%,
+    rgb(245 154 72 / 0.5) 50%,
+    rgb(233 99 32 / 0.6) 75%,
+    transparent 100%
+  );
+}
+
+.gradientTextAccent {
+  background-image: linear-gradient(135deg, #e96320 0%, #f59a48 52%, #ff7628 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+:global(.dark) .gradientTextAccent {
+  background-image: linear-gradient(135deg, #ff9d5c 0%, #ff7628 52%, #e05300 100%);
+}
+
+.gradientOutlineBtn {
+  background-image: linear-gradient(135deg, rgb(255 90 0 / 0.08) 0%, rgb(255 160 0 / 0.08) 100%);
+  border: 1px solid rgb(255 114 0 / 0.45);
+  color: var(--fg);
+}
+
+.gradientPrimaryBtn {
+  background-image: linear-gradient(135deg, #ff5a00 0%, #ff7600 52%, #ffa200 100%);
+  color: #fff;
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  animation: contactSpin 700ms linear infinite;
+}
+
+@keyframes contactSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+    border-inline-end-color: currentColor;
+    opacity: 0.7;
+  }
+}
