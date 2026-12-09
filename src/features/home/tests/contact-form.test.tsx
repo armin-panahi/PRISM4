@@ -334,6 +334,29 @@ it('handles a non-JSON HTTP error without crashing or clearing the form', async 
   expect(fetchMock).toHaveBeenCalledTimes(1)
 })
 
+it('ignores malformed server field-error entries without crashing', async () => {
+  const fetchMock = vi.fn().mockResolvedValue({
+    ok: false,
+    status: 400,
+    json: async () => ({
+      errors: [null, 'invalid entry', 42, { field: 'email' }],
+    }),
+  } as unknown as Response)
+
+  vi.stubGlobal('fetch', fetchMock)
+  renderContact(<ContactForm />)
+  fillForm()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Send Message' }))
+
+  await waitFor(() => {
+    expect(screen.getByText('The submitted email is invalid. Please check it.')).toBeDefined()
+  })
+
+  expect((screen.getByLabelText('Email') as HTMLInputElement).value).toBe('arman@example.com')
+  expect(fetchMock).toHaveBeenCalledTimes(1)
+})
+
 it('accepts a successful HTTP response even when its optional body is not JSON', async () => {
   const fetchMock = vi.fn().mockResolvedValue({
     ok: true,

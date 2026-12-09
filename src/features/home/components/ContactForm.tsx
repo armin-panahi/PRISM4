@@ -15,15 +15,10 @@ type Status = 'idle' | 'sending' | 'sent' | 'error'
 type ServerFieldErrors = Partial<Record<ContactField, true>>
 type ContactStatusError = { type: 'network' } | { type: 'http'; status: number } | { type: 'generic' }
 
-interface FormspreeErrorItem {
-  field?: string
-  message?: string
-}
-
 interface FormspreeResponsePayload {
   ok?: boolean
   error?: string
-  errors?: FormspreeErrorItem[]
+  errors?: unknown
 }
 
 interface ContactSubmitError extends Error {
@@ -240,9 +235,11 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
         const mapped: ServerFieldErrors = {}
 
         for (const item of payload.errors) {
-          if (item.field && CONTACT_FIELDS.includes(item.field as ContactField)) {
-            const field = item.field as ContactField
-            mapped[field] = true
+          if (typeof item !== 'object' || item === null || !('field' in item)) continue
+
+          const field = item.field
+          if (typeof field === 'string' && CONTACT_FIELDS.includes(field as ContactField)) {
+            mapped[field as ContactField] = true
           }
         }
 
