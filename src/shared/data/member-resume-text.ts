@@ -103,8 +103,170 @@ type ProjectPreview = Pick<Project, 'title' | 'summary'>
 const projectPreviews: Readonly<Record<string, ProjectPreview | undefined>> = {
   'sam-market': {
     title: 'Sam Market',
+    summary: 'A Persian grocery storefront with product search, categories, and cart management.',
+  },
+  prism4: {
+    title: 'PRISM4',
     summary:
-      'A Persian-language online store for everyday shopping, built during the front-end bootcamp’s weekly exercises.',
+      'A collaborative four-member team portfolio with profiles, resumes, projects, and technical articles.',
+  },
+  shahrava: {
+    title: 'Shahrava',
+    summary:
+      'A bilingual world-city explorer with interactive maps, weather information, and data visualizations.',
+  },
+  marto: {
+    title: 'MARTO Supermarket',
+    summary:
+      'An RTL grocery storefront with an API-backed catalog, search, favorites, and a shopping cart.',
+  },
+  'strategic-shop': {
+    title: 'Armin Supermarket',
+    summary:
+      'A Persian grocery storefront with category browsing, product search, and cart management.',
+  },
+  'women-clothing-shop': {
+    title: 'Women Clothing Shop',
+    summary:
+      'A Persian Django storefront with product variants, stock tracking, shopping carts, and orders.',
+  },
+  sabzkale: {
+    title: 'Sabzkale',
+    summary:
+      'A Persian online grocery shop with layered architecture, categories, filters, and a cart.',
+  },
+  'atlas-workspace': {
+    title: 'Atlas Workspace',
+    summary:
+      'A bilingual company portal prototype with public pages and administrative dashboards.',
+  },
+  'startup-portal': {
+    title: 'Startup Digital',
+    summary:
+      'A digital-services website prototype with separate user and administrator dashboards.',
+  },
+  kargah: {
+    title: 'Kargah',
+    summary: 'An educational marketplace prototype connecting craft masters with learners.',
+  },
+  'business-card': {
+    title: 'Business Card',
+    summary: 'An educational HTML and CSS exercise for a personal introduction card.',
+  },
+  nasbyar: {
+    title: 'NasbYar',
+    summary: 'An early-stage Persian Windows desktop package manager built around WinGet.',
+  },
+  'molecular-planet': {
+    title: 'Molecular Planet',
+    summary: 'A browser-based 3D molecular explorer controlled using hand gestures.',
+  },
+  'neon-air-hockey': {
+    title: 'Neon Air Hockey',
+    summary: 'A browser air hockey game with a computer opponent and local two-player mode.',
+  },
+  'beauty-clinic': {
+    title: 'Dr. Ali Golpour Clinic Website',
+    summary: 'A responsive Persian website introducing a beauty clinic and its services.',
+  },
+  safirsazan: {
+    title: 'Safirsazan Real Estate',
+    summary: 'A multi-page website for real estate services and property listings.',
+  },
+  'b2b-azad': {
+    title: 'B2B Azad',
+    summary: 'A front-end implementation for a platform connecting importers and distributors.',
+  },
+  'armin-portfolio': {
+    title: 'Armin Panahi Portfolio',
+    summary: 'A personal website presenting experience, skills, projects, and contact information.',
+  },
+  'resume-template': {
+    title: 'Personal Resume Template',
+    summary:
+      'A configurable Persian resume and portfolio template driven by a centralized data file.',
+  },
+  'nova-calculator': {
+    title: 'NOVA Calculator',
+    summary: 'A responsive web calculator with calculation history and unit conversion tools.',
+  },
+  'life-flow': {
+    title: 'LifeOS | Life Flow',
+    summary: 'A dashboard for personal activity management and daily task tracking.',
+  },
+  'gleam-game': {
+    title: 'GLEAM',
+    summary: 'A browser-based jewel puzzle game with scoring and replay.',
+  },
+  'arisa-shop': {
+    title: 'Arisa Shop',
+    summary: 'A storefront front-end exercise with an HTML page and JavaScript interactions.',
+  },
+  'sam-portfolio': {
+    title: 'Sam Ghorbani Portfolio',
+    summary:
+      'A responsive personal website with experience, education, projects, and a downloadable resume.',
+  },
+  'data-mining': {
+    title: 'Data Mining Projects',
+    summary:
+      'Two university projects analyzing rental data and comparing classifiers for loan approval.',
+  },
+  'computer-simulation': {
+    title: 'Computer Simulation Projects',
+    summary:
+      'Two university exercises in daily website traffic modeling and Monte Carlo probability estimation.',
+  },
+  'milou-email': {
+    title: 'Milou Email Service',
+    summary:
+      'A terminal email service supporting accounts, sending, reading, replying, and forwarding messages.',
+  },
+  todolist: {
+    title: 'ToDoList',
+    summary:
+      'A project and task management application with a command-line interface and a FastAPI REST API.',
+  },
+  'url-shortener': {
+    title: 'URL Shortener',
+    summary:
+      'A back-end service for creating short URLs and redirecting users to original addresses.',
+  },
+  'cinema-reservation': {
+    title: 'Cinema Reservation System',
+    summary: 'A ticket reservation system with cinemas, screenings, wallets, and tracking codes.',
+  },
+  'image-viewer': {
+    title: 'Image Viewer',
+    summary:
+      'A Java application for viewing, resizing, converting to grayscale, and adjusting image brightness.',
+  },
+  'video-player': {
+    title: 'Video Player — MVC',
+    summary:
+      'An educational implementation of the model and controller layers of a video management application.',
+  },
+  'skip-list': {
+    title: 'Skip List',
+    summary:
+      'A C++ skip list implementation supporting search, insertion, deletion, and rank-based operations.',
+  },
+  autocomplete: {
+    title: 'Autocomplete',
+    summary: 'A trie-based word suggestion system that ranks suggestions by frequency.',
+  },
+  'rss-reader': {
+    title: 'RSS Reader',
+    summary: 'A Java command-line reader for recent updates from multiple RSS feeds.',
+  },
+  'user-crud': {
+    title: 'User CRUD System',
+    summary:
+      'A simple web-based user management system supporting create, read, update, and delete operations.',
+  },
+  'java-calculator': {
+    title: 'Java Calculator',
+    summary: 'A Java Swing desktop calculator for basic arithmetic.',
   },
 }
 

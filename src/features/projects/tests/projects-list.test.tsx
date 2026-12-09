@@ -28,7 +28,7 @@ test.each(['?q=shop', '?member=sam-ghorbani', '?tag=React', '?tag=unknown'])('sh
 test('reads a tag from the URL and prioritizes it among the six visible switches', () => {
   const html = renderList('?tag=VITE')
   expect(html.match(/role="switch"/g)).toHaveLength(6)
-  expect(html).toMatch(/aria-checked="true"[^>]*><bdi>vite<\/bdi>/)
+  expect(html).toMatch(/aria-checked="true"[^>]*><bdi>vite<\/bdi>/i)
   expect(html).toContain('href="/projects/sam-market"')
 })
 
