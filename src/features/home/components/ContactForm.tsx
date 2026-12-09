@@ -56,9 +56,7 @@ function getHttpErrorMessage(status: number, locale: string): string {
 }
 
 function getNetworkErrorMessage(locale: string): string {
-  return locale === 'fa'
-    ? 'خطای شبکه. اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.'
-    : 'Network error. Please check your internet connection and try again.'
+  return locale === 'fa' ? 'خطای شبکه. اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.' : 'Network error. Please check your internet connection and try again.'
 }
 
 function getContactStatusErrorMessage(error: ContactStatusError | null, locale: string): string | null {
@@ -66,9 +64,7 @@ function getContactStatusErrorMessage(error: ContactStatusError | null, locale: 
   if (error.type === 'network') return getNetworkErrorMessage(locale)
   if (error.type === 'http') return getHttpErrorMessage(error.status, locale)
 
-  return locale === 'fa'
-    ? 'ارسال پیام ناموفق بود. لطفاً دوباره تلاش کنید.'
-    : 'Failed to send the message. Please try again.'
+  return locale === 'fa' ? 'ارسال پیام ناموفق بود. لطفاً دوباره تلاش کنید.' : 'Failed to send the message. Please try again.'
 }
 
 function Field({ id, label, meta, error, children }: { id: string; label: string; meta?: string; error?: string; children: ReactNode }) {
