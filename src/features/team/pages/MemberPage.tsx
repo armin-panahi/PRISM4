@@ -5,6 +5,8 @@ import { findMember, projectsForMember, articlesForMember } from '../../../share
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import type { Experience } from '../../../shared/types/content'
 import defaultArticleCover from '../../../assets/articles/related.svg'
+import { Button } from '../../../shared/prism-design/components/ui/Button'
+import { ArrowRightIcon } from '../../../shared/prism-design/components/icons/index'
 import styles from './MemberPage.module.css'
 
 function HistorySection({ title, items, icon }: { title: string; items: readonly Experience[]; icon: 'education' | 'work' }) {
@@ -57,9 +59,11 @@ export function MemberPage() {
   return (
     <article className={styles.page} aria-labelledby="page-title" dir="rtl">
       <header className={styles.pageHeader}>
-        <Link className={styles.back} to="/team">
-          <span aria-hidden="true">→</span> بازگشت به اعضای تیم
-        </Link>
+        <div className="prism-design">
+          <Button to="/team" variant="secondary" size="sm" leadingIcon={<ArrowRightIcon size={16} aria-hidden="true" className="transition-transform duration-300 group-hover/btn:translate-x-1" />}>
+            بازگشت به اعضای تیم
+          </Button>
+        </div>
         <p className={styles.pageLabel}>مسیر حرفه ای و رزومه</p>
       </header>
       <div className={styles.layout}>
