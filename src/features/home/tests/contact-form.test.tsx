@@ -28,7 +28,10 @@ function LocaleToggle() {
   )
 }
 
-function fillForm(overrides: Partial<{ name: string; email: string; subject: string; message: string }> = {}) {
+function fillForm(
+  overrides: Partial<{ name: string; email: string; subject: string; message: string }> = {},
+  locale = 'en',
+) {
   const values = {
     name: 'Arman',
     email: 'arman@example.com',
@@ -36,10 +39,16 @@ function fillForm(overrides: Partial<{ name: string; email: string; subject: str
     message: 'This is a sufficiently long test message.',
     ...overrides,
   }
-  fireEvent.change(screen.getByLabelText('Full name'), { target: { value: values.name } })
-  fireEvent.change(screen.getByLabelText('Email'), { target: { value: values.email } })
-  fireEvent.change(screen.getByLabelText('Subject'), { target: { value: values.subject } })
-  fireEvent.change(screen.getByLabelText('Message'), { target: { value: values.message } })
+
+  const labels =
+    locale === 'fa'
+      ? { name: 'نام و نام خانوادگی', email: 'ایمیل', subject: 'موضوع پیام', message: 'متن پیام' }
+      : { name: 'Full name', email: 'Email', subject: 'Subject', message: 'Message' }
+
+  fireEvent.change(screen.getByLabelText(labels.name), { target: { value: values.name } })
+  fireEvent.change(screen.getByLabelText(labels.email), { target: { value: values.email } })
+  fireEvent.change(screen.getByLabelText(labels.subject), { target: { value: values.subject } })
+  fireEvent.change(screen.getByLabelText(labels.message), { target: { value: values.message } })
   return values
 }
 
@@ -364,12 +373,15 @@ it('localizes Formspree field errors in Persian instead of exposing raw server t
 
   vi.stubGlobal('fetch', fetchMock)
   renderContact(<ContactForm />, 'fa')
-  fillForm({
-    name: 'آرمان',
-    email: 'arman@example.com',
-    subject: 'همکاری فنی',
-    message: 'این یک پیام آزمایشی معتبر برای فرم تماس است.',
-  })
+  fillForm(
+    {
+      name: 'آرمان',
+      email: 'arman@example.com',
+      subject: 'همکاری فنی',
+      message: 'این یک پیام آزمایشی معتبر برای فرم تماس است.',
+    },
+    'fa',
+  )
 
   fireEvent.click(screen.getByRole('button', { name: 'ارسال پیام' }))
 
@@ -397,12 +409,15 @@ it('updates server field and form errors when the user changes locale', async ()
     </>,
     'fa',
   )
-  fillForm({
-    name: 'آرمان',
-    email: 'arman@example.com',
-    subject: 'همکاری فنی',
-    message: 'این یک پیام معتبر برای آزمون تغییر زبان فرم است.',
-  })
+  fillForm(
+    {
+      name: 'آرمان',
+      email: 'arman@example.com',
+      subject: 'همکاری فنی',
+      message: 'این یک پیام معتبر برای آزمون تغییر زبان فرم است.',
+    },
+    'fa',
+  )
 
   fireEvent.click(screen.getByRole('button', { name: 'ارسال پیام' }))
 
