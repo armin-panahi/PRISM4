@@ -13,7 +13,11 @@ import styles from './Contact.module.css'
 import FormStatus from './FormStatus'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
-type ServerFieldErrors = Partial<Record<ContactField, string>>
+type ServerFieldErrors = Partial<Record<ContactField, true>>
+type ContactStatusError =
+  | { type: 'network' }
+  | { type: 'http'; status: number }
+  | { type: 'generic' }
 
 interface FormspreeErrorItem {
   field?: string
@@ -139,7 +143,17 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
   const [values, setValues] = useState<ContactValues>(EMPTY)
   const [errors, setErrors] = useState<ContactErrors>({})
   const [serverErrors, setServerErrors] = useState<ServerFieldErrors>({})
-  const [serverErrorMessage, setServerErrorMessage] = useState<string | null>(null)
+  const [serverError, setServerError] = useState<ContactStatusError | null>(null)
+
+  const serverErrorMessage = serverError
+    ? serverError.type === 'network'
+      ? getNetworkErrorMessage(locale)
+      : serverError.type === 'http'
+        ? getHttpErrorMessage(serverError.status, locale)
+        : locale === 'fa'
+          ? 'ارسال پیام ناموفق بود. لطفاً دوباره تلاش کنید.'
+          : 'Failed to send the message. Please try again.'
+    : null
   const [status, setStatus] = useState<Status>('idle')
 
   const submittingRef = useRef(false)
@@ -178,7 +192,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
 
     if (status === 'sent' || status === 'error') {
       setStatus('idle')
-      setServerErrorMessage(null)
+      setServerError(null)
     }
   }
 
@@ -190,7 +204,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
 
     setErrors(found)
     setServerErrors({})
-    setServerErrorMessage(null)
+    setServerError(null)
 
     const firstInvalid = CONTACT_FIELDS.find((field) => found[field])
 
@@ -217,7 +231,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
       requestAnimationFrame(() => nameRef.current?.focus())
     } catch (err) {
       if (err instanceof TypeError || (err instanceof Error && err.name === 'TypeError')) {
-        setServerErrorMessage(getNetworkErrorMessage(locale))
+        setServerError({ type: 'network' })
         setStatus('error')
         return
       }
@@ -232,7 +246,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
         for (const item of payload.errors) {
           if (item.field && CONTACT_FIELDS.includes(item.field as ContactField)) {
             const field = item.field as ContactField
-            mapped[field] = f.serverFieldErrors[field]
+            mapped[field] = true
           }
         }
 
@@ -246,13 +260,9 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
       }
 
       if (httpStatus && httpStatus >= 400) {
-        setServerErrorMessage(getHttpErrorMessage(httpStatus, locale))
+        setServerError({ type: 'http', status: httpStatus })
       } else {
-        setServerErrorMessage(
-          locale === 'fa'
-            ? 'ارسال پیام ناموفق بود. لطفاً دوباره تلاش کنید.'
-            : 'Failed to send the message. Please try again.',
-        )
+        setServerError({ type: 'generic' })
       }
 
       setStatus('error')
@@ -270,7 +280,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
     setValues(EMPTY)
     setErrors({})
     setServerErrors({})
-    setServerErrorMessage(null)
+    setServerError(null)
     setStatus('idle')
 
     requestAnimationFrame(() => nameRef.current?.focus())
@@ -278,7 +288,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
 
   const fieldError = (field: ContactField) => {
     const key = errors[field]
-    return (key ? f.errors[key] : undefined) ?? serverErrors[field]
+    return (key ? f.errors[key] : undefined) ?? (serverErrors[field] ? f.serverFieldErrors[field] : undefined)
   }
 
   const describe = (field: ContactField) => (fieldError(field) ? `${field}-error` : undefined)

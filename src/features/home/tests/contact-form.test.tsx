@@ -7,6 +7,7 @@ import { DesignProviders } from '../../../shared/prism-design/layouts/DesignProv
 import ContactForm from '../components/ContactForm'
 import { FORMSPREE_ENDPOINT } from '../config/contact'
 import { mockMatchMedia } from '../hooks/mockMatchMedia'
+import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 
 function renderContact(children: ReactNode, locale = 'en') {
   window.localStorage.setItem('prism4-lang', locale)
@@ -14,6 +15,16 @@ function renderContact(children: ReactNode, locale = 'en') {
     <MemoryRouter>
       <DesignProviders>{children}</DesignProviders>
     </MemoryRouter>,
+  )
+}
+
+function LocaleToggle() {
+  const { locale, setLocale } = useI18n()
+
+  return (
+    <button type="button" onClick={() => setLocale(locale === 'fa' ? 'en' : 'fa')}>
+      Toggle locale
+    </button>
   )
 }
 
@@ -367,4 +378,42 @@ it('localizes Formspree field errors in Persian instead of exposing raw server t
   })
 
   expect(screen.queryByText('Raw English provider message')).toBeNull()
+})
+
+it('updates server field and form errors when the user changes locale', async () => {
+  const fetchMock = vi.fn().mockResolvedValue({
+    ok: false,
+    status: 400,
+    json: async () => ({
+      errors: [{ field: 'email', message: 'Raw provider message' }],
+    }),
+  } as unknown as Response)
+
+  vi.stubGlobal('fetch', fetchMock)
+  renderContact(
+    <>
+      <ContactForm />
+      <LocaleToggle />
+    </>,
+    'fa',
+  )
+  fillForm({
+    name: 'آرمان',
+    email: 'arman@example.com',
+    subject: 'همکاری فنی',
+    message: 'این یک پیام معتبر برای آزمون تغییر زبان فرم است.',
+  })
+
+  fireEvent.click(screen.getByRole('button', { name: 'ارسال پیام' }))
+
+  await waitFor(() => {
+    expect(screen.getByText('ایمیل واردشده معتبر نیست. لطفاً ایمیل خود را بررسی کنید.')).toBeDefined()
+    expect(screen.getByRole('alert').textContent).toContain('اطلاعات ارسال‌شده نامعتبر است')
+  })
+
+  fireEvent.click(screen.getByRole('button', { name: 'Toggle locale' }))
+
+  expect(screen.getByText('The submitted email is invalid. Please check it.')).toBeDefined()
+  expect(screen.getByRole('alert').textContent).toContain('The submitted data is invalid')
+  expect(screen.queryByText('Raw provider message')).toBeNull()
 })
