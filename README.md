@@ -36,9 +36,9 @@ To inspect the implementation in PR #18 before it is merged, use its existing `f
 - `npm test`: run Vitest unit and component/integration tests; the separate Node blog test file is excluded.
 - `npm run test:blog`: run `scripts/blog.test.mjs` with the Node test runner.
 - `npm run validate:blog`: validate article data, including development fixtures.
-- `npm run build`: validate blog data, compile TypeScript and create the production build in `dist`.
+- `npm run build`: validate blog data, compile TypeScript, regenerate member resume PDFs, build the Vite application and generate static blog HTML using the production manifest.
 - `npm run preview`: serve the existing production build locally.
-- `npm run check`: run formatting, lint, type checking, Vitest, blog tests and the production build in sequence.
+- `npm run check`: run formatting, lint, type checking, Vitest, blog tests, resume tests, the production build and static blog verification in sequence.
 
 ### Production bundle report
 

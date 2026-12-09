@@ -155,3 +155,60 @@ This file records actual AI usage. Each member completes their own entries.
 - Member: Sam Ghorbani (package C).
 - ChatGPT assisted with correcting the historical filter documentation, extracting the disclosure shell styles into `ProjectFilterDrawer.module.css`, retaining page-specific control and grid styles in the list page, and adding five focused React Testing Library tests for toggling, results-button dismissal and focus restoration, Escape, viewport-fit changes and scroll visibility. The AND filtering behavior and UI copy are unchanged at Sam's request.
 - Verification: all five dedicated tests passed. Headless Chrome compared pre-refactor and post-refactor computed styles and geometry across 11 viewport sizes and 14 rendered states, including light and dark themes; no differences were found in the measured properties. An initial comparison exposed a composed CSS cascade issue, which was corrected and rechecked. The isolated `npm run check` passed with 90 Vitest tests, five blog tests, four resume tests and a successful production build (exit code 0). Node 22.22.0 emitted engine warnings. Physical-device and screenshot-based review were not performed.
+
+## Blog article drafts — 2026-12-06
+
+- Codex drafted Persian and English articles for Amirhossein Feizi to review, using the recorded blog Lighthouse measurements and a worked example of SPA deep-link troubleshooting. Each draft links to the relevant official documentation.
+
+## Blog performance and reading view
+
+- Codex built a static, bilingual production listing from the existing blog components, prioritized the first cover, and optimized the font and card layout.
+- The six-article mobile Lighthouse baseline scored 70, 74 and 67. The separate-cover comparison scored 86, 75 and 91.
+- Codex revised the Lighthouse article using these measurements and moved the author and date below the article, with cover images and summaries on related links.
+- These measurements are historical and do not represent the final integrated implementation.
+
+## Blog review follow-up
+
+- Codex updated the shared card and routing, added tests against generated HTML, and checked the layout boundary against Package A's PR #6.
+- Package A confirmation and live deployment verification were pending at the time of the original review.
+
+## PR #21 — Final verification follow-up
+
+- Member: Amirhossein Feizi.
+- AI tool: ChatGPT.
+- Integrated member resume generation into the blog build.
+- Extended static asset and real-browser verification.
+- Verified shared typography and font coverage.
+- Evaluated hydration and route-level code splitting.
+- Reverted experimental router changes after integration regressions.
+- Recorded the Lighthouse baseline and remaining performance limitations.
+- The reported local npm run check passed with 75 tests before the latest features integration.
+- Final CI/CD integration and deployment verification remain pending.
+
+## PR #21 — Final review corrections — 2026-12-09
+
+- Member: Amirhossein Feizi.
+- AI tool: ChatGPT.
+- Addressed the final review feedback from Armin Panahi and Sam Ghorbani.
+- Preserved the favicon and document title corrections introduced in commit `61a5335`.
+- Extended manifest CSS traversal to include dynamic imports, ensuring lazy-loaded blog styles are included in the generated static stylesheet.
+- Corrected browser assertions to distinguish the primary article from related ArticleCard elements.
+- Corrected related article selectors to count only direct list items and wait for visible content.
+- Preserved the maximum of two related articles without weakening the assertions.
+
+### Verification
+
+- Production builds passed under both `/` and `/PRISM4/`.
+- All eight static verification tests passed under both base paths.
+- All 32 browser verification tests passed under each base path.
+- Verified direct navigation, reloads, metadata, favicons, images, fonts, language and theme persistence, responsive navigation, related articles, back navigation and unknown article routes.
+- Confirmed that lazy-loaded blog CSS is included in the generated stylesheet.
+- Tests were executed locally by Amirhossein Feizi using Playwright and Node.js.
+
+### Remaining limitations
+
+- Recursive dynamic import traversal may include CSS from other features.
+- Static pages use Persian as the initial locale and React createRoot for client rendering.
+- Additional hydration and Lighthouse optimization are non-blocking follow-up work.
+- Final CI/CD integration, Docker static blog verification and automated production deployment remain pending.
+- No new Lighthouse score or complete manual visual QA result is claimed.
