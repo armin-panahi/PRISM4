@@ -256,7 +256,9 @@ test('blog browser interactions', async (t) => {
         const back = page.locator(`main article a[href="${base}blog"]`).first()
         await back.click()
         await page.waitForURL(origin + base + 'blog')
-        await page.locator('main h1').waitFor()
+        // The URL can update before the view transition commits the destination.
+        await page.locator('main [data-page="blog"] h1#page-title').waitFor({ state: 'visible' })
+        await page.locator('main article > header h1').waitFor({ state: 'detached' })
         await verifyMetadata(page)
         assert.equal(await page.locator('main article > header h1').count(), 0)
       })
