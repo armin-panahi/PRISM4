@@ -25,4 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - name: Diagnose contact-local formatting
+        run: |
+          npx prettier --write src/features/home/components/Contact.module.css src/features/home/data/contactCopy.ts
+          git --no-pager diff -- src/features/home/components/Contact.module.css src/features/home/data/contactCopy.ts
       - run: npm run check
