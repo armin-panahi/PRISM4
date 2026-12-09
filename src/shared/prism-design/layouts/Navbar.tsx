@@ -1,6 +1,7 @@
 import { m } from 'motion/react'
 import { useCallback, useEffect, useState, type MouseEvent } from 'react'
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
+import { RouteLink } from '../../components/RouteLink'
 import { PRISM_SPRING } from '../animations/presets'
 import { Logo } from '../components/brand/Logo'
 import { ArrowDownIcon, CloseIcon, MenuIcon } from '../components/icons/index'
@@ -136,7 +137,7 @@ export function Navbar() {
 
                 return (
                   <li key={item.to}>
-                    <Link
+                    <RouteLink
                       to={item.to}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
@@ -153,7 +154,7 @@ export function Navbar() {
                           className="absolute inset-x-2.5 bottom-1.5 h-[2px] rounded-full bg-[linear-gradient(90deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)] shadow-[0_2px_10px_rgb(255_105_0/0.65)]"
                         />
                       ) : null}
-                    </Link>
+                    </RouteLink>
                   </li>
                 )
               })}

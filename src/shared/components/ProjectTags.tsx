@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { RouteLink } from './RouteLink'
 import glass from '../styles/project-glass.module.css'
 import styles from './ProjectTags.module.css'
 
@@ -19,16 +19,16 @@ export function ProjectTags({ tags, compact = false, preview }: ProjectTagsProps
     <ul className={compact ? `${glass.tags} ${styles.compactList}` : glass.tags} aria-label="برچسب های پروژه">
       {visibleTags.map((tag) => (
         <li key={tag}>
-          <Link className={tagClassName} to={{ pathname: '/projects', search: new URLSearchParams({ tag }).toString() }} state={{ scrollToProjectsTop: true }}>
+          <RouteLink className={tagClassName} to={{ pathname: '/projects', search: new URLSearchParams({ tag }).toString() }} state={{ scrollToProjectsTop: true }}>
             <bdi>{tag}</bdi>
-          </Link>
+          </RouteLink>
         </li>
       ))}
       {preview && hiddenCount > 0 && (
         <li>
-          <Link className={`${tagClassName} ${styles.more}`} to={preview.to} aria-label={`مشاهده همه برچسب ها (${hiddenCount.toLocaleString('fa-IR')} برچسب دیگر)`} title="مشاهده همه برچسب ها">
+          <RouteLink className={`${tagClassName} ${styles.more}`} to={preview.to} aria-label={`مشاهده همه برچسب ها (${hiddenCount.toLocaleString('fa-IR')} برچسب دیگر)`} title="مشاهده همه برچسب ها">
             <span aria-hidden="true">…</span>
-          </Link>
+          </RouteLink>
         </li>
       )}
     </ul>

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { BlogShell } from './BlogShell'
 import { useEnglish } from './language'
@@ -65,8 +65,10 @@ function SiteMain({ className }: { className?: string }) {
     return () => cancelAnimationFrame(frame)
   }, [pathname, hash, key])
 
-  useEffect(() => {
+  // Reset the destination before the browser paints or captures its transition frame.
+  useLayoutEffect(() => {
     if (hash) return
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     const heading = mainRef.current?.querySelector<HTMLHeadingElement>('h1')
     if (heading) {
       if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1
@@ -74,7 +76,6 @@ function SiteMain({ className }: { className?: string }) {
     } else {
       mainRef.current?.focus({ preventScroll: true })
     }
-    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname, hash])
 
   return (

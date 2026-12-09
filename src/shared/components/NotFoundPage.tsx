@@ -14,7 +14,7 @@ export function NotFoundPage() {
   }, [])
 
   return (
-    <section className={styles.page} aria-labelledby="page-title" lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
+    <section className={styles.page} data-page="not-found" aria-labelledby="page-title" lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
       <div className={styles.art} aria-hidden="true">
         {english ? '404' : '۴۰۴'}
       </div>

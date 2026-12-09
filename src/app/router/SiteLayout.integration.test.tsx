@@ -68,8 +68,9 @@ async function renderRoute(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
   routers.push(router)
   const view = render(<RouterProvider router={router} />)
-  await waitFor(() => expect(router.state.initialized).toBe(true))
-  await screen.findByRole('main')
+  // Cold lazy-route imports include module transformation in isolated test workers.
+  await waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 5000 })
+  await screen.findByRole('main', {}, { timeout: 5000 })
   return { ...view, router }
 }
 

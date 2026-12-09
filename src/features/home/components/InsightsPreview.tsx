@@ -1,4 +1,7 @@
-import { ArticleCard } from '../../../shared/prism-design/components/cards/ArticleCard'
+import type { ReactNode } from 'react'
+import { ArticleCard } from '../../../shared/components/ArticleCard'
+import { articles } from '../../../shared/data/articles'
+import { members } from '../../../shared/data/members'
 import { Carousel } from '../../../shared/prism-design/components/carousel/Carousel'
 import { BookOpenIcon } from '../../../shared/prism-design/components/icons/index'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
@@ -6,32 +9,41 @@ import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { Section } from '../../../shared/prism-design/components/ui/Section'
 import { SectionBackdrop } from '../../../shared/prism-design/components/ui/SectionBackdrop'
 import { SectionHeader } from '../../../shared/prism-design/components/ui/SectionHeader'
-import { useArticles } from '../../../shared/prism-design/hooks/useContent'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
+import { HomeSectionTitle } from './HomeSectionTitle'
+
+const previewArticles = [...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 6)
 
 export function InsightsPreview() {
   const { t } = useI18n()
-  const articles = useArticles()
 
-  return (
-    <Section id="insights" labelledBy="insights-title" className="cv-auto isolate overflow-x-clip">
-      <SectionBackdrop variant="insights" />
-      <Reveal kind="clipReveal" className="min-w-0">
-        <SectionHeader
-          id="insights-title"
-          caps
-          eyebrow={t.nav.insights}
-          title={t.insights.title}
-          description={t.insights.description}
-          action={
+  const renderHeader = (controls: ReactNode) => (
+    <Reveal kind="clipReveal" className="min-w-0">
+      <SectionHeader
+        compact
+        className="home-carousel-header"
+        id="insights-title"
+        caps
+        eyebrow={t.nav.insights}
+        title={<HomeSectionTitle title={t.insights.title} accent="second-word" />}
+        action={
+          <div className="home-carousel-actions">
+            {controls}
             <Button to="/blog" variant="secondary" size="sm" withArrow>
               {t.insights.viewAll}
             </Button>
-          }
-        />
-      </Reveal>
+          </div>
+        }
+      />
+    </Reveal>
+  )
 
-      {articles.length === 0 ? (
+  return (
+    <Section id="insights" labelledBy="insights-title" className="isolate overflow-x-clip">
+      <SectionBackdrop variant="insights" />
+      {previewArticles.length === 0 ? renderHeader(null) : null}
+
+      {previewArticles.length === 0 ? (
         <Reveal delay={60} kind="prismRise" className="min-w-0">
           <div className="border-line-strong/80 bg-surface/65 relative grid items-center gap-5 overflow-hidden border-y py-6 sm:px-6 sm:py-8 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-7">
             <span aria-hidden="true" className="prism-seam pointer-events-none absolute inset-x-0 top-0 h-px opacity-75" />
@@ -59,7 +71,24 @@ export function InsightsPreview() {
         </Reveal>
       ) : (
         <Reveal delay={60} kind="fadeUp" className="min-w-0">
-          <Carousel items={articles} columns={3} label={t.insights.title} getKey={(article) => article.id} renderItem={(article, i) => <ArticleCard article={article} index={i} />} />
+          <Carousel
+            items={previewArticles}
+            columns={3}
+            compact
+            showCounter={false}
+            renderHeader={renderHeader}
+            label={t.insights.title}
+            getKey={(article) => article.slug}
+            renderItem={(article) => {
+              const author = members.find((member) => member.id === article.authorId)
+              if (!author) throw new Error('Missing article author: ' + article.authorId)
+              return (
+                <div className="h-full [&>article]:h-full">
+                  <ArticleCard article={article} author={author} />
+                </div>
+              )
+            }}
+          />
         </Reveal>
       )}
     </Section>

@@ -258,3 +258,10 @@
     transition: none;
   }
 }
+
+:global(.prism-layout[data-theme='light']) .drawer .drawerPanel,
+:global(.prism-layout[data-theme='light']) .drawerToolbar .drawerTrigger {
+  border-color: var(--line-strong);
+  background-color: var(--glass-panel-bg);
+  box-shadow: var(--glass-shadow);
+}

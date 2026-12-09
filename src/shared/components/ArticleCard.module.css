@@ -1,14 +1,27 @@
 .card {
+  --article-card-title-size: 1.15rem;
+  --article-card-title-leading: 1.8;
+  --article-card-summary-size: 0.875rem;
+  --article-card-summary-leading: 1.9;
+  --article-byline-font-size: 0.8125rem;
+  --article-byline-meta-size: 0.75rem;
+
   min-width: 0;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--color-border);
   border-radius: 20px;
   background: var(--glass, var(--color-background));
+  font-family: var(--font-body);
+  line-height: 1.5;
   transition:
     border-color 220ms,
     box-shadow 220ms;
 }
+.card:lang(en) {
+  font-family: var(--font-sans);
+}
+
 .card .mainLink {
   display: flex;
   flex: 1;
@@ -22,7 +35,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 19px 19px 0 0;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--article-card-cover-ratio, 16 / 9);
   background: #101318;
   border-bottom: 1px solid var(--color-border);
 }
@@ -100,27 +113,28 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 24px;
+  padding: var(--article-card-padding, 24px);
   overflow-wrap: anywhere;
 }
-.body h2 {
-  margin: 0 0 12px;
-  font-size: 1.15rem;
-  line-height: 1.8;
+.card .body h2 {
+  margin: 0 0 var(--article-card-title-gap, 12px);
+  font-size: var(--article-card-title-size);
+  font-weight: 600;
+  line-height: var(--article-card-title-leading, 1.8);
 }
-.body p {
+.card .mainLink .body p {
   margin: 0;
-  color: var(--article-summary, var(--color-text));
-  font-size: 0.9rem;
-  line-height: 2;
+  color: var(--color-muted);
+  font-size: var(--article-card-summary-size);
+  line-height: var(--article-card-summary-leading, 2);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 .meta {
-  margin: 0 24px;
-  padding-block: 20px;
+  margin: 0 var(--article-card-padding, 24px);
+  padding-block: var(--article-card-meta-padding, 20px);
   border-top: 1px solid var(--color-border);
   overflow-wrap: anywhere;
 }
@@ -148,10 +162,10 @@
 }
 @media (max-width: 480px) {
   .body {
-    padding: 20px;
+    padding: var(--article-card-padding, 20px);
   }
   .meta {
-    margin-inline: 20px;
+    margin-inline: var(--article-card-padding, 20px);
   }
 }
 
@@ -173,4 +187,37 @@
   background: var(--color-accent, #ff6a00);
   border-color: var(--color-accent, #ff6a00);
   color: #050505;
+}
+
+:global(.prism-layout[data-theme='light']) .card {
+  box-shadow: var(--card-shadow);
+}
+
+:global(.prism-layout[data-theme='light']) .card:is(:hover, :focus-within) {
+  border-color: var(--accent-text);
+  box-shadow: 0 18px 40px -20px rgb(185 68 0 / 42%);
+}
+
+:global(.prism-layout[data-theme='light']) .readLabel,
+:global(.prism-layout[data-theme='light']) .card:is(:hover, :focus-within) .arrow {
+  background: var(--media-action-bg);
+}
+
+/* Keep the card typography independent of the page and its surrounding styles. */
+@media (max-width: 767px) {
+  .card {
+    --article-card-title-size: 1rem;
+    --article-card-title-leading: 1.65;
+    --article-card-summary-size: 0.8125rem;
+    --article-card-summary-leading: 1.75;
+    --article-byline-font-size: 0.75rem;
+    --article-byline-meta-size: 0.6875rem;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 700px) {
+  .card {
+    --article-card-title-leading: 1.5;
+    --article-card-summary-leading: 1.65;
+  }
 }
