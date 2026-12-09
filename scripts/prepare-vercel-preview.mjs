@@ -8,7 +8,8 @@ await writeFile(
     version: 3,
     routes: [
       { handle: 'filesystem' },
-      { src: '/(?:assets|resumes|fonts)/(.*)', status: 404 },
+      { src: '/(?:assets|resumes|fonts|brand)/(.*)', status: 404 },
+      { src: '/(?:favicon\\.ico|favicon-64\\.png|robots\\.txt)$', status: 404 },
       { src: '/(.*)', dest: '/index.html' },
     ],
   }),

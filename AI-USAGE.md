@@ -1,4 +1,4 @@
-﻿# AI usage report
+# AI usage report
 
 This file records actual AI usage. Each member completes their own entries.
 
@@ -11,15 +11,15 @@ This file records actual AI usage. Each member completes their own entries.
 - Verification method and result:
 - PR link:
 
-## Blog package â€” 2026-11-28 and 2026-11-29
+## Blog package — 2026-11-28 and 2026-11-29
 
 - Codex helped implement the blog list, shared article cards, article detail route and suggested reading, and draft the first technical article. Checks included component rendering with temporary data, linting, TypeScript and production builds.
 
-## Blog layout and code examples â€” 2026-11-29
+## Blog layout and code examples — 2026-11-29
 
 - Codex helped style the responsive blog list, article cards and reading view using shared tokens, and added an optional plain-text code example to the article model.
 
-## Blog integration â€” 2026-11-30
+## Blog integration — 2026-11-30
 
 - Codex helped transfer the blog changes onto the merged features branch, apply the approved Home theme tokens with scoped fallbacks, and load the official Vazirmatn v33.003 variable font. The font license is distributed alongside the asset.
 
@@ -29,23 +29,23 @@ This file records actual AI usage. Each member completes their own entries.
 
 - Used AI assistance to align blog navigation and article surfaces with the Home design, adapt the reading palette for both themes, and draft English article translations.
 
-## Blog PR review follow-up â€” 2026-12-01
+## Blog PR review follow-up — 2026-12-01
 
 - Codex moved the existing team identities into the shared member dataset, kept sample articles development-only, removed the temporary contact and join links, and updated the browser title when the blog language changes.
 - `npm run check` passed. Chrome against the production preview confirmed all four direct member URLs, the 404 pages for an unknown member and a development-only article, the header and footer links, and keyboard language switching on the blog list and article page. The title updated in both languages and the selected language survived a reload. The mobile menu was also checked at 390 px.
 - [PR #3 review](https://github.com/armin-panahi/PRISM4/pull/3#pullrequestreview-6122228755)
 
-## Formatting documentation â€” 2026-12-04
+## Formatting documentation — 2026-12-04
 
 - Codex documented the editor and CI formatting workflow in `CONTRIBUTING.md` and the reason for the shared print width in `docs/DECISIONS.md`.
 - Verification: `npm run check` passed with Node 24.22.3 after the documentation updates.
 
-## File-specific formatting â€” 2026-12-04
+## File-specific formatting — 2026-12-04
 
 - Codex restored the TSX print width override, VS Code format-on-save settings for JavaScript and TypeScript, and the related documentation.
 - Verification: `npm run check` passed on Node 24.22.3. Format-on-save was not tested interactively.
 
-## Article ideas â€” 2026-12-05
+## Article ideas — 2026-12-05
 
 - At Sam's request, Codex recorded his proposed article about member filtering and search results in `docs/ARTICLE-IDEAS.md`.
 
@@ -65,7 +65,7 @@ Codex added the main-only Pages deployment job, project base path, SPA fallback,
 
 The deployment review added a Chromium-enabled Docker builder and a Vercel prebuilt preview gate. A local integration build used the actual resume generator and static blog renderer, in that order around Vite. All four PDF downloads matched the generated files over local HTTP.
 
-## CI/CD: Docker, deployment workflows and preview â€” 2026-12-08
+## CI/CD: Docker, deployment workflows and preview — 2026-12-08
 
 - Member and date: Amirhossein, 2026-12-08
 - Tool: Codex wrote the Dockerfile, nginx config, the CI container job, the GitHub Pages deploy job, the Vercel preview workflow, `scripts/build-site.mjs`, the Pages and preview helper scripts and the resume download check. Claude helped me read the Docker files and the build script line by line and guided the Git steps.
@@ -106,7 +106,7 @@ The deployment review added a Chromium-enabled Docker builder and a Vercel prebu
 - ChatGPT aligned the detail panels with consistent padding and heading scale, reduced hero spacing, moved the shared clickable tags into a compact technology strip in the hero, and presented the existing problem, solution, and learnings in an ordered timeline with visual connectors. The contributor carousel and shared MemberCard were preserved; no project data was changed.
 - Added a regression test for timeline ordering and tag placement. `npm run check` passed with 41 Vitest tests, 5 blog tests, and the production build. Headless Chrome verified matching panel top positions on desktop, three timeline steps, tag placement, and no horizontal overflow at 1440x900, 1366x768, and 390x844. Vertical scrolling remains necessary; visual screenshot review was not performed.
 
-## PR #18 â€” Home and shared layout integration â€” 2026-12-08
+## PR #18 — Home and shared layout integration — 2026-12-08
 
 - Member: Armin Panahi (package B, team lead).
 - Tool: ChatGPT (AI-assisted code analysis, implementation suggestions, replacement files, test drafts, review and documentation).
@@ -134,7 +134,7 @@ The deployment review added a Chromium-enabled Docker builder and a Vercel prebu
 - The CI build reported the largest individual JS chunk as 237.58 kB and CSS as 128.10 kB. The bundle reporting script was not run for that commit in the recorded CI job; no exact latest initial bundle measurement is claimed.
 - AI assistance included source inspection and isolated syntax/style checks. The AI environment could not complete its own full application dependency installation/build. Local and CI results above are attributed to their actual execution environments. The user's screenshots and reports support individual visual iterations, not a complete independently executed browser matrix. Full visual QA, measured loading performance and final team approval are not asserted.
 
-## PR #18 â€” Documentation review follow-up â€” 2026-12-08
+## PR #18 — Documentation review follow-up — 2026-12-08
 
 - Member: Armin Panahi.
 - Tool: ChatGPT.

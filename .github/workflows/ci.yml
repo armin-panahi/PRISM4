@@ -86,7 +86,7 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/assets/missing.css")" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/resumes/missing.pdf")" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/fonts/missing.woff2")" = 404
-test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/brand/missing.png")" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/brand/missing.png")" = 404
 
       - name: Verify static blog pages when integrated
         if: hashFiles('scripts/build-blog-index.mjs') != ''
@@ -155,3 +155,19 @@ test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/brand/missing.png")" = 4
           status=$(curl -sSL -w '%{http_code}' "$site/projects?member=test" -o /tmp/deep.html)
           [[ "$status" == 200 || "$status" == 404 ]]
           grep -Fq "$entry" /tmp/deep.html
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Chromium for deployment verification
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify published application in browser
+        env:
+          SITE: ${{ steps.publish.outputs.page_url }}
+        run: node scripts/verify-deployment.mjs "$SITE"
