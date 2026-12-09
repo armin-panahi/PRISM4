@@ -111,9 +111,32 @@ for (const file of files) {
       assert.equal(document.querySelectorAll('.prism-layout > .prism-design > footer').length, 1)
 
       assert.ok(document.querySelector('#blog-top main'))
-      assert.ok(document.title.trim())
+      const heading = document.querySelector('main h1')
+      assert.ok(heading?.textContent.trim(), 'Missing page heading')
+      const expectedTitle = heading.dataset.documentTitle ?? heading.textContent + ' | PRISM4'
+      assert.equal(document.title, expectedTitle, 'Static and client document titles differ')
 
       assert.ok(document.querySelector('meta[name="description"]')?.content.trim())
+
+      const icons = [...document.querySelectorAll('link[rel="icon"]')]
+      assert.equal(icons.length, 2, 'Expected the two shared PRISM4 favicons')
+      assert.ok(
+        icons.some(
+          (icon) =>
+            icon.getAttribute('href') === base + 'favicon.ico' &&
+            icon.getAttribute('sizes') === 'any',
+        ),
+        'Missing ICO favicon',
+      )
+      assert.ok(
+        icons.some(
+          (icon) =>
+            icon.getAttribute('href') === base + 'favicon-64.png' &&
+            icon.getAttribute('type') === 'image/png' &&
+            icon.getAttribute('sizes') === '64x64',
+        ),
+        'Missing PNG favicon',
+      )
 
       const script = document.querySelector('script[type="module"][src]')
 
@@ -145,6 +168,9 @@ for (const file of files) {
           'Missing article publication date',
         )
       }
+
+      const alias = file.replace(/\/index\.html$/, '.html')
+      assert.equal(await readFile(alias, 'utf8'), html, 'Static HTML alias differs: ' + alias)
     } finally {
       dom.window.close()
     }

@@ -29,7 +29,7 @@ function listing(english: boolean, path: string) {
 
 export function documentHtml(stylesheet: string, path: string, clientEntry: string) {
   const article = articles.find((item) => path === '/blog/' + item.slug)
-  const title = article?.title ?? 'وبلاگ | PRISM4'
+  const title = article ? articleText(article, false).title + ' | PRISM4' : 'وبلاگ | PRISM4'
   const description = article ? articleText(article, false).summary : 'وبلاگ تیم PRISM4؛ تجربه ها، ایده ها و مقاله های کاربردی درباره توسعه وب، ری اکت و طراحی رابط کاربری.'
 
   return (
@@ -41,7 +41,8 @@ export function documentHtml(stylesheet: string, path: string, clientEntry: stri
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <meta name="description" content={description} />
           <title>{title}</title>
-          <link rel="icon" href="data:," />
+          <link rel="icon" href={base + 'favicon.ico'} sizes="any" />
+          <link rel="icon" type="image/png" href={base + 'favicon-64.png'} sizes="64x64" />
           <link rel="preload" href={base + 'fonts/vazirmatn/Vazirmatn-fa-en.woff2'} as="font" type="font/woff2" crossOrigin="anonymous" />
           <link rel="stylesheet" href={base + stylesheet.slice(1)} />
         </head>

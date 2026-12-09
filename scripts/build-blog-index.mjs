@@ -98,7 +98,7 @@ try {
       const byline = article?.querySelector(':scope > [data-article-byline]')
 
       if (
-        doc.title !== title ||
+        doc.title !== title + ' | PRISM4' ||
         !article ||
         article.querySelector(':scope > header h1')?.textContent !== title ||
         byline?.querySelector('time')?.dateTime !== date ||

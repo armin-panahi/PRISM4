@@ -17,6 +17,31 @@ const slugs = directories
 
 const routes = ['blog/', ...slugs.map((slug) => `blog/${slug}/`)]
 
+async function verifyMetadata(page) {
+  await page.waitForFunction(() => {
+    const doc = globalThis.document
+    const heading = doc.querySelector('main h1')
+    if (!heading) return false
+
+    const expected = heading.dataset.documentTitle ?? heading.textContent + ' | PRISM4'
+    return doc.title === expected
+  })
+
+  const icons = page.locator('head link[rel="icon"]')
+  assert.equal(await icons.count(), 2)
+
+  for (const file of ['favicon.ico', 'favicon-64.png']) {
+    const href = base + file
+    assert.equal(await page.locator(`head link[rel="icon"][href="${href}"]`).count(), 1)
+
+    const response = await page.request.get(origin + href)
+    assert.equal(response.status(), 200, 'Favicon request failed: ' + href)
+    assert.match(response.headers()['content-type'] ?? '', /^image\//i)
+    assert.ok((await response.body()).length > 0, 'Empty favicon: ' + href)
+    await response.dispose()
+  }
+}
+
 async function verifyPage(page, route) {
   const response = await page.goto(origin + base + route)
 
@@ -63,6 +88,7 @@ async function verifyPage(page, route) {
   const stylesheets = await page.locator('link[rel="stylesheet"]').count()
 
   assert.ok(stylesheets > 0, 'No stylesheet loaded')
+  await verifyMetadata(page)
 }
 
 test('blog browser verification', async (t) => {
@@ -78,7 +104,6 @@ test('blog browser verification', async (t) => {
       try {
         const page = await context.newPage()
         const errors = []
-
         page.on('pageerror', (error) => {
           errors.push(error.message)
         })
@@ -113,6 +138,7 @@ test('blog browser verification', async (t) => {
             await page.locator('main h1').waitFor()
 
             assert.equal(await page.locator('.prism-layout').count(), 1)
+            await verifyMetadata(page)
             assert.deepEqual(errors, [], 'Browser errors detected')
           })
         }
@@ -155,6 +181,7 @@ test('blog browser interactions', async (t) => {
         await page.waitForLoadState('networkidle')
 
         assert.equal(await page.locator('html').getAttribute('lang'), 'en')
+        await verifyMetadata(page)
       })
 
       await t.test('theme switching and persistence', async () => {
@@ -190,6 +217,38 @@ test('blog browser interactions', async (t) => {
         assert.equal(await page.locator('.prism-layout').count(), 1)
       })
 
+      await t.test('article and related reading navigation', async () => {
+        const articleLink = page.locator(`main a[href^="${base}blog/"]`).first()
+        const articleHref = await articleLink.getAttribute('href')
+        assert.ok(articleHref)
+
+        await articleLink.click()
+        await page.waitForURL(origin + articleHref)
+        await page.locator('main article > header h1').waitFor()
+        await verifyMetadata(page)
+
+        const related = page.locator('main article nav[aria-labelledby="more-articles"]')
+        const relatedCards = related.locator('ul > li')
+        const count = await relatedCards.count()
+        assert.ok(count > 0 && count <= 2, 'Expected one or two related articles')
+
+        const relatedLink = related.locator(`a[href^="${base}blog/"]`).first()
+        const relatedHref = await relatedLink.getAttribute('href')
+        assert.ok(relatedHref && relatedHref !== articleHref)
+
+        await relatedLink.click()
+        await page.waitForURL(origin + relatedHref)
+        await page.locator('main article > header h1').waitFor()
+        await verifyMetadata(page)
+
+        const back = page.locator(`main article a[href="${base}blog"]`).first()
+        await back.click()
+        await page.waitForURL(origin + base + 'blog')
+        await page.locator('main h1').waitFor()
+        await verifyMetadata(page)
+        assert.equal(await page.locator('main article > header h1').count(), 0)
+      })
+
       await t.test('tablet navigation', async () => {
         await page.setViewportSize({
           width: 820,
@@ -205,7 +264,6 @@ test('blog browser interactions', async (t) => {
         await page.locator(`#tablet-nav-menu a[href="${base}team"]`).click()
 
         await page.waitForURL(origin + base + 'team')
-
         assert.equal(await toggle.getAttribute('aria-expanded'), 'false')
       })
 
@@ -245,9 +303,7 @@ test('shared fonts and styles across features', async (t) => {
   const browser = await chromium.launch({ headless: true })
 
   try {
-    const context = await browser.newContext({
-      viewport: { width: 1440, height: 900 },
-    })
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
 
     try {
       const page = await context.newPage()
