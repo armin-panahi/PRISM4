@@ -1,23 +1,46 @@
-import { lazy, Suspense, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { m } from 'motion/react'
+import { useCallback, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { PRISM_SNAPPY_SPRING } from '../../../shared/prism-design/animations/presets'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
-import styles from './Contact.module.css'
+import { usePrefersReducedMotion } from '../../../shared/prism-design/hooks/useMediaQuery'
+import { fmt, formatNumber } from '../../../shared/prism-design/i18n/index'
+import { homeCopy } from '../data/homeCopy'
+import pageStyles from '../pages/Home.module.css'
 import { CONTACT_FIELDS, validateContact, type ContactErrors, type ContactField, type ContactValues } from '../utils/contactValidation'
+import styles from './Contact.module.css'
+import FormStatus from './FormStatus'
 
-type Status = 'idle' | 'validated' | 'sending' | 'sent' | 'error'
+export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mgayvndb'
 
-const EMPTY: ContactValues = { name: '', email: '', message: '' }
-const FormStatus = lazy(() => import('./FormStatus'))
+type Status = 'idle' | 'sending' | 'sent' | 'error'
+type ServerFieldErrors = Partial<Record<ContactField, string>>
 
-function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
+interface FormspreeErrorItem {
+  field?: string
+  message?: string
+}
+
+interface FormspreeResponsePayload {
+  ok?: boolean
+  error?: string
+  errors?: FormspreeErrorItem[]
+}
+
+const EMPTY: ContactValues = { name: '', email: '', subject: '', message: '' }
+
+function Field({ id, label, meta, error, children }: { id: string; label: string; meta?: string; error?: string; children: ReactNode }) {
   return (
     <div className={styles.field}>
-      <label htmlFor={id} className={styles.label}>
-        {label}
-      </label>
+      <div className={styles.labelRow}>
+        <label htmlFor={id} className={styles.label}>
+          {label}
+        </label>
+        {meta ? <span className={styles.charCount}>{meta}</span> : null}
+      </div>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="mt-2 text-sm text-red-600 dark:text-red-400">
+        <p id={`${id}-error`} className={styles.fieldError}>
           {error}
         </p>
       ) : null}
@@ -25,129 +48,251 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
   )
 }
 
+async function submitToFormspree(values: ContactValues): Promise<FormspreeResponsePayload> {
+  const response = await fetch(FORMSPREE_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(values),
+  })
+
+  let payload: FormspreeResponsePayload
+  try {
+    payload = (await response.json()) as FormspreeResponsePayload
+  } catch {
+    payload = {}
+  }
+
+  if (!response.ok) {
+    const err = new Error(payload.error || 'Formspree submission failed') as Error & {
+      payload?: FormspreeResponsePayload
+    }
+    err.payload = payload
+    throw err
+  }
+
+  return payload
+}
+
 export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactValues) => Promise<void> }) {
-  const { t } = useI18n()
-  const f = t.contact.form
+  const { locale } = useI18n()
+  const reducedMotion = usePrefersReducedMotion()
+  const f = homeCopy[locale].contact.form
   const [values, setValues] = useState<ContactValues>(EMPTY)
   const [errors, setErrors] = useState<ContactErrors>({})
+  const [serverErrors, setServerErrors] = useState<ServerFieldErrors>({})
+  const [serverErrorMessage, setServerErrorMessage] = useState<string | null>(null)
   const [status, setStatus] = useState<Status>('idle')
+
   const submittingRef = useRef(false)
   const nameRef = useRef<HTMLInputElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
+  const subjectRef = useRef<HTMLInputElement>(null)
   const messageRef = useRef<HTMLTextAreaElement>(null)
+
+  const focusField = useCallback((field: ContactField) => {
+    const refMap = {
+      name: nameRef,
+      email: emailRef,
+      subject: subjectRef,
+      message: messageRef,
+    }
+    refMap[field].current?.focus()
+  }, [])
 
   const update = (field: ContactField) => (event: { target: { value: string } }) => {
     setValues((prev) => ({ ...prev, [field]: event.target.value }))
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }))
-    if (status === 'validated' || status === 'sent' || status === 'error') setStatus('idle')
+    if (serverErrors[field]) setServerErrors((prev) => ({ ...prev, [field]: undefined }))
+    if (status === 'sent' || status === 'error') {
+      setStatus('idle')
+      setServerErrorMessage(null)
+    }
   }
 
-  const handleSubmit = async (event: FormEvent) => {
-    event.preventDefault()
+  const executeSubmit = async () => {
     if (submittingRef.current || status === 'sending') return
 
     const found = validateContact(values)
     setErrors(found)
+    setServerErrors({})
+    setServerErrorMessage(null)
+
     const firstInvalid = CONTACT_FIELDS.find((field) => found[field])
     if (firstInvalid) {
-      const invalidRef = { name: nameRef, email: emailRef, message: messageRef }[firstInvalid]
-      invalidRef.current?.focus()
-      return
-    }
-
-    if (!onSubmit) {
-      setStatus('validated')
+      focusField(firstInvalid)
       return
     }
 
     submittingRef.current = true
     setStatus('sending')
+
     try {
-      await onSubmit(values)
+      if (onSubmit) {
+        await onSubmit(values)
+      } else {
+        await submitToFormspree(values)
+      }
+      setValues(EMPTY)
       setStatus('sent')
-    } catch {
+    } catch (err) {
+      const payload = (err as { payload?: FormspreeResponsePayload } | null)?.payload
+      if (payload?.errors && Array.isArray(payload.errors)) {
+        const mapped: ServerFieldErrors = {}
+        for (const item of payload.errors) {
+          if (item.field && CONTACT_FIELDS.includes(item.field as ContactField) && item.message) {
+            mapped[item.field as ContactField] = item.message
+          }
+        }
+        setServerErrors(mapped)
+        const firstServerInvalid = CONTACT_FIELDS.find((field) => mapped[field])
+        if (firstServerInvalid) focusField(firstServerInvalid)
+      }
+      if (payload?.error) {
+        setServerErrorMessage(payload.error)
+      }
       setStatus('error')
     } finally {
       submittingRef.current = false
     }
   }
 
-  const describe = (field: ContactField) => (errors[field] ? `${field}-error` : undefined)
-  const message = (field: ContactField) => {
-    const key = errors[field]
-    return key ? f.errors[key] : undefined
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault()
+    void executeSubmit()
   }
 
+  const handleReset = () => {
+    setValues(EMPTY)
+    setErrors({})
+    setServerErrors({})
+    setServerErrorMessage(null)
+    setStatus('idle')
+    nameRef.current?.focus()
+  }
+
+  const fieldError = (field: ContactField) => {
+    const key = errors[field]
+    return (key ? f.errors[key] : undefined) ?? serverErrors[field]
+  }
+  const describe = (field: ContactField) => (fieldError(field) ? `${field}-error` : undefined)
+
+  const charCountLabel = fmt(f.charCount, {
+    count: formatNumber(values.message.trim().length, locale),
+  })
+
   return (
-    <form noValidate onSubmit={handleSubmit} aria-label={f.label} aria-describedby={onSubmit ? undefined : 'contact-form-note'} aria-busy={status === 'sending'} className={styles.form}>
-      <Field id="name" label={f.name} error={message('name')}>
+    <form action={FORMSPREE_ENDPOINT} method="POST" noValidate onSubmit={handleSubmit} aria-label={f.label} aria-busy={status === 'sending'} className={styles.form}>
+      <div className={styles.rowTwo}>
+        <Field id="name" label={f.name} error={fieldError('name')}>
+          <input
+            ref={nameRef}
+            id="name"
+            name="name"
+            type="text"
+            dir="auto"
+            autoComplete="name"
+            required
+            disabled={status === 'sending'}
+            placeholder={f.namePlaceholder}
+            value={values.name}
+            onChange={update('name')}
+            aria-invalid={Boolean(fieldError('name'))}
+            aria-describedby={describe('name')}
+            className={styles.input}
+          />
+        </Field>
+
+        <Field id="email" label={f.email} error={fieldError('email')}>
+          <input
+            ref={emailRef}
+            id="email"
+            name="email"
+            type="email"
+            dir="ltr"
+            autoComplete="email"
+            required
+            disabled={status === 'sending'}
+            placeholder={f.emailPlaceholder}
+            value={values.email}
+            onChange={update('email')}
+            aria-invalid={Boolean(fieldError('email'))}
+            aria-describedby={describe('email')}
+            className={styles.input}
+          />
+        </Field>
+      </div>
+
+      <Field id="subject" label={f.subject} error={fieldError('subject')}>
         <input
-          ref={nameRef}
-          id="name"
-          name="name"
+          ref={subjectRef}
+          id="subject"
+          name="subject"
           type="text"
           dir="auto"
-          autoComplete="name"
           required
-          placeholder={f.namePlaceholder}
-          value={values.name}
-          onChange={update('name')}
-          aria-invalid={Boolean(errors.name)}
-          aria-describedby={describe('name')}
+          disabled={status === 'sending'}
+          placeholder={f.subjectPlaceholder}
+          value={values.subject}
+          onChange={update('subject')}
+          aria-invalid={Boolean(fieldError('subject'))}
+          aria-describedby={describe('subject')}
           className={styles.input}
         />
       </Field>
-      <Field id="email" label={f.email} error={message('email')}>
-        <input
-          ref={emailRef}
-          id="email"
-          name="email"
-          type="email"
-          dir="ltr"
-          autoComplete="email"
-          required
-          placeholder={f.emailPlaceholder}
-          value={values.email}
-          onChange={update('email')}
-          aria-invalid={Boolean(errors.email)}
-          aria-describedby={describe('email')}
-          className={styles.input}
-        />
-      </Field>
-      <Field id="message" label={f.message} error={message('message')}>
+
+      <Field id="message" label={f.message} meta={charCountLabel} error={fieldError('message')}>
         <textarea
           ref={messageRef}
           id="message"
           name="message"
-          rows={4}
+          rows={3}
           dir="auto"
           required
+          disabled={status === 'sending'}
           placeholder={f.messagePlaceholder}
           value={values.message}
           onChange={update('message')}
-          aria-invalid={Boolean(errors.message)}
+          aria-invalid={Boolean(fieldError('message'))}
           aria-describedby={describe('message')}
           className={`${styles.input} ${styles.textarea}`}
         />
       </Field>
 
       <div className={styles.actions}>
-        <Button type="submit" size="md" withArrow disabled={status === 'sending'} className={styles.submit}>
-          {status === 'sending' ? f.sending : f.submit}
-        </Button>
+        <m.div
+          whileHover={!reducedMotion && status !== 'sending' ? { y: -1 } : undefined}
+          whileTap={!reducedMotion && status !== 'sending' ? { scale: 0.98 } : undefined}
+          transition={PRISM_SNAPPY_SPRING}
+          className="max-[420px]:w-full"
+        >
+          <Button type="submit" size="md" withArrow={status !== 'sending'} disabled={status === 'sending'} className={`${styles.submit} ${pageStyles.gradientPrimaryBtn}`}>
+            {status === 'sending' ? (
+              <span className="inline-flex items-center gap-2">
+                <span aria-hidden="true" className={pageStyles.spinner} />
+                <span>{f.sending}</span>
+              </span>
+            ) : (
+              f.submit
+            )}
+          </Button>
+        </m.div>
       </div>
-      {!onSubmit ? (
-        <p id="contact-form-note" className={styles.note}>
-          {f.demoNote}
-        </p>
-      ) : null}
-      <output aria-live="polite" className={styles.status}>
-        {status === 'validated' ? <span>{f.demoResult}</span> : null}
-        {status === 'sent' || status === 'error' ? (
-          <Suspense fallback={<span className="text-fg">{status === 'sent' ? f.sentResult : f.error}</span>}>
-            <FormStatus status={status} success={f.sentResult} error={f.error} />
-          </Suspense>
-        ) : null}
+
+      <output aria-live="polite" className={styles.statusRegion}>
+        <FormStatus
+          status={status}
+          successTitle={f.sentTitle}
+          successBody={f.sentResult}
+          errorTitle={f.errorTitle}
+          errorBody={serverErrorMessage ?? f.error}
+          retryLabel={f.retry}
+          resetLabel={f.sendAnother}
+          onRetry={() => void executeSubmit()}
+          onReset={handleReset}
+        />
       </output>
     </form>
   )
