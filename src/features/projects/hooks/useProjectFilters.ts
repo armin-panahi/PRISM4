@@ -8,9 +8,16 @@ import {
   updateFilterParam,
   updateTagParams,
 } from '../project-filter-params'
-import { filterProjects, getVisibleTags, searchProjects } from '../projects-filters'
+import {
+  filterProjects,
+  getVisibleTags,
+  interleaveProjects,
+  searchProjects,
+} from '../projects-filters'
 
 const availableTags = [...new Set(projects.flatMap((project) => project.tags))]
+
+const mixedProjects = interleaveProjects(projects)
 
 export function useProjectFilters() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -26,7 +33,7 @@ export function useProjectFilters() {
   const canReset = hasFilters || tagSearch !== ''
   const visibleTags = getVisibleTags(availableTags, tagSearch, tags)
   const hasHiddenTags = !tagSearch.trim() && availableTags.length > visibleTags.length
-  const searchedProjects = searchProjects(projects, searchQuery)
+  const searchedProjects = searchProjects(hasFilters ? projects : mixedProjects, searchQuery)
   const visibleProjects =
     memberSlug && !member ? [] : filterProjects(searchedProjects, member?.id ?? '', tags)
 

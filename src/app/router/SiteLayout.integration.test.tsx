@@ -194,8 +194,8 @@ describe('SiteLayout with the production route tree', { timeout: 20000 }, () => 
   })
 
   it('keeps project contributor cards free of stretched links and preserves their independent links', async () => {
-    const project = projects.find((item) => item.id === 'sam-market')
-    if (!project) throw new Error('Expected the canonical project')
+    const project = projects.find((item) => item.id === 'prism4')
+    if (!project) throw new Error('Expected the canonical shared project')
     const { container } = await renderRoute(`/projects/${encodeURIComponent(project.id)}`)
     const cards = Array.from(container.querySelectorAll('[aria-labelledby="project-members-title"] article'))
     expect(cards).toHaveLength(project.memberIds.length)

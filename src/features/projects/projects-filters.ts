@@ -50,6 +50,30 @@ export function filterProjects<T extends Pick<Project, 'tags' | 'memberIds'>>(
   return filterProjectsByTags(filterProjectsByMember(projects, memberId), tags)
 }
 
+// Mix contributors in the unfiltered catalog without changing canonical data order.
+export function interleaveProjects<T extends Pick<Project, 'memberIds'>>(
+  projects: readonly T[],
+): readonly T[] {
+  const groups = new Map<string, T[]>()
+  for (const project of projects) {
+    const key = project.memberIds.length === 1 ? project.memberIds[0] : 'shared'
+    const group = groups.get(key) ?? []
+    group.push(project)
+    groups.set(key, group)
+  }
+
+  const mixed: T[] = []
+  const queues = [...groups.values()]
+  const rounds = Math.max(0, ...queues.map((queue) => queue.length))
+  for (let index = 0; index < rounds; index++) {
+    for (const queue of queues) {
+      const project = queue[index]
+      if (project) mixed.push(project)
+    }
+  }
+  return mixed
+}
+
 export const DEFAULT_VISIBLE_TAG_COUNT = 6
 
 export function getVisibleTags(
