@@ -4,7 +4,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DesignProviders } from '../../../shared/prism-design/layouts/DesignProviders'
-import ContactForm, { FORMSPREE_ENDPOINT } from '../components/ContactForm'
+import ContactForm from '../components/ContactForm'
+import { FORMSPREE_ENDPOINT } from '../config/contact'
 import { mockMatchMedia } from '../hooks/mockMatchMedia'
 
 function renderContact(children: ReactNode, locale = 'en') {
@@ -65,6 +66,8 @@ describe('Contact form', () => {
 
     const name = screen.getByLabelText('Full name') as HTMLInputElement
     expect(name.getAttribute('aria-invalid')).toBe('true')
+    expect(name.getAttribute('aria-describedby')).toBe('name-error')
+    expect(screen.getByText('Enter your name.')).toBeDefined()
     expect(document.activeElement).toBe(name)
     expect(fetchMock).not.toHaveBeenCalled()
 
@@ -101,6 +104,7 @@ describe('Contact form', () => {
       .fn()
       .mockResolvedValueOnce({
         ok: false,
+        status: 400,
         json: async () => ({
           error: 'Validation failed',
           errors: [{ field: 'email', message: 'Email domain rejected' }],
@@ -124,9 +128,9 @@ describe('Contact form', () => {
     fireEvent.change(message, { target: { value: 'Checking Formspree error preservation and retry.' } })
     fireEvent.click(screen.getByRole('button', { name: 'Send Message' }))
 
-    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('Validation failed'))
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('submitted data is invalid'))
     expect(email.getAttribute('aria-invalid')).toBe('true')
-    expect(screen.getByText('Email domain rejected')).toBeDefined()
+    expect(screen.getByText('The submitted email is invalid. Please check it.')).toBeDefined()
     expect(name.value).toBe('Arman')
     expect(email.value).toBe('arman@example.com')
     expect(subject.value).toBe('Design feedback')
@@ -290,4 +294,58 @@ it('resets values and errors after success and allows a new message', async () =
   fireEvent.click(screen.getByRole('button', { name: 'Send Message' }))
   await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
   await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+})
+
+
+it.each([
+  [200, 'unexpected response'],
+  [500, 'Server error'],
+] as const)('handles a non-JSON response with HTTP %s without clearing the form', async (status, expectedMessage) => {
+  const fetchMock = vi.fn().mockResolvedValue({
+    ok: status < 400,
+    status,
+    json: async () => {
+      throw new SyntaxError('Invalid JSON')
+    },
+  } as unknown as Response)
+
+  vi.stubGlobal('fetch', fetchMock)
+  renderContact(<ContactForm />)
+  fillForm()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Send Message' }))
+
+  await waitFor(() => {
+    expect(screen.getByRole('alert').textContent).toContain(expectedMessage)
+  })
+
+  expect((screen.getByLabelText('Full name') as HTMLInputElement).value).toBe('Arman')
+  expect(fetchMock).toHaveBeenCalledTimes(1)
+})
+
+it('localizes Formspree field errors in Persian instead of exposing raw server text', async () => {
+  const fetchMock = vi.fn().mockResolvedValue({
+    ok: false,
+    status: 400,
+    json: async () => ({
+      errors: [{ field: 'email', message: 'Raw English provider message' }],
+    }),
+  } as unknown as Response)
+
+  vi.stubGlobal('fetch', fetchMock)
+  renderContact(<ContactForm />, 'fa')
+  fillForm({
+    name: 'آرمان',
+    email: 'arman@example.com',
+    subject: 'همکاری فنی',
+    message: 'این یک پیام آزمایشی معتبر برای فرم تماس است.',
+  })
+
+  fireEvent.click(screen.getByRole('button', { name: 'ارسال پیام' }))
+
+  await waitFor(() => {
+    expect(screen.getByText('ایمیل واردشده معتبر نیست. لطفاً ایمیل خود را بررسی کنید.')).toBeDefined()
+  })
+
+  expect(screen.queryByText('Raw English provider message')).toBeNull()
 })

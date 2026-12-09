@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { validateContact } from './contactValidation'
+import { CONTACT_LIMITS, validateContact } from './contactValidation'
 
 describe('validateContact', () => {
   it('accepts a complete, valid message', () => {
@@ -36,6 +36,25 @@ describe('validateContact', () => {
     ).toEqual({
       email: 'emailRequired',
       subject: 'subjectRequired',
+    })
+  })
+})
+
+
+describe('contact length validation', () => {
+  it('rejects values exceeding the maximum length for every field', () => {
+    const errors = validateContact({
+      name: 'N'.repeat(CONTACT_LIMITS.name + 1),
+      email: `${'a'.repeat(CONTACT_LIMITS.email)}@example.com`,
+      subject: 'S'.repeat(CONTACT_LIMITS.subject + 1),
+      message: 'M'.repeat(CONTACT_LIMITS.message + 1),
+    })
+
+    expect(errors).toEqual({
+      name: 'nameTooLong',
+      email: 'emailTooLong',
+      subject: 'subjectTooLong',
+      message: 'messageTooLong',
     })
   })
 })

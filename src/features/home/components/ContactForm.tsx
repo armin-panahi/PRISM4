@@ -7,11 +7,10 @@ import { usePrefersReducedMotion } from '../../../shared/prism-design/hooks/useM
 import { fmt, formatNumber } from '../../../shared/prism-design/i18n/index'
 import { homeCopy } from '../data/homeCopy'
 import pageStyles from '../pages/Home.module.css'
-import { CONTACT_FIELDS, validateContact, type ContactErrors, type ContactField, type ContactValues } from '../utils/contactValidation'
+import { FORMSPREE_ENDPOINT } from '../config/contact'
+import { CONTACT_FIELDS, CONTACT_LIMITS, validateContact, type ContactErrors, type ContactField, type ContactValues } from '../utils/contactValidation'
 import styles from './Contact.module.css'
 import FormStatus from './FormStatus'
-
-export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mgayvndb'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 type ServerFieldErrors = Partial<Record<ContactField, string>>
@@ -30,6 +29,7 @@ interface FormspreeResponsePayload {
 interface ContactSubmitError extends Error {
   payload?: FormspreeResponsePayload
   status?: number
+  unexpectedResponse?: boolean
 }
 
 const EMPTY: ContactValues = {
@@ -91,7 +91,20 @@ function normalizeContactValues(values: ContactValues): ContactValues {
  * Formspree accepts a browser FormData payload.
  * Do not set Content-Type manually: the browser must add the multipart boundary.
  */
-async function submitToFormspree(values: ContactValues, locale: string): Promise<FormspreeResponsePayload> {
+function getUnexpectedResponseMessage(locale: string): string {
+  return locale === 'fa'
+    ? 'پاسخ غیرمنتظره‌ای از سرویس فرم دریافت شد. لطفاً دوباره تلاش کنید.'
+    : 'The form service returned an unexpected response. Please try again.'
+}
+
+/**
+ * Formspree accepts FormData from browsers. Do not set Content-Type manually:
+ * the browser must add the multipart boundary.
+ */
+async function submitToFormspree(
+  values: ContactValues,
+  locale: string,
+): Promise<FormspreeResponsePayload> {
   const formData = new FormData()
   formData.append('name', values.name)
   formData.append('email', values.email)
@@ -106,19 +119,42 @@ async function submitToFormspree(values: ContactValues, locale: string): Promise
     body: formData,
   })
 
-  let payload: FormspreeResponsePayload = {}
+  let payload: FormspreeResponsePayload | null = null
 
   try {
-    payload = (await response.json()) as FormspreeResponsePayload
+    const result: unknown = await response.json()
+
+    if (
+      typeof result === 'object' &&
+      result !== null &&
+      !Array.isArray(result)
+    ) {
+      payload = result as FormspreeResponsePayload
+    }
   } catch {
-    // A non-JSON response is still handled using the HTTP status below.
+    // Invalid or non-JSON responses are handled below.
   }
 
-  if (!response.ok || payload.ok === false) {
-    const error = new Error(payload.error || getHttpErrorMessage(response.status, locale)) as ContactSubmitError
+  if (!response.ok) {
+    const error = new Error(
+      getHttpErrorMessage(response.status, locale),
+    ) as ContactSubmitError
 
-    error.payload = payload
+    error.payload = payload ?? undefined
     error.status = response.status
+    throw error
+  }
+
+  // A resolved fetch is not proof of delivery. Formspree must explicitly
+  // return { ok: true } before the form can be marked as sent.
+  if (!payload || payload.ok !== true) {
+    const error = new Error(
+      getUnexpectedResponseMessage(locale),
+    ) as ContactSubmitError
+
+    error.payload = payload ?? undefined
+    error.status = response.status
+    error.unexpectedResponse = true
     throw error
   }
 
@@ -224,8 +260,9 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
         const mapped: ServerFieldErrors = {}
 
         for (const item of payload.errors) {
-          if (item.field && CONTACT_FIELDS.includes(item.field as ContactField) && item.message) {
-            mapped[item.field as ContactField] = item.message
+          if (item.field && CONTACT_FIELDS.includes(item.field as ContactField)) {
+            const field = item.field as ContactField
+            mapped[field] = f.serverFieldErrors[field]
           }
         }
 
@@ -238,12 +275,16 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
         }
       }
 
-      if (payload?.error) {
-        setServerErrorMessage(payload.error)
-      } else if (httpStatus) {
+      if (submitError?.unexpectedResponse) {
+        setServerErrorMessage(getUnexpectedResponseMessage(locale))
+      } else if (httpStatus && httpStatus >= 400) {
         setServerErrorMessage(getHttpErrorMessage(httpStatus, locale))
       } else {
-        setServerErrorMessage(locale === 'fa' ? 'ارسال پیام ناموفق بود. لطفاً دوباره تلاش کنید.' : 'Failed to send the message. Please try again.')
+        setServerErrorMessage(
+          locale === 'fa'
+            ? 'ارسال پیام ناموفق بود. لطفاً دوباره تلاش کنید.'
+            : 'Failed to send the message. Please try again.',
+        )
       }
 
       setStatus('error')
@@ -287,6 +328,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
             id="name"
             name="name"
             type="text"
+            maxLength={CONTACT_LIMITS.name}
             dir="auto"
             autoComplete="name"
             required
@@ -306,6 +348,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
             id="email"
             name="email"
             type="email"
+            maxLength={CONTACT_LIMITS.email}
             dir="ltr"
             autoComplete="email"
             required
@@ -326,6 +369,8 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
           id="subject"
           name="subject"
           type="text"
+          minLength={3}
+          maxLength={CONTACT_LIMITS.subject}
           dir="auto"
           required
           disabled={status === 'sending'}
@@ -344,6 +389,8 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
           id="message"
           name="message"
           rows={3}
+          minLength={10}
+          maxLength={CONTACT_LIMITS.message}
           dir="auto"
           required
           disabled={status === 'sending'}
