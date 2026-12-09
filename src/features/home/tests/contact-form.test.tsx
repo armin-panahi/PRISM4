@@ -16,6 +16,21 @@ function renderContact(children: ReactNode, locale = 'en') {
   )
 }
 
+function fillForm(overrides: Partial<{ name: string; email: string; subject: string; message: string }> = {}) {
+  const values = {
+    name: 'Arman',
+    email: 'arman@example.com',
+    subject: 'Contact form test',
+    message: 'This is a sufficiently long test message.',
+    ...overrides,
+  }
+  fireEvent.change(screen.getByLabelText('Full name'), { target: { value: values.name } })
+  fireEvent.change(screen.getByLabelText('Email'), { target: { value: values.email } })
+  fireEvent.change(screen.getByLabelText('Subject'), { target: { value: values.subject } })
+  fireEvent.change(screen.getByLabelText('Message'), { target: { value: values.message } })
+  return values
+}
+
 beforeEach(() => {
   mockMatchMedia((query) => query.includes('prefers-reduced-motion'))
 })
@@ -151,4 +166,128 @@ describe('Contact form', () => {
       message: 'This is a test message.',
     })
   })
+
+  // ─────────────────────────────────────────────────────────────
+  // 10. NEW — Enter-key repeated submissions only fire once
+  // ─────────────────────────────────────────────────────────────
+  it('prevents duplicate submissions when Enter is pressed repeatedly', async () => {
+    let resolveFetch!: (value: Response) => void
+    const fetchMock = vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          resolveFetch = resolve
+        }),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+
+    renderContact(<ContactForm />)
+    fillForm()
+
+    const form = screen.getByRole('form', { name: 'PRISM4 contact form' })
+    fireEvent.submit(form)
+    fireEvent.submit(form)
+    fireEvent.submit(form)
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+
+    resolveFetch({ ok: true, json: async () => ({ ok: true }) } as Response)
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+  })
+
+  it('prevents duplicate submissions from repeated submit-button clicks', async () => {
+    let resolveFetch!: (value: Response) => void
+    const fetchMock = vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          resolveFetch = resolve
+        }),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+    renderContact(<ContactForm />)
+    fillForm()
+    const submit = screen.getByRole('button', { name: 'Send Message' })
+    fireEvent.click(submit)
+    fireEvent.click(submit)
+    fireEvent.click(submit)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    resolveFetch({ ok: true, json: async () => ({ ok: true }) } as Response)
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+  })
+})
+
+it('normalizes all text fields before invoking the submit handler', async () => {
+  const onSubmit = vi.fn(async () => {})
+  renderContact(<ContactForm onSubmit={onSubmit} />)
+  fillForm({
+    name: '  Arman  ',
+    email: '  arman@example.com  ',
+    subject: '  Project inquiry  ',
+    message: '  A message with enough characters.  ',
+  })
+  fireEvent.click(screen.getByRole('button', { name: 'Send Message' }))
+  await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1))
+  expect(onSubmit).toHaveBeenCalledWith({
+    name: 'Arman',
+    email: 'arman@example.com',
+    subject: 'Project inquiry',
+    message: 'A message with enough characters.',
+  })
+})
+
+it('preserves values after a network rejection and permits retry', async () => {
+  const fetchMock = vi
+    .fn()
+    .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ ok: true }) } as Response)
+  vi.stubGlobal('fetch', fetchMock)
+  renderContact(<ContactForm />)
+  fillForm()
+  fireEvent.click(screen.getByRole('button', { name: 'Send Message' }))
+  await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('Network error'))
+  expect((screen.getByLabelText('Full name') as HTMLInputElement).value).toBe('Arman')
+  fireEvent.click(screen.getByRole('button', { name: 'Try Again' }))
+  await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+  expect(fetchMock).toHaveBeenCalledTimes(2)
+})
+
+it.each([
+  [400, 'submitted data is invalid'],
+  [403, 'Access to this form is restricted'],
+  [429, 'Too many requests'],
+  [500, 'Server error'],
+  [503, 'temporarily unavailable'],
+] as const)('shows a useful message for HTTP %s and allows retry', async (status, expectedMessage) => {
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce({ ok: false, status, json: async () => ({}) } as Response)
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ ok: true }) } as Response)
+  vi.stubGlobal('fetch', fetchMock)
+  renderContact(<ContactForm />)
+  fillForm()
+  fireEvent.click(screen.getByRole('button', { name: 'Send Message' }))
+  await waitFor(() => expect(screen.getByRole('alert').textContent).toContain(expectedMessage))
+  expect((screen.getByLabelText('Email') as HTMLInputElement).value).toBe('arman@example.com')
+  fireEvent.click(screen.getByRole('button', { name: 'Try Again' }))
+  await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+  expect(fetchMock).toHaveBeenCalledTimes(2)
+})
+
+it('resets values and errors after success and allows a new message', async () => {
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ ok: true }) } as Response)
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ ok: true }) } as Response)
+  vi.stubGlobal('fetch', fetchMock)
+  renderContact(<ContactForm />)
+  fillForm()
+  fireEvent.click(screen.getByRole('button', { name: 'Send Message' }))
+  await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+  expect(document.activeElement).toBe(screen.getByLabelText('Full name'))
+  fireEvent.click(screen.getByRole('button', { name: 'Send another message' }))
+  expect((screen.getByLabelText('Full name') as HTMLInputElement).value).toBe('')
+  expect((screen.getByLabelText('Email') as HTMLInputElement).value).toBe('')
+  fillForm({ name: 'Nima', email: 'nima@example.com' })
+  fireEvent.click(screen.getByRole('button', { name: 'Send Message' }))
+  await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
+  await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
 })

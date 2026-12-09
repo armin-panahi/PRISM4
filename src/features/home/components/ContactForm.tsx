@@ -32,12 +32,13 @@ interface ContactSubmitError extends Error {
   status?: number
 }
 
-const EMPTY: ContactValues = { name: '', email: '', subject: '', message: '' }
+const EMPTY: ContactValues = {
+  name: '',
+  email: '',
+  subject: '',
+  message: '',
+}
 
-/**
- * Returns a localized, human-readable message for a given HTTP status code.
- * Used as a fallback when Formspree does not provide an explicit `payload.error`.
- */
 function getHttpErrorMessage(status: number, locale: string): string {
   const isFa = locale === 'fa'
 
@@ -77,23 +78,48 @@ function Field({ id, label, meta, error, children }: { id: string; label: string
   )
 }
 
+function normalizeContactValues(values: ContactValues): ContactValues {
+  return {
+    name: values.name.trim(),
+    email: values.email.trim(),
+    subject: values.subject.trim(),
+    message: values.message.trim(),
+  }
+}
+
+/**
+ * Formspree accepts a browser FormData payload.
+ * Do not set Content-Type manually: the browser must add the multipart boundary.
+ */
 async function submitToFormspree(values: ContactValues, locale: string): Promise<FormspreeResponsePayload> {
+  const formData = new FormData()
+  formData.append('name', values.name)
+  formData.append('email', values.email)
+  formData.append('subject', values.subject)
+  formData.append('message', values.message)
+
   const response = await fetch(FORMSPREE_ENDPOINT, {
     method: 'POST',
     headers: {
       Accept: 'application/json',
-      'Content-Type': 'application/json',
     },
-    body: JSON.stringify(values),
+    body: formData,
   })
 
-  const payload: FormspreeResponsePayload = await response.json().catch(() => ({}))
+  let payload: FormspreeResponsePayload = {}
 
-  if (!response.ok) {
-    const err = new Error(payload.error || getHttpErrorMessage(response.status, locale)) as ContactSubmitError
-    err.payload = payload
-    err.status = response.status
-    throw err
+  try {
+    payload = (await response.json()) as FormspreeResponsePayload
+  } catch {
+    // A non-JSON response is still handled using the HTTP status below.
+  }
+
+  if (!response.ok || payload.ok === false) {
+    const error = new Error(payload.error || getHttpErrorMessage(response.status, locale)) as ContactSubmitError
+
+    error.payload = payload
+    error.status = response.status
+    throw error
   }
 
   return payload
@@ -103,15 +129,13 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
   const { locale } = useI18n()
   const reducedMotion = usePrefersReducedMotion()
   const f = homeCopy[locale].contact.form
+
   const [values, setValues] = useState<ContactValues>(EMPTY)
   const [errors, setErrors] = useState<ContactErrors>({})
   const [serverErrors, setServerErrors] = useState<ServerFieldErrors>({})
   const [serverErrorMessage, setServerErrorMessage] = useState<string | null>(null)
   const [status, setStatus] = useState<Status>('idle')
 
-  // Synchronous double-submit guard. The `disabled` button is a UX hint,
-  // but the ref is the real lock — clicks queued within a single tick are
-  // rejected here before any network call is made.
   const submittingRef = useRef(false)
   const nameRef = useRef<HTMLInputElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
@@ -125,13 +149,27 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
       subject: subjectRef,
       message: messageRef,
     }
+
     refMap[field].current?.focus()
   }, [])
 
   const update = (field: ContactField) => (event: { target: { value: string } }) => {
-    setValues((prev) => ({ ...prev, [field]: event.target.value }))
-    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }))
-    if (serverErrors[field]) setServerErrors((prev) => ({ ...prev, [field]: undefined }))
+    setValues((previous) => ({
+      ...previous,
+      [field]: event.target.value,
+    }))
+
+    if (errors[field]) {
+      setErrors((previous) => ({ ...previous, [field]: undefined }))
+    }
+
+    if (serverErrors[field]) {
+      setServerErrors((previous) => ({
+        ...previous,
+        [field]: undefined,
+      }))
+    }
+
     if (status === 'sent' || status === 'error') {
       setStatus('idle')
       setServerErrorMessage(null)
@@ -139,15 +177,17 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
   }
 
   const executeSubmit = async () => {
-    // Guard against concurrent submissions (double-click, Enter key, etc.).
-    if (submittingRef.current || status === 'sending') return
+    if (submittingRef.current) return
 
-    const found = validateContact(values)
+    const normalizedValues = normalizeContactValues(values)
+    const found = validateContact(normalizedValues)
+
     setErrors(found)
     setServerErrors({})
     setServerErrorMessage(null)
 
     const firstInvalid = CONTACT_FIELDS.find((field) => found[field])
+
     if (firstInvalid) {
       focusField(firstInvalid)
       return
@@ -158,43 +198,46 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
 
     try {
       if (onSubmit) {
-        await onSubmit(values)
+        await onSubmit(normalizedValues)
       } else {
-        await submitToFormspree(values, locale)
+        await submitToFormspree(normalizedValues, locale)
       }
+
       setValues(EMPTY)
+      setErrors({})
+      setServerErrors({})
       setStatus('sent')
-      // Restore focus to the first field so screen-reader users can
-      // immediately compose a new message after a successful send.
+
       requestAnimationFrame(() => nameRef.current?.focus())
     } catch (err) {
-      // Network error: fetch() throws TypeError when offline or blocked by CORS.
       if (err instanceof TypeError || (err instanceof Error && err.name === 'TypeError')) {
         setServerErrorMessage(getNetworkErrorMessage(locale))
         setStatus('error')
         return
       }
 
-      const payload = (err as ContactSubmitError | null)?.payload
-      const httpStatus = (err as ContactSubmitError | null)?.status
+      const submitError = err as ContactSubmitError | null
+      const payload = submitError?.payload
+      const httpStatus = submitError?.status
 
-      // Map Formspree per-field validation errors back to inputs.
       if (payload?.errors && Array.isArray(payload.errors)) {
         const mapped: ServerFieldErrors = {}
+
         for (const item of payload.errors) {
           if (item.field && CONTACT_FIELDS.includes(item.field as ContactField) && item.message) {
             mapped[item.field as ContactField] = item.message
           }
         }
+
         setServerErrors(mapped)
+
         const firstServerInvalid = CONTACT_FIELDS.find((field) => mapped[field])
-        if (firstServerInvalid) focusField(firstServerInvalid)
+
+        if (firstServerInvalid) {
+          focusField(firstServerInvalid)
+        }
       }
 
-      // Priority for the top-level message:
-      //   1. explicit Formspree message (payload.error)
-      //   2. HTTP-status-specific message (429, 500, etc.)
-      //   3. generic fallback
       if (payload?.error) {
         setServerErrorMessage(payload.error)
       } else if (httpStatus) {
@@ -202,15 +245,14 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
       } else {
         setServerErrorMessage(locale === 'fa' ? 'ارسال پیام ناموفق بود. لطفاً دوباره تلاش کنید.' : 'Failed to send the message. Please try again.')
       }
+
       setStatus('error')
     } finally {
-      // Always release the lock, in both success and failure paths,
-      // so the user can retry without reloading the page.
       submittingRef.current = false
     }
   }
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     void executeSubmit()
   }
@@ -221,6 +263,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
     setServerErrors({})
     setServerErrorMessage(null)
     setStatus('idle')
+
     requestAnimationFrame(() => nameRef.current?.focus())
   }
 
@@ -228,6 +271,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
     const key = errors[field]
     return (key ? f.errors[key] : undefined) ?? serverErrors[field]
   }
+
   const describe = (field: ContactField) => (fieldError(field) ? `${field}-error` : undefined)
 
   const charCountLabel = fmt(f.charCount, {
@@ -235,7 +279,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
   })
 
   return (
-    <form action={FORMSPREE_ENDPOINT} method="POST" noValidate onSubmit={handleSubmit} aria-label={f.label} aria-busy={status === 'sending'} className={styles.form}>
+    <form action={FORMSPREE_ENDPOINT} method="POST" encType="multipart/form-data" noValidate onSubmit={handleSubmit} aria-label={f.label} aria-busy={status === 'sending'} className={styles.form}>
       <div className={styles.rowTwo}>
         <Field id="name" label={f.name} error={fieldError('name')}>
           <input
