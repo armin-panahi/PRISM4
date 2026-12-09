@@ -57,8 +57,8 @@ export function Footer() {
       <SectionBackdrop variant="footer" />
 
       <Container className="relative pt-8 pb-[calc(6.75rem+env(safe-area-inset-bottom))] md:pt-11 md:pb-12 lg:pt-12">
-        <div className="grid gap-8 pb-8 md:grid-cols-12 md:gap-7 md:pb-11 lg:gap-10">
-          <div className="min-w-0 md:col-span-4 lg:col-span-5">
+        <div className="grid gap-8 pb-8 max-md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] max-md:gap-x-4 md:grid-cols-12 md:gap-7 md:pb-11 lg:gap-10">
+          <div className="min-w-0 max-md:col-span-2 md:col-span-4 lg:col-span-5">
             <Logo />
             <p className="text-fg-muted mt-4 max-w-sm text-sm leading-[1.88] sm:text-[0.9375rem]">{copy.tagline}</p>
             <p className="text-accent-text mt-2.5 text-xs font-medium">{t.hero.visualLabels.vision}</p>
@@ -95,8 +95,8 @@ export function Footer() {
               <ul className="mt-3 grid gap-0.5">
                 {latestArticles.map((article) => (
                   <li key={article.slug} className="min-w-0">
-                    <Link to={`/blog/${article.slug}`} className="text-fg-muted hover:text-accent-text inline-flex min-h-11 max-w-full items-center text-sm transition-colors md:min-h-9">
-                      <span className="min-w-0 break-words">{articleText(article, locale === 'en').title}</span>
+                    <Link to={`/blog/${article.slug}`} className="text-fg-muted hover:text-accent-text inline-flex min-h-11 max-w-full items-center text-sm transition-colors max-md:w-full md:min-h-9">
+                      <span className="min-w-0 break-words max-md:truncate">{articleText(article, locale === 'en').title}</span>
                     </Link>
                   </li>
                 ))}
