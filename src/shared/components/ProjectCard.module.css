@@ -1,5 +1,6 @@
 .card {
   --card-padding: clamp(0.75rem, 2vw, 1rem);
+  --card-block-padding: var(--project-card-block-padding, var(--card-padding));
 
   position: relative;
   isolation: isolate;
@@ -24,7 +25,7 @@
 }
 
 .cover {
-  aspect-ratio: 16 / 7;
+  aspect-ratio: var(--project-card-cover-ratio, 16 / 7);
   overflow: hidden;
   border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
   border-block-end: 1px solid var(--color-border);
@@ -72,13 +73,13 @@
 }
 
 .intro {
-  padding-block-start: var(--card-padding);
+  padding-block-start: var(--card-block-padding);
 }
 
 .content {
   flex: 1;
   justify-content: space-evenly;
-  padding-block: 0.75rem var(--card-padding);
+  padding-block: 0.75rem var(--card-block-padding);
 }
 
 .title,

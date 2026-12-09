@@ -16,10 +16,11 @@ export function ProjectsShowcase() {
   const renderProject = (project: Project) => <ProjectCard project={project} members={members.filter((member) => project.memberIds.includes(member.id))} />
 
   return (
-    <Section id="projects" labelledBy="projects-title" tone="alt" className="cv-auto isolate overflow-x-clip">
+    <Section id="projects" labelledBy="projects-title" tone="alt" className="cv-auto isolate overflow-x-clip [--spacing-section:clamp(1.5rem,3.5svh,3rem)]">
       <SectionBackdrop variant="projects" />
       <Reveal kind="clipReveal" className="min-w-0">
         <SectionHeader
+          compact
           id="projects-title"
           eyebrow={t.nav.projects}
           title={t.projects.title}
@@ -67,10 +68,11 @@ export function ProjectsShowcase() {
           <Carousel
             items={[...projects]}
             columns={3}
+            compact
             className={projects.length === 1 ? '[&>div:first-child]:justify-center' : undefined}
             label={t.projects.title}
             getKey={(project) => project.id}
-            renderItem={(project) => <div className="mx-auto h-full w-full max-w-[22rem]">{renderProject(project)}</div>}
+            renderItem={(project) => <div className="mx-auto h-full w-full max-w-[22rem] [--project-card-block-padding:0.625rem] [--project-card-cover-ratio:16/6]">{renderProject(project)}</div>}
           />
         </Reveal>
       )}

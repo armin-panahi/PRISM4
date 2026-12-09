@@ -16,10 +16,11 @@ export function InsightsPreview() {
   const { t } = useI18n()
 
   return (
-    <Section id="insights" labelledBy="insights-title" className="cv-auto isolate overflow-x-clip">
+    <Section id="insights" labelledBy="insights-title" className="cv-auto isolate overflow-x-clip [--spacing-section:clamp(1.5rem,3.5svh,3rem)]">
       <SectionBackdrop variant="insights" />
       <Reveal kind="clipReveal" className="min-w-0">
         <SectionHeader
+          compact
           id="insights-title"
           caps
           eyebrow={t.nav.insights}
@@ -64,6 +65,7 @@ export function InsightsPreview() {
           <Carousel
             items={sortedArticles}
             columns={3}
+            compact
             label={t.insights.title}
             getKey={(article) => article.slug}
             renderItem={(article) => {

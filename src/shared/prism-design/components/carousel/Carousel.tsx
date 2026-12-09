@@ -14,6 +14,7 @@ interface CarouselProps<T> {
   renderItem: (item: T, index: number) => ReactNode
   label: string
   columns?: 2 | 3
+  compact?: boolean
   className?: string
 }
 
@@ -22,7 +23,7 @@ const SLIDE_WIDTHS: Record<2 | 3, string> = {
   3: 'w-[88%] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3rem)/3)]',
 }
 
-export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, className }: CarouselProps<T>) {
+export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, compact = false, className }: CarouselProps<T>) {
   const uid = useId()
   const { t, dir, locale } = useI18n()
   const rtl = dir === 'rtl'
@@ -58,7 +59,7 @@ export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, cla
       </div>
 
       {count > 1 ? (
-        <div className="border-line mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-5">
+        <div className={cn('border-line flex flex-wrap items-center justify-between gap-3 border-t', compact ? 'mt-2 gap-y-1 pt-2' : 'mt-6 pt-5')}>
           <div className="flex min-w-0 items-center gap-3 sm:gap-4">
             <span className="text-fg-subtle shrink-0 text-xs font-medium tabular-nums">
               {fmt(t.carousel.status, {
