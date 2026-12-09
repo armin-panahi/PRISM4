@@ -110,7 +110,7 @@ describe('Contact form', () => {
       json: async () => ({ ok: true }),
     } as Response)
 
-    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was submitted successfully.'))
     expect(name.value).toBe('')
   })
 
@@ -152,7 +152,7 @@ describe('Contact form', () => {
     expect(message.value).toBe('Checking Formspree error preservation and retry.')
 
     fireEvent.click(screen.getByRole('button', { name: 'Try Again' }))
-    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was submitted successfully.'))
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
@@ -176,7 +176,7 @@ describe('Contact form', () => {
     fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'Architecture' } })
     fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'This is a test message.' } })
     fireEvent.click(submit)
-    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was submitted successfully.'))
     expect(onSubmit).toHaveBeenCalledTimes(1)
     expect(onSubmit).toHaveBeenCalledWith({
       name: 'PRISM4',
@@ -210,7 +210,7 @@ describe('Contact form', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
 
     resolveFetch({ ok: true, json: async () => ({ ok: true }) } as Response)
-    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was submitted successfully.'))
   })
 
   it('prevents duplicate submissions from repeated submit-button clicks', async () => {
@@ -230,7 +230,7 @@ describe('Contact form', () => {
     fireEvent.click(submit)
     expect(fetchMock).toHaveBeenCalledTimes(1)
     resolveFetch({ ok: true, json: async () => ({ ok: true }) } as Response)
-    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was submitted successfully.'))
   })
 })
 
@@ -265,7 +265,7 @@ it('preserves values after a network rejection and permits retry', async () => {
   await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('Network error'))
   expect((screen.getByLabelText('Full name') as HTMLInputElement).value).toBe('Arman')
   fireEvent.click(screen.getByRole('button', { name: 'Try Again' }))
-  await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+  await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was submitted successfully.'))
   expect(fetchMock).toHaveBeenCalledTimes(2)
 })
 
@@ -287,7 +287,7 @@ it.each([
   await waitFor(() => expect(screen.getByRole('alert').textContent).toContain(expectedMessage))
   expect((screen.getByLabelText('Email') as HTMLInputElement).value).toBe('arman@example.com')
   fireEvent.click(screen.getByRole('button', { name: 'Try Again' }))
-  await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+  await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was submitted successfully.'))
   expect(fetchMock).toHaveBeenCalledTimes(2)
 })
 
@@ -300,7 +300,7 @@ it('resets values and errors after success and allows a new message', async () =
   renderContact(<ContactForm />)
   fillForm()
   fireEvent.click(screen.getByRole('button', { name: 'Send Message' }))
-  await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+  await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was submitted successfully.'))
   expect(document.activeElement).toBe(screen.getByLabelText('Full name'))
   fireEvent.click(screen.getByRole('button', { name: 'Send another message' }))
   expect((screen.getByLabelText('Full name') as HTMLInputElement).value).toBe('')
@@ -308,7 +308,7 @@ it('resets values and errors after success and allows a new message', async () =
   fillForm({ name: 'Nima', email: 'nima@example.com' })
   fireEvent.click(screen.getByRole('button', { name: 'Send Message' }))
   await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
-  await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+  await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was submitted successfully.'))
 })
 
 it('handles a non-JSON HTTP error without crashing or clearing the form', async () => {
@@ -373,7 +373,7 @@ it('accepts a successful HTTP response even when its optional body is not JSON',
   fireEvent.click(screen.getByRole('button', { name: 'Send Message' }))
 
   await waitFor(() => {
-    expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.')
+    expect(screen.getByRole('status').textContent).toContain('Your message was submitted successfully.')
   })
 
   expect((screen.getByLabelText('Full name') as HTMLInputElement).value).toBe('')
