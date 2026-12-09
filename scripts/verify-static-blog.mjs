@@ -1,13 +1,80 @@
+import { URL } from 'node:url'
 import assert from 'node:assert/strict'
-import { readFile, readdir, access } from 'node:fs/promises'
+import { readFile, readdir, stat } from 'node:fs/promises'
+import { resolve, relative, isAbsolute } from 'node:path'
+import process from 'node:process'
 import { test } from 'node:test'
 import { JSDOM } from 'jsdom'
+
+const base = process.env.PRISM_BASE_PATH || '/'
+const origin = 'https://prism4.test'
+const dist = resolve('dist')
 
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
 
 const entry = manifest['index.html']
 
 assert.ok(entry?.file, 'Missing Vite client entry')
+
+async function verifyFile(file) {
+  const target = resolve(dist, file)
+  const location = relative(dist, target)
+
+  assert.ok(!location.startsWith('..') && !isAbsolute(location), 'Asset outside dist: ' + file)
+
+  const info = await stat(target)
+
+  assert.ok(info.isFile(), 'Not a file: ' + file)
+  assert.ok(info.size > 0, 'Empty asset: ' + file)
+}
+
+async function verifyAsset(value, pageUrl) {
+  if (!value || /^(data:|blob:|#)/i.test(value)) return
+
+  const url = new URL(value, pageUrl)
+
+  if (url.origin !== origin) return
+
+  assert.ok(url.pathname.startsWith(base), 'Incorrect base path: ' + value)
+
+  const file = decodeURIComponent(url.pathname.slice(base.length))
+
+  await verifyFile(file)
+
+  if (file.endsWith('.css')) {
+    const css = await readFile(resolve(dist, file), 'utf8')
+
+    for (const match of css.matchAll(/url\(\s*(['"]?)(.*?)\1\s*\)/g)) {
+      const asset = match[2]
+
+      if (asset && !asset.startsWith('#')) {
+        const assetUrl = new URL(asset, url)
+
+        if (assetUrl.origin === origin) {
+          assert.ok(assetUrl.pathname.startsWith(base), 'Incorrect CSS asset base: ' + asset)
+
+          await verifyFile(decodeURIComponent(assetUrl.pathname.slice(base.length)))
+        }
+      }
+    }
+  }
+}
+
+test('all Vite manifest assets exist', async () => {
+  for (const [key, chunk] of Object.entries(manifest)) {
+    assert.ok(chunk.file, 'Missing file for: ' + key)
+
+    await verifyFile(chunk.file)
+
+    for (const file of [...(chunk.css ?? []), ...(chunk.assets ?? [])]) {
+      await verifyFile(file)
+    }
+
+    for (const imported of [...(chunk.imports ?? []), ...(chunk.dynamicImports ?? [])]) {
+      assert.ok(manifest[imported], 'Missing manifest dependency: ' + imported)
+    }
+  }
+})
 
 const directories = await readdir('dist/blog', {
   withFileTypes: true,
@@ -25,7 +92,8 @@ const files = [
 for (const file of files) {
   test('static blog page: ' + file, async () => {
     const html = await readFile(file, 'utf8')
-    const dom = new JSDOM(html)
+    const pageUrl = origin + base + file.slice(5).replace(/index\.html$/, '')
+    const dom = new JSDOM(html, { url: pageUrl })
 
     try {
       const { document } = dom.window
@@ -50,9 +118,17 @@ for (const file of files) {
       const script = document.querySelector('script[type="module"][src]')
 
       assert.ok(script, 'Missing client script')
-      assert.ok(script.getAttribute('src').endsWith('/' + entry.file))
+      assert.equal(script.getAttribute('src'), base + entry.file)
 
-      await access('dist/' + entry.file)
+      assert.ok(document.querySelector('link[rel="stylesheet"]'), 'Missing stylesheet')
+
+      for (const element of document.querySelectorAll(
+        'img[src], script[src], link[rel="stylesheet"][href], link[rel="preload"][href], link[rel="modulepreload"][href], link[rel="icon"][href]',
+      )) {
+        const value = element.getAttribute('src') || element.getAttribute('href')
+
+        await verifyAsset(value, pageUrl)
+      }
 
       assert.equal(document.querySelector('#other-language'), null)
       assert.equal(document.querySelector('script[src$="blog-controls.js"]'), null)
