@@ -94,3 +94,71 @@ Articles may include an optional `codeExample` with a plain-text caption and cod
 Articles may include optional `sections` after their introductory `paragraphs`. Each section has a unique, stable `id`, a `title` rendered as an h2, and plain-text `paragraphs`. Existing articles without sections keep their original layout. When providing an English translation for a structured article, include translated sections with the same IDs. No raw HTML or Markdown is rendered.
 
 Articles may provide optional reference sources with a descriptive title and an HTTPS URL. The detail page renders reference links after the body. Sources are shared across translations.
+
+## Blog integration with Package A and member resumes
+
+Package A owns Navbar, Footer, MobileBottomNav, theme, and language preferences. Both routed and pre-rendered blog pages use the shared SiteLayout and DesignProviders introduced through PR #18. BlogShell owns only the blog reading surface and does not render independent navigation, providers, or a second main element.
+
+The blog owns its listing, article body, byline, and reading suggestions. Production static pages are generated after the Vite build using its manifest and load the shared React application for navigation, language switching, and theme preferences.
+
+Member pages can pass showAuthor={false} to ArticleCard to hide the author link and avatar while retaining the date and topic tags. The default is true.
+
+Production defaults to the domain root. Set PRISM_BASE_PATH=/PRISM4/ before building for a subdirectory. Serve generated article and listing HTML before falling back to the SPA index.html for unknown navigation URLs. The router renders NotFoundPage for a missing article. On GitHub Pages, publish a copy of the built index.html as 404.html so deep links receive the SPA at their original URL. The host may return HTTP 404 for that fallback. A live deployment still requires verification on its selected host.
+
+## Blog rendering and performance decisions
+
+- Static blog pages use the shared SiteLayout and DesignProviders.
+- Persian is the default pre-rendered language. English is available through the shared client-side language switch.
+- Static HTML is generated with renderToStaticMarkup. The client uses createRoot rather than hydrateRoot.
+- Hydration was evaluated but deferred because it requires matching server and client markup, locale, theme and initial state.
+- An earlier route-level code splitting experiment reduced initial static JavaScript from 702.63 kB to 617.79 kB but required additional asynchronous coordination in integration tests. That experiment was reverted. These historical measurements do not represent the current implementation.
+- Static CSS is collected recursively from the Vite manifest entry, including static and dynamic imports. This ensures lazy-loaded blog styles are included, although styles from other features may also be collected.
+- Static asset references are validated against the production output.
+- JSDOM instances are closed after verification.
+- Back button standardization is tracked separately in issue #25.
+
+### Font verification
+
+The Vazirmatn subset is 64,516 bytes compared with the original 111,152 bytes.
+
+The verification script checks character coverage, unicode-range compatibility and variable font axes.
+
+Run:
+
+    python -m pip install "fonttools[woff]==4.69.1"
+    python scripts/verify-fonts.py
+
+Shared font loading was also tested across Home, Team, Projects and Blog in both languages.
+
+### Lighthouse baseline
+
+Local production preview, mobile Lighthouse 13.7.0:
+
+| Category       | Score |
+| -------------- | ----: |
+| Performance    |    61 |
+| Accessibility  |   100 |
+| Best Practices |   100 |
+| SEO            |   100 |
+
+Reproduce using:
+
+    npm run build
+    npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+
+In a separate terminal:
+
+    npx --yes lighthouse@13.7.0 http://127.0.0.1:4173/blog/ --output=json --output-path=./lighthouse-blog-mobile.json --chrome-flags="--headless"
+
+The performance target has not been achieved. Final measurement is pending CI/CD integration.
+
+### Reproducing the font subset
+
+Use FontTools with WOFF2 support and the unicode-range defined for
+Vazirmatn-fa-en.woff2 in src/index.css.
+
+    python -m fontTools.subset public/fonts/vazirmatn/Vazirmatn-variable.woff2 --unicodes="U+0000-007F,U+00A0-00BB,U+060C,U+061B,U+061F,U+0621-063A,U+0640-065F,U+0660-066D,U+0670,U+067E,U+0686,U+0698,U+06A9,U+06AF,U+06BE-06C2,U+06CC,U+06F0-06F9,U+2000-206F,U+2190-2199,U+25B3,U+2630,U+263C,U+263E" --layout-features="*" --flavor=woff2 --output-file=Vazirmatn-subset-candidate.woff2
+
+This command documents a candidate regeneration procedure.
+Byte-for-byte equivalence with the committed subset has not been verified.
+Validate coverage and font axes before replacing the existing font.

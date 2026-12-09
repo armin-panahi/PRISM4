@@ -113,9 +113,13 @@ function SiteChrome() {
 }
 
 /** Preserve the existing route tree and Outlet. Only package A's visual shell changes. */
-export function SiteLayout() {
+export function SiteLayout({
+  initialLocale,
+}: {
+  initialLocale?: 'fa' | 'en'
+} = {}) {
   return (
-    <DesignProviders>
+    <DesignProviders initialLocale={initialLocale}>
       <SiteChrome />
     </DesignProviders>
   )
