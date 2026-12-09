@@ -10,23 +10,28 @@ import { ScrollProgress } from '../components/ui/ScrollProgress'
 import { ThemeToggle } from '../components/ui/ThemeToggle'
 import { getActiveNavTo, navItems } from '../data/navigation'
 import { useI18n } from '../hooks/useI18n'
-import { usePrefersReducedMotion } from '../hooks/useMediaQuery'
+import { useMediaQuery, usePrefersReducedMotion } from '../hooks/useMediaQuery'
 import { useScrolled } from '../hooks/useScrolled'
 import { cn } from '../utils/cn'
 import { TabletMenu } from './TabletMenu'
+
+// Match Tailwind's md (48rem) and lg (64rem) breakpoints.
+const TABLET_QUERY = '(48rem <= width < 64rem)'
+const visibleNavItems = navItems.filter((item) => item.id !== 'about')
 
 export function Navbar() {
   const { t } = useI18n()
   const scrolled = useScrolled(16)
   const reducedMotion = usePrefersReducedMotion()
+  const tabletViewport = useMediaQuery(TABLET_QUERY)
+  const showTabletMenu = tabletViewport || typeof window === 'undefined' || typeof window.matchMedia !== 'function'
   const { pathname, hash } = useLocation()
 
   const locationKey = `${pathname}${hash}`
-  const visibleNavItems = navItems.filter((item) => item.id !== 'about')
   const activeTo = getActiveNavTo(visibleNavItems, pathname, hash)
 
   const [openKey, setOpenKey] = useState<string | null>(null)
-  const menuOpen = openKey === locationKey
+  const menuOpen = openKey === locationKey && showTabletMenu
 
   const toggleMenu = useCallback(() => {
     setOpenKey((prev) => (prev === locationKey ? null : locationKey))
@@ -54,7 +59,7 @@ export function Navbar() {
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return
 
-    const mq = window.matchMedia('(min-width: 768px) and (max-width: 1023px)')
+    const mq = window.matchMedia(TABLET_QUERY)
 
     const onChange = (e: MediaQueryListEvent) => {
       if (!e.matches) setOpenKey(null)
@@ -168,7 +173,7 @@ export function Navbar() {
               type="button"
               onClick={toggleMenu}
               aria-expanded={menuOpen}
-              aria-controls="tablet-nav-menu"
+              aria-controls={showTabletMenu ? 'tablet-nav-menu' : undefined}
               aria-label={menuOpen ? t.a11y.closeMenu : t.a11y.openMenu}
               className={cn(
                 'relative hidden size-10 shrink-0 items-center justify-center rounded-xl transition-[color,border-color,background-color,box-shadow,transform] duration-200 active:scale-95 md:inline-flex lg:hidden',
@@ -203,7 +208,8 @@ export function Navbar() {
         </div>
       </div>
 
-      <TabletMenu open={menuOpen} activeTo={activeTo} onClose={closeMenu} />
+      {/* Keep the panel mounted on tablets so open/close animations and focus behavior stay intact. */}
+      {showTabletMenu ? <TabletMenu open={menuOpen} activeTo={activeTo} onClose={closeMenu} /> : null}
     </header>
   )
 }

@@ -1,0 +1,23 @@
+.number {
+  /* Brand orange is darkened on light surfaces to retain text contrast. */
+  color: #b84400;
+}
+
+:global(.dark) .number {
+  color: #ff8c1a;
+}
+
+@supports (background-clip: text) {
+  :global(.dark) .number {
+    background-image: linear-gradient(135deg, #f59f0b, #ff8c1a);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  :global(.dark) .number {
+    background-image: none;
+    color: LinkText;
+  }
+}

@@ -5,9 +5,15 @@ import { findMember, projectsForMember, articlesForMember } from '../../../share
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import type { Experience } from '../../../shared/types/content'
 import defaultArticleCover from '../../../assets/articles/related.svg'
+import { Button } from '../../../shared/prism-design/components/ui/Button'
+import { ArrowRightIcon } from '../../../shared/prism-design/components/icons/index'
+import { useEnglish } from '../../../shared/layouts/language'
+import { memberText } from '../../../shared/data/member-text'
+import { articleText } from '../../../shared/data/article-text'
+import { resumeHistory, resumeProjectText } from '../../../shared/data/member-resume-text'
 import styles from './MemberPage.module.css'
 
-function HistorySection({ title, items, icon }: { title: string; items: readonly Experience[]; icon: 'education' | 'work' }) {
+function HistorySection({ title, items, icon, english }: { title: string; items: readonly Experience[]; icon: 'education' | 'work'; english: boolean }) {
   if (!items.length) return null
 
   return (
@@ -34,7 +40,7 @@ function HistorySection({ title, items, icon }: { title: string; items: readonly
             <p>{item.organization}</p>
             {item.startDate && (
               <p className={styles.dates}>
-                <bdi>{item.startDate}</bdi> — <bdi>{item.endDate || 'تاکنون'}</bdi>
+                <bdi>{item.startDate}</bdi> — <bdi>{item.endDate || (english ? 'Present' : 'تاکنون')}</bdi>
               </p>
             )}
             {item.description && <p>{item.description}</p>}
@@ -46,72 +52,83 @@ function HistorySection({ title, items, icon }: { title: string; items: readonly
 }
 
 export function MemberPage() {
+  const english = useEnglish()
   const { slug } = useParams()
   const member = findMember(slug)
 
   if (!member) return <NotFoundPage />
 
+  const text = memberText(member, english)
+  const education = resumeHistory(member.education, english)
+  const experience = resumeHistory(member.experience, english)
   const projects = projectsForMember(member.id)
   const articles = articlesForMember(member.id)
 
   return (
-    <article className={styles.page} aria-labelledby="page-title" dir="rtl">
+    <article className={styles.page} aria-labelledby="page-title" lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
       <header className={styles.pageHeader}>
-        <Link className={styles.back} to="/team">
-          <span aria-hidden="true">→</span> بازگشت به اعضای تیم
-        </Link>
-        <p className={styles.pageLabel}>مسیر حرفه ای و رزومه</p>
+        <div className="prism-design">
+          <Button to="/team" variant="secondary" size="sm" leadingIcon={<ArrowRightIcon size={16} aria-hidden="true" className={styles.backIcon} />}>
+            {english ? 'Back to team' : 'بازگشت به اعضای تیم'}
+          </Button>
+        </div>
+        <p className={styles.pageLabel}>{english ? 'Career and resume' : 'مسیر حرفه ای و رزومه'}</p>
       </header>
       <div className={styles.layout}>
-        <aside className={styles.profile} aria-label={`مشخصات ${member.name}`}>
+        <aside className={styles.profile} aria-label={english ? `${text.name} profile` : `مشخصات ${text.name}`}>
           <div className={styles.portraitFrame}>
             {member.avatar ? (
-              <img className={styles.portrait} src={member.avatar.src} alt={member.avatar.alt} width={640} height={640} />
+              <img className={styles.portrait} src={member.avatar.src} alt={english ? `Photo of ${text.name}` : member.avatar.alt} width={640} height={640} />
             ) : (
               <div className={styles.initials} aria-hidden="true">
-                {member.name
+                {text.name
                   .split(/\s+/)
                   .map((part) => part[0])
                   .slice(0, 2)
                   .join(' ')}
               </div>
             )}
-            {member.projectRole && <MemberProjectRoleBadge label={member.projectRole} />}
+            {text.projectRole && <MemberProjectRoleBadge label={text.projectRole} />}
           </div>
           <div className={styles.profileBody}>
-            <h1 id="page-title" tabIndex={-1} data-document-title={`PRISM4 | رزومه ${member.name}`}>
-              {member.name}
+            <h1 id="page-title" tabIndex={-1} data-document-title={english ? `PRISM4 | Resume: ${text.name}` : `PRISM4 | رزومه ${text.name}`}>
+              {text.name}
             </h1>
-            <p className={styles.role}>{member.role}</p>
+            <p className={styles.role}>{text.role}</p>
             {member.resumePdf && (
               <a
                 className={styles.download}
                 href={`${import.meta.env.BASE_URL}${member.resumePdf.replace(/^\/+/, '')}`}
                 download={`${member.slug}-resume.pdf`}
-                aria-label={`دانلود رزومه ${member.name} (PDF)`}
+                aria-label={english ? `Download ${text.name}’s resume (PDF)` : `دانلود رزومه ${text.name} (PDF)`}
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                   <path d="M12 3v12m-5-5 5 5 5-5" />
                   <path d="M5 16v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4" />
                 </svg>
-                دانلود رزومه (PDF)
+                {english ? 'Download resume (PDF)' : 'دانلود رزومه (PDF)'}
               </a>
             )}
             {(member.links.email || member.links.github || member.links.linkedin) && (
-              <nav className={styles.contacts} aria-label={`راه های ارتباط با ${member.name}`}>
+              <nav className={styles.contacts} aria-label={english ? `Contact ${text.name}` : `راه های ارتباط با ${text.name}`}>
                 {member.links.email && (
-                  <a href={`mailto:${member.links.email}`}>
-                    <SocialIcon kind="email" /> ایمیل
+                  <a href={`mailto:${member.links.email}`} aria-label={english ? `Email ${text.name}` : `ارسال ایمیل به ${text.name}`}>
+                    <SocialIcon kind="email" /> {english ? 'Email' : 'ایمیل'}
                   </a>
                 )}
                 {member.links.github && (
-                  <a href={member.links.github} target="_blank" rel="noopener noreferrer" aria-label={`گیت هاب ${member.name} (زبانه جدید)`}>
-                    <SocialIcon kind="github" /> گیت هاب
+                  <a href={member.links.github} target="_blank" rel="noopener noreferrer" aria-label={english ? `${text.name} on GitHub (opens in a new tab)` : `گیت هاب ${text.name} (زبانه جدید)`}>
+                    <SocialIcon kind="github" /> {english ? 'GitHub' : 'گیت هاب'}
                   </a>
                 )}
                 {member.links.linkedin && (
-                  <a href={member.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`لینکدین ${member.name} (زبانه جدید)`}>
-                    <SocialIcon kind="linkedin" /> لینکدین
+                  <a
+                    href={member.links.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={english ? `${text.name} on LinkedIn (opens in a new tab)` : `لینکدین ${text.name} (زبانه جدید)`}
+                  >
+                    <SocialIcon kind="linkedin" /> {english ? 'LinkedIn' : 'لینکدین'}
                   </a>
                 )}
               </nav>
@@ -119,17 +136,17 @@ export function MemberPage() {
           </div>
         </aside>
         <div className={styles.details}>
-          {member.bio && (
+          {text.bio && (
             <section className={styles.section}>
-              <h2>درباره من</h2>
-              <p>{member.bio}</p>
+              <h2>{english ? 'About me' : 'درباره من'}</h2>
+              <p>{text.bio}</p>
             </section>
           )}
-          <HistorySection title="تحصیلات" items={member.education} icon="education" />
-          <HistorySection title="سوابق کاری" items={member.experience} icon="work" />
+          <HistorySection title={english ? 'Education' : 'تحصیلات'} items={education} icon="education" english={english} />
+          <HistorySection title={english ? 'Work experience' : 'سوابق کاری'} items={experience} icon="work" english={english} />
           {member.skills.length > 0 && (
             <section className={styles.section}>
-              <h2>مهارت ها و ابزارها</h2>
+              <h2>{english ? 'Skills and tools' : 'مهارت ها و ابزارها'}</h2>
               <ul className={styles.skills}>
                 {member.skills.map((skill) => (
                   <li key={skill}>
@@ -140,42 +157,49 @@ export function MemberPage() {
             </section>
           )}
           <section className={styles.section} aria-labelledby="member-projects">
-            <h2 id="member-projects">پروژه های من</h2>
+            <h2 id="member-projects">{english ? 'My projects' : 'پروژه های من'}</h2>
             {projects.length ? (
               <ul className={styles.related}>
-                {projects.map((project) => (
-                  <li key={project.id}>
-                    <h3>
-                      <Link to={`/projects/${encodeURIComponent(project.id)}`}>{project.title}</Link>
-                    </h3>
-                    <p>{project.summary}</p>
-                  </li>
-                ))}
+                {projects.map((project) => {
+                  const { text: preview, locale } = resumeProjectText(project, english)
+                  return (
+                    <li key={project.id} lang={locale} dir={locale === 'en' ? 'ltr' : 'rtl'}>
+                      <h3>
+                        <Link to={`/projects/${encodeURIComponent(project.id)}`}>{preview.title}</Link>
+                      </h3>
+                      <p>{preview.summary}</p>
+                    </li>
+                  )
+                })}
               </ul>
             ) : (
-              <p className={styles.empty}>هنوز پروژه ای برای این عضو ثبت نشده است.</p>
+              <p className={styles.empty}>{english ? 'No projects have been added for this member yet.' : 'هنوز پروژه ای برای این عضو ثبت نشده است.'}</p>
             )}
           </section>
           <section className={styles.section} aria-labelledby="member-articles">
-            <h2 id="member-articles">نوشته های من</h2>
+            <h2 id="member-articles">{english ? 'My articles' : 'نوشته های من'}</h2>
             {articles.length ? (
               <ul className={styles.articleGrid}>
-                {articles.map((article) => (
-                  <li className={styles.articleItem} key={article.slug}>
-                    <Link className={styles.articleCard} to={`/blog/${encodeURIComponent(article.slug)}`}>
-                      <div className={styles.articleCover}>
-                        <img src={article.cover || defaultArticleCover} alt="" width={640} height={360} loading="lazy" decoding="async" />
-                      </div>
-                      <div className={styles.articleBody}>
-                        <h3>{article.title}</h3>
-                        <p>{article.summary}</p>
-                      </div>
-                    </Link>
-                  </li>
-                ))}
+                {articles.map((article) => {
+                  const preview = articleText(article, english)
+                  const locale = english && article.english ? 'en' : 'fa'
+                  return (
+                    <li className={styles.articleItem} key={article.slug} lang={locale} dir={locale === 'en' ? 'ltr' : 'rtl'}>
+                      <Link className={styles.articleCard} to={`/blog/${encodeURIComponent(article.slug)}`}>
+                        <div className={styles.articleCover}>
+                          <img src={article.cover || defaultArticleCover} alt="" width={640} height={360} loading="lazy" decoding="async" />
+                        </div>
+                        <div className={styles.articleBody}>
+                          <h3>{preview.title}</h3>
+                          <p>{preview.summary}</p>
+                        </div>
+                      </Link>
+                    </li>
+                  )
+                })}
               </ul>
             ) : (
-              <p className={styles.empty}>هنوز نوشته ای برای این عضو منتشر نشده است.</p>
+              <p className={styles.empty}>{english ? 'No articles have been published by this member yet.' : 'هنوز نوشته ای برای این عضو منتشر نشده است.'}</p>
             )}
           </section>
         </div>
