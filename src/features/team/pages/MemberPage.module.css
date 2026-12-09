@@ -4,6 +4,9 @@
   padding-block: 16px 64px;
   overflow-wrap: anywhere;
 }
+.page:lang(en) {
+  font-family: var(--font-sans);
+}
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
@@ -87,6 +90,15 @@
   border-radius: 8px;
   text-decoration: none;
   font-size: clamp(0.75rem, 4.5cqi, 0.85rem);
+}
+/* Allow longer English labels to wrap onto another row on narrow profiles. */
+.page:lang(en) .contacts {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 88px), 1fr));
+}
+.page:lang(en) .contacts a {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .contacts a:hover {
   background: var(--color-surface-raised);
@@ -304,6 +316,20 @@
 .pageHeader > :global(.prism-design) {
   margin-inline-start: 16px;
 }
+/* Keep the same back-button appearance while mirroring its arrow. */
+.backIcon {
+  flex-shrink: 0;
+  transition: transform 300ms;
+}
+.page:lang(en) .backIcon {
+  transform: rotate(180deg);
+}
+.pageHeader a:hover .backIcon {
+  transform: translateX(4px);
+}
+.page:lang(en) .pageHeader a:hover .backIcon {
+  transform: translateX(-4px) rotate(180deg);
+}
 .pageLabel {
   margin: 0;
   color: var(--color-muted);
@@ -519,7 +545,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .articleItem,
-  .articleBody h3 {
+  .articleBody h3,
+  .backIcon {
     transition: none;
   }
 
@@ -527,4 +554,8 @@
   .articleItem:focus-within {
     transform: none;
   }
+}
+
+.page:lang(en) .pageLabel {
+  margin-inline-end: 16px;
 }
