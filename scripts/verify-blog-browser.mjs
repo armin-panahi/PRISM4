@@ -60,7 +60,12 @@ async function verifyPage(page, route) {
   assert.equal(await page.locator('main h1').count(), 1)
 
   if (route !== 'blog/') {
-    assert.equal(await page.locator('main article').count(), 1)
+    const article = page.locator('main article').filter({
+      has: page.locator('header h1'),
+    })
+
+    assert.equal(await article.count(), 1)
+    assert.equal(await article.locator(':scope > header h1').count(), 1)
   }
 
   const brokenImages = await page.locator('img[src]').evaluateAll(async (images) => {
@@ -228,9 +233,16 @@ test('blog browser interactions', async (t) => {
         await verifyMetadata(page)
 
         const related = page.locator('main article nav[aria-labelledby="more-articles"]')
-        const relatedCards = related.locator('ul > li')
+        await related.waitFor({ state: 'visible' })
+
+        const relatedCards = related.locator(':scope > ul > li')
+        await relatedCards.first().waitFor({ state: 'visible' })
+
         const count = await relatedCards.count()
-        assert.ok(count > 0 && count <= 2, 'Expected one or two related articles')
+        assert.ok(
+          count > 0 && count <= 2,
+          `Expected one or two related articles, received ${count}`,
+        )
 
         const relatedLink = related.locator(`a[href^="${base}blog/"]`).first()
         const relatedHref = await relatedLink.getAttribute('href')

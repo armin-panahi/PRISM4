@@ -112,8 +112,8 @@ Production defaults to the domain root. Set PRISM_BASE_PATH=/PRISM4/ before buil
 - Persian is the default pre-rendered language. English is available through the shared client-side language switch.
 - Static HTML is generated with renderToStaticMarkup. The client uses createRoot rather than hydrateRoot.
 - Hydration was evaluated but deferred because it requires matching server and client markup, locale, theme and initial state.
-- Route-level code splitting was evaluated experimentally. Initial static JavaScript decreased from 702.63 kB to 617.79 kB, but integration regressions were observed. The experiment was reverted to preserve the stable shared router.
-- Static CSS is collected from the Vite manifest entry and its recursive static imports.
+- An earlier route-level code splitting experiment reduced initial static JavaScript from 702.63 kB to 617.79 kB but required additional asynchronous coordination in integration tests. That experiment was reverted. These historical measurements do not represent the current implementation.
+- Static CSS is collected recursively from the Vite manifest entry, including static and dynamic imports. This ensures lazy-loaded blog styles are included, although styles from other features may also be collected.
 - Static asset references are validated against the production output.
 - JSDOM instances are closed after verification.
 - Back button standardization is tracked separately in issue #25.

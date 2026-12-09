@@ -16,7 +16,7 @@ function collectStyles(manifest, key, visited = new Set(), styles = new Set()) {
     throw new Error('Missing manifest chunk: ' + key)
   }
 
-  for (const imported of chunk.imports ?? []) {
+  for (const imported of [...(chunk.imports ?? []), ...(chunk.dynamicImports ?? [])]) {
     collectStyles(manifest, imported, visited, styles)
   }
 
