@@ -133,3 +133,15 @@ This file records actual AI usage. Each member completes their own entries.
 - Member: Sam Ghorbani (package C).
 - ChatGPT traced the shared layout regression to revert commit `5ec937e`, restored the 114 affected paths from the previously integrated revision `12799b7`, verified their contents against that revision, and reapplied the browser-environment guard and existing unknown-project test adjustment for the shared 404 page. Projects implementation was preserved.
 - Verification: the full `npm run check` passed with 83 Vitest tests in 16 files, 5 Node blog tests, validation of 7 articles including development fixtures, and a production build (exit code 0). The restored shared layout integration suite passed. No final browser visual review was performed. The newer `origin/features` revision `f98b225` (member-resume PR #7) was fetched but is not yet merged into the Projects branch.
+
+## Responsive project filter drawer — 2026-12-09
+
+- Member: Sam Ghorbani (package C).
+- ChatGPT retained the desktop sticky filter sidebar and replaced its previous narrow-screen layout with a glass-styled modal drawer below 1024px or at viewport heights of 596px and below. The drawer uses the native dialog API, shared media-query hook and icons, a sticky trigger, active-filter indicator, reduced-motion-aware entry animation and native focus handling. Both layouts render the same filter controls with the existing URL-backed state; no dependencies were added. Drawer scrolling is available only when content exceeds the viewport.
+- Headless Chrome verified the desktop/narrow breakpoint at 1024/1023px, seven viewport sizes including 320x640 and 1366x520, one set of filter controls, native modal/focus behavior, scroll locking, Escape, backdrop and Done dismissal, keyboard member selection, URL retention, reset/focus restoration and switching to desktop while the dialog is open. No horizontal overflow or uncaught browser errors were observed. Screenshot-based visual review, touch-device and other-browser testing were not performed.
+
+## Responsive filter footer, header alignment and scroll reveal — 2026-12-09
+
+- Member: Sam Ghorbani (package C).
+- ChatGPT grouped the responsive result count, reset and results button in one footer, aligning both actions from 544px. From the Navbar's 768px breakpoint, the disclosure matches the header frame using shared gutter and page-width tokens. The collapsed toolbar now hides after 24px of downward travel and reveals after 6px of upward travel, remains visible near the page top, and preserves visibility when expanded or focused. Reduced-motion preferences are respected. Desktop sidebar and URL-backed filtering remain unchanged.
+- Headless Chrome verified footer/header alignment in 11 viewport sizes, no panel overflow, reset and closing. The scroll-reveal revision was checked in six viewport sizes, including the unchanged desktop, for downward hiding, upward revealing, programmatic focus visibility, expanded-panel visibility and focus restoration. Real touch scrolling, screen readers and screenshot-based visual review were not tested.
