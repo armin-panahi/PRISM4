@@ -23,3 +23,15 @@ export function updateTagParams(params: URLSearchParams, tag: string, checked: b
   }
   return nextParams
 }
+
+export function hasProjectFilters(params: URLSearchParams) {
+  return params.has('q') || params.has('member') || params.has('tag')
+}
+
+export function resetProjectFilters(params: URLSearchParams) {
+  const nextParams = new URLSearchParams(params)
+  nextParams.delete('q')
+  nextParams.delete('member')
+  nextParams.delete('tag')
+  return nextParams
+}
