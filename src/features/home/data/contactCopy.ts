@@ -8,7 +8,7 @@ export const contactCopy = {
     highlights: [
       'پاسخ مستقیم درباره همکاری و پروژه های جدید',
       'پوشش کامل تجربه کاربری دوزبانه و طراحی واکنش گرا',
-      'ارسال واقعی و امن پیام از طریق Formspree',
+      'فرم تماس متصل به سرویس Formspree',
     ],
     cta: 'باز کردن فرم تماس',
     form: {
@@ -26,8 +26,8 @@ export const contactCopy = {
       sending: 'در حال ارسال…',
       retry: 'تلاش دوباره',
       sendAnother: 'ارسال پیام جدید',
-      sentTitle: 'پیام شما دریافت شد',
-      sentResult: 'پیام شما با موفقیت از طریق Formspree ارسال شد. به زودی پاسخ می دهیم.',
+      sentTitle: 'پیام شما ارسال شد',
+      sentResult: 'پیام شما با موفقیت ثبت شد. از اینکه با ما در ارتباط هستید سپاسگزاریم.',
       errorTitle: 'خطا در ارسال پیام',
       error: 'ارسال پیام انجام نشد. لطفا اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.',
       errors: {
@@ -59,7 +59,7 @@ export const contactCopy = {
     highlights: [
       'Direct inquiry routing for projects and partnerships',
       'Bilingual RTL/LTR product craft backed by strict TypeScript',
-      'Verified message delivery via Formspree',
+      'A Formspree-powered contact form',
     ],
     cta: 'Open Contact Form',
     form: {
@@ -77,8 +77,8 @@ export const contactCopy = {
       sending: 'Sending…',
       retry: 'Try Again',
       sendAnother: 'Send another message',
-      sentTitle: 'Message delivered',
-      sentResult: 'Your message was sent successfully. Thank you for reaching out.',
+      sentTitle: 'Message submitted',
+      sentResult: 'Your message was submitted successfully. Thank you for reaching out.',
       errorTitle: 'Could not send message',
       error:
         'We could not deliver your message right now. Your input has been kept — please try again.',
