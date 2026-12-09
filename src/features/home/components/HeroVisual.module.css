@@ -2,6 +2,7 @@
   --stage-warm: color-mix(in srgb, var(--surface) 88%, var(--accent));
 
   aspect-ratio: 1.36;
+  max-inline-size: var(--hero-stage-max, 36rem);
   isolation: isolate;
   border: 1px solid var(--line);
   background:

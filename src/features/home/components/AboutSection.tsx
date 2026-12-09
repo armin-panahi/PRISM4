@@ -12,11 +12,11 @@ export function AboutSection() {
   const { t, locale } = useI18n()
 
   return (
-    <Section id="about" labelledBy="about-title" tone="alt" className="cv-auto isolate overflow-x-clip">
+    <Section id="about" labelledBy="about-title" tone="alt" className="isolate overflow-x-clip">
       <SectionBackdrop variant="about" />
 
-      <div className="relative grid min-w-0 gap-9 sm:gap-11 md:grid-cols-12 md:items-start md:gap-8 lg:gap-12">
-        <Reveal kind="clipReveal" className="min-w-0 md:sticky md:top-24 md:col-span-5 lg:top-28 lg:col-span-6">
+      <div className="home-about-grid relative grid min-w-0 gap-9 sm:gap-11 md:grid-cols-12 md:items-start md:gap-8 lg:gap-12">
+        <Reveal kind="clipReveal" className="home-about-copy min-w-0 md:sticky md:top-24 md:col-span-5 lg:top-28 lg:col-span-6">
           <p className="text-accent-text inline-flex items-center gap-2.5 text-xs font-semibold sm:text-sm">
             <span aria-hidden="true" className="border-accent/60 bg-accent/25 size-1.5 shrink-0 rotate-45 border" />
             <span aria-hidden="true" className="h-px w-6 shrink-0 bg-[linear-gradient(90deg,#ff5a00,#ffb000)] rtl:bg-[linear-gradient(270deg,#ff5a00,#ffb000)]" />

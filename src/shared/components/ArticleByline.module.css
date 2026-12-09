@@ -1,7 +1,7 @@
 .byline {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--article-byline-gap, 12px);
   min-width: 0;
   max-width: 100%;
   flex-wrap: wrap;
@@ -18,7 +18,7 @@
   max-width: 100%;
   align-items: center;
   justify-content: flex-start;
-  gap: 12px;
+  gap: var(--article-byline-gap, 12px);
 }
 .byline .author {
   display: inline-flex;

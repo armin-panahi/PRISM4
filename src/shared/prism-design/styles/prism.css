@@ -118,8 +118,36 @@
   min-width: 0;
 }
 .prism-home-main {
+  --home-viewport: calc(100vh - var(--header-height));
+  --home-section-gutter: clamp(0.75rem, 2.2vh, 2.5rem);
+  --home-bottom-clearance: 0px;
   background: var(--canvas);
   overflow-x: clip;
+}
+
+@supports (height: 100svh) {
+  .prism-home-main {
+    --home-viewport: calc(100svh - var(--header-height));
+    --home-section-gutter: clamp(0.75rem, 2.2svh, 2.5rem);
+  }
+}
+
+/* A screen-sized section is a minimum, never a fixed or clipped height. */
+.prism-layout .prism-home-main > section[id] {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: max(0px, var(--home-viewport));
+  padding-block: var(--home-section-gutter)
+    calc(var(--home-section-gutter) + var(--home-bottom-clearance));
+  scroll-margin-block-start: var(--header-height);
+}
+
+@media (max-width: 767px) {
+  .prism-home-main {
+    --home-bottom-clearance: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 /* Preserve existing dark feature tokens; bridge light theme to the same shared palette. */
 .prism-layout[data-theme='light'] {

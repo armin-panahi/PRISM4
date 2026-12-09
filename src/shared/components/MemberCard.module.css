@@ -22,7 +22,7 @@
 .portrait {
   position: relative;
   display: block;
-  aspect-ratio: 1.11;
+  aspect-ratio: var(--member-card-portrait-ratio, 1.11);
   overflow: hidden;
   color: white;
   background: #0a1110;
@@ -128,7 +128,7 @@
   color: #050505;
 }
 .content {
-  padding: 20px 20px 14px;
+  padding: var(--member-card-content-padding, 20px 20px 14px);
 }
 .name {
   margin: 0;
@@ -159,7 +159,7 @@
   outline-offset: -3px;
 }
 .role {
-  margin: 0 0 12px;
+  margin: 0 0 var(--member-card-role-gap, 12px);
   min-height: 3.6em;
   font-size: 0.75rem;
   line-height: 1.8;
@@ -171,7 +171,7 @@
   -webkit-line-clamp: 2;
   overflow: hidden;
   min-height: 3.8em;
-  margin: 0 0 20px;
+  margin: 0 0 var(--member-card-bio-gap, 20px);
   font-size: 0.85rem;
   line-height: 1.9;
   color: var(--color-detail-text, #d4d4d4);

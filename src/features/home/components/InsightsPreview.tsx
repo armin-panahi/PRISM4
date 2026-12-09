@@ -16,7 +16,7 @@ export function InsightsPreview() {
   const { t } = useI18n()
 
   return (
-    <Section id="insights" labelledBy="insights-title" className="cv-auto isolate overflow-x-clip [--spacing-section:clamp(1.5rem,3.5svh,3rem)]">
+    <Section id="insights" labelledBy="insights-title" className="isolate overflow-x-clip">
       <SectionBackdrop variant="insights" />
       <Reveal kind="clipReveal" className="min-w-0">
         <SectionHeader

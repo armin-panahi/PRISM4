@@ -15,7 +15,7 @@ export interface SectionHeaderProps {
 
 export function SectionHeader({ id, title, description, eyebrow, action, as: Heading = 'h2', caps = false, compact = false, className }: SectionHeaderProps) {
   return (
-    <div className={cn('flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-5', compact ? 'mb-4 sm:mb-5' : 'mb-8 sm:mb-12', className)}>
+    <div className={cn('flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-5', compact ? 'section-header-compact mb-3 sm:mb-4' : 'mb-8 sm:mb-12', className)}>
       <div className={cn('min-w-0', compact ? 'flex-1' : 'max-w-2xl')}>
         {eyebrow ? (
           <p className={cn('text-accent-text inline-flex items-center gap-2.5 text-xs font-semibold sm:text-sm', compact ? 'mb-1.5' : 'mb-2.5 sm:mb-3.5')}>

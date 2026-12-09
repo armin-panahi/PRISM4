@@ -9,12 +9,12 @@
 }
 
 .compactList {
-  gap: 0.375rem;
+  gap: var(--project-tags-gap, 0.375rem);
 }
 
 .tag.compact {
-  min-block-size: 1.75rem;
-  padding: 0.1875rem 0.625rem;
+  min-block-size: var(--project-tag-min-height, 1.75rem);
+  padding: var(--project-tag-padding, 0.1875rem 0.625rem);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.4;

@@ -46,10 +46,11 @@ export function TeamPreview() {
   }, [])
 
   return (
-    <Section id="team" labelledBy="team-title" className="cv-auto isolate overflow-x-clip">
+    <Section id="team" labelledBy="team-title" className="isolate overflow-x-clip">
       <SectionBackdrop variant="team" />
       <Reveal kind="clipReveal" className="min-w-0">
         <SectionHeader
+          compact
           id="team-title"
           caps
           eyebrow={t.nav.team}
@@ -65,7 +66,7 @@ export function TeamPreview() {
 
       {/* Mobile quick-jump member selector rail */}
       {team.length > 1 ? (
-        <div role="group" aria-label={t.team.title} className="mb-4 grid grid-cols-4 gap-1.5 sm:hidden">
+        <div role="group" aria-label={t.team.title} className="mb-3 grid grid-cols-4 gap-1.5 lg:hidden">
           {team.map((member, i) => {
             const active = activeSlide === i
             const { name } = memberText(member, locale === 'en')
@@ -100,7 +101,7 @@ export function TeamPreview() {
       <ul
         ref={trackRef}
         onScroll={handleTrackScroll}
-        className="no-scrollbar max-sm:-mx-[var(--spacing-gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3.5 max-sm:overflow-x-auto max-sm:px-[var(--spacing-gutter)] max-sm:pt-1.5 max-sm:pb-3 sm:grid sm:grid-cols-2 sm:gap-6 lg:mx-auto lg:max-w-[var(--content-width)] lg:grid-cols-4"
+        className="home-team-track no-scrollbar flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto pt-1.5 pb-2 lg:mx-auto lg:grid lg:max-w-[var(--content-width)] lg:grid-cols-4 lg:gap-6 lg:overflow-visible"
       >
         {team.map((member, i) => (
           <li
@@ -108,7 +109,7 @@ export function TeamPreview() {
             ref={(el) => {
               itemRefs.current[i] = el
             }}
-            className="min-w-0 max-sm:w-[min(80vw,18.75rem)] max-sm:shrink-0 max-sm:snap-start"
+            className="min-w-0 w-full shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-auto"
           >
             <Reveal delay={i * 75} kind="prismRise" className="h-full min-w-0">
               <div className="canonical-member-card h-full" lang={locale} dir={dir}>
@@ -119,7 +120,7 @@ export function TeamPreview() {
         ))}
       </ul>
 
-      <p className="text-fg-subtle mt-2 text-center text-xs font-medium sm:hidden">{t.carousel.hint}</p>
+      <p className="text-fg-subtle mt-2 text-center text-xs font-medium lg:hidden">{t.carousel.hint}</p>
     </Section>
   )
 }

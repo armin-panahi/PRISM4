@@ -51,7 +51,7 @@ export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, com
               current: formatNumber(index + 1, locale),
               total: formatNumber(count, locale),
             })}
-            className={cn('min-w-0 shrink-0 snap-start', SLIDE_WIDTHS[columns])}
+            className={cn('min-w-0 shrink-0 snap-start', SLIDE_WIDTHS[columns], compact && 'max-sm:w-full')}
           >
             {renderItem(item, index)}
           </div>
@@ -59,8 +59,8 @@ export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, com
       </div>
 
       {count > 1 ? (
-        <div className={cn('border-line flex flex-wrap items-center justify-between gap-3 border-t', compact ? 'mt-2 gap-y-1 pt-2' : 'mt-6 pt-5')}>
-          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+        <div className={cn('border-line items-center justify-between gap-3 border-t', compact ? 'mt-1 grid grid-cols-[minmax(0,1fr)_auto] gap-2 pt-1' : 'mt-6 flex flex-wrap pt-5')}>
+          <div className={cn('flex min-w-0 items-center', compact ? 'gap-2' : 'gap-3 sm:gap-4')}>
             <span className="text-fg-subtle shrink-0 text-xs font-medium tabular-nums">
               {fmt(t.carousel.status, {
                 current: formatNumber(activeIndex + 1, locale, 2),
@@ -68,7 +68,7 @@ export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, com
               })}
             </span>
 
-            <div className="flex min-w-0 flex-wrap items-center">
+            <div className={cn('flex min-w-0 items-center', compact ? 'no-scrollbar overflow-x-auto' : 'flex-wrap')}>
               {items.map((item, i) => {
                 const active = i === activeIndex
                 return (
@@ -78,7 +78,7 @@ export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, com
                     onClick={() => scrollToIndex(i)}
                     aria-label={fmt(t.carousel.goTo, { n: formatNumber(i + 1, locale) })}
                     aria-current={active ? 'true' : undefined}
-                    className="group/dot flex h-11 min-w-6 items-center justify-center px-0.5 sm:min-w-7 sm:px-1"
+                    className="group/dot flex h-11 min-w-6 shrink-0 items-center justify-center px-0.5 sm:min-w-7 sm:px-1"
                   >
                     <span className={cn('bg-fg/20 relative block h-1.5 rounded-full transition-[width,background-color] duration-300', active ? 'w-7 sm:w-8' : 'group-hover/dot:bg-fg/40 w-2')}>
                       {active ? (

@@ -175,7 +175,7 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
       </div>
 
       {/* Caption & semantic focus strip */}
-      <div className="mx-auto mt-3.5 min-h-[9.25rem] max-w-md min-w-0 text-center min-[360px]:min-h-[8.5rem] sm:mt-4.5 sm:min-h-[7.75rem]">
+      <div className="home-hero-caption mx-auto mt-3.5 min-h-[9.25rem] max-w-md min-w-0 text-center min-[360px]:min-h-[8.5rem] sm:mt-4.5 sm:min-h-[7.75rem]">
         <div key={slide.id} className={isLite ? undefined : 'caption-in'}>
           <p className="text-heading text-fg font-semibold">{member.name}</p>
           <p className="text-accent-text mt-0.5 text-sm font-medium">{member.role}</p>
@@ -200,7 +200,7 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
         })}
       </p>
 
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-2 md:flex-nowrap md:gap-x-1.5 lg:gap-x-2.5">
+      <div className="home-hero-controls mt-2 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-2 md:flex-nowrap md:gap-x-1.5 lg:gap-x-2.5">
         <IconButton label={s.previous} variant="outline" onClick={slider.prev}>
           <ChevronLeftIcon className="rtl:-scale-x-100" />
         </IconButton>

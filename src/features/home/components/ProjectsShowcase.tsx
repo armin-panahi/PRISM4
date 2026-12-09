@@ -72,7 +72,7 @@ export function ProjectsShowcase() {
             className={projects.length === 1 ? '[&>div:first-child]:justify-center' : undefined}
             label={t.projects.title}
             getKey={(project) => project.id}
-            renderItem={(project) => <div className="mx-auto h-full w-full max-w-[22rem] [--project-card-block-padding:0.625rem] [--project-card-cover-ratio:16/6]">{renderProject(project)}</div>}
+            renderItem={(project) => <div className="mx-auto h-full w-full max-w-[22rem]">{renderProject(project)}</div>}
           />
         </Reveal>
       )}
