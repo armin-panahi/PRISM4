@@ -1,33 +1,50 @@
 import { useI18n } from '../../hooks/useI18n'
 import { cn } from '../../utils/cn'
 
-const chipBase = 'inline-grid h-8 min-w-8 sm:h-7 sm:min-w-8.5 place-items-center rounded-full px-2 text-[0.78rem] tracking-wide transition-[color,background-color,box-shadow,transform] duration-200'
+const chipBase =
+  'inline-grid h-full min-w-0 flex-1 place-items-center rounded-lg px-1 text-sm font-bold transition-[color,background-color] duration-200'
 
-const chipActive = 'bg-[linear-gradient(135deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)] font-bold text-accent-fg shadow-[0_3px_10px_-2px_rgb(255_95_0/0.55),inset_0_1px_0_rgb(255_255_255/0.35)]'
+const chipActive = 'bg-[#fe5b02] text-[#111111]'
 
-const chipIdle = 'font-semibold text-fg-muted group-hover:text-fg'
+const chipIdle = 'text-[#444448] dark:text-[#aaaab4]'
 
 export function LanguageSwitch({ className }: { className?: string }) {
   const { locale, toggleLocale, t } = useI18n()
+
   return (
     <button
       type="button"
+      dir="ltr"
       onClick={toggleLocale}
       className={cn(
-        'group inline-flex h-11 shrink-0 items-center gap-0.5 rounded-full md:h-9',
-        'border-line-strong/75 bg-surface/65 border px-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]',
-        'transition-[border-color,background-color,box-shadow,transform] duration-200 active:scale-95',
-        'hover:border-accent/60 hover:shadow-[0_0_18px_-4px_rgb(255_114_0/0.38)]',
+        'group inline-flex h-11 w-[4.875rem] shrink-0 items-center gap-0.5 rounded-xl p-1',
+        'border border-[#d7d7da] bg-[#fefefc]',
+        'dark:border-[#36373e] dark:bg-[#13151b]',
+        'transition-[border-color,background-color,transform] duration-200',
+        'hover:border-accent/60 active:scale-95',
         className,
       )}
     >
-      <span lang="fa" className={cn(chipBase, locale === 'fa' ? cn(chipActive, 'max-sm:hidden') : chipIdle)}>
-        FA
-      </span>
-      <span lang="en" className={cn(chipBase, locale === 'en' ? cn(chipActive, 'max-sm:hidden') : chipIdle)}>
+      <span
+        lang="en"
+        className={cn(
+          chipBase,
+          locale === 'en' ? chipActive : chipIdle,
+        )}
+      >
         EN
       </span>
-      {}
+
+      <span
+        lang="fa"
+        className={cn(
+          chipBase,
+          locale === 'fa' ? chipActive : chipIdle,
+        )}
+      >
+        FA
+      </span>
+
       <span className="sr-only">{t.a11y.switchLanguage}</span>
     </button>
   )
