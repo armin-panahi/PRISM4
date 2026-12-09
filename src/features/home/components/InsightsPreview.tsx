@@ -10,6 +10,7 @@ import { Section } from '../../../shared/prism-design/components/ui/Section'
 import { SectionBackdrop } from '../../../shared/prism-design/components/ui/SectionBackdrop'
 import { SectionHeader } from '../../../shared/prism-design/components/ui/SectionHeader'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
+import { HomeSectionTitle } from './HomeSectionTitle'
 
 const previewArticles = [...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 6)
 
@@ -24,7 +25,7 @@ export function InsightsPreview() {
         id="insights-title"
         caps
         eyebrow={t.nav.insights}
-        title={t.insights.title}
+        title={<HomeSectionTitle title={t.insights.title} accent="second-word" />}
         action={
           <div className="home-carousel-actions">
             {controls}
@@ -74,6 +75,7 @@ export function InsightsPreview() {
             items={previewArticles}
             columns={3}
             compact
+            showCounter={false}
             renderHeader={renderHeader}
             label={t.insights.title}
             getKey={(article) => article.slug}

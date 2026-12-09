@@ -11,11 +11,12 @@ import { Section } from '../../../shared/prism-design/components/ui/Section'
 import { SectionBackdrop } from '../../../shared/prism-design/components/ui/SectionBackdrop'
 import { SectionHeader } from '../../../shared/prism-design/components/ui/SectionHeader'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
+import { HomeSectionTitle } from './HomeSectionTitle'
 
 const previewProjects = projects.slice(0, 6)
 
 export function ProjectsShowcase() {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const renderProject = (project: Project) => <ProjectCard project={project} members={members.filter((member) => project.memberIds.includes(member.id))} />
 
   const renderHeader = (controls: ReactNode) => (
@@ -25,7 +26,7 @@ export function ProjectsShowcase() {
         className="home-carousel-header"
         id="projects-title"
         eyebrow={t.nav.projects}
-        title={t.projects.title}
+        title={<HomeSectionTitle title={t.projects.title} accent={locale === 'fa' ? 'last-word' : 'second-word'} />}
         action={
           <div className="home-carousel-actions">
             {controls}
@@ -79,6 +80,7 @@ export function ProjectsShowcase() {
             items={previewProjects}
             columns={3}
             compact
+            showCounter={false}
             renderHeader={renderHeader}
             className={previewProjects.length === 1 ? '[&>.carousel-track]:justify-center' : undefined}
             label={t.projects.title}

@@ -9,8 +9,8 @@ import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { Section } from '../../../shared/prism-design/components/ui/Section'
 import { SectionBackdrop } from '../../../shared/prism-design/components/ui/SectionBackdrop'
 import { SectionHeader } from '../../../shared/prism-design/components/ui/SectionHeader'
-import { formatNumber } from '../../../shared/prism-design/i18n/index'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
+import { HomeSectionTitle } from './HomeSectionTitle'
 import { cn } from '../../../shared/prism-design/utils/cn'
 
 export function TeamPreview() {
@@ -54,7 +54,7 @@ export function TeamPreview() {
           id="team-title"
           caps
           eyebrow={t.nav.team}
-          title={t.team.title}
+          title={<HomeSectionTitle title={t.team.title} accent="brand" />}
           action={
             <Button to="/team" variant="secondary" size="sm" withArrow>
               {t.team.viewAll}
@@ -77,12 +77,11 @@ export function TeamPreview() {
                 aria-pressed={active}
                 onClick={() => jumpToMember(i)}
                 className={cn(
-                  'relative flex min-h-11 flex-col items-start justify-center overflow-hidden rounded-xl border px-1.5 py-1.5 text-start transition-colors',
+                  'relative flex min-h-11 flex-col items-center justify-center overflow-hidden rounded-xl border px-1.5 py-1.5 text-start transition-colors',
                   active ? 'border-accent/65 bg-surface text-fg shadow-card' : 'border-line/70 bg-surface/55 text-fg-muted hover:text-fg',
                 )}
               >
-                <span className="text-accent-text text-[10px] font-semibold tabular-nums">{formatNumber(i + 1, locale, 2)}</span>
-                <span className="w-full truncate text-[10px] font-semibold min-[414px]:text-[11px]">{firstName}</span>
+                <span className="w-full truncate text-center text-[10px] font-semibold min-[414px]:text-[11px]">{firstName}</span>
                 {active ? (
                   <m.span
                     layoutId="team-mobile-tab-bar"

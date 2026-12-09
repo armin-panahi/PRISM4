@@ -153,10 +153,19 @@ describe('Package A visual integration', () => {
       </>,
       locale,
     )
-    for (const id of ['team', 'projects', 'insights']) {
+    const dictionary = locale === 'en' ? en : fa
+    for (const id of ['team', 'projects', 'insights'] as const) {
       const section = container.querySelector('#' + id)!
+      const title = dictionary[id].title
+      const heading = section.querySelector('h2[id="' + id + '-title"]')
       expect(section.querySelector('.section-header-compact .text-lead')).toBeNull()
-      expect(section.querySelector('h2[id="' + id + '-title"]')).not.toBeNull()
+      expect(heading?.textContent).toBe(title)
+      expect(heading?.querySelector('.text-accent-text')?.textContent).toBe(id === 'team' ? '4' : id === 'projects' && locale === 'fa' ? '\u0645\u0646\u062a\u062e\u0628' : title.split(/\s+/)[1])
+    }
+    const memberButtons = Array.from(container.querySelectorAll('#team [role="group"] button'))
+    expect(memberButtons.map((button) => button.textContent)).toEqual(members.map((member) => memberText(member, locale === 'en').name.split(' ')[0]))
+    for (const controls of Array.from(container.querySelectorAll('.carousel-controls'))) {
+      expect(controls.textContent?.trim()).toBe('')
     }
     const carousel = container.querySelector('#insights [aria-roledescription="carousel"]')!
     const controls = carousel.querySelector('.carousel-controls')!

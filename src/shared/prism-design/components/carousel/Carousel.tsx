@@ -15,6 +15,7 @@ interface CarouselProps<T> {
   label: string
   columns?: 2 | 3
   compact?: boolean
+  showCounter?: boolean
   className?: string
   renderHeader?: (controls: ReactNode) => ReactNode
 }
@@ -24,7 +25,7 @@ const SLIDE_WIDTHS: Record<2 | 3, string> = {
   3: 'w-[88%] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3rem)/3)]',
 }
 
-export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, compact = false, className, renderHeader }: CarouselProps<T>) {
+export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, compact = false, showCounter = true, className, renderHeader }: CarouselProps<T>) {
   const uid = useId()
   const { t, dir, locale } = useI18n()
   const rtl = dir === 'rtl'
@@ -42,12 +43,14 @@ export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, com
         )}
       >
         <div className={cn('flex min-w-0 items-center', compact ? 'gap-2' : 'gap-3 sm:gap-4')}>
-          <span className="text-fg-subtle shrink-0 text-xs font-medium tabular-nums">
-            {fmt(t.carousel.status, {
-              current: formatNumber(activeIndex + 1, locale, 2),
-              total: formatNumber(count, locale, 2),
-            })}
-          </span>
+          {showCounter ? (
+            <span className="text-fg-subtle shrink-0 text-xs font-medium tabular-nums">
+              {fmt(t.carousel.status, {
+                current: formatNumber(activeIndex + 1, locale, 2),
+                total: formatNumber(count, locale, 2),
+              })}
+            </span>
+          ) : null}
 
           <div className={cn('flex min-w-0 items-center', compact ? 'no-scrollbar overflow-x-auto' : 'flex-wrap')}>
             {items.map((item, i) => {
