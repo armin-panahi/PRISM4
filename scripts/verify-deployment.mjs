@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import process from 'node:process'
 import { chromium } from 'playwright'
+import console from 'node:console'
+import { URL } from 'node:url'
 
 const site = process.argv[2]
 
