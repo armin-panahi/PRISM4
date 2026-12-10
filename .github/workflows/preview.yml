@@ -62,6 +62,10 @@ jobs:
           : "${VERCEL_ORG_ID:?Missing Vercel organization}"
           : "${VERCEL_PROJECT_ID:?Missing Vercel project}"
 
+          mkdir -p .vercel
+          printf '{"projectId":"%s","orgId":"%s"}' \
+            "$VERCEL_PROJECT_ID" "$VERCEL_ORG_ID" > .vercel/project.json
+
           preview=$(npx --yes vercel@50 deploy --prebuilt --yes --token "$VERCEL_TOKEN")
 
           node scripts/verify-resume-downloads.mjs "$preview"
