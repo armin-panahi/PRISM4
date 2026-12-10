@@ -1,7 +1,9 @@
 import { SocialIcon } from '../../../shared/components/SocialIcon'
 import { MemberProjectRoleBadge } from '../../../shared/components/MemberProjectRoleBadge'
+import { ProjectCard } from '../../../shared/components/ProjectCard'
 import { Link, useParams } from 'react-router'
 import { findMember, projectsForMember, articlesForMember } from '../../../shared/data/selectors'
+import { members } from '../../../shared/data/members'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import type { Experience } from '../../../shared/types/content'
 import defaultArticleCover from '../../../assets/articles/related.svg'
@@ -159,15 +161,16 @@ export function MemberPage() {
           <section className={styles.section} aria-labelledby="member-projects">
             <h2 id="member-projects">{english ? 'My projects' : 'پروژه های من'}</h2>
             {projects.length ? (
-              <ul className={styles.related}>
+              <ul className={styles.projectGrid}>
                 {projects.map((project) => {
                   const { text: preview, locale } = resumeProjectText(project, english)
+                  const contributors = members
+                    .filter((contributor) => project.memberIds.includes(contributor.id))
+                    .map((contributor) => ({ ...contributor, name: memberText(contributor, english).name }))
+
                   return (
-                    <li key={project.id} lang={locale} dir={locale === 'en' ? 'ltr' : 'rtl'}>
-                      <h3>
-                        <Link to={`/projects/${encodeURIComponent(project.id)}`}>{preview.title}</Link>
-                      </h3>
-                      <p>{preview.summary}</p>
+                    <li key={project.id}>
+                      <ProjectCard project={{ ...project, title: preview.title, summary: preview.summary }} members={contributors} headingLevel={3} textLocale={locale} />
                     </li>
                   )
                 })}

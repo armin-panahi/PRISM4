@@ -127,8 +127,7 @@
   background: var(--color-accent);
 }
 .section > p,
-.history p,
-.related p {
+.history p {
   color: var(--color-muted);
   line-height: 2.2;
   margin-block: 8px;
@@ -264,27 +263,17 @@
   height: 16px;
   flex-shrink: 0;
 }
-.related {
-  list-style: none;
+/* The shared ProjectCard owns its visual styles; this grid only handles placement. */
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
   padding: 0;
   margin: 0;
-  display: grid;
-  gap: 16px;
+  list-style: none;
 }
-.related li {
+.projectGrid > li {
   min-width: 0;
-  padding: 16px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-surface);
-}
-.related h3 {
-  margin: 0;
-  font-size: 1.05rem;
-}
-.related a {
-  display: inline-block;
-  padding-block: 8px;
 }
 .pageHeader {
   display: flex;
@@ -329,17 +318,6 @@
   background: var(--color-surface);
   border-radius: 8px;
   font-size: 0.9rem;
-}
-.related a {
-  text-decoration: none;
-  color: var(--color-text);
-}
-.related a:hover {
-  color: var(--color-accent);
-  text-decoration: underline;
-}
-.related li:focus-within {
-  border-color: var(--color-accent);
 }
 @media (min-width: 600px) and (max-width: 959px) {
   .profile {
@@ -473,16 +451,13 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
-
   .articleItem {
     border-radius: 14px;
   }
-
   .articleCard {
     min-height: 0;
     flex-direction: column;
   }
-
   .articleCover {
     flex: none;
     width: 100%;
@@ -493,18 +468,15 @@
     border-inline-start: 0;
     border-bottom: 1px solid var(--color-border);
   }
-
   .articleBody {
     gap: 7px;
     padding: 16px;
   }
-
   .articleBody h3 {
     font-size: 0.95rem;
     line-height: 1.8;
     -webkit-line-clamp: 3;
   }
-
   .articleBody p {
     font-size: 0.82rem;
     line-height: 1.9;
@@ -516,11 +488,9 @@
   .articleBody {
     padding: 14px;
   }
-
   .articleBody h3 {
     font-size: 0.9rem;
   }
-
   .articleBody p {
     font-size: 0.78rem;
   }
@@ -532,7 +502,6 @@
   .backIcon {
     transition: none;
   }
-
   .articleItem:hover,
   .articleItem:focus-within {
     transform: none;

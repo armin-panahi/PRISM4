@@ -7,8 +7,10 @@ import { PrismMark } from '../prism-design/components/brand/PrismMark'
 import { useEnglish } from '../layouts/language'
 import styles from './ProjectCard.module.css'
 
-export function ProjectCard({ project, members }: ProjectCardProps) {
+export function ProjectCard({ project, members, headingLevel = 2, textLocale }: ProjectCardProps) {
   const english = useEnglish()
+  const Heading = headingLevel === 3 ? 'h3' : 'h2'
+  const textDirection = textLocale === 'en' ? 'ltr' : textLocale === 'fa' ? 'rtl' : undefined
   const { repository, live } = project.links
   const externalLinks = [
     { kind: 'github' as const, href: repository, label: english ? 'GitHub repository' : 'مخزن گیت هاب' },
@@ -29,17 +31,19 @@ export function ProjectCard({ project, members }: ProjectCardProps) {
           )}
         </div>
         <div className={styles.intro}>
-          <h2 className={styles.title}>
-            <RouteLink className={styles.titleLink} to={`/projects/${encodeURIComponent(project.id)}`}>
-              <span className={styles.titleText} title={project.title}>
+          <Heading className={styles.title}>
+            <RouteLink className={styles.titleLink} to={`/projects/${encodeURIComponent(project.id)}`} aria-label={project.title} lang={textLocale}>
+              <span className={styles.titleText} title={project.title} lang={textLocale} dir={textDirection}>
                 <CardTitleWords title={project.title} />
               </span>
               <span className={styles.arrow} aria-hidden="true">
                 ↖
               </span>
             </RouteLink>
-          </h2>
-          <p className={styles.summary}>{project.summary}</p>
+          </Heading>
+          <p className={styles.summary} lang={textLocale} dir={textDirection}>
+            {project.summary}
+          </p>
         </div>
       </div>
       <div className={styles.content}>
@@ -47,8 +51,8 @@ export function ProjectCard({ project, members }: ProjectCardProps) {
         <footer className={styles.footer}>
           {members.length > 0 ? (
             <>
-              <span className={styles.memberLabel}>سازندگان</span>
-              <ul className={styles.members} aria-label="اعضای پروژه">
+              <span className={styles.memberLabel}>{english ? 'Contributors' : 'سازندگان'}</span>
+              <ul className={styles.members} aria-label={english ? 'Project contributors' : 'اعضای پروژه'}>
                 {members.map((member) => (
                   <li key={member.id}>
                     <RouteLink className={styles.memberLink} to={`/team/${encodeURIComponent(member.slug)}`}>
