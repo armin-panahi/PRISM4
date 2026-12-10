@@ -66,7 +66,7 @@ afterEach(() => {
 })
 
 describe('Contact form', () => {
-  it('validates fields and submits to the real Formspree endpoint with loading and success states', async () => {
+  it('validates fields and submits to the mocked Formspree endpoint with loading and success states', async () => {
     let resolveFetch!: (value: Response) => void
     const fetchMock = vi.fn(
       () =>
@@ -104,6 +104,14 @@ describe('Contact form', () => {
         headers: expect.objectContaining({ Accept: 'application/json' }),
       }),
     )
+
+    const requestOptions = fetchMock.mock.calls[0]?.[1] as RequestInit | undefined
+    expect(requestOptions?.body).toBeInstanceOf(FormData)
+    const submittedData = requestOptions?.body as FormData
+    expect(submittedData.get('name')).toBe('Nima')
+    expect(submittedData.get('email')).toBe('nima@example.com')
+    expect(submittedData.get('subject')).toBe('Project collaboration')
+    expect(submittedData.get('message')).toBe('Hello team, let us collaborate on a UI build.')
 
     const busyButton = screen.getByRole('button', { name: /Sending/ }) as HTMLButtonElement
     expect(busyButton.disabled).toBe(true)
