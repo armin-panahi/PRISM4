@@ -1,0 +1,222 @@
+name: CI
+
+on:
+  push:
+    branches: [main, features]
+  workflow_dispatch:
+  pull_request:
+    branches: [main, features]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Quality checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Install Chromium for resume generation
+        run: npx playwright install --with-deps chromium
+
+      - name: Check release build at the Pages base path
+        env:
+          PRISM_BASE_PATH: /${{ github.event.repository.name }}/
+        run: npm run check
+
+      - name: Verify blog in browser at the Pages base path
+        env:
+          PRISM_BASE_PATH: /${{ github.event.repository.name }}/
+        run: |
+          set -euo pipefail
+
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 1 \
+            "http://127.0.0.1:4173${PRISM_BASE_PATH}" -o /dev/null
+
+          npm run test:blog:browser
+
+      - name: Verify generated resumes
+        run: node scripts/verify-resume-downloads.mjs
+
+      - name: Verify Pages assets and prepare deep-link fallback
+        run: node scripts/prepare-pages.mjs "/${{ github.event.repository.name }}/"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  container:
+    name: Docker build and smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - run: docker build -t prism4:test .
+
+      - name: Check the running production server
+        run: |
+          set -euo pipefail
+
+          docker run -d --name prism4 -p 127.0.0.1:8080:8080 prism4:test
+          origin=http://127.0.0.1:8080
+
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 1 "$origin/" -o /tmp/home.html
+
+          for route in '/projects' '/team' '/projects?member=test' '/projects/example.v2'; do
+            curl -fsS "$origin$route" -o /tmp/route.html
+            cmp /tmp/home.html /tmp/route.html
+          done
+
+          entry=$(grep -oE '/assets/[^"]+\.js' /tmp/home.html | head -1)
+          test -n "$entry"
+
+          curl -fsS "$origin$entry" -o /tmp/entry.js
+          test -s /tmp/entry.js
+
+          curl -fsSI "$origin$entry" | grep -Ei '^content-type:.*(javascript|ecmascript)'
+          curl -fsSI "$origin/" | grep -Ei '^content-type:.*text/html'
+
+          css=$(grep -oE '/assets/[^"]+\.css' /tmp/home.html | head -1)
+          test -n "$css"
+          curl -fsSI "$origin$css" | grep -Ei '^content-type:.*text/css'
+
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/assets/missing.js")" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/assets/missing.css")" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/resumes/missing.pdf")" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/fonts/missing.woff2")" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/brand/missing.png")" = 404
+
+      - name: Verify static blog pages
+        run: |
+          set -euo pipefail
+          origin=http://127.0.0.1:8080
+
+          docker cp prism4:/usr/share/nginx/html/blog /tmp/static-blog
+          test -s /tmp/static-blog/index.html
+
+          find /tmp/static-blog -name index.html -type f | while IFS= read -r file; do
+            route="${file#/tmp/static-blog}"
+            route="/blog${route%index.html}"
+
+            curl -fsSL "$origin$route" -o /tmp/static-page.html
+            cmp "$file" /tmp/static-page.html
+            curl -fsSIL "$origin$route" | grep -Ei '^content-type:.*text/html'
+          done
+
+      - name: Verify resume downloads
+        run: |
+          mkdir -p dist
+          docker cp prism4:/usr/share/nginx/html/. dist
+          node scripts/verify-resume-downloads.mjs http://127.0.0.1:8080
+
+      - if: failure()
+        run: docker logs prism4 || true
+
+      - name: Clean up container
+        if: always()
+        run: docker rm -f prism4 || true
+
+  release-preview:
+    name: Verify integrated Vercel preview before release
+    if: |
+      github.ref == 'refs/heads/main' ||
+      (github.event_name == 'pull_request' &&
+      github.base_ref == 'main' &&
+      github.head_ref == 'features' &&
+      github.event.pull_request.head.repo.full_name == github.repository)
+    needs: [quality, container]
+    uses: ./.github/workflows/preview.yml
+    secrets: inherit
+
+  deploy:
+    name: Publish production to GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: release-preview
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish tested artifact
+        id: publish
+        uses: actions/deploy-pages@v4
+
+      - name: Verify published site and deep link fallback
+        env:
+          SITE: ${{ steps.publish.outputs.page_url }}
+        run: |
+          set -euo pipefail
+
+          site="${SITE%/}"
+          curl -fsSL --retry 5 --retry-all-errors "$site/" -o /tmp/home.html
+          entry=$(grep -oE 'src="[^"]+\.js"' /tmp/home.html | head -1 | cut -d'"' -f2)
+          test -n "$entry"
+          origin=$(echo "$site" | cut -d/ -f1-3)
+          curl -fsSL "$origin$entry" -o /tmp/app.js
+          test -s /tmp/app.js
+          status=$(curl -sSL -w '%{http_code}' "$site/projects?member=test" -o /tmp/deep.html)
+          [[ "$status" == 200 || "$status" == 404 ]]
+          grep -Fq "$entry" /tmp/deep.html
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Download published Pages artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: /tmp/pages-artifact
+
+      - name: Extract published build
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          tar -xf /tmp/pages-artifact/artifact.tar -C dist
+          test -s dist/index.html
+          test -s dist/blog/index.html
+          test -d dist/resumes
+
+      - name: Verify published resume downloads
+        env:
+          SITE: ${{ steps.publish.outputs.page_url }}
+        run: node scripts/verify-resume-downloads.mjs "$SITE"
+
+      - name: Verify published static blog pages
+        env:
+          SITE: ${{ steps.publish.outputs.page_url }}
+        run: node scripts/verify-deployed-blog.mjs "$SITE"
+
+      - name: Install Chromium for deployment verification
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify published application in browser
+        env:
+          SITE: ${{ steps.publish.outputs.page_url }}
+        run: node scripts/verify-deployment.mjs "$SITE"

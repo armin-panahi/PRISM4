@@ -1,0 +1,37 @@
+.shell {
+  --color-background: #080706;
+  --color-text: #fff;
+  --article-summary: #ddd8d3;
+  --article-meta: #b9b2ad;
+  --article-accent: #ff923c;
+  --article-tag: #ffc286;
+  --color-link: var(--article-accent);
+  --color-border: #ffffff26;
+  --glass: rgb(24 20 17 / 69%);
+  color: var(--color-text);
+  min-width: 0;
+  flex: 1 0 auto;
+  font-family: var(--font-body);
+}
+.shell[data-theme='light'] {
+  --color-background: #f7f5f2;
+  --color-text: #241d18;
+  --article-summary: #493e36;
+  --article-meta: #655950;
+  --article-accent: #a84300;
+  --article-tag: #873900;
+  --color-border: #422b184a;
+  --glass: rgb(255 255 255 / 94%);
+}
+.shell main {
+  width: min(90%, 76rem);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 5vw, 5rem);
+}
+.shell button {
+  font: inherit;
+  cursor: pointer;
+}
+.shell a {
+  color: var(--color-link);
+}

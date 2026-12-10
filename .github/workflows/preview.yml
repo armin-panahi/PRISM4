@@ -1,0 +1,114 @@
+name: Vercel preview
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    environment: preview
+    env:
+      PRISM_BASE_PATH: /
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Require integrated PDF and static blog build
+        run: |
+          test -f scripts/generate-resumes.mjs
+          test -f scripts/build-blog-index.mjs
+          ./node_modules/.bin/playwright install --with-deps chromium
+          rm -f public/resumes/*.pdf
+          npm run build
+          test -s dist/blog/index.html
+          node scripts/verify-resume-downloads.mjs
+          node --test scripts/verify-static-blog.mjs
+
+      - name: Verify integrated blog in browser
+        run: |
+          set -euo pipefail
+
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 1 \
+            http://127.0.0.1:4173/ -o /dev/null
+
+          npm run test:blog:browser
+
+      - name: Prepare Vercel preview
+        run: node scripts/prepare-vercel-preview.mjs
+
+      - name: Deploy and verify Vercel preview
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+
+          : "${VERCEL_TOKEN:?Set the preview environment secrets}"
+          : "${VERCEL_ORG_ID:?Missing Vercel organization}"
+          : "${VERCEL_PROJECT_ID:?Missing Vercel project}"
+
+          node --input-type=module <<'JS'
+          const { VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID } = process.env
+          for (const [name, value] of Object.entries({ VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID })) {
+            if (!value || /\s/.test(value)) {
+              console.error(name + ' is empty or contains whitespace')
+              process.exit(1)
+            }
+          }
+          const url = new URL('https://api.vercel.com/v9/projects/' + encodeURIComponent(VERCEL_PROJECT_ID))
+          url.searchParams.set('teamId', VERCEL_ORG_ID)
+          try {
+            const response = await fetch(url, { headers: { Authorization: 'Bearer ' + VERCEL_TOKEN } })
+            console.log('Vercel project API HTTP status: ' + response.status)
+            if (!response.ok) process.exit(1)
+            const project = await response.json()
+            if (project.id !== VERCEL_PROJECT_ID || project.accountId !== VERCEL_ORG_ID) {
+              console.error('Vercel project or account mismatch')
+              process.exit(1)
+            }
+            console.log('Vercel project and account verified')
+            const headers = { Authorization: 'Bearer ' + VERCEL_TOKEN }
+            for (const [label, endpoint] of [
+              ['User', 'https://api.vercel.com/v2/user'],
+              ['Team', 'https://api.vercel.com/v2/teams/' + encodeURIComponent(VERCEL_ORG_ID)],
+              ['CLI project', 'https://api.vercel.com/v9/projects/' + encodeURIComponent(project.name) + '?teamId=' + encodeURIComponent(VERCEL_ORG_ID)],
+            ]) {
+              const check = await fetch(endpoint, { headers })
+              console.log('Vercel ' + label + ' API HTTP status: ' + check.status)
+              if (label === 'Team' && check.ok) {
+                const team = await check.json()
+                console.log('Configured scope matches team slug: ' + (team.slug === 'a-h-feizi'))
+              }
+            }
+          } catch {
+            console.error('Vercel project API request failed')
+            process.exit(1)
+          }
+          JS
+
+          mkdir -p .vercel
+          printf '{"projectId":"%s","orgId":"%s"}' \
+            "$VERCEL_PROJECT_ID" "$VERCEL_ORG_ID" > .vercel/project.json
+
+          preview=$(npx --yes vercel@50.44.0 deploy --prebuilt --yes --token "$VERCEL_TOKEN")
+
+          node scripts/verify-resume-downloads.mjs "$preview"
+          node scripts/verify-deployment.mjs "$preview"
+          node scripts/verify-deployed-blog.mjs "$preview"
+
+          echo "Verified preview: $preview" >> "$GITHUB_STEP_SUMMARY"
