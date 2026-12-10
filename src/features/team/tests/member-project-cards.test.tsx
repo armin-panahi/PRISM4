@@ -6,8 +6,8 @@ import { MemberPage } from '../pages/MemberPage'
 import { members } from '../../../shared/data/members'
 import { projectsForMember } from '../../../shared/data/selectors'
 import { memberText } from '../../../shared/data/member-text'
-import { resumeProjectText } from '../../../shared/data/member-resume-text'
-import { LanguageContext } from '../../../shared/layouts/language'
+import { projectText } from '../../../shared/data/project-text'
+import { LocaleProvider } from '../../../test/LocaleProvider'
 
 afterEach(cleanup)
 
@@ -18,11 +18,11 @@ describe('Shared project cards on member resumes', () => {
     const english = locale === 'en'
     render(
       <MemoryRouter initialEntries={[`/team/${member.slug}`]}>
-        <LanguageContext.Provider value={locale}>
+        <LocaleProvider value={locale}>
           <Routes>
             <Route path="/team/:slug" element={<MemberPage />} />
           </Routes>
-        </LanguageContext.Provider>
+        </LocaleProvider>
       </MemoryRouter>,
     )
 
@@ -39,7 +39,7 @@ describe('Shared project cards on member resumes', () => {
       const element = cards[index]
       if (!element) throw new Error(`Missing project card: ${project.id}`)
       const card = within(element)
-      const preview = resumeProjectText(project, english)
+      const preview = projectText(project, locale)
       const projectPath = `/projects/${encodeURIComponent(project.id)}`
       const heading = card.getByRole('heading', { level: 3 })
       expect(within(heading).getByRole('link', { name: preview.text.title }).getAttribute('href')).toBe(projectPath)
@@ -58,7 +58,7 @@ describe('Shared project cards on member resumes', () => {
         const list = within(card.getByRole('list', { name: english ? 'Project contributors' : 'اعضای پروژه' }))
         expect(list.getAllByRole('link')).toHaveLength(contributors.length)
         for (const contributor of contributors) {
-          const name = memberText(contributor, english).name
+          const name = memberText(contributor, locale).name
           expect(list.getByRole('link', { name }).getAttribute('href')).toBe(`/team/${encodeURIComponent(contributor.slug)}`)
         }
       }
@@ -71,7 +71,7 @@ describe('Shared project cards on member resumes', () => {
           expect(tags.getByRole('link', { name: tag }).getAttribute('href')).toBe(`/projects?${new URLSearchParams({ tag }).toString()}`)
         }
         if (project.tags.length > 7) {
-          const more = tags.getByRole('link', { name: english ? /^View all tags/ : /^مشاهده همه برچسب ها/ })
+          const more = tags.getByRole('link', { name: english ? /^Show all tags/ : /^مشاهده همه برچسب ها/ })
           expect(more.getAttribute('href')).toBe(projectPath)
         }
       }
