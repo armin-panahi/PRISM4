@@ -9,8 +9,9 @@ import { SocialIcon } from './SocialIcon'
 import { PrismMark } from '../prism-design/components/brand/PrismMark'
 import styles from './ProjectCard.module.css'
 
-export function ProjectCard({ project, members }: ProjectCardProps) {
+export function ProjectCard({ project, members, headingLevel = 2 }: ProjectCardProps) {
   const { t, locale } = useDictionary()
+  const Heading = headingLevel === 3 ? 'h3' : 'h2'
   const copy = t.projectUi
   const { text, locale: contentLocale } = projectText(project, locale)
   const { repository, live } = project.links
@@ -33,8 +34,8 @@ export function ProjectCard({ project, members }: ProjectCardProps) {
           )}
         </div>
         <div className={styles.intro} lang={contentLocale} dir={contentLocale === 'en' ? 'ltr' : 'rtl'}>
-          <h2 className={styles.title}>
-            <RouteLink className={styles.titleLink} to={`/projects/${encodeURIComponent(project.id)}`}>
+          <Heading className={styles.title}>
+            <RouteLink className={styles.titleLink} to={`/projects/${encodeURIComponent(project.id)}`} aria-label={text.title} lang={contentLocale}>
               <span className={styles.titleText} title={text.title}>
                 <CardTitleWords title={text.title} />
               </span>
@@ -42,8 +43,10 @@ export function ProjectCard({ project, members }: ProjectCardProps) {
                 ↖
               </span>
             </RouteLink>
-          </h2>
-          <p className={styles.summary}>{text.summary}</p>
+          </Heading>
+          <p className={styles.summary} lang={contentLocale} dir={contentLocale === 'en' ? 'ltr' : 'rtl'}>
+            {text.summary}
+          </p>
         </div>
       </div>
       <div className={styles.content}>

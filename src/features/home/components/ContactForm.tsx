@@ -1,6 +1,7 @@
 import { lazy, Suspense, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
+import type { ContactSubmission } from '../services/submitContact'
 import styles from './Contact.module.css'
 import { CONTACT_FIELDS, validateContact, type ContactErrors, type ContactField, type ContactValues } from '../utils/contactValidation'
 
@@ -25,7 +26,7 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
   )
 }
 
-export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactValues) => Promise<void> }) {
+export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactSubmission) => Promise<void> }) {
   const { t } = useI18n()
   const f = t.contact.form
   const [values, setValues] = useState<ContactValues>(EMPTY)
@@ -35,8 +36,11 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
   const nameRef = useRef<HTMLInputElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
   const messageRef = useRef<HTMLTextAreaElement>(null)
+  const honeypotRef = useRef<HTMLInputElement>(null)
+  const sending = status === 'sending'
 
   const update = (field: ContactField) => (event: { target: { value: string } }) => {
+    if (submittingRef.current) return
     setValues((prev) => ({ ...prev, [field]: event.target.value }))
     if (errors[field])
       setErrors((prev) => {
@@ -47,14 +51,15 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
     if (status === 'validated' || status === 'sent' || status === 'error') setStatus('idle')
   }
 
-  const handleSubmit = async (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (submittingRef.current || status === 'sending') return
+    if (submittingRef.current || sending) return
 
     const found = validateContact(values)
     setErrors(found)
     const firstInvalid = CONTACT_FIELDS.find((field) => found[field])
     if (firstInvalid) {
+      setStatus('idle')
       const invalidRef = { name: nameRef, email: emailRef, message: messageRef }[firstInvalid]
       invalidRef.current?.focus()
       return
@@ -65,10 +70,14 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
       return
     }
 
+    const honeypot = honeypotRef.current?.value
+    const payload = honeypot ? { ...values, _gotcha: honeypot } : values
     submittingRef.current = true
     setStatus('sending')
     try {
-      await onSubmit(values)
+      await onSubmit(payload)
+      setValues(EMPTY)
+      if (honeypotRef.current) honeypotRef.current.value = ''
       setStatus('sent')
     } catch {
       setStatus('error')
@@ -84,7 +93,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} aria-label={f.label} aria-describedby={onSubmit ? undefined : 'contact-form-note'} aria-busy={status === 'sending'} className={styles.form}>
+    <form noValidate onSubmit={handleSubmit} aria-label={f.label} aria-describedby={onSubmit ? undefined : 'contact-form-note'} aria-busy={sending} className={styles.form}>
       <Field id="name" label={f.name} error={message('name')}>
         <input
           ref={nameRef}
@@ -94,6 +103,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
           dir="auto"
           autoComplete="name"
           required
+          readOnly={sending}
           placeholder={f.namePlaceholder}
           value={values.name}
           onChange={update('name')}
@@ -111,6 +121,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
           dir="ltr"
           autoComplete="email"
           required
+          readOnly={sending}
           placeholder={f.emailPlaceholder}
           value={values.email}
           onChange={update('email')}
@@ -127,6 +138,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
           rows={4}
           dir="auto"
           required
+          readOnly={sending}
           placeholder={f.messagePlaceholder}
           value={values.message}
           onChange={update('message')}
@@ -135,10 +147,11 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
           className={`${styles.input} ${styles.textarea}`}
         />
       </Field>
+      {onSubmit ? <input ref={honeypotRef} type="text" name="_gotcha" hidden tabIndex={-1} autoComplete="off" /> : null}
 
       <div className={styles.actions}>
-        <Button type="submit" size="md" withArrow disabled={status === 'sending'} className={styles.submit}>
-          {status === 'sending' ? f.sending : f.submit}
+        <Button type="submit" size="md" withArrow disabled={sending} className={styles.submit}>
+          {sending ? f.sending : f.submit}
         </Button>
       </div>
       {!onSubmit ? (

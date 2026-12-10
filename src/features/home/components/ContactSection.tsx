@@ -9,7 +9,7 @@ import { lazyWithRetry } from '../../../shared/prism-design/utils/lazyWithRetry'
 import { useNearViewport } from '../hooks/useNearViewport'
 import styles from './Contact.module.css'
 
-const ContactForm = lazyWithRetry(() => import('./ContactForm'))
+const LiveContactForm = lazyWithRetry(() => import('./LiveContactForm'))
 
 function focusContactInput(reducedMotion: boolean): boolean {
   const input = document.getElementById('name')
@@ -26,7 +26,7 @@ function ContactFormWithFocus({ focusRequestedRef, reducedMotion }: { focusReque
     }
   }, [focusRequestedRef, reducedMotion])
 
-  return <ContactForm />
+  return <LiveContactForm />
 }
 
 export function ContactSection() {

@@ -1,4 +1,5 @@
-import { projectText } from '../../../shared/data/project-text'
+import { ProjectCard } from '../../../shared/components/ProjectCard'
+import { members } from '../../../shared/data/members'
 import { fmt } from '../../../shared/prism-design/i18n'
 import { SocialIcon } from '../../../shared/components/SocialIcon'
 import { MemberProjectRoleBadge } from '../../../shared/components/MemberProjectRoleBadge'
@@ -160,18 +161,12 @@ export function MemberPage() {
           <section className={styles.section} aria-labelledby="member-projects">
             <h2 id="member-projects">{copy.myProjects}</h2>
             {projects.length ? (
-              <ul className={styles.related}>
-                {projects.map((project) => {
-                  const { text: preview, locale: contentLocale } = projectText(project, locale)
-                  return (
-                    <li key={project.id} lang={contentLocale} dir={contentLocale === 'en' ? 'ltr' : 'rtl'}>
-                      <h3>
-                        <Link to={`/projects/${encodeURIComponent(project.id)}`}>{preview.title}</Link>
-                      </h3>
-                      <p>{preview.summary}</p>
-                    </li>
-                  )
-                })}
+              <ul className={styles.projectGrid}>
+                {projects.map((project) => (
+                  <li key={project.id}>
+                    <ProjectCard project={project} members={members.filter((contributor) => project.memberIds.includes(contributor.id))} headingLevel={3} />
+                  </li>
+                ))}
               </ul>
             ) : (
               <p className={styles.empty}>{copy.noMemberProjects}</p>

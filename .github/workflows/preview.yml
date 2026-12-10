@@ -62,7 +62,50 @@ jobs:
           : "${VERCEL_ORG_ID:?Missing Vercel organization}"
           : "${VERCEL_PROJECT_ID:?Missing Vercel project}"
 
-          preview=$(npx --yes vercel@50 deploy --prebuilt --yes --token "$VERCEL_TOKEN")
+          node --input-type=module <<'JS'
+          const { VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID } = process.env
+          for (const [name, value] of Object.entries({ VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID })) {
+            if (!value || /\s/.test(value)) {
+              console.error(name + ' is empty or contains whitespace')
+              process.exit(1)
+            }
+          }
+          const url = new URL('https://api.vercel.com/v9/projects/' + encodeURIComponent(VERCEL_PROJECT_ID))
+          url.searchParams.set('teamId', VERCEL_ORG_ID)
+          try {
+            const response = await fetch(url, { headers: { Authorization: 'Bearer ' + VERCEL_TOKEN } })
+            console.log('Vercel project API HTTP status: ' + response.status)
+            if (!response.ok) process.exit(1)
+            const project = await response.json()
+            if (project.id !== VERCEL_PROJECT_ID || project.accountId !== VERCEL_ORG_ID) {
+              console.error('Vercel project or account mismatch')
+              process.exit(1)
+            }
+            console.log('Vercel project and account verified')
+            const headers = { Authorization: 'Bearer ' + VERCEL_TOKEN }
+            for (const [label, endpoint] of [
+              ['User', 'https://api.vercel.com/v2/user'],
+              ['Team', 'https://api.vercel.com/v2/teams/' + encodeURIComponent(VERCEL_ORG_ID)],
+              ['CLI project', 'https://api.vercel.com/v9/projects/' + encodeURIComponent(project.name) + '?teamId=' + encodeURIComponent(VERCEL_ORG_ID)],
+            ]) {
+              const check = await fetch(endpoint, { headers })
+              console.log('Vercel ' + label + ' API HTTP status: ' + check.status)
+              if (label === 'Team' && check.ok) {
+                const team = await check.json()
+                console.log('Configured scope matches team slug: ' + (team.slug === 'a-h-feizi'))
+              }
+            }
+          } catch {
+            console.error('Vercel project API request failed')
+            process.exit(1)
+          }
+          JS
+
+          mkdir -p .vercel
+          printf '{"projectId":"%s","orgId":"%s"}' \
+            "$VERCEL_PROJECT_ID" "$VERCEL_ORG_ID" > .vercel/project.json
+
+          preview=$(npx --yes vercel@50.44.0 deploy --prebuilt --yes --token "$VERCEL_TOKEN")
 
           node scripts/verify-resume-downloads.mjs "$preview"
           node scripts/verify-deployment.mjs "$preview"
