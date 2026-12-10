@@ -33,3 +33,7 @@ const englishMemberText: Readonly<Record<string, MemberCardText | undefined>> = 
 export function memberText(member: Member, english: boolean): MemberCardText {
   return english ? (englishMemberText[member.id] ?? member) : member
 }
+
+export function memberAvailabilityLabel(english: boolean): string {
+  return english ? 'Available for collaboration' : 'آماده همکاری'
+}

@@ -16,6 +16,7 @@ const image = { src: '/fixture.webp', sources: [{ type: 'image/avif', srcSet: '/
 const designMember: DesignMember = { id: 'fixture', slug: 'fixture', portrait: 'short', skills: [], socials: {}, name: 'Fixture', role: 'Fixture', bio: '', image: image.src }
 const member: Member = {
   id: 'fixture',
+  available: false,
   slug: 'fixture',
   name: 'Fixture',
   role: 'Fixture',

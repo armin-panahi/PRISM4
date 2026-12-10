@@ -11,6 +11,7 @@ export const members: readonly Member[] = [
   {
     id: 'arman-gholamali',
     slug: 'arman-gholamali',
+    available: true,
     resumePdf: 'resumes/arman-gholamali.pdf',
     name: 'آرمان غلامعلی',
     projectRole: 'صفحه اصلی و طراحی رابط کاربری',
@@ -67,6 +68,7 @@ export const members: readonly Member[] = [
   {
     id: 'armin-panahi',
     slug: 'armin-panahi',
+    available: true,
     resumePdf: 'resumes/armin-panahi.pdf',
     name: 'آرمین پناهی',
     projectRole: 'لیدر تیم، صفحه اعضا و رزومه',
@@ -134,6 +136,7 @@ export const members: readonly Member[] = [
   {
     id: 'sam-ghorbani',
     slug: 'sam-ghorbani',
+    available: true,
     resumePdf: 'resumes/sam-ghorbani.pdf',
     name: 'سام قربانی',
     projectRole: 'پروژه ها، جستجو و تست',
@@ -218,6 +221,7 @@ export const members: readonly Member[] = [
   {
     id: 'amirhossein-feizi',
     slug: 'amirhossein-feizi',
+    available: true,
     resumePdf: 'resumes/amirhossein-feizi.pdf',
     name: 'امیرحسین فیضی',
     projectRole: 'وبلاگ و استقرار پروژه',

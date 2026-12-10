@@ -37,6 +37,7 @@ describe('Member resume localization', () => {
     expect(fa.getByRole('link', { name: 'بازگشت به اعضای تیم' }).getAttribute('href')).toBe('/team')
     expect(fa.getByText(member.bio)).toBeDefined()
     expect(fa.getByText(member.role)).toBeDefined()
+    expect(fa.queryAllByText('آماده همکاری')).toHaveLength(member.available ? 1 : 0)
     const originalDownload = member.resumePdf ? fa.getByRole('link', { name: `دانلود رزومه ${member.name} (PDF)` }) : null
     const originalDownloadHref = originalDownload?.getAttribute('href')
 
@@ -52,7 +53,8 @@ describe('Member resume localization', () => {
     expect(en.getByRole('link', { name: 'Back to team' }).getAttribute('href')).toBe('/team')
     expect(en.getByText(text.bio)).toBeDefined()
     expect(en.getByText(text.role)).toBeDefined()
-    if (text.projectRole) expect(en.getByText(text.projectRole)).toBeDefined()
+    expect(en.queryAllByText('Available for collaboration')).toHaveLength(member.available ? 1 : 0)
+    if (text.projectRole) expect(en.queryByText(text.projectRole)).toBeNull()
     if (member.avatar) expect(en.getByRole('img', { name: `Photo of ${text.name}` }).getAttribute('src')).toBe(member.avatar.src)
     for (const heading of ['About me', 'Education', 'Work experience', 'Skills and tools', 'My projects', 'My articles']) {
       expect(en.getByRole('heading', { name: heading })).toBeDefined()
