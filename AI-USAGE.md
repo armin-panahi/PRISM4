@@ -318,3 +318,10 @@ The deployment review added a Chromium-enabled Docker builder and a Vercel prebu
 ## Blog localization - 2026-12-10
 
 - Sam Ghorbani used ChatGPT to help align the blog localization and static rendering configuration with the shared i18n setup.
+
+## Testing rationale documentation - 2026-12-10
+
+- Member: Sam Ghorbani.
+- AI tool: ChatGPT.
+- Documented Sam's proposed TDD-inspired, AI-assisted learning workflow, regression testing rationale and limits of test-count metrics in docs/TESTING-STRATEGY.md.
+- Distinguished recorded passing checks from illustrative RED/GREEN demonstrations; no universal test-first history or human review is claimed.

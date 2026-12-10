@@ -38,6 +38,7 @@ Do not commit directly to shared branches. Install Chromium before running the p
 - `npm run validate:blog`: validate article data, including development fixtures.
 - `npm run test:resumes`: run the focused Vitest Resume suite.
 - `npm run test:coverage`: run Vitest with V8 coverage and HTML reporting.
+- See the [testing strategy](docs/TESTING-STRATEGY.md) for the TDD-inspired workflow and testing rationale.
 - `npm run resumes:generate`: regenerate all four member PDFs from production shared data.
 - `npm run build`: validate blog data, compile TypeScript, regenerate member resume PDFs, build the Vite application and generate static blog HTML using the production manifest.
 - `npm run preview`: serve the existing production build locally.
