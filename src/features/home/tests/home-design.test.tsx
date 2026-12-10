@@ -4,7 +4,7 @@ import samPortrait from '../../../assets/hero/sam.webp'
 import amirhosseinPortrait from '../../../assets/hero/amirhossein.webp'
 import armanPortrait from '../../../assets/hero/arman.webp'
 import arminPortrait from '../../../assets/hero/armin.webp'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DesignProviders } from '../../../shared/prism-design/layouts/DesignProviders'
@@ -210,6 +210,4 @@ describe('Package A visual integration', () => {
     fireEvent.click(next)
     expect(screen.getByRole('button', { name: /Show slide 2 of 4/ }).getAttribute('aria-current')).toBe('true')
   })
-
-
 })
