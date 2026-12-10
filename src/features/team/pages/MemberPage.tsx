@@ -1,5 +1,4 @@
 import { SocialIcon } from '../../../shared/components/SocialIcon'
-import { MemberProjectRoleBadge } from '../../../shared/components/MemberProjectRoleBadge'
 import { MemberAvailabilityBadge } from '../../../shared/components/MemberAvailabilityBadge'
 import { Link, useParams } from 'react-router'
 import { findMember, projectsForMember, articlesForMember } from '../../../shared/data/selectors'
@@ -89,14 +88,13 @@ export function MemberPage() {
                   .join(' ')}
               </div>
             )}
-            {text.projectRole && <MemberProjectRoleBadge label={text.projectRole} />}
+            <MemberAvailabilityBadge available={member.available} english={english} placement="portrait" />
           </div>
           <div className={styles.profileBody}>
             <h1 id="page-title" tabIndex={-1} data-document-title={english ? `PRISM4 | Resume: ${text.name}` : `PRISM4 | رزومه ${text.name}`}>
               {text.name}
             </h1>
             <p className={styles.role}>{text.role}</p>
-            <MemberAvailabilityBadge available={member.available} english={english} />
             {member.resumePdf && (
               <a
                 className={styles.download}

@@ -18,7 +18,7 @@ TypeScript source: `src/shared/types/content.ts`. Canonical records and selector
 
 ## Card contracts
 
-Member's optional `projectRole` describes responsibility within PRISM4 and remains in the shared dataset and resume portrait badge. It is separate from the professional `role`, `skills` and required `available` flag. The canonical member card shows the availability badge in the portrait position when `member.available` is true. Member resumes show the same localized availability badge near the PDF download. When false, both availability badges are omitted. The directory filter must read the same canonical flag, without duplicating status in component state. Skills belong on the member detail page rather than the directory card.
+Member's optional `projectRole` describes responsibility within PRISM4 and remains in the shared dataset. It is separate from the professional `role`, `skills` and required `available` flag. The canonical member card shows the availability badge in the portrait position when `member.available` is true. Member resumes show the same localized availability badge in the portrait position and near the PDF download. When false, all availability badges for that member are omitted. The directory filter must read the same canonical flag, without duplicating status in component state. Skills belong on the member detail page rather than the directory card.
 
 The canonical prop contracts are in `src/shared/components/card-contracts.ts`. The relevant feature owners retain responsibility for the implementations and appearance of shared cards:
 

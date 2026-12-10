@@ -8,4 +8,4 @@ The directory uses canonical MemberCard components shared with Home and contribu
 
 ## Collaboration availability
 
-Issue #16 adds the required `Member.available` boolean to the canonical member dataset. The shared member cards show a localized availability badge in the existing portrait badge position only when the value is `true`. The resume page shows the same badge next to the PDF download, while retaining the project responsibility label on its portrait. The team directory filter is a separate contribution and must read the same boolean rather than maintain a second data source.
+Issue #16 adds the required `Member.available` boolean to the canonical member dataset. The shared member cards show a localized availability badge in the existing portrait badge position only when the value is `true`. The resume page shows the same badge on its portrait and next to the PDF download. The project responsibility data is retained in the shared member record. The team directory filter is a separate contribution and must read the same boolean rather than maintain a second data source.
