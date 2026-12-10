@@ -27,6 +27,8 @@ Rather than building four isolated portfolios, we use a single application, shar
 
 **Release baseline:** [Initial production release #41](https://github.com/armin-panahi/PRISM4/pull/41), merged on December 10, 2026. The release includes four team members, 32 project records, nine production articles and four generated resume PDFs. Development-only article fixtures are not included in this count.
 
+**Contact integration follow-up:** Real message delivery via Formspree has been implemented and verified locally after the initial release. CI/CD and live production delivery verification for this follow-up are pending.
+
 ## Table of contents
 
 - [Features](#features)
@@ -45,7 +47,7 @@ Rather than building four isolated portfolios, we use a single application, shar
 
 ## Features
 
-- **Home:** team introduction, interactive member hero, featured projects, recent articles, and a contact section.
+- **Home:** team introduction, interactive member hero, featured projects, recent articles, and a functional contact form powered by Formspree.
 - **Team directory:** responsive member cards linked to individual resume pages.
 - **Member resumes:** one reusable template with biography, skills, experience, education, social links, associated projects and articles, and downloadable PDFs.
 - **Project directory:** team and individual work, including bootcamp supermarket projects, with text search, member filters, multiple technology tags, result counts and a reset action. Filter state is represented in the URL so filtered results can be shared and revisited.
@@ -72,6 +74,8 @@ Arman established the initial Figma direction and submitted the original Home im
 
 The integrated Home experience is a joint contribution. An unmerged PR is evidence of proposed or original work, not a claim that its entire branch shipped. The [complete PR history](https://github.com/armin-panahi/PRISM4/pulls?q=is%3Apr) preserves the review and integration record.
 
+Armin implemented the focused Formspree contact delivery follow-up in commit `9b5e63a` on `feat/contact-formspree-integration`, preserving the existing Home design and package ownership. Local submission and recipient email delivery were verified; peer review and production verification are pending.
+
 ### Member profiles and resumes
 
 | Member            | Live profile                                                            | PDF resume                                                                          |
@@ -92,6 +96,7 @@ The integrated Home experience is a joint contribution. An unmerged PR is eviden
 | Styling            | CSS Modules, CSS custom properties, scoped Tailwind CSS 4             |
 | Visual interaction | Motion, Lucide React, responsive image components                     |
 | Typography         | Local Vazirmatn font and Geist                                        |
+| Contact delivery   | Formspree, Fetch API                                                  |
 | Testing            | Vitest, React Testing Library, jsdom, Node.js test runner, Playwright |
 | Code quality       | ESLint, TypeScript ESLint, Prettier                                   |
 | Build and hosting  | Docker, Nginx, GitHub Actions, GitHub Pages, Vercel release previews  |
@@ -132,7 +137,15 @@ Open <http://127.0.0.1:4173/>. The production build is generated in `dist/` and 
 
 If Chromium cannot be downloaded, resume generation can use an installed Google Chrome browser or the supported `RESUME_BROWSER_CHANNEL` override (`chrome` or `msedge`). Browser verification still requires a compatible Playwright browser. See [Resume PDFs](docs/RESUME-PDFS.md).
 
-The released version does not require application environment variables or a backend for local browsing. The contact form currently validates locally; external delivery is not configured in the release baseline.
+### Contact form configuration
+
+The application does not require a custom backend or mandatory application environment variables for local browsing. The Home contact form uses Formspree for real message delivery, with client-side validation, localized loading and submission feedback, duplicate submission prevention, a 15-second request timeout and honeypot spam protection. Successful submissions clear the fields; failed submissions retain user input.
+
+The default public Formspree endpoint is configured in `src/features/home/config/contact.ts`. The optional build-time variable `VITE_FORMSPREE_ENDPOINT` can override it for isolated testing or custom deployments. See [`.env.example`](.env.example). An empty or absent override uses the default endpoint. Restart Vite after changing local environment variables and rebuild static deployments after changing a build-time override. If messages appear in the wrong form, check for an outdated `.env.local` file or other environment override.
+
+The default endpoint is public, not an API key. Never put account API keys or hosting credentials in frontend code or `VITE_` variables. Use a separate test form when available; actual delivery depends on Formspree configuration and service availability.
+
+For configuration, submission behavior, testing and troubleshooting instructions, see [Contact form integration](docs/CONTACT.md).
 
 ## Available commands
 
@@ -190,7 +203,7 @@ PRISM4/
 │   ├── app/                  # Router and application composition
 │   ├── assets/               # Images, portraits and brand assets
 │   ├── features/
-│   │   ├── home/             # Home sections and contact UI
+│   │   ├── home/             # Home sections, contact UI and submission service
 │   │   ├── team/             # Team directory and resume pages
 │   │   ├── projects/         # Projects, filters and case studies
 │   │   └── blog/             # Blog and article pages
@@ -201,6 +214,7 @@ PRISM4/
 │       ├── prism-design/     # Design system, hooks, i18n and theme
 │       ├── styles/           # Shared styling tokens
 │       └── types/            # Domain contracts
+├── .env.example
 ├── AGENTS.md
 ├── AI-USAGE.md
 ├── CONTRIBUTING.md
@@ -221,6 +235,7 @@ PRISM4/
 - **Language and theme:** `DesignProviders` synchronizes document language, text direction and theme. Preferences persist under `prism4-lang` and `prism4-theme` with an in-memory fallback if storage is unavailable. Persian and dark are the defaults.
 - **Progressive enhancement:** route transitions, motion and lazy loading preserve ordinary navigation and respect reduced-motion preferences.
 - **Static output:** the Vite application is supplemented by generated blog HTML and PDF assets, without a runtime application server.
+- **Contact delivery:** the lazy-loaded `LiveContactForm` connects the existing form UI to a feature-local submission service and endpoint configuration. Formspree handles external submissions and email notifications without a custom application server.
 
 See [Shared contracts](docs/CONTRACTS.md) and [Technical decisions](docs/DECISIONS.md) for implementation details.
 
@@ -272,6 +287,28 @@ npm run test:blog:browser
 ```
 
 Use the same `PRISM_BASE_PATH` for build, preview and verification.
+
+### Contact integration verification
+
+On December 10, 2026, Armin ran the full local `npm run check` successfully on the contact integration branch after removing an outdated local endpoint override. The results for this follow-up are separate from the initial release CI results below.
+
+| Test suite               | Result         |
+| ------------------------ | -------------- |
+| Vitest (28 files)        | 163/163 passed |
+| Blog tests               | 6/6 passed     |
+| Resume tests             | 4/4 passed     |
+| Static blog verification | 11/11 passed   |
+| Total                    | 184/184 passed |
+
+The Vitest total includes all 24 dedicated Formspree tests (8 configuration, 11 submission service and 5 integration tests); these are not counted again. Formatting, ESLint, TypeScript, PDF generation and the production build also passed. The correct endpoint was found in the generated JavaScript bundle. A real local submission appeared in the Formspree dashboard and reached the configured recipient's email inbox. Production delivery and CI/CD for the follow-up still require verification.
+
+To run the dedicated automated tests without making real submissions:
+
+```sh
+npm test -- src/features/home/config/contact.test.ts src/features/home/services/submitContact.test.ts src/features/home/tests/contact-delivery.test.tsx
+```
+
+See [Contact form integration](docs/CONTACT.md) for manual acceptance checks and [AI-USAGE.md](AI-USAGE.md) for implementation and verification history.
 
 ### Release evidence
 
@@ -331,6 +368,10 @@ Open <http://localhost:8080/>. See [Nginx configuration](docker/default.conf) fo
 
 The [preview workflow](.github/workflows/preview.yml) builds and verifies the root-path version, deploys a Vercel preview and checks the deployed output before production publishing. It requires the repository's configured preview environment and hosting credentials. Never commit hosting tokens or other secrets. The canonical production link for this release is GitHub Pages, not a temporary preview URL.
 
+### Contact delivery in deployments
+
+GitHub Pages, Vercel prebuilt previews and Docker use the configured public default Formspree endpoint without requiring new hosting credentials or workflow changes. A custom endpoint override must be available at build time. After publishing the contact integration, submit a clearly labeled test message from the live site and confirm both the dashboard submission and recipient notification. A successful build or HTTP response alone is not proof of email delivery.
+
 ## Collaboration workflow
 
 - `main` contains reviewed production releases; `features` is the integration branch.
@@ -349,21 +390,21 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md), the repository's PR template and [AGE
 
 ## Capstone requirements and status
 
-The following is a release-baseline mapping to the MCI Academy final capstone brief. Implementation evidence is not a substitute for the mentors' evaluation.
+The following maps the MCI Academy final capstone brief to the release baseline and the documented contact integration follow-up. Implementation evidence is not a substitute for the mentors' evaluation.
 
-| Required item                                                                            | Evidence / status                                                                                                         |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Public repository and live website                                                       | [GitHub](https://github.com/armin-panahi/PRISM4) and [production website](https://armin-panahi.github.io/PRISM4/).        |
-| Team introduction, setup instructions, live link and member contribution table           | Included in this README.                                                                                                  |
-| Home, team, individual resumes, projects, project details, blog, article details and 404 | Implemented in the production route tree.                                                                                 |
-| Shared data and reusable templates                                                       | Shared content contracts, selectors, member page and canonical cards.                                                     |
-| Shareable project search and filtering                                                   | URL-backed query parameters and regression tests.                                                                         |
-| Four downloadable resume PDFs                                                            | Generated files and successful deployment verification.                                                                   |
-| At least four articles, one from each member                                             | Nine production articles; Sam's individual article remains outstanding.                                                   |
-| Contact method                                                                           | Contact UI and validation present; external delivery is pending in [#28](https://github.com/armin-panahi/PRISM4/pull/28). |
-| Dockerfile and green GitHub Actions workflow                                             | Successful [release CI](https://github.com/armin-panahi/PRISM4/actions/runs/48458032294).                                 |
-| Team PR and peer review workflow                                                         | [Pull request history](https://github.com/armin-panahi/PRISM4/pulls?q=is%3Apr) and contribution table.                    |
-| AI usage and agent instructions                                                          | [AI-USAGE.md](AI-USAGE.md) and [AGENTS.md](AGENTS.md).                                                                    |
+| Required item                                                                            | Evidence / status                                                                                                                                              |
+| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Public repository and live website                                                       | [GitHub](https://github.com/armin-panahi/PRISM4) and [production website](https://armin-panahi.github.io/PRISM4/).                                             |
+| Team introduction, setup instructions, live link and member contribution table           | Included in this README.                                                                                                                                       |
+| Home, team, individual resumes, projects, project details, blog, article details and 404 | Implemented in the production route tree.                                                                                                                      |
+| Shared data and reusable templates                                                       | Shared content contracts, selectors, member page and canonical cards.                                                                                          |
+| Shareable project search and filtering                                                   | URL-backed query parameters and regression tests.                                                                                                              |
+| Four downloadable resume PDFs                                                            | Generated files and successful deployment verification.                                                                                                        |
+| At least four articles, one from each member                                             | Nine production articles; Sam's individual article remains outstanding.                                                                                        |
+| Contact method                                                                           | Implemented through Formspree, with 24 dedicated automated tests and verified local message submission and email delivery. Production verification is pending. |
+| Dockerfile and green GitHub Actions workflow                                             | Successful [release CI](https://github.com/armin-panahi/PRISM4/actions/runs/48458032294).                                                                      |
+| Team PR and peer review workflow                                                         | [Pull request history](https://github.com/armin-panahi/PRISM4/pulls?q=is%3Apr) and contribution table.                                                         |
+| AI usage and agent instructions                                                          | [AI-USAGE.md](AI-USAGE.md) and [AGENTS.md](AGENTS.md).                                                                                                         |
 
 ### Optional bonus features
 
@@ -388,6 +429,7 @@ No numerical capstone grade is claimed. Final content review, contribution confi
 - [Technical decisions](docs/DECISIONS.md) — implementation choices and integration history.
 - [Brand identity](docs/BRAND-IDENTITY.md) — emblem, assets and visual identity.
 - [Resume PDFs](docs/RESUME-PDFS.md) — generation, browser setup and maintenance.
+- [Contact form integration](docs/CONTACT.md) — Formspree configuration, submission behavior, testing and troubleshooting.
 - [Startup checklist](docs/STARTUP.md) — historical task and ownership record.
 - [Article ideas](docs/ARTICLE-IDEAS.md) — planning material, not published articles.
 
