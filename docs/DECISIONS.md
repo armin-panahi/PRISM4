@@ -21,7 +21,7 @@
 
 ## Implementation decisions in PR #18
 
-The following decisions describe the implementation at `f6b0a8d72073ebecc590eea67189b79bb91d9ad4` in [PR #18](https://github.com/armin-panahi/PRISM4/pull/18), not additional team approvals. The PR integrates Arman Gholamali's original Home and visual design from [PR #6](https://github.com/armin-panahi/PRISM4/pull/6) onto the existing application foundation while preserving feature ownership.
+The following decisions describe the implementation at `f6b0a8d72073ebecc590eea67189b79bb91d9ad4` in [PR #18](https://github.com/armin-panahi/PRISM4/pull/18), not additional team approvals. Armin Panahi's merged [PR #18](https://github.com/armin-panahi/PRISM4/pull/18) integrates Arman Gholamali's initial Figma design, section concepts and Home implementation from [PR #17](https://github.com/armin-panahi/PRISM4/pull/17), which was closed without merging, into the existing application foundation. Integration work reconciled routing, shared models, providers, accessibility and build requirements. Sam Ghorbani's subsequent Home and shared UI refinements are documented separately below. Original package ownership is preserved without attributing the full integrated implementation to a single member.
 
 ### Layout ownership
 
@@ -40,31 +40,43 @@ The following decisions describe the implementation at `f6b0a8d72073ebecc590eea6
 
 ### Data and card reuse
 
-- Preserve canonical content in `src/shared/data` and canonical TypeScript contracts in `src/shared/types/content.ts`. `prism-design/hooks/useContent.ts` maps canonical records to the presentation types used by the Home design; do not create competing canonical datasets.
+- Preserve canonical content in `src/shared/data` and canonical TypeScript contracts in `src/shared/types/content.ts`. `prism-design/hooks/useContent.ts` retains the member and slide presentation helpers used by the Home Hero; the Home card sections consume canonical records directly.
 - Home's `TeamPreview` and Team page use the same `src/shared/components/MemberCard.tsx` and its CSS Module. Home retains its responsive horizontal scrolling presentation.
-- Home project and article previews still use visual adapters under `src/shared/prism-design/components/cards`. The article preview uses one carousel containing all articles, not a separate featured article. The project preview retains its existing featured/carousel layout. Canonical cards under `src/shared/components` remain owned by their feature owners. This is a transitional implementation, not a decision to maintain duplicate reusable cards indefinitely.
-- Sam's [inline review](https://github.com/armin-panahi/PRISM4/pull/18#discussion_r4837634816) identifies the Home `ProjectCard` as a temporary visual implementation. His [review summary](https://github.com/armin-panahi/PRISM4/pull/18#pullrequestreview-6236396371) records post-merge consolidation of MemberCard image tests and removal of the extra design MemberCard, plus shared project/article card styling. Coordinate ArticleCard changes with package D and other affected owners. Do not perform this deferred work as part of the documentation-only review fix.
+- Home ProjectsShowcase and InsightsPreview now use the canonical shared ProjectCard and ArticleCard. Home presents the first six projects in canonical data order in one horizontal carousel, without a separate lead card, and up to six articles ordered by descending publication date. The three duplicate design-system cards have been removed on the Home follow-up branch, completing the implementation of the card-reuse follow-up recorded in [PR #18](https://github.com/armin-panahi/PRISM4/pull/18#pullrequestreview-6236396371). Member Resume project previews and full localization remain separate follow-ups. Shared card ownership and Header/Footer are unchanged.
 
 ### Interaction and performance
 
 - Keep Hero slider and typewriter interactions, keyboard controls and responsive layout. On mobile widths below the `md` breakpoint, the member slider is visually ordered before the introductory content; larger layouts retain their previous grid placement. CSS ordering does not alter DOM order.
 - About principles are informational cards, not fake interactive controls. Preserve decorative effects without unnecessary selection state.
-- Use lazy loading for non-critical Home project/article/member card images and retain an explicit eager/high-priority option for critical images. Preserve responsive image sources, sizes and fallback artwork where supported. The duplicate MemberCard image test is transitional.
+- Use lazy loading for non-critical Home project/article/member card images and retain an explicit eager/high-priority option for critical images. Preserve responsive image sources, sizes and fallback artwork where supported. Image-loading regression tests now exercise the canonical shared cards.
 - The Contact section has a professional bilingual presentation and local validation. `ContactForm` accepts an optional async `onSubmit` callback, retains user-entered values and reports validation without delivery when the callback is absent. Formspree integration is not implemented. The form remains viewport-aware and can be requested immediately through its focus action.
 - `vite.config.ts` enables `build.manifest` and Rolldown code-splitting groups for React runtime, React Router and Motion. Preserve the normal chunk warning threshold. `scripts/report-bundle.mjs` reports static entry JS/CSS, including gzip size, without counting deferred chunks, images, fonts or runtime network/cache effects. Smaller chunks do not automatically mean less initial JavaScript.
 
 ### Test and verification decisions
 
 - Keep the current Vitest command in `package.json` and separate Node blog test command until the package C migration is coordinated. React Testing Library and jsdom support DOM-dependent tests, which opt in with file-level environment directives. Route integration tests live in `src/app/router` because they use the production route tree.
-- `npm run check` includes both test suites and the production build. CI uses `.nvmrc`, `npm ci` and the same check command. See [Contributing](../CONTRIBUTING.md#local-verification-and-ci) for precise locations, commands and verification requirements.
+- `npm run check` includes Vitest, separate Node blog and resume test suites, and the production build (including PDF regeneration). CI uses `.nvmrc`, `npm ci` and the same check command. See [Contributing](../CONTRIBUTING.md#local-verification-and-ci) for precise locations, commands and verification requirements.
 - Sam plans to consolidate Home and Projects component tests into the common Vitest structure after merge and migrate Blog and Resume tests after their respective changes are integrated. This has not been implemented by PR #18.
 - The last recorded CI run for `f6b0a8d` passed 57 Vitest tests and 5 blog tests and built successfully. Record future validation for the exact revision tested. Do not infer full visual QA, Lighthouse scores or merge approval from CI.
+
+## Home and shared UI follow-up on fix/home-layout
+
+The following implementation decisions describe Sam Ghorbani's follow-up on `fix/home-layout` through code commit `a00a846`, building on Arman's original design and Armin's merged integration. They preserve original package ownership and do not record team approval.
+
+- The Hero uses the four dedicated 600 x 750 transparent WebP portraits in `src/assets/hero`, with layered, localized member controls, silhouette hit areas and active-member emphasis. Hero statistics count the canonical collections independently of preview limits.
+- `HomeViewport.css` owns compact placement, spacing and cover sizing. Each Home section can grow beyond its viewport minimum. The document snaps only on Home: mandatory snapping at widths of at least 768px and heights of at least 700px when motion is allowed, proximity snapping on smaller screens and no snapping with reduced motion. Header offsets and the footer snap point preserve navigation.
+- Projects and Insights each preview at most six canonical records. Navigation is centered above the cards, with the full-list action at the logical end; narrow layouts move controls onto a separate row. Keep the existing horizontal scrolling, independent links, RTL behavior and mobile touch targets.
+- ProjectCard reserves two contributor rows, aligns covers and contributor dividers, truncates titles on one line, uses a common branded fallback, and conditionally renders repository/live links. Its cover zoom is 12% on hover, with reduced-motion support. ProjectCard and ArticleCard typography is viewport-based and shared across their Home and directory consumers.
+- Light theme tokens distinguish glass surfaces, tags, controls and text; dark styling remains supported. `page-backdrop.css` supplies one shared gradient and the Hero's 56px square grid to Team, Projects, Blog and detail pages, fading decoration away from long content.
+- The project catalog now uses real repository-backed records in all environments; the former development-only project fixtures have been removed. Preview articles remain excluded from final content.
+- Four generated resume PDFs and download paths are present. Production builds regenerate PDFs from shared data; Playwright and a supported browser are required.
+- CI/CD PR #19 and blog-reading PR #21 are separate integration work, not part of this branch's implementation. Preserve the centralized build pipeline when integrating them and verify static CSS, metadata, related article navigation and deployment checks.
 
 ## Decisions awaiting team agreement or follow-up
 
 - Shared data and card contracts: package B coordinates with the feature owners; the existing contracts are implemented and documented, not a record of final team-wide approval.
-- Visual design and styling: package A coordinates with other owners; PR #18 is under review.
-- Shared cards: package A and the relevant feature owners; Sam has proposed the follow-up described above.
+- Visual design and styling: package A coordinates with other owners; PR #18 is merged in this branch history, while Home follow-up changes require review.
+- Shared cards: Home reuse is implemented; Member Resume project previews and full feature localization remain follow-ups coordinated with the relevant owners.
 - Vitest consolidation: package C coordinates the post-merge migration.
 - Hosting, nested-route fallback and production deployment: package D coordinates and verifies the selected host.
 - Required versus bonus bilingual scope, final content completeness and review approvals: confirm with the team and mentor.

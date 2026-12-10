@@ -7,8 +7,8 @@ import { I18nContext } from '../hooks/useI18n'
 import { ThemeContext } from '../hooks/useTheme'
 import type { Theme } from '../utils/theme'
 
-export function DesignProviders({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(() => (readPreference('prism4-lang') === 'en' ? 'en' : 'fa'))
+export function DesignProviders({ children, initialLocale }: { children: ReactNode; initialLocale?: Locale }) {
+  const [locale, setLocaleState] = useState<Locale>(() => initialLocale ?? (readPreference('prism4-lang') === 'en' ? 'en' : 'fa'))
   const [theme, setThemeState] = useState<Theme>(() => (readPreference('prism4-theme') === 'light' ? 'light' : 'dark'))
 
   const setLocale = useCallback((next: Locale) => {

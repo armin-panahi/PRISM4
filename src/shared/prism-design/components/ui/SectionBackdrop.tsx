@@ -7,7 +7,7 @@ export const SectionBackdrop = memo(function SectionBackdrop({ variant }: { vari
   switch (variant) {
     case 'about':
       return (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
+        <div aria-hidden="true" className="section-backdrop pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
           <div className="absolute inset-x-0 top-0 h-[34rem] bg-[radial-gradient(ellipse_75%_60%_at_30%_0%,var(--section-glow-warm),transparent)] opacity-85 dark:opacity-100" />
           <div className="absolute end-0 bottom-0 h-[28rem] w-[min(36rem,100vw)] bg-[radial-gradient(ellipse_75%_65%_at_85%_90%,var(--section-glow-cool),transparent)] opacity-75 dark:opacity-95" />
           <svg viewBox="0 0 1200 700" preserveAspectRatio="none" fill="none" className="absolute inset-0 hidden size-full opacity-55 md:block">
@@ -30,7 +30,7 @@ export const SectionBackdrop = memo(function SectionBackdrop({ variant }: { vari
 
     case 'team':
       return (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
+        <div aria-hidden="true" className="section-backdrop pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
           <div className="absolute start-0 -top-28 h-[32rem] w-[min(42rem,100vw)] bg-[radial-gradient(closest-side,var(--section-glow-warm),transparent)] opacity-85 dark:opacity-100" />
           <div className="absolute end-0 -bottom-28 h-[32rem] w-[min(38rem,100vw)] bg-[radial-gradient(closest-side,var(--section-glow-cool),transparent)] opacity-75 dark:opacity-95" />
           <div className="absolute end-[22%] top-1/2 size-[28rem] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,var(--section-glow-amber),transparent)] opacity-65 max-md:hidden dark:opacity-95" />
@@ -46,7 +46,7 @@ export const SectionBackdrop = memo(function SectionBackdrop({ variant }: { vari
 
     case 'projects':
       return (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
+        <div aria-hidden="true" className="section-backdrop pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
           <div className="bg-dots absolute inset-0 opacity-75 max-md:opacity-45" />
           <div
             className="absolute inset-0 opacity-85 dark:opacity-100"
@@ -66,7 +66,7 @@ export const SectionBackdrop = memo(function SectionBackdrop({ variant }: { vari
 
     case 'insights':
       return (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
+        <div aria-hidden="true" className="section-backdrop pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
           <div className="absolute end-0 top-[6%] h-[34rem] w-[min(44rem,100vw)] bg-[radial-gradient(closest-side,var(--section-glow-amber),transparent)] opacity-80 dark:opacity-100" />
           <div className="absolute start-[4%] -bottom-24 h-[30rem] w-[min(34rem,100vw)] bg-[radial-gradient(closest-side,var(--section-glow-cool),transparent)] opacity-75 dark:opacity-95" />
           <div className="max-w-page border-line/55 mx-auto hidden h-full border-x lg:block" />
@@ -76,7 +76,7 @@ export const SectionBackdrop = memo(function SectionBackdrop({ variant }: { vari
 
     case 'contact':
       return (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
+        <div aria-hidden="true" className="section-backdrop pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
           <div className="bg-grid absolute inset-0 opacity-65 max-md:hidden" />
           <div className="absolute start-[4%] -top-20 h-[28rem] w-[min(32rem,100vw)] bg-[radial-gradient(closest-side,var(--section-glow-amber),transparent)] opacity-85" />
           <div className="absolute end-[8%] top-[18%] h-[28rem] w-[min(30rem,100vw)] bg-[radial-gradient(closest-side,var(--section-glow-cool),transparent)] opacity-70 dark:opacity-95" />
@@ -88,7 +88,7 @@ export const SectionBackdrop = memo(function SectionBackdrop({ variant }: { vari
 
     case 'footer':
       return (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
+        <div aria-hidden="true" className="section-backdrop pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
           <div className="absolute inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_70%_100%_at_50%_0%,var(--glow),transparent)] opacity-55" />
           <div className="absolute end-[10%] -bottom-28 size-[34rem] rounded-full bg-[radial-gradient(closest-side,var(--section-glow-amber),transparent)] max-md:hidden" />
           <div className="absolute start-[12%] -bottom-24 size-[30rem] rounded-full bg-[radial-gradient(closest-side,var(--section-glow-cool),transparent)] opacity-55 max-md:hidden dark:opacity-85" />

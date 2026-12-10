@@ -3,6 +3,7 @@
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 @import './tokens.css';
 @import './effects.css';
+@import './page-backdrop.css';
 @source '../../../features/home/components';
 @source '../../../features/home/pages';
 @source '../components';
@@ -118,8 +119,104 @@
   min-width: 0;
 }
 .prism-home-main {
+  --home-viewport: calc(100vh - var(--header-height));
+  --home-section-gutter: clamp(0.75rem, 2.2vh, 2.5rem);
+  --home-bottom-clearance: 0px;
   background: var(--canvas);
   overflow-x: clip;
+}
+
+@supports (height: 100svh) {
+  .prism-home-main {
+    --home-viewport: calc(100svh - var(--header-height));
+    --home-section-gutter: clamp(0.75rem, 2.2svh, 2.5rem);
+  }
+}
+
+/* Brand the page scrollbar without exposing the hidden carousel scrollbars. */
+html {
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  scrollbar-width: thin;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+  html::-webkit-scrollbar {
+    width: 7px;
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+  }
+  html::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 999px;
+  }
+  html::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+}
+
+/* React Router captures the previous viewport and crossfades to the new route.
+   Same-page anchors retain native scrolling and the header/section geometry stays intact. */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+/* Only Home snaps. Short screens and reduced-motion users retain free scrolling. */
+html:has(.prism-home-main) {
+  scroll-snap-type: y proximity;
+}
+html:has(.prism-home-main) .prism-home-main > section[id] {
+  scroll-snap-align: start;
+}
+html:has(.prism-home-main) .prism-layout > .prism-design > footer {
+  scroll-snap-align: end;
+}
+@media (min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  html:has(.prism-home-main) {
+    scroll-snap-type: y mandatory;
+  }
+  .prism-home-main > section[id] {
+    scroll-snap-stop: always;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.prism-home-main) {
+    scroll-snap-type: none;
+  }
+}
+
+/* A screen-sized section is a minimum, never a fixed or clipped height. */
+.prism-layout .prism-home-main > section[id] {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: max(0px, var(--home-viewport));
+  padding-block: var(--home-section-gutter)
+    calc(var(--home-section-gutter) + var(--home-bottom-clearance));
+  scroll-margin-block-start: var(--header-height);
+}
+
+@media (max-width: 767px) {
+  .prism-home-main {
+    --home-bottom-clearance: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 /* Preserve existing dark feature tokens; bridge light theme to the same shared palette. */
 .prism-layout[data-theme='light'] {
@@ -133,6 +230,11 @@
   --color-link: var(--accent-text);
   --color-border: var(--line);
   --color-detail-text: var(--fg-muted);
+  --glass: var(--glass-bg);
+  --article-meta: var(--fg-muted);
+  --article-accent: var(--accent-text);
+  --article-tag: #71320f;
+  --media-action-bg: var(--accent);
   color: var(--color-text);
   background: var(--color-background);
 }

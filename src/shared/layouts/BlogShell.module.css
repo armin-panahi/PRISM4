@@ -12,11 +12,6 @@
   min-width: 0;
   flex: 1 0 auto;
   font-family: var(--font-body);
-  background:
-    radial-gradient(ellipse 75% 34rem at 65% 0%, #ff760027, transparent),
-    linear-gradient(#8881 1px, transparent 1px) 0 0/76px 76px,
-    linear-gradient(90deg, #8881 1px, transparent 1px) 0 0/76px 76px,
-    var(--color-background);
 }
 .shell[data-theme='light'] {
   --color-background: #f7f5f2;
@@ -25,8 +20,8 @@
   --article-meta: #655950;
   --article-accent: #a84300;
   --article-tag: #873900;
-  --color-border: #422b181f;
-  --glass: rgb(255 255 255 / 78%);
+  --color-border: #422b184a;
+  --glass: rgb(255 255 255 / 94%);
 }
 .shell main {
   width: min(90%, 76rem);

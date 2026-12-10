@@ -1,0 +1,35 @@
+/* One viewport-wide backdrop for all inner routes. Home retains its individual section art. */
+.prism-layout-body:has(> .page-content, > #blog-top) {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(ellipse 75% 34rem at 12% 0%, var(--section-glow-warm), transparent),
+    radial-gradient(ellipse 65% 32rem at 94% 19rem, var(--section-glow-cool), transparent),
+    radial-gradient(
+      ellipse 70% 26rem at 85% 100%,
+      color-mix(in srgb, var(--section-glow-amber) 56%, transparent),
+      transparent
+    );
+  background-repeat: no-repeat;
+}
+
+/* The shared Hero grid fades away before the long reading area. */
+.prism-layout-body:has(> .page-content, > #blog-top)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  block-size: min(100%, 58rem);
+  pointer-events: none;
+  background-image: var(--prism-grid);
+  background-size: var(--prism-grid-size);
+  mask-image: radial-gradient(ellipse 95% 100% at 65% 20%, #000 15%, transparent 95%);
+}
+
+@media (max-width: 767px) {
+  .prism-layout-body:has(> .page-content, > #blog-top)::before {
+    block-size: min(100%, 44rem);
+    opacity: 0.8;
+  }
+}

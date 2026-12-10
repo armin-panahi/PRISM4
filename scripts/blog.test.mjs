@@ -63,11 +63,37 @@ test('preferences tolerate unavailable storage and failed writes', () => {
   }
 })
 
-test('rejects complete dot segments but allows dots inside slugs', () => {
-  for (const slug of ['.', '..']) {
+test('accepts only safe lowercase article slugs', () => {
+  for (const slug of [
+    '.',
+    '..',
+    '../news',
+    'one/two',
+    'one\\two',
+    'a%2fb',
+    'index',
+    'con',
+    'CON',
+    'React',
+    'react.js',
+    'release..notes',
+    'react_hooks',
+    '-react',
+    'react-',
+    'react--hooks',
+    'مقاله',
+  ]) {
     assert.match(validateArticles([{ ...article, slug }], members).join(), /Invalid article slug/)
   }
-  for (const slug of ['react.js', 'release..notes']) {
+
+  for (const slug of ['react', 'react-hooks', 'react-19', '2026']) {
     assert.deepEqual(validateArticles([{ ...article, slug }], members), [])
   }
+})
+
+test('detects duplicate slugs regardless of case', () => {
+  const errors = validateArticles([article, { ...article, slug: 'EXAMPLE' }], members)
+
+  assert.match(errors.join(), /Duplicate article slug/)
+  assert.match(errors.join(), /Invalid article slug/)
 })

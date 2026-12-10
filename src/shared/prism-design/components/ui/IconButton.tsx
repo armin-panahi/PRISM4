@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
-import { Link, type LinkProps } from 'react-router'
+import { type LinkProps } from 'react-router'
+import { RouteLink } from '../../../components/RouteLink'
 import { cn } from '../../utils/cn'
 
 export type IconButtonVariant = 'ghost' | 'outline' | 'solid'
@@ -47,9 +48,9 @@ export function IconButton(props: IconButtonProps) {
   if (rest.to !== undefined) {
     const { to, ...linkRest } = rest as Omit<AsRouterLink, Omitted>
     return (
-      <Link to={to} aria-label={label} title={label} className={classes} {...linkRest}>
+      <RouteLink to={to} aria-label={label} title={label} className={classes} {...linkRest}>
         {children}
-      </Link>
+      </RouteLink>
     )
   }
 

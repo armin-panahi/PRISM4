@@ -1,7 +1,6 @@
 import { ProjectCard } from '../../../shared/components/ProjectCard'
 import { members } from '../../../shared/data/members'
 import { projects } from '../../../shared/data/projects'
-
 import { useLocation, useNavigationType } from 'react-router'
 import { useEffect, useRef, useState } from 'react'
 import { useProjectFilters } from '../hooks/useProjectFilters'
@@ -140,7 +139,7 @@ export function ProjectsPage() {
   )
 
   return (
-    <section className={showDrawer ? [styles.page, styles.responsive].join(' ') : styles.page} aria-labelledby="page-title">
+    <section className={showDrawer ? [styles.page, styles.responsive].join(' ') : styles.page} data-page="projects" aria-labelledby="page-title">
       {showDrawer && (
         <ProjectFilterDrawer hasFilters={hasFilters} actions={filterActions}>
           {filterControls}
