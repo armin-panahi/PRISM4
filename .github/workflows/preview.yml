@@ -82,6 +82,19 @@ jobs:
               process.exit(1)
             }
             console.log('Vercel project and account verified')
+            const headers = { Authorization: 'Bearer ' + VERCEL_TOKEN }
+            for (const [label, endpoint] of [
+              ['User', 'https://api.vercel.com/v2/user'],
+              ['Team', 'https://api.vercel.com/v2/teams/' + encodeURIComponent(VERCEL_ORG_ID)],
+              ['CLI project', 'https://api.vercel.com/v9/projects/' + encodeURIComponent(project.name) + '?teamId=' + encodeURIComponent(VERCEL_ORG_ID)],
+            ]) {
+              const check = await fetch(endpoint, { headers })
+              console.log('Vercel ' + label + ' API HTTP status: ' + check.status)
+              if (label === 'Team' && check.ok) {
+                const team = await check.json()
+                console.log('Configured scope matches team slug: ' + (team.slug === 'a-h-feizi'))
+              }
+            }
           } catch {
             console.error('Vercel project API request failed')
             process.exit(1)
