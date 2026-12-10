@@ -12,7 +12,7 @@ Home's Team, Projects and Insights sections render the canonical shared cards wi
 - Projects: first six canonical projects; Insights: six newest articles. The full-list links and full directory data remain available.
 - Carousel controls sit above the cards, centered on desktop, with responsive touch-friendly controls. Home owns compact card spacing and cover dimensions; typography remains in shared cards.
 - `pages/HomeViewport.css` and the shared layout styles provide viewport-aware sections and Home-only scroll snapping with reduced-motion and small-screen fallbacks.
-- The contact form validates locally; real delivery and verified team contact information are not configured.
+- The Home contact form connects to Formspree with local validation, localized feedback, duplicate-submit protection, a request timeout, and a honeypot. See [Contact delivery](../../../docs/CONTACT.md) for configuration and verification.
 
 ## Contribution history
 
