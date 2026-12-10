@@ -6,7 +6,7 @@ Status: implemented contracts for development and review on `fix/home-layout` th
 
 TypeScript source: `src/shared/types/content.ts`. Canonical records and selectors live in `src/shared/data`. Keep these as the single source of truth for the feature pages and Home previews.
 
-- Member: stable id, unique URL slug, name, role, biography, skills, experience, education, links and an optional PDF path until the actual file is ready.
+- Member: stable id, unique URL slug, name, role, biography, skills, experience, education, links and an optional PDF path until the actual file is ready, and a required `available: boolean` flag for collaboration status.
 - Project: unique URL id, title, summary, problem, solution, learnings, tags and memberIds. Every memberId must reference an existing member. Final delivery requires at least one of links.live or links.repository.
 - Article: unique slug, title, summary, existing authorId, ISO date such as YYYY-MM-DD, tags and plain-text paragraphs. Do not render raw HTML. Coordinate any move to Markdown with D.
 - Resolve author and contributor names from members rather than duplicating them. Shared selectors find entities and each member's content.
@@ -18,11 +18,11 @@ TypeScript source: `src/shared/types/content.ts`. Canonical records and selector
 
 ## Card contracts
 
-Member's optional `projectRole` describes responsibility within PRISM4 and appears in the portrait badge. It is separate from the professional `role` and `skills`. When absent, the badge is omitted. Skills belong on the member detail page rather than the directory card.
+Member's optional `projectRole` describes responsibility within PRISM4 and remains in the shared dataset and resume portrait badge. It is separate from the professional `role`, `skills` and required `available` flag. The canonical member card shows the availability badge in the portrait position when `member.available` is true. Member resumes show the same localized availability badge near the PDF download. When false, both availability badges are omitted. The directory filter must read the same canonical flag, without duplicating status in component state. Skills belong on the member detail page rather than the directory card.
 
 The canonical prop contracts are in `src/shared/components/card-contracts.ts`. The relevant feature owners retain responsibility for the implementations and appearance of shared cards:
 
-- `MemberCard` (B): member; name, role, optional project responsibility, biography, social links and link to `/team/:slug`.
+- `MemberCard` (B): member; name, role, collaboration availability, biography, social links and link to `/team/:slug`.
 - `ProjectCard` (C): project and its contributing members; authentic cover or common branded placeholder, single-line title with ellipsis, summary, up to seven tags, member links and link to `/projects/:id`. Reserve two contributor rows and align the contributor divider; repository and live icons appear only when their URLs exist. The whole card responds visually to hover, but the overview, contributors, tags and external actions retain independent link targets. Overflow tags use an accessible ellipsis link to the detail page. The shared `ProjectTags` component displays all tags unless a preview limit is explicitly supplied; the detail page remains unlimited. Tag links navigate to the project list with the corresponding URL filter.
 - `ArticleCard` (D): article and its author; cover, title, muted summary, author, date, one preview tag and link to `/blog/:slug`. Author navigation remains independent of the article link.
 

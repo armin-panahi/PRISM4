@@ -10,6 +10,7 @@ export interface Member {
   slug: string
   name: string
   role: string
+  available: boolean
   projectRole?: string
   bio: string
   skills: readonly string[]

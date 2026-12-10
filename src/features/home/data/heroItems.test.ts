@@ -5,6 +5,7 @@ import type { Slide } from '../types/slider'
 
 const member: Member = {
   id: 'member',
+  available: false,
   slug: 'member',
   name: 'Member',
   role: 'Developer',

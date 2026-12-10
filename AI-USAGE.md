@@ -314,3 +314,10 @@ The deployment review added a Chromium-enabled Docker builder and a Vercel prebu
 ## Project repository research - 2026-12-10
 
 - Sam Ghorbani used ChatGPT to crawl the team members' public GitHub repositories and extract project metadata for the shared project catalog.
+
+## Member collaboration availability (Issue #16) - 2026-12-10
+
+- Armin Panahi used ChatGPT to inspect the shared member model, card and resume implementations, and existing tests, and to prepare the availability changes, localized badge, test cases and documentation.
+- All four availability values were supplied by Armin. The card badge replaces the existing portrait responsibility label; the underlying project responsibility data is preserved. The resume badge is placed near the PDF download.
+- The directory filter and URL synchronization remain a separate team contribution.
+- Automated checks, browser verification, CI and production deployment must be verified before completion; no successful execution is claimed here.

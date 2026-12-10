@@ -1,5 +1,6 @@
 import { SocialIcon } from '../../../shared/components/SocialIcon'
 import { MemberProjectRoleBadge } from '../../../shared/components/MemberProjectRoleBadge'
+import { MemberAvailabilityBadge } from '../../../shared/components/MemberAvailabilityBadge'
 import { Link, useParams } from 'react-router'
 import { findMember, projectsForMember, articlesForMember } from '../../../shared/data/selectors'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
@@ -95,6 +96,7 @@ export function MemberPage() {
               {text.name}
             </h1>
             <p className={styles.role}>{text.role}</p>
+            <MemberAvailabilityBadge available={member.available} english={english} />
             {member.resumePdf && (
               <a
                 className={styles.download}

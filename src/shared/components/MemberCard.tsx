@@ -1,7 +1,7 @@
 import { SocialIcon } from './SocialIcon'
-import { MemberProjectRoleBadge } from './MemberProjectRoleBadge'
+import { MemberAvailabilityBadge } from './MemberAvailabilityBadge'
 import { RouteLink } from './RouteLink'
-import { memberText } from '../data/member-text'
+import { memberAvailabilityLabel, memberText } from '../data/member-text'
 import { useEnglish } from '../layouts/language'
 import type { MemberCardProps } from './card-contracts'
 import styles from './MemberCard.module.css'
@@ -15,7 +15,7 @@ export function MemberCard({ member, priorityImage = false, stretchLink = false 
 
   return (
     <article className={styles.card} lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'} data-stretched-link={stretchLink ? 'true' : undefined}>
-      <RouteLink className={styles.portrait} to={resumePath} aria-label={resumeLabel} draggable={false}>
+      <RouteLink className={styles.portrait} to={resumePath} aria-label={resumeLabel} aria-description={member.available ? memberAvailabilityLabel(english) : undefined} draggable={false}>
         {member.avatar ? (
           <img
             className={styles.avatar}
@@ -48,7 +48,7 @@ export function MemberCard({ member, priorityImage = false, stretchLink = false 
             </svg>
           </span>
         </span>
-        {text.projectRole && <MemberProjectRoleBadge label={text.projectRole} />}
+        <MemberAvailabilityBadge available={member.available} english={english} placement="portrait" />
       </RouteLink>
       <div className={styles.content}>
         <h2 className={styles.name}>

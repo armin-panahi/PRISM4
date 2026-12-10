@@ -31,7 +31,9 @@ describe('Team directory localization', () => {
     const faList = screen.getByRole('list', { name: 'اعضای تیم PRISM4' })
     expect(within(faList).getAllByRole('article')).toHaveLength(4)
     for (const member of members) {
-      expect(within(faList).getByRole('heading', { name: member.name })).toBeDefined()
+      const card = within(faList).getByRole('heading', { name: member.name }).closest('article')
+      if (!card) throw new Error('Expected member card')
+      expect(Boolean(within(card).queryByText('آماده همکاری'))).toBe(member.available)
     }
 
     rerender(page('en'))
@@ -54,7 +56,8 @@ describe('Team directory localization', () => {
       expect(within(card).getByText(text.role)).toBeDefined()
       expect(within(card).getByText(text.bio)).toBeDefined()
       expect(within(card).getByText('View resume')).toBeDefined()
-      if (text.projectRole) expect(within(card).getByText(text.projectRole)).toBeDefined()
+      expect(Boolean(within(card).queryByText('Available for collaboration'))).toBe(member.available)
+      if (text.projectRole) expect(within(card).queryByText(text.projectRole)).toBeNull()
       expect(
         within(card)
           .getByRole('link', { name: `View ${text.name}'s resume` })
