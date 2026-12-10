@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DesignProviders } from '../../../shared/prism-design/layouts/DesignProviders'
@@ -10,6 +10,7 @@ class MockIntersectionObserver {
   static instances: MockIntersectionObserver[] = []
   private target: Element | null = null
   private readonly callback: IntersectionObserverCallback
+
   observe = vi.fn((target: Element) => {
     this.target = target
   })
@@ -23,6 +24,7 @@ class MockIntersectionObserver {
 
   triggerIntersection() {
     if (!this.target) throw new Error('Expected the observer to have a target')
+
     this.callback(
       [{ isIntersecting: true, target: this.target } as IntersectionObserverEntry],
       this as unknown as IntersectionObserver,
@@ -32,9 +34,12 @@ class MockIntersectionObserver {
 
 function renderContactSection(locale = 'en') {
   window.localStorage.setItem('prism4-lang', locale)
+
   return render(
     <MemoryRouter>
-      <DesignProviders>{<ContactSection />}</DesignProviders>
+      <DesignProviders>
+        <ContactSection />
+      </DesignProviders>
     </MemoryRouter>,
   )
 }
@@ -59,6 +64,7 @@ afterEach(() => {
   document.documentElement.dir = 'rtl'
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
+
   if (originalScrollIntoView) {
     Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
       configurable: true,
@@ -80,7 +86,7 @@ describe('ContactSection lazy form', () => {
     expect(observer).toBeDefined()
     expect(observer.observe).toHaveBeenCalledTimes(1)
 
-    observer.triggerIntersection()
+    act(() => observer.triggerIntersection())
 
     expect(await screen.findByRole('form', { name: 'PRISM4 contact form' })).toBeDefined()
     expect(observer.disconnect).toHaveBeenCalled()
