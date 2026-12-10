@@ -105,7 +105,7 @@ jobs:
           printf '{"projectId":"%s","orgId":"%s"}' \
             "$VERCEL_PROJECT_ID" "$VERCEL_ORG_ID" > .vercel/project.json
 
-          preview=$(npx --yes vercel@50.44.0 deploy --prebuilt --yes --scope a-h-feizi --token "$VERCEL_TOKEN")
+          preview=$(npx --yes vercel@50.44.0 deploy --prebuilt --yes --token "$VERCEL_TOKEN")
 
           node scripts/verify-resume-downloads.mjs "$preview"
           node scripts/verify-deployment.mjs "$preview"
