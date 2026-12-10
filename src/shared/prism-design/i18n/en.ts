@@ -1,6 +1,10 @@
+import { pageUiEn } from './page-ui'
+import { projectUiEn } from './project-ui'
 import type { Dictionary } from './types'
 
 export const en: Dictionary = {
+  pageUi: pageUiEn,
+  projectUi: projectUiEn,
   meta: {
     title: 'PRISM4 | Collaborative Digital Product Capstone',
     description:
@@ -183,16 +187,13 @@ export const en: Dictionary = {
   },
   footer: {
     tagline:
-      'A collaborative frontend portfolio shaped by four developers, from design to development.',
-    ctaTitle: 'Different strengths. One shared vision.',
-    ctaDescription: 'Explore our team, projects and articles, or get in touch with PRISM4.',
-    ctaAction: 'Get in Touch',
-    explore: 'Explore',
-    sections: 'On this page',
-    contactTitle: 'Contact',
+      'The portfolio of PRISM4, a four-member team sharing our projects, introducing our members, and exchanging knowledge and experience in web development.',
+    sections: 'Quick links',
+    latestPosts: 'Latest posts',
+    noPosts: 'No posts have been published yet.',
+    rights: '© {year} PRISM4. All rights reserved.',
+    credit: 'Designed and developed by the PRISM4 team.',
     backToTop: 'Back to top',
-    rights: '© {year} PRISM4. Collaborative capstone.',
-    credit: 'Built by the PRISM4 team.',
   },
   pages: {
     placeholder:
@@ -210,28 +211,18 @@ export const en: Dictionary = {
   content: {
     team: {
       'arman-gholamali': {
-        name: 'Arman Gholamali',
         role: 'Initial Home & UI Design',
-        bio: 'Contributed the initial Figma design, Home concept and original Home implementation.',
       },
       'armin-panahi': {
-        name: 'Armin Panahi',
         role: 'Team Lead | Team & Integration',
-        bio: 'Led the team, implemented Team, resumes and routing, and integrated the original Home design into the shared application.',
       },
       'sam-ghorbani': {
-        name: 'Sam Ghorbani',
         role: 'Projects | Testing & UI Refinement',
-        bio: 'Implemented Projects, URL-backed filtering and testing, and refined Home, reusable cards and visual consistency across pages.',
       },
       'amirhossein-feizi': {
-        name: 'Amirhossein Feizi',
         role: 'Blog & Deployment',
-        bio: 'Responsible for the Blog feature, Docker and CI workflows, deployment, and Lighthouse coordination.',
       },
     },
-    projects: {},
-    articles: {},
     slides: {
       'slide-arman': {
         caption: 'Created the initial Figma design and defined the Home page experience.',

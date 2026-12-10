@@ -1,34 +1,29 @@
-import { useEnglish } from '../../../shared/layouts/language'
+import { useDictionary } from '../../../shared/layouts/language'
 import { ArticleCard } from '../../../shared/components/ArticleCard'
 import { articles } from '../../../shared/data/articles'
 import { members } from '../../../shared/data/members'
 import styles from './Blog.module.css'
 
 export function BlogPage() {
-  const english = useEnglish()
-  const description = english
-    ? 'Read the PRISM4 team journal: experiences, ideas and practical articles about web development, React and interface design.'
-    : 'وبلاگ تیم PRISM4؛ تجربه ها، ایده ها و مقاله های کاربردی درباره توسعه وب، ری اکت و طراحی رابط کاربری.'
+  const { t } = useDictionary()
+  const copy = t.pageUi
+  const description = copy.blogDescription
 
   return (
     <section data-page="blog" aria-labelledby="page-title" data-document-description={description}>
       <header className={styles.intro}>
-        <p className={styles.eyebrow}>{english ? 'From the team journal' : 'از نوشته های تیم ما بخوانید'}</p>
-        <h1 className={styles.listTitle} id="page-title" tabIndex={-1} data-document-title={english ? 'Blog | PRISM4' : 'وبلاگ | PRISM4'}>
-          {english ? (
+        <p className={styles.eyebrow}>{copy.blogEyebrow}</p>
+        <h1 className={styles.listTitle} id="page-title" tabIndex={-1} data-document-title={copy.blogTitle}>
+          {
             <>
-              Ideas and experiences in <br className={styles.titleBreak} />
-              <span>development</span> and <span>design</span>.
+              {copy.blogHeadingLead} <br className={styles.titleBreak} />
+              {copy.blogHeadingPrefix && copy.blogHeadingPrefix + ' '}
+              <span>{copy.blogHeadingFirst}</span> {copy.headingAnd} <span>{copy.blogHeadingSecond}</span>.
             </>
-          ) : (
-            <>
-              از تجربه ها و ایده ها <br className={styles.titleBreak} />
-              تا <span>توسعه وب</span> و <span>طراحی</span>.
-            </>
-          )}
+          }
         </h1>
       </header>
-      {articles.length === 0 && <p>{english ? 'No posts have been published yet.' : 'هنوز نوشته‌ای منتشر نشده است.'}</p>}
+      {articles.length === 0 && <p>{copy.blogEmpty}</p>}
       <div className={styles.grid}>
         {articles.map((article, index) => {
           const author = members.find((member) => member.id === article.authorId)

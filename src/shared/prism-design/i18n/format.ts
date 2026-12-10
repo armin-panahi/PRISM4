@@ -1,27 +1,13 @@
 import type { Locale } from './types'
 
-const enDate = new Intl.DateTimeFormat('en-US', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
+const enDate = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' })
+const faDate = new Intl.DateTimeFormat('fa-IR', {
+  calendar: 'persian',
+  numberingSystem: 'arabext',
+  dateStyle: 'long',
   timeZone: 'UTC',
 })
 const PERSIAN_DIGITS = '۰۱۲۳۴۵۶۷۸۹'
-const JALALI_MONTHS = [
-  'فروردین',
-  'اردیبهشت',
-  'خرداد',
-  'تیر',
-  'مرداد',
-  'شهریور',
-  'مهر',
-  'آبان',
-  'آذر',
-  'دی',
-  'بهمن',
-  'اسفند',
-]
-
 const toPersianDigits = (text: string) =>
   text.replace(/\d/g, (digit) => PERSIAN_DIGITS.charAt(Number(digit)))
 
@@ -65,10 +51,7 @@ export function formatNumber(value: number, locale: Locale, minDigits = 1): stri
 }
 
 export function formatDate(iso: string, locale: Locale): string {
-  if (locale === 'en') return enDate.format(new Date(iso))
-  const [y = 1970, m = 1, d = 1] = iso.slice(0, 10).split('-').map(Number)
-  const [jy, jm, jd] = toJalali(y, m, d)
-  return `${toPersianDigits(String(jd))} ${JALALI_MONTHS[jm - 1] ?? ''} ${toPersianDigits(String(jy))}`
+  return (locale === 'en' ? enDate : faDate).format(new Date(iso))
 }
 
 export function formatYear(date: Date, locale: Locale): string {

@@ -1,4 +1,5 @@
-import { test } from 'node:test'
+// @ts-check
+import { test } from 'vitest'
 import assert from 'node:assert/strict'
 import { renderResume } from './resume-template.mjs'
 

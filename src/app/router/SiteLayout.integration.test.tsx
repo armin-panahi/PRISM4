@@ -6,6 +6,7 @@ import { configure } from '@testing-library/react'
 import { routes } from './routes'
 import { members } from '../../shared/data/members'
 import { projects } from '../../shared/data/projects'
+import { projectText } from '../../shared/data/project-text'
 import { articles } from '../../shared/data/articles'
 import { articleText } from '../../shared/data/article-text'
 import { dictionaries } from '../../shared/prism-design/i18n'
@@ -18,6 +19,7 @@ const scrollIntoView = vi.fn()
 const scrollDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView')
 const routers: ReturnType<typeof createMemoryRouter>[] = []
 const article = articles[0]
+if (!article) throw new Error('Expected a canonical article')
 
 beforeEach(() => {
   window.localStorage.clear()
@@ -99,7 +101,10 @@ function sharedChrome(container: HTMLElement, locale: 'en' | 'fa' = 'en') {
     expect(main.querySelector(`nav[aria-label="${label}"]`)).toBeNull()
   }
   expect(main.querySelector('a[href="#main-content"]')).toBeNull()
-  return { header: header[0], footer: footer[0], main }
+  const siteHeader = header[0]
+  const siteFooter = footer[0]
+  if (!siteHeader || !siteFooter) throw new Error('Missing shared site chrome')
+  return { header: siteHeader, footer: siteFooter, main }
 }
 
 function clickLink(root: HTMLElement, href: string) {
@@ -109,7 +114,8 @@ function clickLink(root: HTMLElement, href: string) {
 }
 
 function canonicalCardMarkup(card: Element) {
-  const clone = card.cloneNode(true) as Element
+  const clone = card.cloneNode(true)
+  if (!(clone instanceof Element)) throw new Error('Expected cloned card element')
   // Only explicitly tested, layout-specific options are excluded.
   clone.removeAttribute('data-stretched-link')
   for (const image of Array.from(clone.querySelectorAll('img'))) {
@@ -242,7 +248,7 @@ describe('SiteLayout with the production route tree', { timeout: 20000 }, () => 
     const original = seedDescription()
     await renderRoute(`/blog/${encodeURIComponent(article.slug)}`)
     await waitFor(() => {
-      expectDescription(articleText(article, locale === 'en').summary, original)
+      expectDescription(articleText(article, locale).summary, original)
     })
   })
 
@@ -262,17 +268,17 @@ describe('SiteLayout with the production route tree', { timeout: 20000 }, () => 
     fireEvent.click(within(header).getByRole('button', { name: /Switch language to Persian/ }))
     expectDescription(descriptions.fa.blog, original)
     await navigate(href)
-    expectDescription(articleText(article, false).summary, original)
+    expectDescription(articleText(article, 'fa').summary, original)
     fireEvent.click(within(header).getByRole('button', { name: /تغییر زبان به انگلیسی/ }))
-    expectDescription(articleText(article, true).summary, original)
+    expectDescription(articleText(article, 'en').summary, original)
     for (const item of articles) {
       await navigate(`/blog/${encodeURIComponent(item.slug)}`)
-      expectDescription(articleText(item, true).summary, original)
+      expectDescription(articleText(item, 'en').summary, original)
     }
     await navigate('/blog/missing-article')
     expectDescription(descriptions.en.general, original)
     await navigate(href)
-    expectDescription(articleText(article, true).summary, original)
+    expectDescription(articleText(article, 'en').summary, original)
     await navigate('/projects')
     expectDescription(descriptions.en.general, original)
     await navigate('/team')
@@ -305,7 +311,7 @@ describe('SiteLayout with the production route tree', { timeout: 20000 }, () => 
     clickLink(current.main, `/projects/${encodeURIComponent(project.id)}`)
     await waitFor(() => {
       expect(router.state.location.pathname).toBe(`/projects/${encodeURIComponent(project.id)}`)
-      expect(sharedChrome(container).main.querySelector('h1')?.textContent).toBe(project.title)
+      expect(sharedChrome(container).main.querySelector('h1')?.textContent).toBe(projectText(project, 'en').text.title)
     })
   })
 
@@ -327,7 +333,7 @@ describe('SiteLayout with the production route tree', { timeout: 20000 }, () => 
       const current = sharedChrome(container)
       expect(current.header).toBe(header)
       expect(current.footer).toBe(footer)
-      expect(current.main.querySelector('h1')?.textContent).toBe(articleText(article, true).title)
+      expect(current.main.querySelector('h1')?.textContent).toBe(articleText(article, 'en').title)
       expect(document.activeElement).toBe(current.main.querySelector('h1'))
     })
   })

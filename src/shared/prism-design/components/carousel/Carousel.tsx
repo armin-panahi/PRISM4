@@ -16,7 +16,7 @@ interface CarouselProps<T> {
   columns?: 2 | 3
   compact?: boolean
   showCounter?: boolean
-  className?: string
+  className?: string | undefined
   renderHeader?: (controls: ReactNode) => ReactNode
 }
 

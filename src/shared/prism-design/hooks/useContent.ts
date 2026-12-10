@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { memberText } from '../../data/member-text'
 import { members } from '../../data/members'
 import { useI18n } from './useI18n'
 import type { Member, Slide, SlideBase } from '../types'
@@ -8,19 +9,22 @@ export function useTeam(): Member[] {
   return useMemo(
     () =>
       members.map((member): Member => {
-        const translated = locale === 'en' ? t.content.team[member.id] : undefined
+        const translated = memberText(member, locale)
         const contributionRole = t.content.team[member.id]?.role ?? member.projectRole
         return {
           id: member.id,
           slug: member.slug,
-          projectRole: contributionRole,
-          name: translated?.name ?? member.name,
+          ...(contributionRole !== undefined ? { projectRole: contributionRole } : {}),
+          name: translated.name,
           role: contributionRole ?? member.role,
-          bio: translated?.bio ?? member.bio,
+          bio: translated.bio,
           skills: [...member.skills],
-          image: member.avatar?.src,
+          ...(member.avatar ? { image: member.avatar.src } : {}),
           portrait: 'short',
-          socials: { github: member.links.github, linkedin: member.links.linkedin },
+          socials: {
+            ...(member.links.github !== undefined ? { github: member.links.github } : {}),
+            ...(member.links.linkedin !== undefined ? { linkedin: member.links.linkedin } : {}),
+          },
         }
       }),
     [locale, t],

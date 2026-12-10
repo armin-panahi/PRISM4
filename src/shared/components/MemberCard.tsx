@@ -1,16 +1,19 @@
+import { fmt } from '../prism-design/i18n'
 import { SocialIcon } from './SocialIcon'
 import { MemberProjectRoleBadge } from './MemberProjectRoleBadge'
 import { RouteLink } from './RouteLink'
 import { memberText } from '../data/member-text'
-import { useEnglish } from '../layouts/language'
+import { useDictionary } from '../layouts/language'
 import type { MemberCardProps } from './card-contracts'
 import styles from './MemberCard.module.css'
 
 export function MemberCard({ member, priorityImage = false, stretchLink = false }: MemberCardProps) {
-  const english = useEnglish()
-  const text = memberText(member, english)
-  const resumeLabel = english ? `View ${text.name}'s resume` : `مشاهده رزومه ${text.name}`
-  const emailLabel = english ? `Email ${text.name}` : `ارسال ایمیل به ${text.name}`
+  const { t, locale } = useDictionary()
+  const copy = t.pageUi
+  const english = locale === 'en'
+  const text = memberText(member, locale)
+  const resumeLabel = fmt(copy.viewNamedResume, { name: text.name })
+  const emailLabel = fmt(copy.emailMember, { name: text.name })
   const resumePath = `/team/${encodeURIComponent(member.slug)}`
 
   return (
@@ -20,7 +23,7 @@ export function MemberCard({ member, priorityImage = false, stretchLink = false 
           <img
             className={styles.avatar}
             src={member.avatar.src}
-            alt={english ? `Photo of ${text.name}` : member.avatar.alt}
+            alt={english ? fmt(copy.photoOf, { name: text.name }) : member.avatar.alt}
             width={640}
             height={640}
             loading={priorityImage ? 'eager' : 'lazy'}
@@ -39,7 +42,7 @@ export function MemberCard({ member, priorityImage = false, stretchLink = false 
         <span className={styles.readAction} aria-hidden="true">
           <span className={styles.readLabel}>
             <span className={styles.readText} lang={english ? 'en' : 'fa'}>
-              {english ? 'View resume' : 'مشاهده رزومه'}
+              {copy.viewResume}
             </span>
           </span>
           <span className={styles.arrow}>
@@ -63,17 +66,7 @@ export function MemberCard({ member, priorityImage = false, stretchLink = false 
             {(['github', 'linkedin'] as const).map(
               (kind) =>
                 member.links[kind] && (
-                  <a
-                    key={kind}
-                    href={member.links[kind]}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={
-                      english
-                        ? `${text.name} on ${kind === 'github' ? 'GitHub' : 'LinkedIn'} (opens in a new tab)`
-                        : `${kind === 'github' ? 'گیت هاب' : 'لینکدین'} ${text.name} (باز شدن در زبانه جدید)`
-                    }
-                  >
+                  <a key={kind} href={member.links[kind]} target="_blank" rel="noopener noreferrer" aria-label={fmt(copy.memberSocial, { name: text.name, platform: copy[kind] })}>
                     <SocialIcon kind={kind} />
                   </a>
                 ),

@@ -18,8 +18,10 @@ test('renders nothing for a project without contributors', () => {
 })
 
 test('renders a single shared card without carousel controls', () => {
-  const html = renderCarousel(members.slice(0, 1))
-  expect(html).toContain(`href="/team/${members[0].slug}"`)
+  const [member] = members
+  if (!member) throw new Error('Expected a member fixture')
+  const html = renderCarousel([member])
+  expect(html).toContain(`href="/team/${member.slug}"`)
   expect(html).not.toContain('عضو بعدی')
   expect(html).not.toContain('aria-roledescription')
 })

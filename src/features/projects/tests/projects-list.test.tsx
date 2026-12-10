@@ -1,12 +1,16 @@
+import { LocaleProvider } from '../../../test/LocaleProvider'
+import type { Locale } from '../../../shared/prism-design/i18n'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router'
 import { expect, test } from 'vitest'
 import { ProjectsPage } from '../pages/ProjectsListPage'
 
-function renderList(search = '') {
+function renderList(search = '', locale: Locale = 'fa') {
   return renderToStaticMarkup(
     <MemoryRouter initialEntries={[`/projects${search}`]}>
-      <ProjectsPage />
+      <LocaleProvider value={locale}>
+        <ProjectsPage />
+      </LocaleProvider>
     </MemoryRouter>,
   )
 }
@@ -43,4 +47,12 @@ test('keeps the empty result state for an unknown member or tag', () => {
     expect(html).toContain('هیچ پروژه ای با فیلترهای انتخاب شده یافت نشد.')
     expect(html).not.toContain('href="/projects/sam-market"')
   }
+})
+
+test('matches English project text while preserving URL filters across languages', () => {
+  const query = '?q=Sam+Market&member=sam-ghorbani'
+  expect(renderList(query, 'en')).toContain('Sam Market')
+  expect(renderList(query, 'fa')).toContain('href="/projects/sam-market"')
+  expect(renderList(query, 'en')).toContain('Clear all filters')
+  expect(renderList('?q=Sam+Market&member=unknown', 'en')).not.toContain('href="/projects/sam-market"')
 })

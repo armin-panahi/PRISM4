@@ -10,7 +10,7 @@ type Status = 'idle' | 'validated' | 'sending' | 'sent' | 'error'
 const EMPTY: ContactValues = { name: '', email: '', message: '' }
 const FormStatus = lazy(() => import('./FormStatus'))
 
-function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
+function Field({ id, label, error, children }: { id: string; label: string; error: string | undefined; children: ReactNode }) {
   return (
     <div className={styles.field}>
       <label htmlFor={id} className={styles.label}>
@@ -42,7 +42,12 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactS
   const update = (field: ContactField) => (event: { target: { value: string } }) => {
     if (submittingRef.current) return
     setValues((prev) => ({ ...prev, [field]: event.target.value }))
-    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }))
+    if (errors[field])
+      setErrors((prev) => {
+        const next = { ...prev }
+        delete next[field]
+        return next
+      })
     if (status === 'validated' || status === 'sent' || status === 'error') setStatus('idle')
   }
 

@@ -1,20 +1,8 @@
+import type { pageUiEn } from './page-ui'
+import type { projectUiEn } from './project-ui'
 export type Locale = 'fa' | 'en'
 export type Direction = 'rtl' | 'ltr'
 
-export interface MemberText {
-  name: string
-  role: string
-  bio: string
-}
-export interface ProjectText {
-  title: string
-  summary: string
-}
-export interface ArticleText {
-  title: string
-  excerpt: string
-  category: string
-}
 export interface SlideText {
   caption: string
   focus: string[]
@@ -26,6 +14,8 @@ export interface HeroSlogan {
 }
 
 export interface Dictionary {
+  pageUi: typeof pageUiEn
+  projectUi: typeof projectUiEn
   meta: { title: string; description: string }
   a11y: {
     skipToContent: string
@@ -158,15 +148,12 @@ export interface Dictionary {
   }
   footer: {
     tagline: string
-    ctaTitle: string
-    ctaDescription: string
-    ctaAction: string
-    explore: string
     sections: string
-    contactTitle: string
-    backToTop: string
+    latestPosts: string
+    noPosts: string
     rights: string
     credit: string
+    backToTop: string
   }
   pages: {
     placeholder: string
@@ -180,9 +167,7 @@ export interface Dictionary {
     backHome: string
   }
   content: {
-    team: Record<string, MemberText>
-    projects: Record<string, ProjectText>
-    articles: Record<string, ArticleText>
+    team: Record<string, { role: string }>
     slides: Record<string, SlideText>
   }
 }

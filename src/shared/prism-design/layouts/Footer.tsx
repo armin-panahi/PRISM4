@@ -6,7 +6,7 @@ import { ArrowUpIcon, SocialIcon } from '../components/icons/index'
 import { Container } from '../components/ui/Container'
 import { IconButton } from '../components/ui/IconButton'
 import { SectionBackdrop } from '../components/ui/SectionBackdrop'
-import { formatYear } from '../i18n/index'
+import { fmt, formatYear } from '../i18n/index'
 import { siteConfig } from '../data/site'
 import { useI18n } from '../hooks/useI18n'
 import { usePrefersReducedMotion } from '../hooks/useMediaQuery'
@@ -14,29 +14,10 @@ import { usePrefersReducedMotion } from '../hooks/useMediaQuery'
 const NOW = new Date()
 const latestArticles = [...articles].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).slice(0, 4)
 
-const footerCopy = {
-  fa: {
-    tagline: 'پورتفولیوی تیم چهارنفره PRISM4؛ فضایی برای معرفی اعضا، نمایش پروژه‌ها و به‌اشتراک‌گذاری دانش و تجربه‌های توسعه وب.',
-    sections: 'دسترسی سریع',
-    latestPosts: 'آخرین نوشته‌ها',
-    noPosts: 'هنوز نوشته‌ای منتشر نشده است.',
-    rights: (year: string) => `© ${year} PRISM4. تمامی حقوق محفوظ است.`,
-    credit: 'طراحی و توسعه توسط اعضای تیم PRISM4.',
-  },
-  en: {
-    tagline: 'The portfolio of PRISM4, a four-member team sharing our projects, introducing our members, and exchanging knowledge and experience in web development.',
-    sections: 'Quick links',
-    latestPosts: 'Latest posts',
-    noPosts: 'No posts have been published yet.',
-    rights: (year: string) => `© ${year} PRISM4. All rights reserved.`,
-    credit: 'Designed and developed by the PRISM4 team.',
-  },
-}
-
 export function Footer() {
   const { t, locale } = useI18n()
   const reducedMotion = usePrefersReducedMotion()
-  const copy = locale === 'fa' ? footerCopy.fa : footerCopy.en
+  const copy = t.footer
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })
@@ -50,7 +31,7 @@ export function Footer() {
     { to: '/#contact', label: t.nav.join },
   ]
 
-  const yearLabel = copy.rights(String(formatYear(NOW, locale)))
+  const yearLabel = fmt(copy.rights, { year: formatYear(NOW, locale) })
 
   return (
     <footer className="border-line bg-canvas-alt relative isolate overflow-x-clip border-t">
@@ -103,7 +84,7 @@ export function Footer() {
                       to={`/blog/${article.slug}`}
                       className="text-fg-muted hover:text-accent-text inline-flex min-h-11 max-w-full items-center text-sm transition-colors max-md:w-full md:min-h-9"
                     >
-                      <span className="min-w-0 break-words max-md:line-clamp-2">{articleText(article, locale === 'en').title}</span>
+                      <span className="min-w-0 break-words max-md:line-clamp-2">{articleText(article, locale).title}</span>
                     </RouteLink>
                   </li>
                 ))}

@@ -10,6 +10,12 @@ import amirhosseinFeiziPhoto from '../../assets/team/amirhossein-feizi.webp'
 export const members: readonly Member[] = [
   {
     id: 'arman-gholamali',
+    english: {
+      name: 'Arman Gholamali',
+      projectRole: 'Home page and UI design',
+      role: 'Front-end developer | React.js specialist',
+      bio: 'Front-end developer focused on building modern, responsive, user-friendly interfaces. Interested in developing web products with React.js, improving user experience, and implementing maintainable architectures.',
+    },
     slug: 'arman-gholamali',
     resumePdf: 'resumes/arman-gholamali.pdf',
     name: 'آرمان غلامعلی',
@@ -66,6 +72,12 @@ export const members: readonly Member[] = [
   },
   {
     id: 'armin-panahi',
+    english: {
+      name: 'Armin Panahi',
+      projectRole: 'Team lead, team pages and resumes',
+      role: 'Software engineer | Front-end developer',
+      bio: 'Software engineer and web developer focused on building modern, scalable, optimized web applications. Interested in software architecture, clean code, user experience, open-source development, and educational content creation.',
+    },
     slug: 'armin-panahi',
     resumePdf: 'resumes/armin-panahi.pdf',
     name: 'آرمین پناهی',
@@ -133,6 +145,12 @@ export const members: readonly Member[] = [
   },
   {
     id: 'sam-ghorbani',
+    english: {
+      name: 'Sam Ghorbani',
+      projectRole: 'Projects, search and testing',
+      role: 'Software engineer | Full-stack developer',
+      bio: 'Undergraduate computer science student at Amirkabir University of Technology and software developer at Amirkabir Science and Technology Park. Focused on front-end web development, with server-side development experience and an interest in data mining and machine learning.',
+    },
     slug: 'sam-ghorbani',
     resumePdf: 'resumes/sam-ghorbani.pdf',
     name: 'سام قربانی',
@@ -217,6 +235,12 @@ export const members: readonly Member[] = [
   },
   {
     id: 'amirhossein-feizi',
+    english: {
+      name: 'Amirhossein Feizi',
+      projectRole: 'Blog and project deployment',
+      role: 'Software engineer | Front-end developer',
+      bio: 'Seventh-semester computer science student at Tehran Central University with an interest in front-end development. After starting a full-stack marketplace project and stopping before completion, I shifted my focus to front-end development. I began learning front-end development through a bootcamp, and my project experience includes a supermarket project and the final team project.',
+    },
     slug: 'amirhossein-feizi',
     resumePdf: 'resumes/amirhossein-feizi.pdf',
     name: 'امیرحسین فیضی',

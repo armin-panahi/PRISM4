@@ -13,19 +13,13 @@ export interface UseTypewriterOptions {
 }
 
 function splitGraphemes(text: string): string[] {
-  const IntlWithSegmenter = Intl as typeof Intl & {
-    Segmenter?: new (
-      locales?: string | string[],
-      options?: { granularity?: 'grapheme' | 'word' | 'sentence' },
-    ) => { segment: (input: string) => Iterable<{ segment: string }> }
-  }
-
-  const raw = IntlWithSegmenter.Segmenter
-    ? Array.from(
-        new IntlWithSegmenter.Segmenter(undefined, { granularity: 'grapheme' }).segment(text),
-        (s) => s.segment,
-      )
-    : Array.from(text)
+  const raw =
+    typeof Intl.Segmenter === 'function'
+      ? Array.from(
+          new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text),
+          (s) => s.segment,
+        )
+      : Array.from(text)
 
   const merged: string[] = []
   for (const unit of raw) {

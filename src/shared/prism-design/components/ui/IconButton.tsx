@@ -46,7 +46,7 @@ export function IconButton(props: IconButtonProps) {
   const classes = cn('inline-flex shrink-0 items-center justify-center rounded-full transition active:scale-95', VARIANTS[variant], SIZES[size], className)
 
   if (rest.to !== undefined) {
-    const { to, ...linkRest } = rest as Omit<AsRouterLink, Omitted>
+    const { to, ...linkRest } = rest
     return (
       <RouteLink to={to} aria-label={label} title={label} className={classes} {...linkRest}>
         {children}
@@ -55,7 +55,7 @@ export function IconButton(props: IconButtonProps) {
   }
 
   if (rest.href !== undefined) {
-    const { href, ...anchorRest } = rest as Omit<AsAnchor, Omitted>
+    const { href, ...anchorRest } = rest
     const external = /^https?:\/\//.test(href)
     return (
       <a href={href} aria-label={label} title={label} className={classes} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : null)} {...anchorRest}>
@@ -64,7 +64,7 @@ export function IconButton(props: IconButtonProps) {
     )
   }
 
-  const { type = 'button', ...buttonRest } = rest as Omit<AsButton, Omitted>
+  const { type = 'button', ...buttonRest } = rest
   return (
     <button type={type} aria-label={label} title={label} className={classes} {...buttonRest}>
       {children}

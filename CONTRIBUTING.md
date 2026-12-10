@@ -105,11 +105,11 @@ npm ci
 npm run check
 ```
 
-`npm run check` runs `format:check`, `lint`, `typecheck`, `test`, `test:blog`, `test:resumes` and `build` in that order. The build also runs `validate:blog`, TypeScript compilation and `resumes:generate` before Vite. Install Playwright Chromium with `npx playwright install chromium`; CI installs it with system dependencies. See [RESUME-PDFS.md](docs/RESUME-PDFS.md). A failure stops the sequence; a pre-existing `dist` directory is not evidence that the new build succeeded. Run `npm audit` when reviewing dependency changes, and inspect and test lockfile updates before committing. Do not bypass checks or use forced dependency upgrades to make warnings disappear.
+`npm run check` runs `format:check`, `lint`, `typecheck`, `test`, `build` and static blog verification in that order. The build also runs `validate:blog`, TypeScript compilation and `resumes:generate` before Vite. Install Playwright Chromium with `npx playwright install chromium`; CI installs it with system dependencies. See [RESUME-PDFS.md](docs/RESUME-PDFS.md). A failure stops the sequence; a pre-existing `dist` directory is not evidence that the new build succeeded. Run `npm audit` when reviewing dependency changes, and inspect and test lockfile updates before committing. Do not bypass checks or use forced dependency upgrades to make warnings disappear.
 
 ### Tests and current configuration
 
-`package.json` defines the test scripts. The current Vite configuration is `vite.config.ts`; it configures React, Tailwind and production output. Vitest runs through the existing Vite setup. Do not assume a separate `vitest.config.ts` or global component test environment is required by this revision. Tests requiring a DOM use the file-level `@vitest-environment jsdom` directive; React Testing Library is used for component and route integration coverage. Pure logic tests use the default environment.
+`package.json` defines the test scripts. The current Vite configuration is `vite.config.ts`; it configures React, Tailwind and production output. `vitest.config.ts` defines the common test discovery, Node environment and V8 coverage. Tests requiring a DOM use the file-level `@vitest-environment jsdom` directive; React Testing Library is used for component and route integration coverage. Pure logic tests use the default environment.
 
 - Home tests: `src/features/home/data`, `hooks`, `utils` and `tests/home-design.test.tsx`.
 - Projects tests: `src/features/projects/tests/`.
@@ -128,9 +128,15 @@ npm run test:resumes
 npm run validate:blog
 ```
 
-`npm test` invokes `vitest run --exclude scripts/blog.test.mjs --exclude scripts/resume.test.mjs`; run both Node test scripts separately when not using `npm run check`. Do not remove existing tests, relax assertions without a justified behavioral reason, or disable lint/type rules. Report exact test counts from the executed revision, not the expected number of tests.
+`npm test` invokes `vitest run` and includes the Blog and Resume suites. The focused commands are optional. Use `npm run test:coverage` for coverage; keep real-browser and static deployment checks separate. Do not remove existing tests, relax assertions without a justified behavioral reason, or disable lint/type rules. Report exact test counts from the executed revision, not the expected number of tests.
 
-Package C coordinates shared Vitest configuration. Sam's PR #18 review records planned post-merge consolidation of Home and Projects tests, then Blog and Resume tests when their changes are integrated. It also records the card consolidation follow-up. Home card consolidation is implemented on the Home follow-up branch. Broader test migration remains a coordinated follow-up; keep the current commands and tests working until that migration is reviewed.
+Package C coordinates shared Vitest configuration. Sam's PR #18 review records planned post-merge consolidation of Home and Projects tests, then Blog and Resume tests when their changes are integrated. It also records the card consolidation follow-up. Home card consolidation is implemented on the Home follow-up branch. The unified Vitest migration is implemented on the application-consolidation branch and remains subject to team review.
+
+### Localization and type safety
+
+Use the shared `src/shared/prism-design/i18n` dictionaries and localization hooks for UI text. Add matching keys and formatting placeholders to both languages, and use the canonical content selectors and localized content helpers instead of duplicate records. Keep stable IDs, routes and query parameters independent of locale. Test RTL/LTR switching, persistence and fallback behavior.
+
+Both TypeScript configurations enable `strict`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`. Narrow missing values before use; omit absent optional properties unless explicit `undefined` is part of the component contract. Avoid unchecked assertions and implicit `any` at external boundaries. Prefer explicit public utility return types and JSDoc with `@ts-check` for JavaScript scripts included in type checking.
 
 ### Bundle reporting
 

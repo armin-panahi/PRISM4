@@ -160,8 +160,8 @@ For configuration, submission behavior, testing and troubleshooting instructions
 | `npm run format:check`      | Check formatting without modifying files.                                                          |
 | `npm test`                  | Run Vitest unit, component and integration tests.                                                  |
 | `npm run validate:blog`     | Validate article data.                                                                             |
-| `npm run test:blog`         | Run the separate Node.js blog test suite.                                                          |
-| `npm run test:resumes`      | Run the separate Node.js resume test suite.                                                        |
+| `npm run test:blog`         | Run the focused Vitest blog suite.                                                                 |
+| `npm run test:resumes`      | Run the focused Vitest resume suite.                                                               |
 | `npm run resumes:generate`  | Regenerate all four member PDFs.                                                                   |
 | `npm run test:blog:browser` | Verify blog behavior against a running production preview.                                         |
 | `npm run check`             | Run formatting, lint, type checking, tests, production build and static blog verification.         |
@@ -438,3 +438,5 @@ Historical documents may contain statuses from earlier branches; use the actual 
 ## Acknowledgments
 
 Developed collaboratively by the PRISM4 team for the MCI Academy Front-end Bootcamp final capstone. We acknowledge the mentors' guidance, peer reviews and the open-source tools used throughout development.
+
+See [testing strategy](docs/TESTING-STRATEGY.md) for the unified Vitest suite, V8 coverage (`npm run test:coverage`), and TDD-inspired workflow.

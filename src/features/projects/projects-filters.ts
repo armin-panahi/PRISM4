@@ -1,19 +1,28 @@
 import type { Project } from '../../shared/types/content'
 
-export function searchProjects<T extends Pick<Project, 'title' | 'summary'>>(
+// Match either language so URL-backed searches survive a locale switch.
+function normalizeSearch(value: string): string {
+  return value
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\u064a\u0649]/g, '\u06cc')
+    .replace(/\u0643/g, '\u06a9')
+    .replace(/\u200c/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export function searchProjects<T extends Pick<Project, 'title' | 'summary' | 'english'>>(
   projects: readonly T[],
   query: string,
 ): readonly T[] {
-  if (query) {
-    const formatted_query = query.toLowerCase().trim()
-    projects = projects.filter((project) => {
-      return (
-        project.title.toLowerCase().includes(formatted_query) ||
-        project.summary.toLowerCase().includes(formatted_query)
-      )
-    })
-  }
-  return projects
+  const normalized = normalizeSearch(query)
+  if (!normalized) return projects
+  return projects.filter((project) =>
+    [project.title, project.summary, project.english?.title, project.english?.summary].some(
+      (value) => value !== undefined && normalizeSearch(value).includes(normalized),
+    ),
+  )
 }
 
 export function filterProjectsByMember<T extends Pick<Project, 'memberIds'>>(
@@ -56,7 +65,7 @@ export function interleaveProjects<T extends Pick<Project, 'memberIds'>>(
 ): readonly T[] {
   const groups = new Map<string, T[]>()
   for (const project of projects) {
-    const key = project.memberIds.length === 1 ? project.memberIds[0] : 'shared'
+    const key = project.memberIds.length === 1 ? (project.memberIds[0] ?? 'shared') : 'shared'
     const group = groups.get(key) ?? []
     group.push(project)
     groups.set(key, group)

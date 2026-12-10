@@ -8,7 +8,7 @@ const WIDTHS = {
 } as const
 
 export interface ContainerProps extends ComponentPropsWithoutRef<'div'> {
-  size?: keyof typeof WIDTHS
+  size?: keyof typeof WIDTHS | undefined
   as?: ElementType
 }
 

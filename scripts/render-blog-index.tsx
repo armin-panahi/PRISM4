@@ -1,3 +1,4 @@
+import { dictionaries } from '../src/shared/prism-design/i18n'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Routes, Route, StaticRouter } from 'react-router'
 import { SiteLayout } from '../src/shared/layouts/SiteLayout'
@@ -27,10 +28,10 @@ function listing(english: boolean, path: string) {
   )
 }
 
-export function documentHtml(stylesheet: string, path: string, clientEntry: string) {
+export function documentHtml(stylesheet: string, path: string, clientEntry: string): string {
   const article = articles.find((item) => path === '/blog/' + item.slug)
-  const title = article ? articleText(article, false).title + ' | PRISM4' : 'وبلاگ | PRISM4'
-  const description = article ? articleText(article, false).summary : 'وبلاگ تیم PRISM4؛ تجربه ها، ایده ها و مقاله های کاربردی درباره توسعه وب، ری اکت و طراحی رابط کاربری.'
+  const title = article ? articleText(article, 'fa').title + ' | PRISM4' : dictionaries.fa.pageUi.blogTitle
+  const description = article ? articleText(article, 'fa').summary : dictionaries.fa.pageUi.blogDescription
 
   return (
     '<!doctype html>' +

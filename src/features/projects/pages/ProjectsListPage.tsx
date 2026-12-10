@@ -1,3 +1,6 @@
+import { formatNumber } from '../../../shared/prism-design/i18n'
+import { memberText } from '../../../shared/data/member-text'
+import { useDictionary } from '../../../shared/layouts/language'
 import { ProjectCard } from '../../../shared/components/ProjectCard'
 import { members } from '../../../shared/data/members'
 import { projects } from '../../../shared/data/projects'
@@ -9,6 +12,8 @@ import { ProjectFilterDrawer } from '../components/ProjectFilterDrawer'
 import styles from './ProjectsListPage.module.css'
 
 export function ProjectsPage() {
+  const { t, locale } = useDictionary()
+  const copy = t.projectUi
   const { searchQuery, memberSlug, tagSearch, setTagSearch, hasFilters, canReset, visibleTags, visibleProjects, isTagSelected, updateSearchQuery, updateMemberSlug, updateTagFilter, resetFilters } =
     useProjectFilters()
   const showDrawer = useMediaQuery('(width < 64rem), (max-height: 37.25rem)')
@@ -44,29 +49,29 @@ export function ProjectsPage() {
   const filterControls = (
     <>
       {showDrawer && shortDrawer && (
-        <div className={styles.filterSections} role="group" aria-label="بخش های فیلتر">
+        <div className={styles.filterSections} role="group" aria-label={copy.filterSections}>
           <button type="button" aria-pressed={filterSection === 'general'} onClick={() => setFilterSection('general')}>
-            جستجو و عضو
+            {copy.searchAndMember}
           </button>
           <button type="button" aria-pressed={filterSection === 'tags'} onClick={() => setFilterSection('tags')}>
-            برچسب ها
+            {copy.tags}
           </button>
         </div>
       )}
       {(!showDrawer || !shortDrawer || filterSection === 'general') && (
         <div className={styles.fields}>
           <div className={styles.field}>
-            <label htmlFor="project-search">جستجو</label>
+            <label htmlFor="project-search">{copy.search}</label>
             <input className={styles.control} id="project-search" ref={searchInputRef} type="search" value={searchQuery} onChange={(e) => updateSearchQuery(e.target.value)} />
           </div>
           <div className={styles.field}>
-            <label htmlFor="member-filter">فیلتر بر اساس عضو</label>
+            <label htmlFor="member-filter">{copy.memberFilter}</label>
             <div className={styles.select}>
               <select className={styles.control} id="member-filter" value={memberSlug} onChange={(e) => updateMemberSlug(e.target.value)}>
-                <option value="">همه اعضا</option>
+                <option value="">{copy.allMembers}</option>
                 {members.map((member) => (
                   <option key={member.id} value={member.slug}>
-                    {member.name}
+                    {memberText(member, locale).name}
                   </option>
                 ))}
               </select>
@@ -77,10 +82,10 @@ export function ProjectsPage() {
 
       {(!showDrawer || !shortDrawer || filterSection === 'tags') && (
         <fieldset className={styles.tagFilter}>
-          <legend>فیلتر بر اساس برچسب</legend>
+          <legend>{copy.tagFilter}</legend>
           <div className={styles.tagLayout}>
             <div className={styles.field}>
-              <label htmlFor="tag-search">جستجوی برچسب</label>
+              <label htmlFor="tag-search">{copy.tagSearch}</label>
               <input
                 className={styles.control}
                 id="tag-search"
@@ -94,7 +99,7 @@ export function ProjectsPage() {
               />
             </div>
             <div className={styles.tagOptions}>
-              {visibleTags.length === 0 && <p className={styles.noTags}>برچسبی پیدا نشد.</p>}
+              {visibleTags.length === 0 && <p className={styles.noTags}>{copy.noTags}</p>}
               {displayedTags.map((tag) => {
                 const selected = isTagSelected(tag)
                 return (
@@ -108,13 +113,13 @@ export function ProjectsPage() {
             {showDrawer && tagPageCount > 1 && (
               <div className={styles.tagPagination}>
                 <button type="button" disabled={currentTagPage === 0} onClick={() => setTagPage(currentTagPage - 1)}>
-                  قبلی
+                  {copy.previous}
                 </button>
                 <span role="status">
-                  {(currentTagPage + 1).toLocaleString('fa-IR')} / {tagPageCount.toLocaleString('fa-IR')}
+                  {formatNumber(currentTagPage + 1, locale)} / {formatNumber(tagPageCount, locale)}
                 </span>
                 <button type="button" disabled={currentTagPage >= tagPageCount - 1} onClick={() => setTagPage(currentTagPage + 1)}>
-                  بعدی
+                  {copy.next}
                 </button>
               </div>
             )}
@@ -128,12 +133,12 @@ export function ProjectsPage() {
     <div className={styles.resultsToolbar}>
       {hasFilters && (
         <p className={styles.resultCount} role="status">
-          {visibleProjects.length.toLocaleString('fa-IR')} پروژه پیدا شد
+          {formatNumber(visibleProjects.length, locale)} {copy.found}
         </p>
       )}
       <button className={styles.resetFilters} type="button" onClick={handleResetFilters}>
         <span aria-hidden="true">×</span>
-        پاک کردن همه فیلترها
+        {copy.reset}
       </button>
     </div>
   )
@@ -145,11 +150,12 @@ export function ProjectsPage() {
           {filterControls}
         </ProjectFilterDrawer>
       )}
-      <header className={styles.pageHeader} dir="rtl">
-        <p className={styles.pageEyebrow}>نگاهی به مسیر یادگیری تیم</p>
-        <h1 id="page-title" ref={headingRef} tabIndex={-1} data-document-title="پروژه ها | PRISM4">
-          از ایده تا اجرا، <br className={styles.titleBreak} />
-          <span>پروژه های تیم ما</span>.
+      <header className={styles.pageHeader} dir={locale === 'fa' ? 'rtl' : 'ltr'}>
+        <p className={styles.pageEyebrow}>{copy.eyebrow}</p>
+        <h1 id="page-title" ref={headingRef} tabIndex={-1} data-document-title={copy.pageTitle}>
+          {copy.headingLead}
+          <br className={styles.titleBreak} />
+          <span>{copy.headingAccent}</span>.
         </h1>
       </header>
 
@@ -157,7 +163,7 @@ export function ProjectsPage() {
         {!showDrawer && (
           <aside className={styles.filters} aria-labelledby="project-filters-title">
             <h2 id="project-filters-title" className={styles.filterTitle}>
-              فیلتر پروژه ها
+              {copy.filters}
             </h2>
             {filterControls}
             {filterActions}
@@ -166,9 +172,9 @@ export function ProjectsPage() {
 
         <div className={styles.projectResults}>
           {projects.length === 0 ? (
-            <p className={styles.empty}>هنوز پروژه ای ثبت نشده است.</p>
+            <p className={styles.empty}>{copy.empty}</p>
           ) : visibleProjects.length === 0 ? (
-            <p className={styles.empty}>هیچ پروژه ای با فیلترهای انتخاب شده یافت نشد.</p>
+            <p className={styles.empty}>{copy.noResults}</p>
           ) : (
             <ul className={styles.results}>
               {visibleProjects.map((project) => (

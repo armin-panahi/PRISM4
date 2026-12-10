@@ -315,6 +315,17 @@ The deployment review added a Chromium-enabled Docker builder and a Vercel prebu
 
 - Sam Ghorbani used ChatGPT to crawl the team members' public GitHub repositories and extract project metadata for the shared project catalog.
 
+## Blog localization - 2026-12-10
+
+- Sam Ghorbani used ChatGPT to help align the blog localization and static rendering configuration with the shared i18n setup.
+
+## Testing rationale documentation - 2026-12-10
+
+- Member: Sam Ghorbani.
+- AI tool: ChatGPT.
+- Documented Sam's proposed TDD-inspired, AI-assisted learning workflow, regression testing rationale and limits of test-count metrics in docs/TESTING-STRATEGY.md.
+- Distinguished recorded passing checks from illustrative RED/GREEN demonstrations; no universal test-first history or human review is claimed.
+
 ## Contact form and Formspree integration — 2026-12-10
 
 - Member: Armin Panahi (package B, team lead).

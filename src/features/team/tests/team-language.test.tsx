@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it } from 'vitest'
 import { members } from '../../../shared/data/members'
 import { memberText } from '../../../shared/data/member-text'
-import { LanguageContext } from '../../../shared/layouts/language'
+import { LocaleProvider } from '../../../test/LocaleProvider'
 import { TeamPage } from '../pages/TeamPage'
 
 afterEach(cleanup)
@@ -12,9 +12,9 @@ afterEach(cleanup)
 function page(locale: 'fa' | 'en') {
   return (
     <MemoryRouter>
-      <LanguageContext.Provider value={locale}>
+      <LocaleProvider value={locale}>
         <TeamPage />
-      </LanguageContext.Provider>
+      </LocaleProvider>
     </MemoryRouter>
   )
 }
@@ -45,7 +45,7 @@ describe('Team directory localization', () => {
     const cards = within(enList).getAllByRole('article')
     expect(cards).toHaveLength(4)
     for (const member of members) {
-      const text = memberText(member, true)
+      const text = memberText(member, 'en')
       const nameHeading = within(enList).getByRole('heading', { name: text.name })
       const card = nameHeading.closest('article')
       if (!card) throw new Error('Expected member card')
@@ -84,14 +84,14 @@ describe('Team directory localization', () => {
   it('provides English names, roles, biographies, and responsibilities for all canonical members', () => {
     expect(members).toHaveLength(4)
     for (const member of members) {
-      const english = memberText(member, true)
+      const english = memberText(member, 'en')
       expect(english.name).not.toBe(member.name)
       expect(english.role).not.toBe(member.role)
       expect(english.bio).not.toBe(member.bio)
       expect(english.projectRole).toBeTruthy()
       expect(english.projectRole).not.toBe(member.projectRole)
       expect([english.name, english.role, english.bio, english.projectRole].join(' ')).not.toMatch(/[\u0600-\u06ff]/u)
-      expect(memberText(member, false)).toBe(member)
+      expect(memberText(member, 'fa')).toBe(member)
     }
   })
 })

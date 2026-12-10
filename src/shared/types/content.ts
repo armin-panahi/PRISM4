@@ -17,6 +17,7 @@ export interface Member {
   education: readonly Experience[]
   avatar?: { src: string; alt: string; thumbnail?: string }
   links: { email?: string; github?: string; linkedin?: string }
+  english?: Pick<Member, 'name' | 'role' | 'projectRole' | 'bio'>
   resumePdf?: string
 }
 export interface Project {
@@ -28,6 +29,7 @@ export interface Project {
   learnings: readonly string[]
   tags: readonly string[]
   memberIds: readonly string[]
+  english?: Pick<Project, 'title' | 'summary' | 'problem' | 'solution' | 'learnings'>
   featured?: boolean
   image?: { src: string; alt: string }
   links: { live?: string; repository?: string }

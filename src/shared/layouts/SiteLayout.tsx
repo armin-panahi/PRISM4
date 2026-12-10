@@ -1,3 +1,4 @@
+import { dictionaries } from '../prism-design/i18n'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { BlogShell } from './BlogShell'
@@ -11,14 +12,9 @@ import '@fontsource-variable/geist'
 import '../prism-design/styles/prism.css'
 
 function defaultDescription(pathname: string, english: boolean) {
+  const copy = dictionaries[english ? 'en' : 'fa'].pageUi
   const team = pathname.replace(/\/+$/, '') === '/team'
-  return team
-    ? english
-      ? 'Meet the PRISM4 team of web developers and designers. Explore our members, their skills, portfolios and professional resumes.'
-      : 'با اعضای تیم PRISM4، توسعه‌دهندگان و طراحان وب آشنا شوید و مهارت‌ها، نمونه‌کارها و رزومه‌های حرفه‌ای آن‌ها را مشاهده کنید.'
-    : english
-      ? 'PRISM4: meet our web development and design team, explore our members, resumes, projects and articles.'
-      : 'PRISM4؛ معرفی تیم توسعه و طراحی وب، اعضا، رزومه‌ها، پروژه‌ها و مقالات تیم.'
+  return team ? copy.teamDescription : copy.defaultDescription
 }
 
 // The layout is the only owner of the document description. Pages may supply

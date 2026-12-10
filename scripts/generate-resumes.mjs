@@ -1,3 +1,4 @@
+// @ts-check
 /* global document */
 import console from 'node:console'
 import process from 'node:process'
@@ -19,7 +20,12 @@ const server = await createServer({
   appType: 'custom',
   server: { middlewareMode: true },
 })
-let members, projects, articles
+/** @type {typeof import('../src/shared/data/members.ts').members} */
+let members
+/** @type {typeof import('../src/shared/data/projects.ts').projects} */
+let projects
+/** @type {typeof import('../src/shared/data/articles.ts').articles} */
+let articles
 try {
   ;({ members } = await server.ssrLoadModule('/src/shared/data/members.ts'))
   ;({ projects } = await server.ssrLoadModule('/src/shared/data/projects.ts'))
@@ -33,6 +39,7 @@ const font = (
   await readFile(path.join(root, 'public/fonts/vazirmatn/Vazirmatn-variable.woff2'))
 ).toString('base64')
 const css = await readFile(new URL('./resume.css', import.meta.url), 'utf8')
+/** @type {import('playwright').LaunchOptions} */
 const launchOptions = { headless: true }
 if (process.env.RESUME_BROWSER_CHANNEL) {
   launchOptions.channel = process.env.RESUME_BROWSER_CHANNEL
@@ -47,7 +54,8 @@ const browser = await chromium.launch(launchOptions)
 const outputs = []
 try {
   const page = await browser.newPage()
-  for (const member of members.filter((member) => member.resumePdf)) {
+  for (const member of members) {
+    if (!member.resumePdf) continue
     const destination = path.resolve(root, 'public', member.resumePdf)
     if (path.dirname(destination) !== outputDirectory || path.extname(destination) !== '.pdf') {
       throw new Error(`Invalid resume output path: ${member.resumePdf}`)
@@ -63,7 +71,7 @@ try {
     await page.setContent(renderResume({ member, projects, articles, font, portrait, css }))
     await page.evaluate(async () => {
       await document.fonts.ready
-      await Promise.all([...document.images].map((image) => image.decode()))
+      await Promise.all(Array.from(document.images).map((image) => image.decode()))
     })
     outputs.push({
       destination,

@@ -1,20 +1,23 @@
+import { projectText } from '../data/project-text'
+import { memberText } from '../data/member-text'
+import { useDictionary } from '../layouts/language'
 import { RouteLink } from './RouteLink'
 import { CardTitleWords } from './CardTitleWords'
 import type { ProjectCardProps } from './card-contracts'
 import { ProjectTags } from './ProjectTags'
 import { SocialIcon } from './SocialIcon'
 import { PrismMark } from '../prism-design/components/brand/PrismMark'
-import { useEnglish } from '../layouts/language'
 import styles from './ProjectCard.module.css'
 
-export function ProjectCard({ project, members, headingLevel = 2, textLocale }: ProjectCardProps) {
-  const english = useEnglish()
+export function ProjectCard({ project, members, headingLevel = 2 }: ProjectCardProps) {
+  const { t, locale } = useDictionary()
   const Heading = headingLevel === 3 ? 'h3' : 'h2'
-  const textDirection = textLocale === 'en' ? 'ltr' : textLocale === 'fa' ? 'rtl' : undefined
+  const copy = t.projectUi
+  const { text, locale: contentLocale } = projectText(project, locale)
   const { repository, live } = project.links
   const externalLinks = [
-    { kind: 'github' as const, href: repository, label: english ? 'GitHub repository' : 'مخزن گیت هاب' },
-    { kind: 'live' as const, href: live, label: english ? 'Live project' : 'مشاهده نسخه زنده' },
+    { kind: 'github' as const, href: repository, label: copy.githubRepository },
+    { kind: 'live' as const, href: live, label: copy.liveProject },
   ]
 
   return (
@@ -30,19 +33,19 @@ export function ProjectCard({ project, members, headingLevel = 2, textLocale }: 
             </div>
           )}
         </div>
-        <div className={styles.intro}>
+        <div className={styles.intro} lang={contentLocale} dir={contentLocale === 'en' ? 'ltr' : 'rtl'}>
           <Heading className={styles.title}>
-            <RouteLink className={styles.titleLink} to={`/projects/${encodeURIComponent(project.id)}`} aria-label={project.title} lang={textLocale}>
-              <span className={styles.titleText} title={project.title} lang={textLocale} dir={textDirection}>
-                <CardTitleWords title={project.title} />
+            <RouteLink className={styles.titleLink} to={`/projects/${encodeURIComponent(project.id)}`} aria-label={text.title} lang={contentLocale}>
+              <span className={styles.titleText} title={text.title}>
+                <CardTitleWords title={text.title} />
               </span>
               <span className={styles.arrow} aria-hidden="true">
                 ↖
               </span>
             </RouteLink>
           </Heading>
-          <p className={styles.summary} lang={textLocale} dir={textDirection}>
-            {project.summary}
+          <p className={styles.summary} lang={contentLocale} dir={contentLocale === 'en' ? 'ltr' : 'rtl'}>
+            {text.summary}
           </p>
         </div>
       </div>
@@ -51,13 +54,13 @@ export function ProjectCard({ project, members, headingLevel = 2, textLocale }: 
         <footer className={styles.footer}>
           {members.length > 0 ? (
             <>
-              <span className={styles.memberLabel}>{english ? 'Contributors' : 'سازندگان'}</span>
-              <ul className={styles.members} aria-label={english ? 'Project contributors' : 'اعضای پروژه'}>
+              <span className={styles.memberLabel}>{copy.makers}</span>
+              <ul className={styles.members} aria-label={copy.contributors}>
                 {members.map((member) => (
                   <li key={member.id}>
                     <RouteLink className={styles.memberLink} to={`/team/${encodeURIComponent(member.slug)}`}>
                       {member.avatar && <img className={styles.avatar} src={member.avatar.thumbnail ?? member.avatar.src} alt="" width={28} height={28} loading="lazy" />}
-                      <span>{member.name}</span>
+                      <span>{memberText(member, locale).name}</span>
                     </RouteLink>
                   </li>
                 ))}

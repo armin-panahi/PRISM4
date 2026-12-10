@@ -10,7 +10,7 @@ interface ButtonBase {
   withArrow?: boolean
   leadingIcon?: ReactNode
   fullWidth?: boolean
-  className?: string
+  className?: string | undefined
   children: ReactNode
 }
 
@@ -44,7 +44,7 @@ export function Button(props: ButtonProps) {
   )
 
   if (rest.to !== undefined) {
-    const { to, ...linkRest } = rest as Omit<AsRouterLink, keyof ButtonBase>
+    const { to, ...linkRest } = rest
     return (
       <RouteLink to={to} className={classes} {...linkRest}>
         {content}
@@ -53,7 +53,7 @@ export function Button(props: ButtonProps) {
   }
 
   if (rest.href !== undefined) {
-    const { href, ...anchorRest } = rest as Omit<AsAnchor, keyof ButtonBase>
+    const { href, ...anchorRest } = rest
     const external = /^https?:\/\//.test(href)
     return (
       <a href={href} className={classes} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : null)} {...anchorRest}>
@@ -62,7 +62,7 @@ export function Button(props: ButtonProps) {
     )
   }
 
-  const { type = 'button', ...buttonRest } = rest as Omit<AsButton, keyof ButtonBase>
+  const { type = 'button', ...buttonRest } = rest
   return (
     <button type={type} className={classes} {...buttonRest}>
       {content}
