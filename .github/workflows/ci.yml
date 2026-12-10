@@ -143,6 +143,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository)
     needs: [quality, container]
     uses: ./.github/workflows/preview.yml
+    secrets: inherit
 
   deploy:
     name: Publish production to GitHub Pages
