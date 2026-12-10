@@ -1,5 +1,9 @@
 // @vitest-environment jsdom
 import type { ReactNode } from 'react'
+
+vi.mock('../config/contact', () => ({
+  FORMSPREE_ENDPOINT: 'https://formspree.io/f/test123',
+}))
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
