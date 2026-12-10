@@ -6,7 +6,7 @@ import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import { usePrefersReducedMotion } from '../../../shared/prism-design/hooks/useMediaQuery'
 import { fmt, formatNumber } from '../../../shared/prism-design/i18n/index'
 import { contactCopy } from '../data/contactCopy'
-import { FORMSPREE_ENDPOINT } from '../config/contact'
+import { requireFormspreeEndpoint, FORMSPREE_ENDPOINT } from '../config/contact'
 import { CONTACT_FIELDS, CONTACT_LIMITS, validateContact, type ContactErrors, type ContactField, type ContactValues } from '../utils/contactValidation'
 import styles from './Contact.module.css'
 import FormStatus from './FormStatus'
@@ -103,7 +103,8 @@ async function submitToFormspree(values: ContactValues, locale: string): Promise
   formData.append('subject', values.subject)
   formData.append('message', values.message)
 
-  const response = await fetch(FORMSPREE_ENDPOINT, {
+  const endpoint = requireFormspreeEndpoint()
+  const response = await fetch(endpoint, {
     method: 'POST',
     headers: {
       Accept: 'application/json',
