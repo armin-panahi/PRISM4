@@ -24,10 +24,7 @@ class MockIntersectionObserver {
   triggerIntersection() {
     if (!this.target) throw new Error('Expected the observer to have a target')
 
-    this.callback(
-      [{ isIntersecting: true, target: this.target } as IntersectionObserverEntry],
-      this as unknown as IntersectionObserver,
-    )
+    this.callback([{ isIntersecting: true, target: this.target } as IntersectionObserverEntry], this as unknown as IntersectionObserver)
   }
 }
 
@@ -49,10 +46,7 @@ beforeEach(() => {
   MockIntersectionObserver.instances = []
   mockMatchMedia((query) => query.includes('prefers-reduced-motion'))
   vi.stubGlobal('IntersectionObserver', MockIntersectionObserver)
-  Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
-    configurable: true,
-    value: vi.fn(),
-  })
+  Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: vi.fn() })
 })
 
 afterEach(() => {
