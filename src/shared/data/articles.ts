@@ -1,3 +1,5 @@
+import { composingProjectFiltersArticle } from './blog/composing-project-filters'
+import { learningThroughFailingTestsArticle } from './blog/learning-through-failing-tests'
 import { impossibleStatesArticle } from './blog/impossible-states'
 import { typeSafeRouterArticle } from './blog/type-safe-router'
 import { genericDataTableArticle } from './blog/generic-data-table'
@@ -11,6 +13,8 @@ import type { Article } from '../types/content'
 import { previewArticles } from './blog-preview'
 
 export const articles: readonly Article[] = [
+  composingProjectFiltersArticle,
+  learningThroughFailingTestsArticle,
   impossibleStatesArticle,
   typeSafeRouterArticle,
   genericDataTableArticle,
