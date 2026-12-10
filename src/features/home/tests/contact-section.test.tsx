@@ -15,7 +15,6 @@ class MockIntersectionObserver {
     this.target = target
   })
   disconnect = vi.fn()
-  unobserve = vi.fn()
 
   constructor(callback: IntersectionObserverCallback) {
     this.callback = callback
@@ -76,7 +75,7 @@ afterEach(() => {
 })
 
 describe('ContactSection lazy form', () => {
-  it('loads the form when its panel enters the observer root margin and disconnects the observer', async () => {
+  it('loads the form when the panel intersects and disconnects the observer', async () => {
     renderContactSection()
 
     expect(screen.queryByRole('form', { name: 'PRISM4 contact form' })).toBeNull()
