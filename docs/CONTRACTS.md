@@ -10,7 +10,7 @@ TypeScript source: `src/shared/types/content.ts`. Canonical records and selector
 - Project: unique URL id, title, summary, problem, solution, learnings, tags and memberIds. Every memberId must reference an existing member. Final delivery requires at least one of links.live or links.repository.
 - Article: unique slug, title, summary, existing authorId, ISO date such as YYYY-MM-DD, tags and plain-text paragraphs. Do not render raw HTML. Coordinate any move to Markdown with D.
 - Resolve author and contributor names from members rather than duplicating them. Shared selectors find entities and each member's content.
-- Use actual member, project and article records. Do not insert fabricated names, resumes or sample identities. Keep development-only project and article fixtures separate from published production content. Project fixtures are enabled only in Vite development mode, not tests or production. Missing records produce detail-page 404s.
+- Use actual member, project and article records. Do not insert fabricated names, resumes or sample identities. The canonical project collection contains real repository-backed records in every environment. Keep any future development-only fixtures separate from published production content. Missing records produce detail-page 404s.
 - Route slugs and ids should be short, stable and contain lowercase Latin letters, numbers and hyphens. Member ids are independent of slugs. Record personal details only from information provided by members.
 - resumePdf points to a real file under `public/resumes`. All four members need one for final delivery. Never display a download link to a nonexistent PDF.
 

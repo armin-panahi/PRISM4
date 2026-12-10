@@ -310,3 +310,7 @@ The deployment review added a Chromium-enabled Docker builder and a Vercel prebu
 - Automated Vercel release preview and GitHub Pages production verification remain pending.
 - Member and project detail deployment browser coverage remains follow-up work.
 - No new Lighthouse score or complete manual visual QA result is claimed.
+
+## Project repository research - 2026-12-10
+
+- Sam Ghorbani used ChatGPT to crawl the team members' public GitHub repositories and extract project metadata for the shared project catalog.
