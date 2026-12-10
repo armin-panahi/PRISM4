@@ -314,3 +314,39 @@ The deployment review added a Chromium-enabled Docker builder and a Vercel prebu
 ## Project repository research - 2026-12-10
 
 - Sam Ghorbani used ChatGPT to crawl the team members' public GitHub repositories and extract project metadata for the shared project catalog.
+
+## Contact form and Formspree integration — 2026-12-10
+
+- Member: Armin Panahi (package B, team lead).
+- Tool: ChatGPT (source inspection, implementation assistance, replacement files, test development, troubleshooting and documentation).
+- Branch: `feat/contact-formspree-integration`, created from `main` for the production contact integration.
+
+### Work and accepted changes
+
+- Connected the existing Home Contact section to the Formspree submission API using the team-provided public endpoint.
+- Separated endpoint configuration, request handling and form presentation into feature-scoped modules. Preserved the existing design, responsive layout, Persian and English interface, local validation and deferred form loading.
+- Added asynchronous submission, loading, success and failure feedback, duplicate submission prevention, a request timeout, honeypot-based spam protection, form reset on success and input preservation on failure.
+- Configured a public default endpoint with an optional `VITE_FORMSPREE_ENDPOINT` override and documented local and custom build configuration in `.env.example` and `docs/CONTACT.md`. No additional npm dependencies were introduced.
+- Prepared replacement source files and 24 dedicated configuration, service and component integration tests. Armin applied the files locally and configured the Formspree form and email notification workflow.
+- Updated the contact documentation to explain the implementation and verification procedure.
+
+### Verification
+
+- Armin executed the dedicated Formspree test suite locally: all 24 tests passed (8 configuration tests, 11 submission service tests and 5 contact integration tests).
+- Armin also executed the complete `npm run check` successfully. Prettier, ESLint with zero warnings, TypeScript, production build, PDF generation and static blog output verification completed successfully.
+- The full quality run passed 163 Vitest tests across 28 files, 6 blog tests, 4 resume tests and 11 static blog verification tests: 184 automated tests in total, including the 24 dedicated Formspree tests.
+- During manual browser testing, the form initially displayed a success message but the intended Formspree dashboard remained empty. Chrome DevTools confirmed that the POST request returned HTTP 200 and `ok: true` but was sent to a different endpoint.
+- ChatGPT helped identify an outdated, Git-ignored `.env.local` file that overrode the correct default endpoint. Armin removed the obsolete local configuration, restarted Vite and repeated the submission. The recipient email address was also unblocked through Formspree.
+- The subsequent real submission was verified locally: the message appeared in the intended PRISM4 Formspree dashboard and Armin confirmed receipt of the email notification.
+- The automated quality run was performed before removal of the stale local override. The later manual test confirmed real delivery with the corrected configuration; a fresh production build without that override should be verified before release.
+- The complete automated suite was executed by Armin on his local machine, not by the assistant. Real delivery was confirmed by Armin and the supplied dashboard screenshot.
+
+### Remaining limitations
+
+- GitHub Actions CI/CD, peer review and deployment verification for this branch are pending.
+- Real submission and email delivery must also be verified on the published GitHub Pages site after deployment.
+- No new Lighthouse score, complete cross-device visual audit or team review approval is claimed.
+
+### Pull request
+
+- Pending creation and peer review.
