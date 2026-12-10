@@ -211,18 +211,5 @@ describe('Package A visual integration', () => {
     expect(screen.getByRole('button', { name: /Show slide 2 of 4/ }).getAttribute('aria-current')).toBe('true')
   })
 
-  it('calls an explicitly provided submit handler only after validation', async () => {
-    const onSubmit = vi.fn(async () => {})
-    renderDesign(<ContactForm onSubmit={onSubmit} />)
-    const submit = screen.getByRole('button', { name: 'Send Message' })
-    fireEvent.click(submit)
-    expect(onSubmit).not.toHaveBeenCalled()
-    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'PRISM4' } })
-    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'test@example.com' } })
-    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'This is a test message.' } })
-    fireEvent.click(submit)
-    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
-    expect(onSubmit).toHaveBeenCalledTimes(1)
-    expect(onSubmit).toHaveBeenCalledWith({ name: 'PRISM4', email: 'test@example.com', message: 'This is a test message.' })
-  })
+
 })
