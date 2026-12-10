@@ -74,7 +74,7 @@ The Projects list uses the shared content width on desktop and aligns the respon
 
 ## Verification and performance contract
 
-The current verification commands and test locations are documented in [CONTRIBUTING.md](../CONTRIBUTING.md#local-verification-and-ci). Keep the existing Vitest and separate Node blog and resume test scripts until package C coordinates their consolidation. The integration tests cover the real route tree, shared layout, language/theme persistence and navigation behavior; they do not prove all visual states in a real browser.
+The current verification commands and test locations are documented in [CONTRIBUTING.md](../CONTRIBUTING.md#local-verification-and-ci). The common Vitest configuration includes the Blog and Resume test suites; browser and static deployment checks remain separate. The integration tests cover the real route tree, shared layout, language/theme persistence and navigation behavior; they do not prove all visual states in a real browser.
 
 `vite.config.ts` enables the production manifest and separate Rolldown vendor groups. Build before running `node scripts/report-bundle.mjs`. The script reports entry JS/CSS and static imports, deduplicated, in raw and gzip kB. It excludes dynamic chunks, images, fonts and actual network/cache effects. Do not treat smaller individual chunks as proof of a smaller initial download or a measured Lighthouse improvement.
 

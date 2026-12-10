@@ -68,11 +68,12 @@ export function ProjectMemberCarousel({ members }: { members: readonly Member[] 
     event.preventDefault()
   }
 
-  if (count === 0) return null
+  const [firstMember] = members
+  if (!firstMember) return null
   if (count === 1)
     return (
       <div className={styles.single}>
-        <MemberCard member={members[0]} />
+        <MemberCard member={firstMember} />
       </div>
     )
 

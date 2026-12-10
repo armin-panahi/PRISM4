@@ -41,7 +41,8 @@ describe('alternating card title words', () => {
   it('uses alternating project accents and leaves localized article headings unaccented', () => {
     const project = { ...projects[0]!, english: { title: 'One two three four', summary: 'Project summary', problem: '', solution: '', learnings: [] } }
     const article = { ...articles[0]!, english: { title: 'Five six seven eight', summary: 'Article summary', paragraphs: [], tags: [] } }
-    const author = members.find((member) => member.id === article.authorId)!
+    const author = members.find((member) => member.id === article.authorId)
+    if (!author) throw new Error('Missing author fixture')
     render(
       <MemoryRouter>
         <LocaleProvider value="en">

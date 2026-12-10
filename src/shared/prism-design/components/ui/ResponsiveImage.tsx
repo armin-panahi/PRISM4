@@ -4,12 +4,12 @@ import type { ImageSource } from '../../types/index'
 interface ResponsiveImageProps {
   image: ImageSource
   alt: string
-  sizes?: string
+  sizes?: string | undefined
   width: number
   height: number
-  className?: string
+  className?: string | undefined
   loading?: 'lazy' | 'eager'
-  fetchPriority?: 'high' | 'low' | 'auto'
+  fetchPriority?: 'high' | 'low' | 'auto' | undefined
   onError?: () => void
 }
 

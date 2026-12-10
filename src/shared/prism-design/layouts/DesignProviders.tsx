@@ -6,7 +6,7 @@ import { I18nContext } from '../hooks/useI18n'
 import { ThemeContext } from '../hooks/useTheme'
 import type { Theme } from '../utils/theme'
 
-export function DesignProviders({ children, initialLocale }: { children: ReactNode; initialLocale?: Locale }) {
+export function DesignProviders({ children, initialLocale }: { children: ReactNode; initialLocale?: Locale | undefined }) {
   const [locale, setLocaleState] = useState<Locale>(() => {
     const stored = readPreference(LOCALE_STORAGE_KEY)
     return initialLocale ?? (isLocale(stored) ? stored : DEFAULT_LOCALE)

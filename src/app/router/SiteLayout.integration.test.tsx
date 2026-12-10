@@ -19,6 +19,7 @@ const scrollIntoView = vi.fn()
 const scrollDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView')
 const routers: ReturnType<typeof createMemoryRouter>[] = []
 const article = articles[0]
+if (!article) throw new Error('Expected a canonical article')
 
 beforeEach(() => {
   window.localStorage.clear()
@@ -100,7 +101,10 @@ function sharedChrome(container: HTMLElement, locale: 'en' | 'fa' = 'en') {
     expect(main.querySelector(`nav[aria-label="${label}"]`)).toBeNull()
   }
   expect(main.querySelector('a[href="#main-content"]')).toBeNull()
-  return { header: header[0], footer: footer[0], main }
+  const siteHeader = header[0]
+  const siteFooter = footer[0]
+  if (!siteHeader || !siteFooter) throw new Error('Missing shared site chrome')
+  return { header: siteHeader, footer: siteFooter, main }
 }
 
 function clickLink(root: HTMLElement, href: string) {
@@ -110,7 +114,8 @@ function clickLink(root: HTMLElement, href: string) {
 }
 
 function canonicalCardMarkup(card: Element) {
-  const clone = card.cloneNode(true) as Element
+  const clone = card.cloneNode(true)
+  if (!(clone instanceof Element)) throw new Error('Expected cloned card element')
   // Only explicitly tested, layout-specific options are excluded.
   clone.removeAttribute('data-stretched-link')
   for (const image of Array.from(clone.querySelectorAll('img'))) {

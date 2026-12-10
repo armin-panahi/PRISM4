@@ -11,8 +11,8 @@ const HAIR: Record<PortraitVariant, string> = {
 interface PortraitArtProps {
   variant: PortraitVariant
   cutout?: boolean
-  accent?: string
-  className?: string
+  accent?: string | undefined
+  className?: string | undefined
 }
 
 export function PortraitArt({ variant, cutout = false, accent = '#ff5a00', className }: PortraitArtProps) {

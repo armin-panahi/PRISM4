@@ -21,7 +21,7 @@ const NAV_ICONS: Partial<Record<NavId, typeof HomeIcon>> = {
 
 interface TabletMenuProps {
   open: boolean
-  activeTo?: string
+  activeTo?: string | undefined
   onClose: () => void
 }
 

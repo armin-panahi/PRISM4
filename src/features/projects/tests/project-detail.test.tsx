@@ -5,7 +5,8 @@ import { routes } from '../../../app/router/routes'
 import { findProject } from '../../../shared/data/selectors'
 import { members } from '../../../shared/data/members'
 
-const project = findProject('sam-market')!
+const project = findProject('sam-market')
+if (!project) throw new Error('Expected Sam Market fixture')
 
 async function renderProject(path: string) {
   const router = createMemoryRouter(routes, {

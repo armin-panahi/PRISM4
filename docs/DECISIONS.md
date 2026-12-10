@@ -72,12 +72,18 @@ The following implementation decisions describe Sam Ghorbani's follow-up on `fix
 - Four generated resume PDFs and download paths are present. Production builds regenerate PDFs from shared data; Playwright and a supported browser are required.
 - CI/CD PR #19 and blog-reading PR #21 are separate integration work, not part of this branch's implementation. Preserve the centralized build pipeline when integrating them and verify static CSS, metadata, related article navigation and deployment checks.
 
+## Application consolidation
+
+- `vitest.config.ts` defines unified test discovery and coverage; browser and static artifact checks remain separate.
+- The typed shared dictionaries, locale provider and content helpers are the localization source of truth. Canonical IDs, routes and content relationships do not vary with locale.
+- Enable `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` in both TypeScript projects. Include selected build and resume scripts in type checking with JSDoc rather than weakening compiler settings.
+
 ## Decisions awaiting team agreement or follow-up
 
 - Shared data and card contracts: package B coordinates with the feature owners; the existing contracts are implemented and documented, not a record of final team-wide approval.
 - Visual design and styling: package A coordinates with other owners; PR #18 is merged in this branch history, while Home follow-up changes require review.
 - Shared cards: Home reuse is implemented; Member Resume project previews and full feature localization remain follow-ups coordinated with the relevant owners.
-- Vitest consolidation: package C coordinates the post-merge migration.
+- Vitest consolidation: Package C implements the unified configuration, Blog and Resume migration, shared test helpers and V8 coverage on the application-consolidation branch; review remains pending.
 - Hosting, nested-route fallback and production deployment: package D coordinates and verifies the selected host.
 - Required versus bonus bilingual scope, final content completeness and review approvals: confirm with the team and mentor.
 

@@ -4,7 +4,7 @@
   <img src="src/assets/brand/prism4-logo.webp" alt="PRISM4 team emblem" width="144" height="144" />
 </p>
 
-PRISM4 is a four-person frontend bootcamp capstone: a collaborative team portfolio built with React, strict TypeScript, Vite, and React Router. The application includes a Home page, team directory and member details, project directory and details, a blog and article details, and 404 handling. The shared visual shell supports Persian (RTL), English (LTR), and light and dark themes. Individual feature content may have different translation coverage.
+PRISM4 is a four-person frontend bootcamp capstone: a collaborative team portfolio built with React, strict TypeScript, Vite, and React Router. The application includes a Home page, team directory and member details, project directory and details, a blog and article details, and 404 handling. The shared visual shell supports Persian (RTL), English (LTR), and light and dark themes. The shared typed localization dictionaries provide bilingual UI and localized member, project and article content; published PDF resumes retain their authored language, and articles fall back to their original content when a translation is unavailable.
 
 This documentation describes the integrated PRISM4 application, its Home and shared UI refinements, and its production build and deployment workflow.
 
@@ -33,15 +33,16 @@ Do not commit directly to shared branches. Install Chromium before running the p
 - `npm run lint`: run ESLint with zero warnings allowed.
 - `npm run format`: format files with Prettier.
 - `npm run format:check`: check formatting without writing files.
-- `npm test`: run Vitest unit and component/integration tests; separate Node blog and resume tests are excluded.
-- `npm run test:blog`: run `scripts/blog.test.mjs` with the Node test runner.
+- `npm test`: run all Vitest unit, component and integration tests, including Blog and Resume suites.
+- `npm run test:blog`: run the focused Vitest Blog suite.
 - `npm run validate:blog`: validate article data, including development fixtures.
-- `npm run test:resumes`: run the Node resume tests.
+- `npm run test:resumes`: run the focused Vitest Resume suite.
+- `npm run test:coverage`: run Vitest with V8 coverage and HTML reporting.
 - `npm run resumes:generate`: regenerate all four member PDFs from production shared data.
 - `npm run build`: validate blog data, compile TypeScript, regenerate member resume PDFs, build the Vite application and generate static blog HTML using the production manifest.
 - `npm run preview`: serve the existing production build locally.
 - `npm run test:blog:browser`: run Playwright browser verification against the production preview.
-- `npm run check`: run formatting, lint, type checking, Vitest, blog tests, resume tests, the production build and static blog verification in sequence.
+- `npm run check`: run formatting, lint, type checking, all Vitest suites, the production build and static blog verification in sequence.
 
 ### Browser verification
 

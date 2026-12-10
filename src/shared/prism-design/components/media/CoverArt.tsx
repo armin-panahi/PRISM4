@@ -124,7 +124,7 @@ const SCENES: Record<CoverVariant, () => ReactNode> = {
   ),
 }
 
-export function CoverArt({ variant, className }: { variant: CoverVariant; className?: string }) {
+export function CoverArt({ variant, className }: { variant: CoverVariant; className?: string | undefined }) {
   const uid = useId().replace(/:/g, '')
   return (
     <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" className={`overflow-hidden ${className ?? ''}`}>

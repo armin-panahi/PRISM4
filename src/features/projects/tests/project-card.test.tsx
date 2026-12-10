@@ -7,7 +7,8 @@ import { projects } from '../../../shared/data/projects'
 import { members } from '../../../shared/data/members'
 import type { Project } from '../../../shared/types/content'
 
-const project = projects.find((item) => item.id === 'sam-market')!
+const project = projects.find((item) => item.id === 'sam-market')
+if (!project) throw new Error('Expected Sam Market fixture')
 const contributors = members.filter((member) => project.memberIds.includes(member.id))
 
 function renderCard(item: Project) {
@@ -35,7 +36,9 @@ test('the card displays the supplied cover with its alternative text', () => {
 })
 
 test('the card renders a decorative fallback without a project image', () => {
-  const html = renderCard({ ...project, image: undefined })
+  const withoutImage = { ...project }
+  delete withoutImage.image
+  const html = renderCard(withoutImage)
   expect(html).toContain('PRISM4')
   expect(html).toContain('src="' + prismMark + '"')
   expect(html).not.toContain('Test project cover')

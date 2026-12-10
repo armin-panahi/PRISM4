@@ -14,14 +14,17 @@ export function useTeam(): Member[] {
         return {
           id: member.id,
           slug: member.slug,
-          projectRole: contributionRole,
+          ...(contributionRole !== undefined ? { projectRole: contributionRole } : {}),
           name: translated.name,
           role: contributionRole ?? member.role,
           bio: translated.bio,
           skills: [...member.skills],
-          image: member.avatar?.src,
+          ...(member.avatar ? { image: member.avatar.src } : {}),
           portrait: 'short',
-          socials: { github: member.links.github, linkedin: member.links.linkedin },
+          socials: {
+            ...(member.links.github !== undefined ? { github: member.links.github } : {}),
+            ...(member.links.linkedin !== undefined ? { linkedin: member.links.linkedin } : {}),
+          },
         }
       }),
     [locale, t],

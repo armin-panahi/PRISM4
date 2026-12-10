@@ -6,7 +6,7 @@ import { cn } from '../../utils/cn'
 interface AnimatedCounterProps {
   value: number
   prefix?: string
-  suffix?: string
+  suffix?: string | undefined
   locale: Locale
   durationMs?: number
   className?: string

@@ -155,7 +155,8 @@ describe('Package A visual integration', () => {
     )
     const dictionary = locale === 'en' ? en : fa
     for (const id of ['team', 'projects', 'insights'] as const) {
-      const section = container.querySelector('#' + id)!
+      const section = container.querySelector('#' + id)
+      if (!section) throw new Error('Missing section ' + id)
       const title = dictionary[id].title
       const heading = section.querySelector('h2[id="' + id + '-title"]')
       expect(section.querySelector('.section-header-compact .text-lead')).toBeNull()
@@ -167,9 +168,10 @@ describe('Package A visual integration', () => {
     for (const controls of Array.from(container.querySelectorAll('.carousel-controls'))) {
       expect(controls.textContent?.trim()).toBe('')
     }
-    const carousel = container.querySelector('#insights [aria-roledescription="carousel"]')!
-    const controls = carousel.querySelector('.carousel-controls')!
-    const track = carousel.querySelector('.carousel-track')!
+    const carousel = container.querySelector('#insights [aria-roledescription="carousel"]')
+    const controls = carousel?.querySelector('.carousel-controls')
+    const track = carousel?.querySelector('.carousel-track')
+    if (!carousel || !controls || !track) throw new Error('Missing insights carousel structure')
     expect(carousel.querySelector('.home-carousel-header')?.contains(controls)).toBe(true)
     expect(controls.compareDocumentPosition(track) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     const buttons = Array.from(controls.querySelectorAll('button'))
@@ -195,7 +197,8 @@ describe('Package A visual integration', () => {
       fireEvent.click(portrait)
       expect(portrait.getAttribute('aria-current')).toBe('true')
       const dictionary = locale === 'en' ? en : fa
-      const memberId = portrait.dataset.memberId!
+      const memberId = portrait.dataset.memberId
+      if (!memberId) throw new Error('Missing portrait member ID')
       const slideId = 'slide-' + memberId.split('-')[0]
       const caption = container.querySelector('.home-hero-caption')?.textContent
       expect(caption).toContain(dictionary.content.team[memberId]?.role)
@@ -224,7 +227,8 @@ describe('Package A visual integration', () => {
     fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'This is a demo message.' } })
     fireEvent.click(submit)
     await waitFor(() => expect(screen.getByRole('status').textContent?.toLowerCase()).toContain('no message was sent'))
-    expect((name as HTMLInputElement).value).toBe('Demo')
+    if (!(name instanceof HTMLInputElement)) throw new Error('Expected name input')
+    expect(name.value).toBe('Demo')
   })
 
   it('renders Persian contact fields and keeps email left to right', () => {

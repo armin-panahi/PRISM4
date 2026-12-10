@@ -28,7 +28,7 @@ function listing(english: boolean, path: string) {
   )
 }
 
-export function documentHtml(stylesheet: string, path: string, clientEntry: string) {
+export function documentHtml(stylesheet: string, path: string, clientEntry: string): string {
   const article = articles.find((item) => path === '/blog/' + item.slug)
   const title = article ? articleText(article, 'fa').title + ' | PRISM4' : dictionaries.fa.pageUi.blogTitle
   const description = article ? articleText(article, 'fa').summary : dictionaries.fa.pageUi.blogDescription
