@@ -1,3 +1,4 @@
+import { useDictionary } from '../../../shared/layouts/language'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { ChevronDown, SlidersHorizontal } from 'lucide-react'
@@ -10,6 +11,8 @@ interface ProjectFilterDrawerProps {
 }
 
 export function ProjectFilterDrawer({ children, actions, hasFilters }: ProjectFilterDrawerProps) {
+  const { t } = useDictionary()
+  const copy = t.projectUi
   const toolbarRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLElement>(null)
@@ -113,28 +116,28 @@ export function ProjectFilterDrawer({ children, actions, hasFilters }: ProjectFi
         ref={triggerRef}
         aria-controls="project-filter-drawer"
         aria-expanded={open}
-        aria-label={hasFilters ? 'فیلتر پروژه ها، فیلتر فعال است' : 'فیلتر پروژه ها'}
+        aria-label={hasFilters ? copy.activeFilters : copy.filters}
         onClick={() => {
           setScrollHidden(false)
           setOpen((value) => !value)
         }}
       >
         <SlidersHorizontal size={20} aria-hidden="true" />
-        <span>فیلتر پروژه ها</span>
+        <span>{copy.filters}</span>
         {hasFilters && (
           <span className={styles.filterActive} aria-hidden="true">
-            فعال
+            {copy.active}
           </span>
         )}
         <ChevronDown className={styles.drawerChevron} size={18} aria-hidden="true" />
       </button>
-      <section className={styles.drawer} id="project-filter-drawer" ref={panelRef} aria-label="فیلتر پروژه ها" hidden={!open}>
+      <section className={styles.drawer} id="project-filter-drawer" ref={panelRef} aria-label={copy.filters} hidden={!open}>
         <div className={styles.drawerPanel}>
           {children}
           <div className={styles.drawerActions}>
             {actions}
             <button type="button" className={styles.drawerDone} onClick={closeDrawer}>
-              مشاهده نتایج
+              {copy.showResults}
             </button>
           </div>
         </div>

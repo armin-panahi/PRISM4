@@ -1,9 +1,14 @@
+import { fmt, formatNumber } from '../../../shared/prism-design/i18n'
+import { memberText } from '../../../shared/data/member-text'
+import { useDictionary } from '../../../shared/layouts/language'
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { MemberCard } from '../../../shared/components/MemberCard'
 import type { Member } from '../../../shared/types/content'
 import styles from './ProjectMemberCarousel.module.css'
 
 export function ProjectMemberCarousel({ members }: { members: readonly Member[] }) {
+  const { t, locale } = useDictionary()
+  const copy = t.projectUi
   const trackRef = useRef<HTMLUListElement>(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const count = members.length
@@ -72,10 +77,10 @@ export function ProjectMemberCarousel({ members }: { members: readonly Member[] 
     )
 
   return (
-    <div className={styles.carousel} role="group" aria-roledescription="کاروسل" aria-label="اعضای پروژه" onKeyDown={handleKeyDown}>
-      <ul className={styles.track} ref={trackRef} onScroll={handleScroll} tabIndex={0} aria-label="اسلایدهای اعضا">
+    <div className={styles.carousel} role="group" aria-roledescription={copy.carousel} aria-label={copy.contributors} onKeyDown={handleKeyDown}>
+      <ul className={styles.track} ref={trackRef} onScroll={handleScroll} tabIndex={0} aria-label={copy.memberSlides}>
         {members.map((member, index) => (
-          <li key={member.id} className={styles.slide} aria-label={`عضو ${(index + 1).toLocaleString('fa-IR')} از ${count.toLocaleString('fa-IR')}`}>
+          <li key={member.id} className={styles.slide} aria-label={fmt(copy.memberPosition, { index: formatNumber(index + 1, locale), count: formatNumber(count, locale) })}>
             <MemberCard member={member} />
           </li>
         ))}
@@ -83,21 +88,27 @@ export function ProjectMemberCarousel({ members }: { members: readonly Member[] 
       <div className={styles.controls}>
         <div className={styles.position}>
           <span className={styles.count} aria-live="polite">
-            {(activeIndex + 1).toLocaleString('fa-IR', { minimumIntegerDigits: 2 })} / {count.toLocaleString('fa-IR', { minimumIntegerDigits: 2 })}
+            {formatNumber(activeIndex + 1, locale, 2)} / {formatNumber(count, locale, 2)}
           </span>
           <div className={styles.dots}>
             {members.map((member, index) => (
-              <button key={member.id} type="button" aria-label={`نمایش ${member.name}`} aria-current={activeIndex === index ? 'true' : undefined} onClick={() => goTo(index)}>
+              <button
+                key={member.id}
+                type="button"
+                aria-label={fmt(copy.showMember, { name: memberText(member, locale).name })}
+                aria-current={activeIndex === index ? 'true' : undefined}
+                onClick={() => goTo(index)}
+              >
                 <span aria-hidden="true" />
               </button>
             ))}
           </div>
         </div>
         <div className={styles.arrows}>
-          <button type="button" aria-label="عضو قبلی" onClick={() => goTo(activeIndex - 1)}>
+          <button type="button" aria-label={copy.previousMember} onClick={() => goTo(activeIndex - 1)}>
             <span aria-hidden="true">→</span>
           </button>
-          <button type="button" aria-label="عضو بعدی" onClick={() => goTo(activeIndex + 1)}>
+          <button type="button" aria-label={copy.nextMember} onClick={() => goTo(activeIndex + 1)}>
             <span aria-hidden="true">←</span>
           </button>
         </div>

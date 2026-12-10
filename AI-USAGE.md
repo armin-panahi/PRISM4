@@ -314,3 +314,7 @@ The deployment review added a Chromium-enabled Docker builder and a Vercel prebu
 ## Project repository research - 2026-12-10
 
 - Sam Ghorbani used ChatGPT to crawl the team members' public GitHub repositories and extract project metadata for the shared project catalog.
+
+## Blog localization - 2026-12-10
+
+- Sam Ghorbani used ChatGPT to help align the blog localization and static rendering configuration with the shared i18n setup.

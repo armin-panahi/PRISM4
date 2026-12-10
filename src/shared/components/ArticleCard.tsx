@@ -1,14 +1,18 @@
 import { ArticleByline } from './ArticleByline'
-import { articleText } from '../data/article-text'
-import { useEnglish } from '../layouts/language'
+import { articleText, articleLocale } from '../data/article-text'
+import { useDictionary } from '../layouts/language'
 import { RouteLink } from './RouteLink'
 import type { ArticleCardProps } from './card-contracts'
 import defaultCover from '../../assets/articles/related.svg'
 import styles from './ArticleCard.module.css'
 
 export function ArticleCard({ article, author, showAuthor = true, priorityCover = false }: ArticleCardProps & { priorityCover?: boolean }) {
-  const english = useEnglish()
-  const text = articleText(article, english)
+  const { t, locale } = useDictionary()
+  const copy = t.pageUi
+  const english = locale === 'en'
+  const text = articleText(article, locale)
+  const contentLocale = articleLocale(article, locale)
+  const contentDir = contentLocale === 'en' ? 'ltr' : 'rtl'
   return (
     <article className={styles.card}>
       <RouteLink className={styles.mainLink} to={`/blog/${encodeURIComponent(article.slug)}`}>
@@ -17,7 +21,7 @@ export function ArticleCard({ article, author, showAuthor = true, priorityCover 
           <span className={styles.readAction} aria-hidden="true">
             <span className={styles.readLabel}>
               <span className={styles.readText} lang={english ? 'en' : 'fa'}>
-                {english ? 'Read article' : 'مطالعه مقاله'}
+                {copy.readArticle}
               </span>
             </span>
             <span className={styles.arrow}>
@@ -27,7 +31,7 @@ export function ArticleCard({ article, author, showAuthor = true, priorityCover 
             </span>
           </span>
         </div>
-        <div className={styles.body}>
+        <div className={styles.body} lang={contentLocale} dir={contentDir}>
           <h2>{text.title}</h2>
           <p>{text.summary}</p>
         </div>

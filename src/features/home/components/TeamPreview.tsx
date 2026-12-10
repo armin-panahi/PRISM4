@@ -68,7 +68,7 @@ export function TeamPreview() {
         <div role="group" aria-label={t.team.title} className="mb-3 grid grid-cols-4 gap-1.5 lg:hidden">
           {team.map((member, i) => {
             const active = activeSlide === i
-            const { name } = memberText(member, locale === 'en')
+            const { name } = memberText(member, locale)
             const firstName = name.split(' ')[0] ?? name
             return (
               <button

@@ -1,13 +1,14 @@
 // @vitest-environment jsdom
+import { projectText } from '../../../shared/data/project-text'
 import { cleanup, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it } from 'vitest'
 import { members } from '../../../shared/data/members'
 import { memberText } from '../../../shared/data/member-text'
-import { resumeDateText, resumeHistory, resumeProjectText } from '../../../shared/data/member-resume-text'
+import { resumeDateText, resumeHistory } from '../../../shared/data/member-resume-text'
 import { articlesForMember, projectsForMember } from '../../../shared/data/selectors'
 import { articleText } from '../../../shared/data/article-text'
-import { LanguageContext } from '../../../shared/layouts/language'
+import { LocaleProvider } from '../../../test/LocaleProvider'
 import { MemberPage } from '../pages/MemberPage'
 
 afterEach(cleanup)
@@ -15,11 +16,11 @@ afterEach(cleanup)
 function page(slug: string, locale: 'fa' | 'en') {
   return (
     <MemoryRouter initialEntries={[`/team/${slug}`]}>
-      <LanguageContext.Provider value={locale}>
+      <LocaleProvider value={locale}>
         <Routes>
           <Route path="/team/:slug" element={<MemberPage />} />
         </Routes>
-      </LanguageContext.Provider>
+      </LocaleProvider>
     </MemoryRouter>
   )
 }
@@ -41,7 +42,7 @@ describe('Member resume localization', () => {
     const originalDownloadHref = originalDownload?.getAttribute('href')
 
     rerender(page(slug, 'en'))
-    const text = memberText(member, true)
+    const text = memberText(member, 'en')
     const localized = screen.getByRole('article', { name: text.name })
     const en = within(localized)
     expect(localized).toBe(article)
@@ -58,7 +59,7 @@ describe('Member resume localization', () => {
       expect(en.getByRole('heading', { name: heading })).toBeDefined()
     }
     for (const items of [member.education, member.experience]) {
-      for (const item of resumeHistory(items, true)) {
+      for (const item of resumeHistory(items, 'en')) {
         expect(en.getAllByRole('heading', { name: item.title }).length).toBeGreaterThan(0)
         expect(en.getAllByText(item.organization).length).toBeGreaterThan(0)
         if (item.description) expect(en.getByText(item.description)).toBeDefined()
@@ -83,7 +84,7 @@ describe('Member resume localization', () => {
     const projects = projectsForMember(member.id)
     if (!projects.length) expect(en.getByText('No projects have been added for this member yet.')).toBeDefined()
     for (const project of projects) {
-      const preview = resumeProjectText(project, true)
+      const preview = projectText(project, 'en')
       expect(preview.locale).toBe('en')
       expect(en.getByRole('link', { name: preview.text.title }).getAttribute('href')).toBe(`/projects/${project.id}`)
       expect(en.getByText(preview.text.summary)).toBeDefined()
@@ -91,7 +92,7 @@ describe('Member resume localization', () => {
     const articles = articlesForMember(member.id)
     if (!articles.length) expect(en.getByText('No articles have been published by this member yet.')).toBeDefined()
     for (const item of articles) {
-      const preview = articleText(item, true)
+      const preview = articleText(item, 'en')
       expect(item.english).toBeDefined()
       const articleHeading = en.getByRole('heading', { name: preview.title })
       expect(articleHeading.closest('a')?.getAttribute('href')).toBe(`/blog/${item.slug}`)
@@ -107,11 +108,11 @@ describe('Member resume localization', () => {
     for (const member of members) {
       for (const original of [member.education, member.experience]) {
         const snapshot = JSON.stringify(original)
-        const translated = resumeHistory(original, true)
+        const translated = resumeHistory(original, 'en')
         expect(translated).toHaveLength(original.length)
         expect(JSON.stringify(translated)).not.toMatch(persianCharacters)
         expect(JSON.stringify(original)).toBe(snapshot)
-        expect(resumeHistory(original, false)).toBe(original)
+        expect(resumeHistory(original, 'fa')).toBe(original)
         original.forEach((item, index) => {
           expect(Object.keys(translated[index] ?? {}).sort()).toEqual(Object.keys(item).sort())
         })

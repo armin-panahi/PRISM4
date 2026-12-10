@@ -1,6 +1,10 @@
+import { pageUiFa } from './page-ui'
+import { projectUiFa } from './project-ui'
 import type { Dictionary } from './types'
 
 export const fa: Dictionary = {
+  pageUi: pageUiFa,
+  projectUi: projectUiFa,
   meta: {
     title: 'PRISM4 | استودیوی محصولات دیجیتال',
     description:
@@ -181,17 +185,14 @@ export const fa: Dictionary = {
     },
   },
   footer: {
-    tagline: 'پورتفولیوی مشترک چهار توسعه دهنده، از طراحی تا توسعه.',
-    ctaTitle: 'توانایی های متفاوت، یک دیدگاه مشترک.',
-    ctaDescription:
-      'مسیرهای تیم، پروژه ها و وبلاگ با چیدمان مشترک و پشتیبانی از دو زبان آماده توسعه هستند.',
-    ctaAction: 'ارتباط با ما',
-    explore: 'پیمایش',
-    sections: 'بخش های صفحه',
-    contactTitle: 'وضعیت ارتباط',
+    tagline:
+      'پورتفولیوی تیم چهارنفره PRISM4؛ فضایی برای معرفی اعضا، نمایش پروژه‌ها و به‌اشتراک‌گذاری دانش و تجربه‌های توسعه وب.',
+    sections: 'دسترسی سریع',
+    latestPosts: 'آخرین نوشته‌ها',
+    noPosts: 'هنوز نوشته‌ای منتشر نشده است.',
+    rights: '© {year} PRISM4. تمامی حقوق محفوظ است.',
+    credit: 'طراحی و توسعه توسط اعضای تیم PRISM4.',
     backToTop: 'بازگشت به بالا',
-    rights: '© {year} PRISM4. پروژه آموزشی تیمی.',
-    credit: 'ساخته شده توسط اعضای PRISM4.',
   },
   pages: {
     placeholder:
@@ -210,28 +211,18 @@ export const fa: Dictionary = {
   content: {
     team: {
       'arman-gholamali': {
-        name: 'آرمان غلامعلی',
         role: 'طراحی اولیه هوم و رابط کاربری',
-        bio: 'طراحی اولیه فیگما، تعریف ساختار هوم و پیاده سازی اولیه صفحه اصلی.',
       },
       'armin-panahi': {
-        name: 'آرمین پناهی',
         role: 'لیدر تیم، اعضا و ادغام',
-        bio: 'رهبری تیم، توسعه صفحات اعضا و رزومه ها، مسیریابی و ادغام طراحی اولیه هوم با معماری مشترک.',
       },
       'sam-ghorbani': {
-        name: 'سام قربانی',
         role: 'پروژه ها، تست و بهبود رابط کاربری',
-        bio: 'توسعه پروژه ها، فیلترهای مبتنی بر URL، تست و بهبود هوم، کارت های مشترک و یکپارچگی بصری صفحات.',
       },
       'amirhossein-feizi': {
-        name: 'امیرحسین فیضی',
         role: 'بلاگ و استقرار پروژه',
-        bio: 'مسئول بخش وبلاگ، پیکربندی Docker و CI، استقرار و هماهنگی ارزیابی عملکرد.',
       },
     },
-    projects: {},
-    articles: {},
     slides: {
       'slide-arman': {
         caption: 'طراحی اولیه در فیگما و تعریف ساختار و تجربه صفحه اصلی.',

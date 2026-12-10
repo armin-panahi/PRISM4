@@ -6,6 +6,7 @@ import { configure } from '@testing-library/react'
 import { routes } from './routes'
 import { members } from '../../shared/data/members'
 import { projects } from '../../shared/data/projects'
+import { projectText } from '../../shared/data/project-text'
 import { articles } from '../../shared/data/articles'
 import { articleText } from '../../shared/data/article-text'
 import { dictionaries } from '../../shared/prism-design/i18n'
@@ -242,7 +243,7 @@ describe('SiteLayout with the production route tree', { timeout: 20000 }, () => 
     const original = seedDescription()
     await renderRoute(`/blog/${encodeURIComponent(article.slug)}`)
     await waitFor(() => {
-      expectDescription(articleText(article, locale === 'en').summary, original)
+      expectDescription(articleText(article, locale).summary, original)
     })
   })
 
@@ -262,17 +263,17 @@ describe('SiteLayout with the production route tree', { timeout: 20000 }, () => 
     fireEvent.click(within(header).getByRole('button', { name: /Switch language to Persian/ }))
     expectDescription(descriptions.fa.blog, original)
     await navigate(href)
-    expectDescription(articleText(article, false).summary, original)
+    expectDescription(articleText(article, 'fa').summary, original)
     fireEvent.click(within(header).getByRole('button', { name: /تغییر زبان به انگلیسی/ }))
-    expectDescription(articleText(article, true).summary, original)
+    expectDescription(articleText(article, 'en').summary, original)
     for (const item of articles) {
       await navigate(`/blog/${encodeURIComponent(item.slug)}`)
-      expectDescription(articleText(item, true).summary, original)
+      expectDescription(articleText(item, 'en').summary, original)
     }
     await navigate('/blog/missing-article')
     expectDescription(descriptions.en.general, original)
     await navigate(href)
-    expectDescription(articleText(article, true).summary, original)
+    expectDescription(articleText(article, 'en').summary, original)
     await navigate('/projects')
     expectDescription(descriptions.en.general, original)
     await navigate('/team')
@@ -305,7 +306,7 @@ describe('SiteLayout with the production route tree', { timeout: 20000 }, () => 
     clickLink(current.main, `/projects/${encodeURIComponent(project.id)}`)
     await waitFor(() => {
       expect(router.state.location.pathname).toBe(`/projects/${encodeURIComponent(project.id)}`)
-      expect(sharedChrome(container).main.querySelector('h1')?.textContent).toBe(project.title)
+      expect(sharedChrome(container).main.querySelector('h1')?.textContent).toBe(projectText(project, 'en').text.title)
     })
   })
 
@@ -327,7 +328,7 @@ describe('SiteLayout with the production route tree', { timeout: 20000 }, () => 
       const current = sharedChrome(container)
       expect(current.header).toBe(header)
       expect(current.footer).toBe(footer)
-      expect(current.main.querySelector('h1')?.textContent).toBe(articleText(article, true).title)
+      expect(current.main.querySelector('h1')?.textContent).toBe(articleText(article, 'en').title)
       expect(document.activeElement).toBe(current.main.querySelector('h1'))
     })
   })

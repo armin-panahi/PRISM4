@@ -28,6 +28,13 @@ import type { Project } from '../types/content'
 export const projects: readonly Project[] = [
   {
     id: 'sam-market',
+    english: {
+      title: 'Sam Market',
+      summary: 'A Persian grocery storefront with product search, categories, and cart management.',
+      problem: 'Browse a product catalog and select items in an RTL storefront.',
+      solution: 'A React interface with cart state, catalog search and containerized deployment.',
+      learnings: ['Cart state management', 'Catalog search', 'Frontend builds and deployment'],
+    },
     title: 'سام مارکت',
     summary: 'فروشگاه فارسی مواد غذایی با جستجوی محصولات، دسته بندی و سبد خرید.',
     problem: 'مرور کاتالوگ و انتخاب کالاها در یک فروشگاه راست به چپ.',
@@ -55,6 +62,19 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'prism4',
+    english: {
+      title: 'PRISM4',
+      summary:
+        'A collaborative four-member team portfolio with profiles, resumes, projects, and technical articles.',
+      problem: 'Present team portfolios and responsibilities in a unified website.',
+      solution:
+        'Shared data architecture, reusable cards, routing, URL filters, PDF and static-page generation.',
+      learnings: [
+        'Team coordination',
+        'Routing and shared data',
+        'Integration and automated deployment',
+      ],
+    },
     title: 'PRISM4',
     summary: 'پورتفولیوی مشترک چهار عضو تیم با معرفی اعضا، رزومه، پروژه و مقالات فنی.',
     problem: 'ارائه نمونه کارها و مسئولیت های اعضا در یک وب سایت یکپارچه.',
@@ -80,6 +100,14 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'shahrava',
+    english: {
+      title: 'Shahrava',
+      summary:
+        'A bilingual world-city explorer with interactive maps, weather information, and data visualizations.',
+      problem: 'Combine geographical and weather information about cities.',
+      solution: 'Leaflet and MapLibre maps, D3 charts and Persian and English interfaces.',
+      learnings: ['Geographical visualization', 'Public APIs', 'Bilingual interfaces'],
+    },
     title: 'شهرآوا | Shahrava',
     summary: 'کاوشگر دوزبانه شهرهای جهان با نقشه تعاملی، اطلاعات آب و هوا و مصورسازی داده.',
     problem: 'ترکیب اطلاعات جغرافیایی و وضعیت آب و هوای شهرها.',
@@ -104,6 +132,15 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'marto',
+    english: {
+      title: 'MARTO Supermarket',
+      summary:
+        'An RTL grocery storefront with an API-backed catalog, search, favorites, and a shopping cart.',
+      problem: 'Browse products while preserving navigation and shopping state.',
+      solution:
+        'A React and TypeScript interface with Zustand, Fuse.js search, Docker and Vercel deployment.',
+      learnings: ['State management', 'API integration', 'Deployment workflow'],
+    },
     title: 'سوپرمارکت MARTO',
     summary: 'فروشگاه راست به چپ با کاتالوگ متصل به API، جستجو، علاقه مندی ها و سبد خرید.',
     problem: 'مرور محصولات با حفظ مسیرها و وضعیت خرید.',
@@ -128,6 +165,15 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'strategic-shop',
+    english: {
+      title: 'Armin Supermarket',
+      summary:
+        'A Persian grocery storefront with category browsing, product search, and cart management.',
+      problem: 'Provide quick category access and quantity controls.',
+      solution:
+        'A React and TypeScript interface, API data validation, Zustand and containerized execution.',
+      learnings: ['External data validation', 'Shopping state management', 'Docker execution'],
+    },
     title: 'سوپرمارکت آرمین',
     summary: 'فروشگاه فارسی با دسته بندی، جستجوی محصولات و مدیریت سبد خرید.',
     problem: 'دسترسی سریع به دسته ها و کنترل تعداد کالاها.',
@@ -143,6 +189,14 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'sabzkale',
+    english: {
+      title: 'Sabzkale',
+      summary:
+        'A Persian online grocery shop with layered architecture, categories, filters, and a cart.',
+      problem: 'Refactor storefront code into a maintainable structure.',
+      solution: 'An evolved React and TypeScript version with separate layers and type guards.',
+      learnings: ['Layered architecture', 'Strict TypeScript', 'Error handling'],
+    },
     title: 'سبزکاله',
     summary: 'فروشگاه آنلاین فارسی با معماری لایه ای، دسته بندی، فیلتر و سبد خرید.',
     problem: 'تبدیل کد فروشگاه به ساختاری قابل نگهداری.',
@@ -158,6 +212,14 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'atlas-workspace',
+    english: {
+      title: 'Atlas Workspace',
+      summary:
+        'A bilingual company portal prototype with public pages and administrative dashboards.',
+      problem: 'Unify company services and administrative interfaces.',
+      solution: 'React components for reports, users and tasks, with language and theme switching.',
+      learnings: ['Bilingual interfaces', 'Administrative components', 'Data visualization'],
+    },
     title: 'Atlas Workspace',
     summary: 'نمونه اولیه پرتال شرکتی دوزبانه با صفحات عمومی و داشبورد.',
     problem: 'یکپارچه کردن معرفی خدمات شرکت و رابط های مدیریتی.',
@@ -173,6 +235,14 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'startup-portal',
+    english: {
+      title: 'Startup Digital',
+      summary:
+        'A digital-services website prototype with separate user and administrator dashboards.',
+      problem: 'Separate public, sign-in and private routes.',
+      solution: 'Lazy routing, protected routes and administrative React pages.',
+      learnings: ['Routing', 'Public/private separation', 'Language and theme management'],
+    },
     title: 'Startup Digital',
     summary: 'نمونه اولیه وب سایت خدمات دیجیتال با داشبورد کاربران و مدیران.',
     problem: 'تفکیک مسیرهای عمومی، ورود و بخش های اختصاصی.',
@@ -188,6 +258,14 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'kargah',
+    english: {
+      title: 'Kargah',
+      summary: 'An educational marketplace prototype connecting craft masters with learners.',
+      problem: 'Present craftspeople, search and view profiles in a two-sided system.',
+      solution:
+        'An HTML and JavaScript frontend connected to FastAPI, data models and administration pages.',
+      learnings: ['API design', 'Category modeling', 'Frontend-server integration'],
+    },
     title: 'کارگاه | Kargah',
     summary: 'نمونه آموزشی بازارگاه ارتباط استادان صنایع دستی و هنرجویان.',
     problem: 'معرفی استادان، جستجو و مشاهده پروفایل در سامانه دو طرفه.',
@@ -201,6 +279,13 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'business-card',
+    english: {
+      title: 'Business Card',
+      summary: 'An educational HTML and CSS exercise for a personal introduction card.',
+      problem: 'Present personal information in a simple card.',
+      solution: 'An HTML page with custom styles, an image and a local font, built with Vite.',
+      learnings: ['CSS layout', 'Local fonts', 'Introduction page design'],
+    },
     title: 'Business Card',
     summary: 'تمرین آموزشی ساخت کارت معرفی شخصی با HTML و CSS.',
     problem: 'ارائه اطلاعات معرفی در یک کارت ساده.',
@@ -214,6 +299,18 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'nasbyar',
+    english: {
+      title: 'NasbYar',
+      summary: 'An early-stage Persian Windows desktop package manager built around WinGet.',
+      problem: 'Simplify finding, installing and updating software.',
+      solution:
+        'An Electron application with React and TypeScript and a defined WinGet integration, still under development and testing.',
+      learnings: [
+        'Desktop architecture',
+        'Package manager interaction',
+        'Operation state management',
+      ],
+    },
     title: 'نصب یار | NasbYar',
     summary: 'نسخه اولیه برنامه دسکتاپ فارسی مدیریت بسته های نرم افزاری ویندوز از طریق WinGet.',
     problem: 'ساده سازی پیدا کردن، نصب و به روزرسانی نرم افزارها.',
@@ -228,6 +325,14 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'molecular-planet',
+    english: {
+      title: 'Molecular Planet',
+      summary: 'A browser-based 3D molecular explorer controlled using hand gestures.',
+      problem: 'Interact with a 3D environment without a mouse or keyboard.',
+      solution:
+        'Three.js molecular rendering and MediaPipe gesture detection for rotation and zoom.',
+      learnings: ['3D rendering', 'Hand gesture processing', 'Interaction design'],
+    },
     title: 'سیاره مولکولی',
     summary: 'کاوش سه بعدی مولکول ها با ژست دست در مرورگر.',
     problem: 'تعامل با محیط سه بعدی بدون ماوس و صفحه کلید.',
@@ -243,6 +348,13 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'neon-air-hockey',
+    english: {
+      title: 'Neon Air Hockey',
+      summary: 'A browser air hockey game with a computer opponent and local two-player mode.',
+      problem: 'Implement movement and collision physics without a framework.',
+      solution: 'Canvas 2D rendering, puck controls, computer opponent and visual feedback.',
+      learnings: ['Game loop', 'Collision physics', 'Canvas rendering'],
+    },
     title: 'Neon Air Hockey',
     summary: 'بازی مرورگری هاکی هوایی تک نفره مقابل CPU و دو نفره محلی.',
     problem: 'پیاده سازی بازی با فیزیک حرکت و برخورد بدون فریمورک.',
@@ -258,6 +370,13 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'beauty-clinic',
+    english: {
+      title: 'Dr. Ali Golpour Clinic Website',
+      summary: 'A responsive Persian website introducing a beauty clinic and its services.',
+      problem: 'Present the clinic identity and service information on different devices.',
+      solution: 'Structured HTML, responsive CSS and JavaScript interactions.',
+      learnings: ['Mobile-first design', 'RTL interfaces', 'Web content structure'],
+    },
     title: 'وب سایت کلینیک دکتر علی گل پور',
     summary: 'وب سایت فارسی و واکنش گرا برای معرفی کلینیک زیبایی و خدمات آن.',
     problem: 'ارائه هویت بصری و اطلاعات خدمات کلینیک در دستگاه های مختلف.',
@@ -273,6 +392,13 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'safirsazan',
+    english: {
+      title: 'Safirsazan Real Estate',
+      summary: 'A multi-page website for real estate services and property listings.',
+      problem: 'Display property listings with search and filtering.',
+      solution: 'Independent HTML and CSS pages, listing data and JavaScript filter logic.',
+      learnings: ['Multi-page websites', 'Listing data filtering', 'Responsive design'],
+    },
     title: 'املاک سفیرسازان',
     summary: 'وب سایت چندصفحه ای معرفی خدمات مشاور املاک و مرور آگهی های ملکی.',
     problem: 'نمایش فایل های ملکی و فراهم کردن جستجو و فیلتر.',
@@ -287,6 +413,13 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'b2b-azad',
+    english: {
+      title: 'B2B Azad',
+      summary: 'A front-end implementation for a platform connecting importers and distributors.',
+      problem: 'Introduce services and business collaboration opportunities.',
+      solution: 'A responsive interface with business, service and contact sections.',
+      learnings: ['Business interfaces', 'Content structure', 'Responsive layout'],
+    },
     title: 'B2B آزاد',
     summary: 'پیاده سازی فرانت اند پلتفرم ارتباط واردکنندگان و توزیع کنندگان.',
     problem: 'معرفی خدمات و فرصت های همکاری تجاری.',
@@ -301,6 +434,14 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'armin-portfolio',
+    english: {
+      title: 'Armin Panahi Portfolio',
+      summary:
+        'A personal website presenting experience, skills, projects, and contact information.',
+      problem: 'Present a professional identity and provide access to work samples.',
+      solution: 'A Persian and English website built with HTML, CSS and JavaScript.',
+      learnings: ['Portfolio design', 'Professional content', 'RTL design'],
+    },
     title: 'پورتفولیوی آرمین پناهی',
     summary: 'وب سایت شخصی معرفی سوابق، مهارت ها، پروژه ها و اطلاعات تماس.',
     problem: 'ارائه هویت حرفه ای و دسترسی ساده به نمونه کارها.',
@@ -316,6 +457,14 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'resume-template',
+    english: {
+      title: 'Personal Resume Template',
+      summary:
+        'A configurable Persian resume and portfolio template driven by a centralized data file.',
+      problem: 'Customize a resume without manually changing each HTML element.',
+      solution: 'A Vite and Tailwind CSS template with sections generated from a shared data file.',
+      learnings: ['Data-driven rendering', 'Reusable templates', 'RTL support'],
+    },
     title: 'قالب رزومه شخصی',
     summary: 'قالب فارسی و قابل تنظیم رزومه و پورتفولیو با داده مرکزی.',
     problem: 'تنظیم رزومه بدون تغییر دستی تک تک عناصر HTML.',
@@ -331,6 +480,13 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'nova-calculator',
+    english: {
+      title: 'NOVA Calculator',
+      summary: 'A responsive web calculator with calculation history and unit conversion tools.',
+      problem: 'Provide calculation and conversion tools in a lightweight interface.',
+      solution: 'Separate calculation, conversion, history, local storage and theme modules.',
+      learnings: ['Module separation', 'Local storage', 'PWA design'],
+    },
     title: 'NOVA Calculator',
     summary: 'ماشین حساب وب واکنش گرا با تاریخچه محاسبات و ابزار تبدیل واحد.',
     problem: 'ارائه ابزار محاسبه و تبدیل در رابطی سبک.',
@@ -346,6 +502,13 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'life-flow',
+    english: {
+      title: 'LifeOS | Life Flow',
+      summary: 'A dashboard for personal activity management and daily task tracking.',
+      problem: 'Organize tasks and review activity status.',
+      solution: 'JavaScript modules for tasks, dashboards, charts, storage and an event bus.',
+      learnings: ['Modular architecture', 'Event management', 'Dashboard design'],
+    },
     title: 'LifeOS | Life Flow',
     summary: 'داشبورد مدیریت فعالیت های شخصی و پیگیری وظایف روزمره.',
     problem: 'سازمان دهی وظایف و مشاهده وضعیت فعالیت ها.',
@@ -360,6 +523,13 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'gleam-game',
+    english: {
+      title: 'GLEAM',
+      summary: 'A browser-based jewel puzzle game with scoring and replay.',
+      problem: 'Build a game that runs directly in the browser.',
+      solution: 'Game logic, interactive controls and score feedback using web technologies.',
+      learnings: ['Game state management', 'Interaction design', 'Browser game development'],
+    },
     title: 'GLEAM',
     summary: 'بازی پازل مرورگری با عناصر جواهر، امتیاز و امکان شروع مجدد.',
     problem: 'ساخت تجربه بازی قابل اجرا در مرورگر.',
@@ -375,6 +545,13 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'arisa-shop',
+    english: {
+      title: 'Arisa Shop',
+      summary: 'A storefront front-end exercise with an HTML page and JavaScript interactions.',
+      problem: 'Build a web storefront interface.',
+      solution: 'A storefront page and interface behavior using CSS and JavaScript.',
+      learnings: ['Storefront layout', 'Web styling', 'Element interactions'],
+    },
     title: 'فروشگاه آریسا',
     summary: 'نمونه فرانت اند فروشگاه آریسا با صفحه HTML و اسکریپت JavaScript.',
     problem: 'ساخت رابط نمایش فروشگاه در وب.',
@@ -392,6 +569,14 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'sam-portfolio',
+    english: {
+      title: 'Sam Ghorbani Portfolio',
+      summary:
+        'A responsive personal website with experience, education, projects, and a downloadable resume.',
+      problem: 'Present professional information and work samples.',
+      solution: 'An HTML and CSS page with JavaScript interactions and project and resume links.',
+      learnings: ['Portfolio design', 'Responsive layout', 'GitHub Pages deployment'],
+    },
     title: 'پورتفولیوی سام قربانی',
     summary: 'وب سایت شخصی واکنش گرا با معرفی سوابق، تحصیلات، پروژه ها و دانلود رزومه.',
     problem: 'نمایش اطلاعات حرفه ای و نمونه کارها.',
@@ -407,6 +592,15 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'data-mining',
+    english: {
+      title: 'Data Mining Projects',
+      summary:
+        'Two university projects analyzing rental data and comparing classifiers for loan approval.',
+      problem: 'Prepare raw data and evaluate machine-learning models on tabular data.',
+      solution:
+        'EDA notebooks, cleaning, visualization, comparison of six classifiers and cross-validated hyperparameter tuning.',
+      learnings: ['Data preprocessing', 'Exploratory analysis', 'Model evaluation'],
+    },
     title: 'پروژه های داده کاوی',
     summary: 'دو پروژه تحلیل اجاره مسکن و مقایسه مدل های طبقه بندی تایید وام.',
     problem: 'آماده سازی داده خام و ارزیابی مدل های یادگیری ماشین روی داده جدولی.',
@@ -425,6 +619,15 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'computer-simulation',
+    english: {
+      title: 'Computer Simulation Projects',
+      summary:
+        'Two university exercises in daily website traffic modeling and Monte Carlo probability estimation.',
+      problem: 'Analyze time series and compare the convergence of sampling methods.',
+      solution:
+        'Multiple regression, time-series analysis, residual analysis, Monte Carlo and importance sampling comparisons.',
+      learnings: ['Statistical modeling', 'Time-series analysis', 'Monte Carlo sampling'],
+    },
     title: 'پروژه های شبیه سازی کامپیوتری',
     summary: 'دو تمرین دانشگاهی مدل سازی بازدید روزانه وب سایت و برآورد احتمال با مونت کارلو.',
     problem: 'تحلیل سری زمانی و مقایسه همگرایی روش های نمونه گیری.',
@@ -443,6 +646,15 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'milou-email',
+    english: {
+      title: 'Milou Email Service',
+      summary:
+        'A terminal email service supporting accounts, sending, reading, replying, and forwarding messages.',
+      problem: 'Implement core email workflows in a command-line application.',
+      solution:
+        'A Java application using Hibernate and MySQL, with user and email models and CLI menus.',
+      learnings: ['Relational modeling', 'ORM and persistence', 'CLI design'],
+    },
     title: 'Milou Email Service',
     summary: 'سرویس ایمیل متنی با ثبت نام، ورود، ارسال، خواندن، پاسخ و ارسال مجدد پیام.',
     problem: 'پیاده سازی جریان های اصلی پیام رسانی ایمیل در خط فرمان.',
@@ -456,6 +668,15 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'todolist',
+    english: {
+      title: 'ToDoList',
+      summary:
+        'A project and task management application with a command-line interface and a FastAPI REST API.',
+      problem: 'Manage task status, deadlines and project data.',
+      solution:
+        'Domain-driven architecture, repository pattern, PostgreSQL and Alembic migrations with CLI and API interfaces.',
+      learnings: ['Domain-driven design', 'Repository pattern', 'Migration management'],
+    },
     title: 'ToDoList',
     summary: 'مدیریت پروژه و وظایف با رابط خط فرمان و REST API مبتنی بر FastAPI.',
     problem: 'مدیریت وضعیت وظایف، مهلت ها و ذخیره داده پروژه ها.',
@@ -470,6 +691,15 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'url-shortener',
+    english: {
+      title: 'URL Shortener',
+      summary:
+        'A back-end service for creating short URLs and redirecting users to original addresses.',
+      problem: 'Turn long URLs into manageable, shareable short links.',
+      solution:
+        'A REST API for unique codes, retrieval, deletion and redirection, with model, repository and migration layers.',
+      learnings: ['REST API design', 'Layered architecture', 'Error handling'],
+    },
     title: 'URL Shortener',
     summary: 'سرویس بک اند کوتاه کردن آدرس ها و هدایت کاربر به URL اصلی.',
     problem: 'تبدیل نشانی های بلند به لینک های کوتاه قابل اشتراک و مدیریت.',
@@ -488,6 +718,14 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'cinema-reservation',
+    english: {
+      title: 'Cinema Reservation System',
+      summary: 'A ticket reservation system with cinemas, screenings, wallets, and tracking codes.',
+      problem: 'Manage screening capacity and reservations without overselling.',
+      solution:
+        'Django and PostgreSQL with account and wallet models, transactions and database locks for reservations.',
+      learnings: ['Reservation modeling', 'Transactions and concurrency', 'Django administration'],
+    },
     title: 'سامانه رزرو سینما',
     summary: 'سامانه رزرو بلیت با نمایش سینما و فیلم، سانس ها، کیف پول و کد پیگیری.',
     problem: 'مدیریت ظرفیت سانس و رزرو بدون فروش بیش از ظرفیت.',
@@ -501,6 +739,15 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'skip-list',
+    english: {
+      title: 'Skip List',
+      summary:
+        'A C++ skip list implementation supporting search, insertion, deletion, and rank-based operations.',
+      problem: 'Support operations on a sorted collection using a probabilistic structure.',
+      solution:
+        'Multi-level nodes, probabilistic height selection and span information for rank queries.',
+      learnings: ['Probabilistic data structures', 'Rank-based operations', 'Complexity analysis'],
+    },
     title: 'Skip List Data Structure Implementation',
     summary: 'پیاده سازی Skip List در C++ با جستجو، درج، حذف و عملیات مبتنی بر رتبه.',
     problem: 'پشتیبانی از عملیات روی مجموعه مرتب با ساختار احتمالاتی.',
@@ -514,6 +761,14 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'autocomplete',
+    english: {
+      title: 'Autocomplete',
+      summary: 'A trie-based word suggestion system that ranks suggestions by frequency.',
+      problem: 'Find relevant suggestions quickly from an input prefix.',
+      solution:
+        'A C++ trie supporting word insertion, updates, ranking and the five most relevant suggestions.',
+      learnings: ['Trie data structure', 'Suggestion ranking', 'String processing'],
+    },
     title: 'Autocomplete',
     summary: 'سامانه پیشنهاد واژه با Trie و رتبه بندی بر اساس فراوانی.',
     problem: 'یافتن سریع پیشنهادهای مرتبط با پیشوند ورودی.',
@@ -527,6 +782,14 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'rss-reader',
+    english: {
+      title: 'RSS Reader',
+      summary: 'A Java command-line reader for recent updates from multiple RSS feeds.',
+      problem: 'Collect and browse recent updates from RSS sources.',
+      solution:
+        'Read URLs from a file, parse XML and display the five latest entries from each source.',
+      learnings: ['XML parsing', 'File handling', 'CLI design'],
+    },
     title: 'RSS Reader',
     summary: 'خواندن خبرهای جدید چند وب سایت در رابط خط فرمان Java.',
     problem: 'جمع آوری و مرور آخرین به روزرسانی های منابع RSS.',

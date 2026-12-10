@@ -46,7 +46,7 @@ describe('Footer navigation', () => {
     }
     for (const [index, article] of expected.entries()) {
       expect(links[index]?.getAttribute('href')).toBe(`/blog/${article.slug}`)
-      expect(links[index]?.textContent).toBe(articleText(article, locale === 'en').title)
+      expect(links[index]?.textContent).toBe(articleText(article, locale).title)
     }
   })
 })

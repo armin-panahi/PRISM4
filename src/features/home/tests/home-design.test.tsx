@@ -135,12 +135,12 @@ describe('Package A visual integration', () => {
     )
     const canonicalCards = Array.from(reference.container.querySelectorAll('article'))
     expect([...projectCards, ...articleCards].map((card) => card.outerHTML)).toEqual(canonicalCards.map((card) => card.outerHTML))
-    expect(articleCards.map((card) => card.querySelector('h2')?.textContent)).toEqual(sortedArticles.map((article) => articleText(article, locale === 'en').title))
+    expect(articleCards.map((card) => card.querySelector('h2')?.textContent)).toEqual(sortedArticles.map((article) => articleText(article, locale).title))
     for (const [index, article] of sortedArticles.entries()) {
       const author = members.find((member) => member.id === article.authorId)
       if (!author) throw new Error('Expected canonical author')
       const authorLink = articleCards[index]?.querySelector('a[href="/team/' + encodeURIComponent(author.slug) + '"]')
-      expect(authorLink?.textContent).toBe(memberText(author, locale === 'en').name)
+      expect(authorLink?.textContent).toBe(memberText(author, locale).name)
     }
   })
 
@@ -163,7 +163,7 @@ describe('Package A visual integration', () => {
       expect(heading?.querySelector('.text-accent-text')?.textContent).toBe(id === 'team' ? '4' : id === 'projects' && locale === 'fa' ? '\u0645\u0646\u062a\u062e\u0628' : title.split(/\s+/)[1])
     }
     const memberButtons = Array.from(container.querySelectorAll('#team [role="group"] button'))
-    expect(memberButtons.map((button) => button.textContent)).toEqual(members.map((member) => memberText(member, locale === 'en').name.split(' ')[0]))
+    expect(memberButtons.map((button) => button.textContent)).toEqual(members.map((member) => memberText(member, locale).name.split(' ')[0]))
     for (const controls of Array.from(container.querySelectorAll('.carousel-controls'))) {
       expect(controls.textContent?.trim()).toBe('')
     }

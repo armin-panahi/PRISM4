@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { CardTitleWords } from './CardTitleWords'
 import { ProjectCard } from './ProjectCard'
 import { ArticleCard } from './ArticleCard'
-import { LanguageContext } from '../layouts/language'
+import { LocaleProvider } from '../../test/LocaleProvider'
 import { projects } from '../data/projects'
 import { articles } from '../data/articles'
 import { members } from '../data/members'
@@ -39,15 +39,15 @@ describe('alternating card title words', () => {
   })
 
   it('uses alternating project accents and leaves localized article headings unaccented', () => {
-    const project = { ...projects[0]!, title: 'One two three four' }
+    const project = { ...projects[0]!, english: { title: 'One two three four', summary: 'Project summary', problem: '', solution: '', learnings: [] } }
     const article = { ...articles[0]!, english: { title: 'Five six seven eight', summary: 'Article summary', paragraphs: [], tags: [] } }
     const author = members.find((member) => member.id === article.authorId)!
     render(
       <MemoryRouter>
-        <LanguageContext.Provider value="en">
+        <LocaleProvider value="en">
           <ProjectCard project={project} members={[]} />
           <ArticleCard article={article} author={author} />
-        </LanguageContext.Provider>
+        </LocaleProvider>
       </MemoryRouter>,
     )
     for (const [title, highlighted] of [
