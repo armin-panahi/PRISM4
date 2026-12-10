@@ -11,6 +11,10 @@ export interface MemberCardProps {
 export interface ProjectCardProps {
   project: Project
   members: readonly Member[]
+  /** Use level 3 when the card is nested below a section heading. */
+  headingLevel?: 2 | 3
+  /** Language of the supplied title and summary, including untranslated fallbacks. */
+  textLocale?: 'fa' | 'en'
 }
 export interface ArticleCardProps {
   article: Article
